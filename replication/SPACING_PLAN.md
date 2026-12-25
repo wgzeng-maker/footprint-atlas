@@ -1,0 +1,9 @@
+# Can a distance rule use all six pairs too?
+
+The first controls had a common limitation. They imposed a chain along the four sites, even when allowing hidden states. The forecast retaining all six pair tables looked competitive with the full forecast. This last spatial control lets distances at nonadjacent pairs count directly. It is a follow-up on the same data, chosen after the [previous checks](CHALLENGE_PLAN.md). It cannot establish generalization.
+
+For each of the six pairs at distance `d`, add a bonus `a × exp(−d/L)` to the log weight of a word when those two calls match. Set the nonadjacent bonuses to a fraction `f` of this quantity. Use the eight earlier lengths (zero gives a uniform forecast), `a` in 0.25, 0.5, 1, 1.5, 2, 3, 4, 6 and `f` in 0, 0.25, 0.5, 1. Add all these candidates to the preceding 200, retaining the old grid first in ties. Fit once per library and once per held chromosome as before. Apply the same controls and uncertainty summaries.
+
+Also compare the model compressed to its six pair tables against that expanded distance baseline. Use the **paired differences** for this estimate. Subtracting two separate confidence intervals gives the wrong uncertainty. This is a finite set of comparators, with no assertion that it exhausts spatial, sequence or technical explanations.
+
+Counting clarification on the first arrangement analysis. A second labeled matrix may simply swap two distinct patterns across fragments with the same total. When the only alternatives are these permutations, all the forecasts here give identical probabilities. Count a stratum as informative only when its number of compatible assignments exceeds the number of permutations preserving its full histogram. Show both numbers. This correction leaves all 66 regions in every average and leaves the score comparisons unchanged.

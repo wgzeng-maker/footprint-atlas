@@ -1,0 +1,9 @@
+train,held_chromosome,length,protected,flip
+CII,1,80,0.5,0.05
+CII,3,40,0.3,0.0
+CII,6,40,0.5,0.0
+CII,all,40,0.5,0.0
+CI,1,40,0.1,0.0
+CI,3,40,0.3,0.0
+CI,6,40,0.3,0.0
+CI,all,40,0.3,0.0

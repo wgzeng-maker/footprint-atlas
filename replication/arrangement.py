@@ -97,6 +97,19 @@ def conditional_score(indices, weights):
     return options, scores
 
 
+def same_histogram_copies(indices):
+    """Count labeled assignments with exactly the observed pattern counts.
+
+    Only rows with the same total can trade places. Repeated identical
+    patterns do not generate additional assignments when permuted.
+    """
+
+    def permutations(values):
+        return math.prod(math.factorial(n) for n in Counter(values).values())
+
+    return permutations(i.bit_count() for i in indices) // permutations(indices)
+
+
 def groups(data, forecasts):
     out = []
     for w, probs in zip(data, forecasts, strict=True):
@@ -124,7 +137,14 @@ def groups(data, forecasts):
                         abs(scores[0] + math.log(n)) < 1e-10,
                         "Uniform reference disagrees with enumeration",
                     )
-                    out.append((w.k, lib, version, strict, len(ids), n, scores))
+                    copies = same_histogram_copies(ids)
+                    check(n >= copies, "Missing assignments within one histogram")
+                    if n == copies:
+                        check(
+                            np.allclose(scores, -math.log(n), atol=1e-10, rtol=0),
+                            "Row permutations cannot distinguish forecasts",
+                        )
+                    out.append((w.k, lib, version, strict, len(ids), n, copies, scores))
     return out
 
 
@@ -147,16 +167,16 @@ def compare(records, dest):
             counts = Counter()
             held = np.zeros((len(loci), len(LENGTHS) + 3))
             available = set()
-            for k, lib, v, s, n, options, vals in records:
+            for k, lib, v, s, n, options, copies, vals in records:
                 if lib == train or s != tight:
                     continue
                 counts.update(
                     total=n,
                     strata=1,
-                    free=int(options > 1),
-                    free_rows=n * int(options > 1),
+                    free=int(options > copies),
+                    free_rows=n * int(options > copies),
                 )
-                if options > 1:
+                if options > copies:
                     available.add(k)
                 held[index[k]] += vals
             comp = held[:, [-3]] - held[:, [0, length, -2, -1]]
@@ -220,13 +240,14 @@ def analyze(dest):
             "tight" if strict else "primary",
             n,
             options,
+            copies,
             *map(compact, scores),
         )
-        for k, lib, version, strict, n, options, scores in records
+        for k, lib, version, strict, n, options, copies, scores in records
     ]
     write_csv(
         dest / "shape_groups.csv",
-        "locus library version filter n arrangements "
+        "locus library version filter n arrangements same_histogram_copies "
         + " ".join(f"distance_{x}" for x in LENGTHS)
         + " model shared swapped",
         rows,
