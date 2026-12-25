@@ -1,0 +1,15 @@
+# Challenge the apparent advantage of pairs
+
+The fixed [screen](PLAN.md) improved mean AUROC from 0.5564 to 0.5896 at matched doses. Little came from the two sites on a single motif. The benefit did not extend to the preprint's examples across doses. In the initial exploratory inspection, On rows with seven protected positions switched between accessible and protected more often in every held group. Sites on opposite sides of the 19-base inter-motif gap also looked particularly informative relative to the conditional allocation. All of the following are **post hoc**, even with the original fold boundaries.
+
+## Does wider coverage explain it?
+
+Test whether the pair benefit survives a more informative baseline. Use the same held libraries, weights and logistic penalty on all deduplicated reporter rows complete at **all 53** represented sites. Record exclusions and repeat on full matrices if feasible. Fit each comparator separately.
+
+1. Retain the baseline's 14 site terms and complete motif count histogram. Add the other 39 site terms and a categorical effect for the total protected count over the 53 positions. Compare before and after adding the original 91 centered motif products.
+2. Also retain the exact four-position pattern at each of the seven motifs (the two flanks and the nearest measurable position outside on either side), plus a categorical effect for the longest uninterrupted protected run in the enhancer, scored from sites 250 through 554. This accounts for local footprints and long blocks without asking a classifier to name the protein. Compare before and after adding **between-motif** products. Within-motif terms are already functions of the local patterns.
+3. Use the original screening sizes of 0.005 bits and 0.01 AUROC as reference points. A smaller difference may be real, but would weaken the argument for adding a complex network on top of ordinary local measurements. Unmeasured bases within a run can still be accessible. This is a check on alternative descriptions of the same reads.
+
+## Can a simple description capture the difference?
+
+Use the original 14 positions. Report adjacent changes, within-motif and between-neighbor changes separately, and a model pooling products by physical distance. Evaluate these summaries in the existing held groups and both counting modes. Compare the observed labels to the maximum-entropy allocation at every distance. Inspect all protection counts, including the extreme ones, without selecting a "significant" position. Reusing the same reporters cannot establish generality or a preferred biological mechanism.
