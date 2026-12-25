@@ -75,9 +75,7 @@ def summary():
     )
     print(f"  {n:,} molecules from two sets of regions in one cell line.")
     v = groups[1][1]
-    print(
-        "  New regions    Correct guesses when the two versions disagree at one site"
-    )
+    print("  New regions    Correct guesses when the two versions disagree at one site")
     print(
         f"    SMFNet {float(v['far_accuracy']['mean']):.1%}    One prediction per region {float(v['far_constant_accuracy']['mean']):.1%}"
     )
@@ -133,9 +131,122 @@ def detail():
     print("Different assays and filters. No inference about binding order or protein.")
 
 
-def edit(key, parser):
+def screening():
+    print("SIMULATION    Can we pick one edit cheaply?")
+    print("Rank single substitutions within each window from the first 64 draws.")
+    print(
+        "Check with the next 128. A win beats the average candidate in that window.\n"
+    )
+    print(
+        "Family  Windows    Goal      Average-site wins    Later best    Pattern-based wins"
+    )
+    for r in read("priority", "variants"):
+        if r["guard"] != "5":
+            continue
+        (match,) = (
+            u
+            for u in read("default/ranking", "variants")
+            if u["panel"] == r["panel"]
+            and u["target"] == r["target"]
+            and u["reference"] == "average"
+        )
+        print(
+            f"  {r['panel']}       {r['windows']:>3}     {r['target']:<10}        {r['wins']:>3}              {r['later_first']:>3}                {match['wins']:>3}"
+        )
+    print("Later best counts how often the average-site choice ranked first later.")
+    print("Pattern-based wins use the goal itself to pick an edit. Goals differ.")
+    print("R has many more options per window. Doubles do not enter this test.")
+    print("\nDoes a position change differently in two groups?")
+    (row,) = (
+        r
+        for r in read("detail_summary", "variants")
+        if (r["guard"], r["panel"], r["metric"]) == ("5", "W", "shape_gain")
+    )
+    print(
+        f"  Raw prediction beat zero in {row['positive']} of {row['windows']} W windows."
+    )
+    (adj,) = (
+        r
+        for r in read("shrink", "variants")
+        if (r["guard"], r["test"]) == ("5", "combined")
+    )
+    print(
+        f"  With a scale learned on the other chromosome, error fell by {float(adj['relative']):.2%}."
+    )
+    print(f"  Change in squared error favoring the rule    {float(adj['gain']):+.7f}")
+    print(
+        f"  95% interval    [{float(adj['lower']):+.7f}, {float(adj['upper']):+.7f}]    {outcome(adj)}"
+    )
+    print("This checks repeatability of saved predictions. No edited DNA was measured.")
+
+
+def groups_table(group):
     from fiber.networks import STATES, inner
 
+    print("  Left / right    Original   Edited    Change      Outside group mean (SD)")
+    for r in group:
+        print(
+            f"  {STATES[r['state']]:<14}   {float(r['p_ref']):>6.1%}   {float(r['p_alt']):>6.1%}"
+            f"   {-100 * float(r['delta']):+z5.1f} pp     {inner(r['outer_ref']):>5} ({inner(r['sd_ref'])}) to {inner(r['outer_alt']):>5} ({inner(r['sd_alt'])})"
+        )
+
+
+def own_edit(key, directory, parser):
+    from fiber.networks import REASONS
+
+    def entries(name):
+        with (directory / (name + ".csv")).open(newline="", encoding="utf-8") as f:
+            return [r for r in csv.DictReader(f) if r["region"] == key]
+
+    try:
+        records = entries("edits")
+        if len(records) != 1:
+            parser.error("Choose one region code from this run's edits.csv")
+        m = records[0]
+        print(f"{m['source']}    {m['region']}    {m['status']}")
+        print(f"Original    {m['sites']} sites    {m['original_rows']} draws")
+        print(f"Edited      {m['edited_sites']} sites    {m['edited_rows']} draws")
+        print(
+            f"Center {m['center']}    Radius {m['radius']}    High at {m['threshold']}%    Buffer {m['guard']}"
+        )
+        if m["reason"]:
+            print(REASONS[m["reason"]])
+        else:
+            print(
+                f"Positions used    left {m['left']}   right {m['right']}   outer left {m['outer_left']}   outer right {m['outer_right']}"
+            )
+            groups_table(entries("patterns"))
+            print(
+                "128 later draws per version. pp = percentage points, edited minus original."
+            )
+            print(
+                "Outside = protection beyond the flanks for that group. -- means fewer than 5."
+            )
+            print(
+                "SD is the spread across draws. It does not measure biological uncertainty."
+            )
+        print("\nPossible placements with no target inside")
+        print("Length      Original      Edited    After filter")
+        opportunities = entries("visibility")
+        for width in dict.fromkeys(r["width"] for r in opportunities):
+            cells = {
+                r["grid"]: int(r["zero"]) / int(r["placements"])
+                for r in opportunities
+                if r["width"] == width and int(r["placements"])
+            }
+            print(
+                f"{width:>5}   "
+                + "".join(
+                    (f"{cells[col]:.1%}" if col in cells else "--").rjust(13)
+                    for col in ("original", "edited", "comparison")
+                )
+            )
+        print("Coverage alone cannot give the fraction of detected binding events.")
+    except (OSError, KeyError, ValueError) as exc:
+        parser.error(f"Expected results from variants/scan.py --out. {exc}")
+
+
+def edit(key, parser):
     print("SIMULATION    Two versions of the same mouse sequence under SMFNet")
     for folder, label in [
         ("default", "Five-base buffer"),
@@ -157,17 +268,9 @@ def edit(key, parser):
                 "  Unresolved. Each flank and the combined outer region need five sites."
             )
             continue
-        print(
-            "  Left / right    Original   Edited    Change     Outside in the same group"
+        groups_table(
+            [r for r in read(folder + "/patterns", "variants") if r["region"] == key]
         )
-        group = [
-            r for r in read(folder + "/patterns", "variants") if r["region"] == key
-        ]
-        for r in group:
-            print(
-                f"  {STATES[r['state']]:<14}   {float(r['p_ref']):>6.1%}   {float(r['p_alt']):>6.1%}"
-                f"   {-100 * float(r['delta']):+5.1f} pp       {inner(r['outer_ref']):>5} to {inner(r['outer_alt']):>5}"
-            )
         for x in read("additional", "variants"):
             if (
                 x["region"] == key
@@ -185,7 +288,7 @@ def edit(key, parser):
     print(
         "Outside = mean protection beyond both flanks. -- means fewer than five draws."
     )
-    print("These are model samples. Changing the buffer changes the grouping.")
+    print("SD measures spread across draws. Changing the buffer changes the grouping.")
 
 
 def shortlist(key, parser):
@@ -389,6 +492,7 @@ def region(key, parser):
 if __name__ == "__main__":
     choices = {
         "summary": summary,
+        "screening": screening,
         "sites": sites,
         "scores": performance,
         "scales": resolution,
@@ -406,7 +510,12 @@ if __name__ == "__main__":
     ap.add_argument("--radius", type=int, choices=(64, 128, 192))
     ap.add_argument("--threshold", type=int, choices=(35, 50, 65))
     ap.add_argument("key", nargs="?", help="A region, edit or window code")
+    ap.add_argument(
+        "--results", type=Path, help="Review an edit from a new scan directory"
+    )
     args = ap.parse_args()
+    if args.results and args.view != "edit":
+        ap.error("Use --results with the edit view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
     if args.view == "pattern":
@@ -419,7 +528,10 @@ if __name__ == "__main__":
     elif args.view == "region":
         region(args.key, ap)
     elif args.view == "edit":
-        edit(args.key, ap)
+        if args.results:
+            own_edit(args.key, args.results, ap)
+        else:
+            edit(args.key, ap)
     elif args.view == "shortlist":
         shortlist(args.key, ap)
     elif args.key:
