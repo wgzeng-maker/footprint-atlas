@@ -1,0 +1,64 @@
+# Reproducing the human comparison
+
+[Results](README.md) · [Selection](SELECTION.md) · [Scoring plan](PLAN.md) · [Files, URLs and checksums](sources.py)
+
+## What the files represent
+
+* **Measured.** Vollger and colleagues' public [GM12878 FIRE data](https://stergachislab.github.io/Fiber-seq-publication-data/papers/FIRE/Vollger_et_al_2025_FIRE.html) supply the pooled peak coordinates and the chromosome-tagged, single-molecule Fiber-seq alignments. See [the study](https://pubmed.ncbi.nlm.nih.gov/42880232/) for the original analysis of haplotype-selective accessibility and non-genetic differences in chromatin. The experiments label exposed adenines on both DNA strands. With a plus-strand reference, A and T are candidate positions. A mark and a protection call are assay readouts. Neither identifies a protein.
+* **Sequence.** The reference is [UCSC hg38](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit). [Genome in a Bottle HG001 v4.2.1](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/NISTv4.2.1/GRCh38/) supplies the confident BED, small variants and index for the corresponding reference cell line. The [public S3 mirror](https://giab.s3.amazonaws.com/?list-type=2&prefix=release/NA12878_HG001/NISTv4.2.1/GRCh38/) supplies the bytes. The second input is the reference with the focal benchmark allele substituted. This only approximates the two biological copies. Differences outside the 2,048-base window, structural variation, clonal divergence and imperfect phasing can remain.
+* **Predicted.** The [GM12878 checkpoint](https://huggingface.co/kundajelab/smfnet-fiberseq-gm12878/tree/c87faa400715c0b4f7d0fbab2d24e40bf0d1f7ba) was trained on this assay and cell line. The split is by chromosome. The example windows on chr20 do not enter the test. The test uses chr1, chr3 and chr6. This is an evaluation within one published study. We use the upstream [Fiber-seq decoder](https://github.com/kundajelab/SMFNet/tree/c53dcf2ddd42cc224476fe781f8d957d0a24ffc1/data_preparation/fiberseq) and [CNN](https://github.com/kundajelab/SMFNet/blob/c53dcf2ddd42cc224476fe781f8d957d0a24ffc1/src/smf_net/cnn.py). The CPU query loads the original weights strictly and reuses the DNA embedding for repeated calls. A fully masked query follows their [profile ISM convention](https://github.com/kundajelab/SMFNet/blob/c53dcf2ddd42cc224476fe781f8d957d0a24ffc1/src/smf_net/evaluation/ism.py). The alternating masks and conditional allocation scores are specific to this benchmark.
+
+## Offline review
+
+From the project root, Python 3.12 can check the published aggregate files. The second command also needs NumPy.
+
+```sh
+python3 -S fiber/run.py
+python3 fiber/run.py --reaggregate
+```
+
+This checks counts and selected exact probabilities, then recalculates whole-region summaries from the small CSVs. It cannot decode or rescore molecules that are absent from the repository. A full reproduction uses the public sources below.
+
+## Full reproduction from source
+
+Use a fresh directory **outside** the checkout. This keeps public but large genomic inputs and model weights out of version control. Use a machine with Python 3.12, Git, curl, HTTPS access to the sources and a CPU build of PyTorch. The environment here used Linux x86-64, FP32 inference and one PyTorch thread. Packages are in [requirements.txt](requirements.txt).
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+python3 -m pip install -r fiber/requirements.txt
+git clone https://github.com/kundajelab/SMFNet.git ../atlas-upstream
+git -C ../atlas-upstream checkout --detach c53dcf2ddd42cc224476fe781f8d957d0a24ffc1
+python3 fiber/rebuild.py --smfnet ../atlas-upstream --cache ../atlas-data --stage development
+python3 fiber/rebuild.py --smfnet ../atlas-upstream --cache ../atlas-data --stage all
+python3 fiber/run.py --compare ../atlas-data/aggregate
+```
+
+The first run selects all centers and processes only the four development regions. The second reuses finished windows, retrieves test data and evaluates the checkpoint. Allow roughly 0.6–0.8 GB of network transfer for the data and checkpoint, plus packages and upstream code. Our test-panel retrieval used 231 MiB of BAM ranges and took under four minutes. Allow roughly 25–40 minutes on a comparable CPU for inference and scoring. Network and CPU times vary.
+
+The data step requests indexed ranges of the 326 GB BAM and hg38 twoBit. It aborts if a range response or object tag is wrong. BAM slices are temporary. Reference windows, scored call matrices and predictions are cached locally. For clean reproduction choose an empty cache. Completed windows can be reused after an interruption. Use `--stage data` for extraction only, `--stage model` for inference on extracted calls, or `python3 fiber/rebuild.py --cache ../atlas-data --stage score` to re-evaluate saved predictions offline.
+
+## Sample accounting
+
+Only the first three columns of the pooled FIRE peaks enter selection. There were 9 eligible isolated centers on chr20 and 36, 27 and 28 on chr1, chr3 and chr6 respectively. The hash rule selected 4 for development, then 16 per test chromosome. The region codes in [coverage.csv](results/coverage.csv) give the chromosome followed by the selection rank. They are local labels for this panel. No genomic coordinates, genotypes, read names, published raw sequences or molecule matrices are included here.
+
+* `overlap` counts alignments overlapping the input, `mapped` counts those surviving mapping quality and flags, and `spanning` also requires central coverage and modification tags.
+* `tagged` requires a read base matching one of the two versions at the center and HP 1 or 2. `matched` also requires agreement with the inferred orientation of the haplotype tags. `smaller_group` and `min_agreement` implement the depth and concordance checks in the plan. A row with `pass=0` remains visible but contributes no forecast score.
+* `shared` counts common A/T opportunities away from the focal base. `targets` removes ten more bases on each side. `before_calls` and `calls` count readable entries among matched reads before and after this exclusion. A covered column need not be informative for a particular comparison. The [permutation test](MEASUREMENT_PLAN.md) deliberately uses only columns observed on every retained molecule. The single-site, all-pairs and model comparisons allow different masks.
+* Starting the alignment extraction one 16 kb tile earlier returned the same complete record lists at all four development loci. Their CIGAR maps, per-base modification scores and final calls agreed with an independent htslib/pysam decoding path. The code checks read uniqueness across selected windows. These checks verify parsing, not assay accuracy.
+
+## Which outputs can I audit?
+
+| Files under [results](results/) | Contents |
+| --- | --- |
+| `test.csv`, `test_regions.csv` | Matched, shared, swapped, spatial and uniform allocation scores, plus site comparisons |
+| `development.csv`, `development_regions.csv`, `distance.csv` | Engineering checks and fit of the distance control |
+| `observed.csv`, `local.csv`, `local_examples.csv` | Number of candidate tests, attainable thresholds and the minimum p per region and level. Extreme examples are diagnostic, including failures |
+| `permutations.csv`, `stability.csv`, `stability_regions.csv` | Molecule-label shuffle, analytical expectation, decomposition and orientation checks |
+| `ranking.csv`, `ranking_regions.csv` | Frozen top-quarter prioritization and corrected endpoint |
+| `scales.csv`, `scales_regions.csv` | Nonoverlapping contributions from successively finer position summaries |
+
+For `local_examples.csv` a site has the four counts accessible and protected on the reference, then accessible and protected on the alternative. A pair has `oo,oP,Po,PP` for each version in that order. Offsets are in bases relative to the benchmark substitution. The p-value is unadjusted. Use `passed` for a local decision. For profile results the unit is squared difference in protection frequency. For allocation forecasts it is natural log probability per paired set of reads. Site predictions use log probability per discordant comparison. These units are not interchangeable.
+
+The methods and plans were saved sequentially as the project developed. [The original test](PLAN.md) preceded extraction of the test panel. [The measurement and triage plan](MEASUREMENT_PLAN.md) followed read QC. [Stability](STABILITY_PLAN.md) and [resolution](SCALE_PLAN.md) followed inspection of aggregate measured differences. They are exploratory analyses with no external preregistration.

@@ -734,6 +734,87 @@ def pair_example():
     return fig.render()
 
 
+def masked_read():
+    """A deliberately small, artificial example of the held-block task."""
+    fig = Figure(
+        660,
+        "Where do the hidden marks belong?",
+        "Two molecules from the same version of DNA. In the four hidden columns, "
+        "each molecule has two protected calls and each column has one. "
+        "There are six possible assignments.",
+    )
+    fig.text(36, 44, "Where do the hidden marks belong?", 30, INK, 700)
+    fig.text(
+        36,
+        83,
+        "Illustration   /   Two different molecules from the same DNA version",
+        20,
+        MUTED,
+    )
+    fig.dot(777, 76, True)
+    fig.text(798, 83, "Protected", 18)
+    fig.dot(928, 76, False)
+    fig.text(949, 83, "Accessible", 18)
+    fig.line(36, 108, 1084)
+    fig.rect(372, 129, 338, 169, "#ffefd8", 11)
+    fig.text(541, 159, "Calls hidden from SMFNet", 19, OCHRE, 700, "middle")
+    for num, pattern in enumerate(["011????000", "000????011"]):
+        y = 200 + 61 * num
+        fig.text(40, y + 7, "Read " + str(num + 1), 21, INK, 700)
+        fig.line(150, y, 951, PALE, 4)
+        for i, b in enumerate(pattern):
+            x = 177 + i * 81
+            if b == "?":
+                fig.rect(x - 15, y - 18, 30, 36, "#ffffff", 6, "#dfb47f")
+                fig.text(x, y + 8, "?", 23, OCHRE, 700, "middle")
+            else:
+                fig.dot(x, y, b == "1")
+    fig.text(
+        36, 337, "We score six possible arrangements of the hidden calls.", 23, INK, 700
+    )
+    fig.text(
+        36,
+        368,
+        "Each read keeps two protected calls in the gap. Each position keeps one.",
+        20,
+        MUTED,
+    )
+    for m, choice in enumerate(combinations(range(4), 2)):
+        start = 37 + 177 * m
+        fig.rect(start, 393, 159, 128, "#ffffff", 10, TEAL if not m else PALE)
+        for row, y in enumerate((428, 475)):
+            fig.line(start + 19, y, start + 141, PALE, 3)
+            for col in range(4):
+                fig.dot(start + 26 + col * 36, y, (col in choice) != (row == 1))
+    fig.text(117, 550, "Example truth", 17, TEAL, 700, "middle")
+    fig.text(
+        656,
+        550,
+        "Five other arrangements with exactly the same totals",
+        18,
+        MUTED,
+        400,
+        "middle",
+    )
+    fig.line(36, 571, 1084)
+    fig.text(
+        36,
+        606,
+        "Score how much probability each forecast gives the measured arrangement.",
+        22,
+        INK,
+        700,
+    )
+    fig.text(
+        36,
+        637,
+        "Repeat with the two DNA versions sharing a forecast. Does matching the DNA improve the score?",
+        19,
+        MUTED,
+    )
+    return fig.render()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -741,6 +822,7 @@ def main():
     )
     args = parser.parse_args()
     files = {
+        "masked-read.svg": masked_read(),
         "same-pairs.svg": pair_example(),
         "one-reading.svg": molecule(),
         "selection.svg": selection(),

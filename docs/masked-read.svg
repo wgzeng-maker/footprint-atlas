@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-labelledby="title desc">
+<title id="title">Where do the hidden marks belong?</title>
+<desc id="desc">Two molecules from the same version of DNA. In the four hidden columns, each molecule has two protected calls and each column has one. There are six possible assignments.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="658" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="44" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">Where do the hidden marks belong?</text>
+<text x="36" y="83" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">Illustration   /   Two different molecules from the same DNA version</text>
+<circle cx="777" cy="76" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="798" y="83" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">Protected</text>
+<circle cx="928" cy="76" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="949" y="83" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">Accessible</text>
+<path d="M36 108 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="372" y="129" width="338" height="169" fill="#ffefd8" rx="11" stroke="none" stroke-width="1.5"/>
+<text x="541" y="159" font-size="19" fill="#9b470b" font-weight="700" text-anchor="middle">Calls hidden from SMFNet</text>
+<text x="40" y="207" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">Read 1</text>
+<path d="M150 200 H951" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="177" cy="200" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="258" cy="200" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="339" cy="200" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<rect x="405" y="182" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="420" y="208" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<rect x="486" y="182" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="501" y="208" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<rect x="567" y="182" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="582" y="208" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<rect x="648" y="182" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="663" y="208" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<circle cx="744" cy="200" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="825" cy="200" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="906" cy="200" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="40" y="268" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">Read 2</text>
+<path d="M150 261 H951" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="177" cy="261" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="258" cy="261" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="339" cy="261" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<rect x="405" y="243" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="420" y="269" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<rect x="486" y="243" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="501" y="269" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<rect x="567" y="243" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="582" y="269" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<rect x="648" y="243" width="30" height="36" fill="#ffffff" rx="6" stroke="#dfb47f" stroke-width="1.5"/>
+<text x="663" y="269" font-size="23" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<circle cx="744" cy="261" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="825" cy="261" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="906" cy="261" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="36" y="337" font-size="23" fill="#102d45" font-weight="700" text-anchor="start">We score six possible arrangements of the hidden calls.</text>
+<text x="36" y="368" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">Each read keeps two protected calls in the gap. Each position keeps one.</text>
+<rect x="37" y="393" width="159" height="128" fill="#ffffff" rx="10" stroke="#00746b" stroke-width="1.5"/>
+<path d="M56 428 H178" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="63" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="99" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="135" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="171" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<path d="M56 475 H178" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="63" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="99" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="135" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="171" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<rect x="214" y="393" width="159" height="128" fill="#ffffff" rx="10" stroke="#d7e0e6" stroke-width="1.5"/>
+<path d="M233 428 H355" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="240" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="276" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="312" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="348" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<path d="M233 475 H355" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="240" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="276" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="312" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="348" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<rect x="391" y="393" width="159" height="128" fill="#ffffff" rx="10" stroke="#d7e0e6" stroke-width="1.5"/>
+<path d="M410 428 H532" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="417" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="453" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="489" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="525" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<path d="M410 475 H532" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="417" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="453" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="489" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="525" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<rect x="568" y="393" width="159" height="128" fill="#ffffff" rx="10" stroke="#d7e0e6" stroke-width="1.5"/>
+<path d="M587 428 H709" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="594" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="630" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="666" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="702" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<path d="M587 475 H709" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="594" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="630" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="666" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="702" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<rect x="745" y="393" width="159" height="128" fill="#ffffff" rx="10" stroke="#d7e0e6" stroke-width="1.5"/>
+<path d="M764 428 H886" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="771" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="807" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="843" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="879" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<path d="M764 475 H886" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="771" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="807" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="843" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="879" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<rect x="922" y="393" width="159" height="128" fill="#ffffff" rx="10" stroke="#d7e0e6" stroke-width="1.5"/>
+<path d="M941 428 H1063" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="948" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="984" cy="428" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="1020" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="1056" cy="428" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<path d="M941 475 H1063" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="948" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="984" cy="475" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="1020" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="1056" cy="475" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="117" y="550" font-size="17" fill="#00746b" font-weight="700" text-anchor="middle">Example truth</text>
+<text x="656" y="550" font-size="18" fill="#445f74" font-weight="400" text-anchor="middle">Five other arrangements with exactly the same totals</text>
+<path d="M36 571 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="606" font-size="22" fill="#102d45" font-weight="700" text-anchor="start">Score how much probability each forecast gives the measured arrangement.</text>
+<text x="36" y="637" font-size="19" fill="#445f74" font-weight="400" text-anchor="start">Repeat with the two DNA versions sharing a forecast. Does matching the DNA improve the score?</text>
+</g>
+</svg>
