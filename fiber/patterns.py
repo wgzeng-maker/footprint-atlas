@@ -23,16 +23,17 @@ def fraction(y, look, cell):
     return float((y[look] == cell).mean())
 
 
-def cells(codes, outer, version, rev):
+def cells(codes, outer, version, rev=None):
     """Keep the supported common fraction of each group and account for the rest."""
     require(
-        len(codes) == len(outer) == len(version) == len(rev),
+        len(codes) == len(outer) == len(version)
+        and (rev is None or len(rev) == len(codes)),
         "Unaligned molecule vectors",
     )
     require(
         np.isin(codes, range(4)).all()
         and np.isin(version, [0, 1]).all()
-        and np.isin(rev, [0, 1]).all(),
+        and (rev is None or np.isin(rev, [0, 1]).all()),
         "Unknown labels",
     )
     require(
@@ -66,9 +67,10 @@ def cells(codes, outer, version, rev):
             sd_ref=outer[mask[0]].std(ddof=1) if n[0] >= MIN_COUNT else "",
             sd_alt=outer[mask[1]].std(ddof=1) if n[1] >= MIN_COUNT else "",
         )
-        for strand, column in [(0, "forward"), (1, "reverse")]:
-            left, right = [fraction(codes, g & (rev == strand), j) for g in groups]
-            row[column] = left - right if None not in (left, right) else ""
+        if rev is not None:
+            for strand, column in [(0, "forward"), (1, "reverse")]:
+                left, right = [fraction(codes, g & (rev == strand), j) for g in groups]
+                row[column] = left - right if None not in (left, right) else ""
         rows.append(row)
     require(abs(full[0] - full[1] - within - remaining) < 1e-12, "Lost mass")
     return dict(

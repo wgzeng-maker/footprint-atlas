@@ -12,8 +12,8 @@ from benchmark import write
 from panel import panel
 from sources import cache_root, require
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "replication"))
-from conditional import condition  # noqa: E402
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from replication.conditional import condition  # noqa: E402
 
 LEVEL = Fraction(1, 60)
 REPEATS = 9999
