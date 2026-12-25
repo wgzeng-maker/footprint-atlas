@@ -1,0 +1,18 @@
+# Should we skip substitutions at positions with no direct target?
+
+In the first mouse simulation screen, altering a readable cytosine removed its readout, so all such edits were excluded. Those draws cannot compare variants at directly readable versus unreadable positions. The GM12878 study used different chemistry and did not select variants on that criterion. We have already examined the 83 regional profiles. This is a follow-up on those regions, with no new held-out data.
+
+## Keep the biological and measurement questions apart
+
+Classify a natural substitution by how many versions could carry a Fiber-seq adenine mark at its exact coordinate, counting both strands. The three possibilities are zero (C and G), one (one A/T and one C/G), or two (A and T). This describes chemical opportunity only. A target need not have a measurement. An A to T substitution also changes the strand on which labeling is possible. **Exclude the center and all positions within 32 bases from every outcome.**
+
+This question concerns the availability of information farther away. A substitution at a position with no target can still distinguish two DNA backgrounds. Ascertainment near pooled peaks, other differences on the same haplotype, and different substitution types can affect the result. This comparison cannot establish that the focal difference caused a change, or that target availability modifies a biological effect.
+
+## Test spatial agreement in measured data
+
+* Use all accepted regions in both panels, no SMFNet inputs, the same complete A/T positions beyond 32 bases as the regional analysis, and at least five reads per version and orientation. Keep any unsupported region in the totals. Per orientation estimate reference minus alternative protection at each position and subtract that orientation's mean difference across positions. Average the product of these two centered profiles over positions, then average equally over regions in a class. Agreement can arise from biological or technical effects. Different orientation subsets are a check within one study.
+* Compare each class average with 19,999 independent random reassignments of the version labels within each region and read orientation, preserving counts and entire molecule rows, using NumPy seed 19224. Use the upper tail with plus-one correction. Check all three classes with a cutoff of 0.05 divided by three. Report the probability of equal or stronger alignment under the conditional shuffle. The test assumes exchangeability given orientation, region and the chosen read filter.
+* For a claim of agreement within a class require five or more regions, a result below the cutoff and a positive mean after omitting each single region. Also report how many regions are positive. Do not select examples by class. Publish only class totals and summaries without identifying which region belongs to which class.
+* For association with observability, compare the mean signed score in the zero class with the mean across all other regions, if at least five regions contribute on each side. Use descriptive 95% intervals from 10,000 independent resamples of regions within each side (seed 81293) and an omit-one range. Report inconclusive when the interval spans zero or the sign is unstable. A difference between two separate significance outcomes would not establish a difference between groups. Avoid any recommendation to drop candidate variants based solely on these scores.
+
+The same statistic was previously implemented for the initial panel in the [stability analysis](STABILITY_PLAN.md). Reuse the existing scorer and independently verify each observed contrast using explicit site means. Do not substitute a different endpoint if any class lacks power.
