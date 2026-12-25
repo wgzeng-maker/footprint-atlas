@@ -151,11 +151,15 @@ def readback(d, key):
         return dict(a)
 
 
-def stage(d, dev, refresh=False):
+def stage(d, dev, refresh=False, holdout=False):
     names = json.loads((d / "cohort.json").read_text())
-    ref = ranges.Reference()
-    idx = ranges.index(d)
     seen = set()
+    if holdout:
+        require(not dev, "Holdout must use test chromosomes")
+        for key, *_ in names:
+            seen.update(readback(d, key)["keys"])
+        names = json.loads((d / "holdout.json").read_text())
+    ref, idx = None, None
     for key, c, x, a, b in names:
         if (c == "chr20") != dev:
             continue
@@ -167,6 +171,8 @@ def stage(d, dev, refresh=False):
                 "Wrong cached window",
             )
         else:
+            if ref is None:
+                ref, idx = ranges.Reference(), ranges.index(d)
             seq = ref.window(c, x)
             require(seq[1024] == a, "Reference disagreement")
             reads, size = ranges.records(*idx, c, x - 1024, x + 1024)

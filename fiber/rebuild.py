@@ -49,12 +49,17 @@ def main():
         extract.stage(d, True)
         if args.stage != "development":
             extract.stage(d, False)
+            cohort.prepare(d, extend=True)
+            extract.stage(d, False, holdout=True)
     if args.stage in ("development", "model", "all"):
         import panel
 
         panel.run(d, True)
         if args.stage != "development":
+            import holdout
+
             panel.run(d, False)
+            holdout.infer(d)
     if args.stage in ("all", "score", "development"):
         import benchmark
 
@@ -67,6 +72,7 @@ def main():
         import scales
         import triage
         import location
+        import holdout
 
         benchmark.run(d, dest)
         observed.run(d, dest)
@@ -74,6 +80,7 @@ def main():
         scales.run(d, dest)
         triage.run(d, dest)
         location.run(d, dest)
+        holdout.run(d, dest)
         print("Aggregate tables are in the cache under aggregate.")
 
 

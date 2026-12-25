@@ -38,6 +38,8 @@ We ask a different question with every call hidden. At one position take one ref
 
 The unit here is log probability per discordant comparison. The arrangement test instead uses log probability per molecule pair across a region. Comparing the numerical size of gains between these tasks is meaningless.
 
+The [follow-up](PROFILE_PLAN.md) also counts correct guesses, giving a tie half credit. Accuracy ignores confidence. We check the count-based score by explicitly going through every discordant read pair. In a separate diagnostic we remove the part of the predicted difference explained by A versus T, distance from the variant and the average predicted protection level and its square. We measure whether the remaining detail improves squared error on completely observed sites. These checks use equal weights per region. The [second panel](HOLDOUT_PLAN.md) tests one fixed log-score comparison beyond 32 bases, without using the first panel to estimate its uncertainty.
+
 ## What can we see without SMFNet?
 
 1. [Whole-molecule permutations](MEASUREMENT_PLAN.md) ask if the two versions differ somewhere across the panel. At each region we average squared differences in the fraction protected at each fully observed position. Within each read orientation we shuffle whole molecules between the two labels. This preserves the relationships within each molecule. The rank of the observed average across regions supplies the upper-tail p. Exchangeability is a working null. Mapping and unequal technical error could violate it.

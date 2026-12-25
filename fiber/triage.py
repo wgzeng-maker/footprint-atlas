@@ -50,11 +50,12 @@ def endpoints(item, profile):
 def rank(rows):
     """Group membership is fixed before resampling either group."""
     require(
-        len(rows) == 44 and len({r["region"] for r in rows}) == 44,
-        "Expected 44 distinct regions",
+        len(rows) >= 24 and len({r["region"] for r in rows}) == len(rows),
+        "Expected at least 24 distinct regions",
     )
     ordered = sorted(rows, key=lambda r: (-r["predicted"], r["region"]))
-    records = [dict(r, rank=i + 1, top=int(i < 11)) for i, r in enumerate(ordered)]
+    quota = (len(rows) + 3) // 4
+    records = [dict(r, rank=i + 1, top=int(i < quota)) for i, r in enumerate(ordered)]
     top, rest = [
         np.array([r["corrected"] for r in records if r["top"] == v]) for v in (1, 0)
     ]
@@ -89,6 +90,7 @@ def run(d, dest):
         for k, s, item in panel(d, False)
         if s["pass"]
     ]
+    require(len(rows) == 44, "Initial panel changed")
     summary, records = rank(rows)
     write(dest / "ranking.csv", [summary])
     write(dest / "ranking_regions.csv", records)

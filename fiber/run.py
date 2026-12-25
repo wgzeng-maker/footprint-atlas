@@ -63,7 +63,8 @@ def verify():
     check(LEDGER.read_text() == inventory(), "Changed or missing aggregate")
     coverage = read("coverage")
     test = [r for r in coverage if r["split"] == "test"]
-    for r in coverage:
+    extension = read("holdout_coverage")
+    for r in coverage + extension:
         check(
             (r["pass"] == "1")
             == (int(r["smaller_group"]) >= 20 and float(r["min_agreement"]) >= 0.95),
@@ -190,6 +191,53 @@ def verify():
                 r["mean"],
                 "profile comparison",
             )
+    extra = {r["region"] for r in extension if r["pass"] == "1"}
+    selected = {r["region"] for r in extension}
+    check(
+        len(extension) == len(selected) == 42
+        and len(extra) == 39
+        and not selected.intersection({r["region"] for r in coverage}),
+        "Holdout selection",
+    )
+    for name in ("holdout_scales_regions", "holdout_ranking_regions"):
+        check({r["region"] for r in read(name)} == extra, "Missing region in " + name)
+    ho = read("holdout_regions")
+    check(
+        len(ho) == len(extra) and {r["region"] for r in ho} == extra,
+        "Holdout membership",
+    )
+    for r in list(spec.values()) + ho:
+        for prefix in ("", "far_"):
+            acc = float(r[prefix + "accuracy"])
+            fixed = float(r[prefix + "constant_accuracy"])
+            check(0 <= acc <= 1 and 0 <= fixed <= 1, "Accuracy outside range")
+            close(acc - fixed, r[prefix + "accuracy_gain"], "Accuracy contrast")
+    (result,) = [r for r in read("holdout") if r["decision"] != "descriptive"]
+    check(
+        result["contrast"] == "far_log_vs_constant" and result["setting"] == "all",
+        "Changed the primary endpoint",
+    )
+    col = [float(r["far_log_vs_constant"]) for r in ho]
+    close(result["mean"], mean(col), "Holdout mean")
+    check(
+        int(result["regions"]) == len(col)
+        and int(result["positive"]) == sum(x > 0 for x in col),
+        "Wrong holdout counts",
+    )
+    worst = (sum(col) - max(col)) / (len(col) - 1)
+    close(result["omit_low"], worst, "Holdout stability")
+    close(result["omit_high"], (sum(col) - min(col)) / (len(col) - 1), "Holdout high")
+    check(
+        result["decision"]
+        == (
+            "held_up"
+            if float(result["lower"]) > 0 and worst > 0
+            else "worse"
+            if float(result["upper"]) < 0
+            else "unclear"
+        ),
+        "Holdout decision",
+    )
     print(
         "Verified the human panel, published tables, extreme examples and mean contrasts."
     )
@@ -214,6 +262,7 @@ def recalc():
     import scales
     import triage
     import location
+    import holdout
 
     for prefix in ("test", "development"):
         data = read(prefix + "_regions")
@@ -222,17 +271,23 @@ def recalc():
                 if r[k]:
                     r[k] = float(r[k])
         compare(benchmark.aggregate(data), read(prefix))
-    group = {}
-    for r in read("scales_regions"):
-        for k in scales.METRICS:
-            r[k] = float(r[k])
-        group.setdefault(r["region"], []).append(r)
-    compare(scales.summarize(list(group.values())), read("scales"))
-    data = read("ranking_regions")
+    for stage in ("", "holdout_"):
+        group = {}
+        for r in read(stage + "scales_regions"):
+            for k in scales.METRICS:
+                r[k] = float(r[k])
+            group.setdefault(r["region"], []).append(r)
+        compare(scales.summarize(list(group.values())), read(stage + "scales"))
+        data = read(stage + "ranking_regions")
+        for r in data:
+            for k in ("predicted", "corrected"):
+                r[k] = float(r[k])
+        compare([triage.rank(data)[0]], read(stage + "ranking"))
+    data = read("holdout_regions")
     for r in data:
-        for k in ("predicted", "corrected"):
+        for k in holdout.METRICS:
             r[k] = float(r[k])
-    compare([triage.rank(data)[0]], read("ranking"))
+    compare(holdout.summarize(data), read("holdout"))
     data = read("specificity_regions")
     for r in data:
         for key in r.keys() - {"region"}:

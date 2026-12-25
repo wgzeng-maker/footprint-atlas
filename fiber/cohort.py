@@ -76,7 +76,7 @@ def choose(eligible, chrom, limit):
     return chosen
 
 
-def prepare(d):
+def prepare(d, extend=False):
     import pysam
 
     fetch(d, ["peaks.bed.gz", "hg001.bed", "hg001.vcf.gz", "hg001.vcf.gz.tbi"])
@@ -92,11 +92,11 @@ def prepare(d):
             c, a, b = row.split()[:3]
             if c in CHROM:
                 beds[c].append((int(a), int(b)))
-    cohort = []
+    cohort, remaining = [], []
     with pysam.TabixFile(str(d / "hg001.vcf.gz")) as vcf:
         for c, n in CHROM.items():
             options = list(isolate(variants(vcf, c), sorted(peaks[c]), beds[c]))
-            keep = choose(options, c, n)
+            keep = choose(options, c, len(options) if extend and c != "chr20" else n)
             print(
                 c,
                 len(peaks[c]),
@@ -108,7 +108,15 @@ def prepare(d):
                 flush=True,
             )
             for i, (x, ref, alt) in enumerate(keep, 1):
-                cohort.append([f"{c[3:]}-{i:02d}", c, x, ref, alt])
+                output = cohort if i <= n else remaining
+                output.append([f"{c[3:]}-{i:02d}", c, x, ref, alt])
+    if extend:
+        require(
+            cohort == json.loads((d / "cohort.json").read_text()),
+            "Original selection changed",
+        )
+        local_write(d / "holdout.json", json.dumps(remaining).encode())
+        return remaining
     local_write(d / "cohort.json", json.dumps(cohort).encode())
     return cohort
 
