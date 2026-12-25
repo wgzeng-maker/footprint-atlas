@@ -1,0 +1,64 @@
+key	doi	date	title	queries
+MED/17002502	10.1371/journal.pgen.0020160	2006-09-01	Constitutive nucleosome depletion and ordered factor assembly at the GRP78 promoter revealed by single molecule footprinting.	tools
+MED/21835883	10.1093/hmg/ddr356	2011-08-11	DNA methylation directly silences genes with non-CpG island promoters and establishes a nucleosome occupied promoter.	smf
+MED/22701669	10.1371/journal.pone.0038568	2012-06-12	An evolutionarily conserved enhancer regulates Bmp4 expression in developing incisor and limb bud.	calls
+MED/22960375	10.1101/gr.143008.112	2012-09-07	Genome-wide mapping of nucleosome positioning and DNA methylation within individual DNA molecules.	smf
+MED/25530820	10.1186/s13148-014-0032-6	2014-12-13	Nucleosome positioning is unaltered at MLH1 splice site mutations in cells derived from Lynch syndrome patients.	smf
+MED/25690887	10.1093/nar/gkv087	2015-02-17	Single-molecule kinetics and footprinting of DNA bis-intercalation: the paradigmatic case of Thiocoraline.	smf
+MED/25747664	10.1101/gr.183368.114	2015-03-06	The role of DNA methylation in directing the functional organization of the cancer epigenome.	smf
+MED/26901046	10.1371/journal.pgen.1005875	2016-02-22	Which Genetics Variants in DNase-Seq Footprints Are More Likely to Alter Binding?	calls
+MED/27899623	10.1093/nar/gkw1061	2016-11-29	Combining transcription factor binding affinities with open-chromatin data for accurate gene expression prediction.	smf
+MED/28222791	10.1186/s13059-017-1168-4	2017-02-21	epiG: statistical inference and profiling of DNA methylation from whole-genome bisulfite sequencing data.	smf
+MED/28653622	10.7554/elife.23203	2017-06-27	Simultaneous measurement of chromatin accessibility, DNA methylation, and nucleosome phasing in single cells.	smf
+MED/28735898	10.1016/j.molcel.2017.06.027	2017-07-20	Genome-wide Single-Molecule Footprinting Reveals High RNA Polymerase II Turnover at Paused Promoters.	smf
+MED/29224149	10.1007/978-1-4939-7481-8_14	2018-01-01	Nucleosome Occupancy and Methylome Sequencing (NOMe-seq).	smf
+MED/31584093	10.1093/nar/gkz799	2019-11-01	Unique and assay specific features of NOMe-, ATAC- and DNase I-seq data.	smf
+MED/32628956	10.1016/j.jmb.2020.07.002	2020-07-03	DNA Binding Reorganizes the Intrinsically Disordered C-Terminal Region of PSC in Drosophila PRC1.	calls
+MED/32660981	10.1101/gr.258228.119	2020-07-06	TRACE: transcription factor footprinting using chromatin accessibility data and DNA sequence.	calls
+MED/33263279	10.7554/elife.59404	2020-12-02	Massively multiplex single-molecule oligonucleosome footprinting.	tools
+MED/33892959	10.1016/j.tig.2021.03.008	2021-04-20	Studying transcription factor function in the genome at molecular resolution.	smf
+MED/34773120	10.1038/s41596-021-00630-1	2021-11-12	Genome-wide quantification of transcription factor binding at single-DNA-molecule resolution using methyl-transferase footprinting.	smf
+MED/36544209	10.1186/s13072-022-00473-4	2022-12-21	Characterizing chromatin interactions of regulatory elements and nucleosome positions, using Hi-C, Micro-C, and promoter capture Micro-C.	smf
+MED/36807067	10.1007/978-1-0716-2899-7_8	2023-01-01	Single-Molecule Mapping of Chromatin Accessibility Using NOMe-seq/dSMF.	smf
+MED/37553620	10.1186/s12915-023-01675-2	2023-08-08	Regulatory changes associated with the head to trunk developmental transition.	calls
+MED/37696956	10.1038/s41594-023-01093-6	2023-09-11	Nucleosome density shapes kilobase-scale regulation by a mammalian chromatin remodeler.	smf,bounds
+MED/38345319	10.1242/dev.202649	2024-03-04	Sall4 regulates posterior trunk mesoderm development by promoting mesodermal gene expression and repressing neural genes in the mesoderm.	calls
+MED/38634798	10.1093/nar/gkae288	2024-05-01	Examining chromatin heterogeneity through PacBio long-read sequencing of M.EcoGII methylated genomes: an m6A detection efficiency and calling bias correcting pipeline.	tools
+MED/39075377	10.1186/s12864-024-10625-3	2024-07-29	guidedNOMe-seq quantifies chromatin states at single allele resolution for hundreds of custom regions in parallel.	smf
+MED/39625751	10.7554/elife.98540	2024-12-03	RNA tertiary structure and conformational dynamics revealed by BASH MaP.	tools
+MED/39689177	10.1073/pnas.2423270121	2024-12-17	Genome-wide single-cell and single-molecule footprinting of transcription factors with deaminase.	smf
+MED/40399934	10.1186/s13059-025-03592-9	2025-05-21	Revealing long-range heterogeneous organization of nucleoproteins with 6mA footprinting by ipdTrimming.	tools
+MED/40936088	10.1186/s13072-025-00626-1	2025-09-12	Structural DNMT-nucleosome contacts are related to DNA methylation patterns.	smf
+MED/40973025	10.1093/bioinformatics/btaf502	2025-10-01	FootprintCharter: unsupervised detection and quantification of footprints in single molecule footprinting data.	smf,tools
+MED/41039779	10.1016/j.bpj.2025.09.048	2025-10-01	Long-read nucleosome mapping of single chromatin fibers using DNA methylation and nanopore sequencing.	tools
+MED/41339527	10.1038/s41587-025-02914-3	2025-12-03	Mapping single-cell diploid chromatin fiber architectures using DAF-seq.	smf
+MED/42056506	10.1038/s41586-026-10418-6	2026-04-29	Pervasive and programmed nucleosome distortion on single chromatin fibres.	tools
+MED/42216449	10.1016/j.molp.2026.05.017	2026-05-29	Deep learning uncovers conserved regulatory logic and element dosage underlying stable gene expression in grasses.	calls
+MED/42359521	10.1021/acs.analchem.6c00810	2026-06-26	Prostate Cancer Detection in Urine Using the Fusion of LIBS, FTIR Dual Spectra and FTIR Reconstructed Image.	tools
+MED/43223669	10.1101/gr.282639.126	2026-12-21	The human transcription factor occupancy landscape viewed using high-resolution in situ base-conversion strand-specific single-molecule chromatin accessibility mapping.	smf
+MED/7913891	10.1002/j.1460-2075.1994.tb06636.x	1994-07-01	The thyroid transcription factor-1 gene is a candidate target for regulation by Hox proteins.	calls
+PPR/PPR1022429	10.1101/2025.05.13.653852	2025-05-16	Biophysical Modeling Uncovers Transcription Factor and Nucleosome Binding on Single DNA Molecules	smf,tools
+PPR/PPR1026270	10.21203/rs.3.rs-6688228/v1	2025-05-26	A Biophysical Framework to Decode Single-Molecule Chromatin Occupancy from Footprinting Data	smf,tools
+PPR/PPR1026427	10.1101/2025.05.20.655044	2025-05-25	A statistical model for quantitative analysis of single-molecule footprinting data	smf,tools
+PPR/PPR1044207	10.1101/2025.06.27.662080	2025-06-29	The human transcription factor occupancy landscape viewed using high-resolution in situ base-conversion strand-specific single-molecule chromatin accessibility mapping	smf
+PPR/PPR1220171	10.64898/2026.03.11.710921	2026-03-12	ChromSMF: integrated profiling of histone modifications, protein-DNA interactions and DNA methylation on multi-kilobase DNA molecules	tools
+PPR/PPR1260563	10.64898/2026.06.22.733832	2026-06-25	Novel <i>Drosophila cis</i> -regulatory elements can be uncovered by footprinting transcription factor binding sites in ATAC-seq data	calls
+PPR/PPR1264003	10.64898/2026.06.30.735528	2026-07-01	Single molecule footprinting measures low nucleosome occupancy in mature spermatozoa of mice and men	smf
+PPR/PPR1354440	10.64898/2026.10.29.762938	2026-10-31	ChAI-Net learns a regulatory code for chromatin co-accessibility	tools
+PPR/PPR1354441	10.64898/2026.10.30.762954	2026-10-31	SMFNet reveals principles of combinatorial transcription factor assembly	tools
+PPR/PPR1354442	10.64898/2026.10.29.762797	2026-10-31	FiberBrowser: a unified framework for single-molecule genomics	smf,tools
+PPR/PPR1358784	10.64898/2026.10.29.762992	2026-11-04	Predicting single-molecule chromatin distribution from DNA sequence	tools
+PPR/PPR1389138	10.64898/2026.12.04.771442	2026-12-08	Enzymatic footprinting of single RNA molecules	smf
+PPR/PPR166428	10.1101/2020.05.20.105379	2020-05-22	Massively multiplex single-molecule oligonucleosome footprinting	tools
+PPR/PPR170788	10.1101/2020.06.02.130492	2020-06-02	DNA binding reorganizes the intrinsically disordered C-terminal region of PSC in <i>Drosophila</i> PRC1	calls
+PPR/PPR26682	10.1101/061739	2016-07-01	Simultaneous measurement of chromatin accessibility, DNA methylation, and nucleosome phasing in single cells	smf
+PPR/PPR29733	10.1101/081935	2016-10-19	Combining transcription factor binding affinities with open-chromatin data for accurate gene expression prediction	smf
+PPR/PPR766402	10.1101/2023.11.28.569045	2023-11-28	Examining chromatin heterogeneity through PacBio long-read sequencing of M.EcoGII methylated genomes: an m <sup>6</sup> A detection efficiency and calling bias correcting pipeline	tools
+PPR/PPR836678	10.1101/2024.04.11.589009	2024-04-11	RNA tertiary structure and conformational dynamics revealed by BASH MaP	tools
+PPR/PPR876123	10.21203/rs.3.rs-4575975/v1	2024-07-02	guidedNOMe-seq quantifies chromatin states at single allele resolution for hundreds of custom regions in parallel.	smf
+PPR/PPR911412	10.1101/2024.09.13.612795	2024-09-16	Epigenetic control and inheritance of rDNA arrays	bounds
+PPR/PPR936729	10.1101/2024.11.06.622310	2024-11-06	Deaminase-assisted single-molecule and single-cell chromatin fiber sequencing	smf
+PPR/PPR952511	10.1101/2024.12.05.627052	2024-12-10	Revealing long-range heterogeneous organization of nucleoproteins with N6-methyladenine footprinting	tools
+PPR/PPR95627	10.1101/801001	2019-10-10	TRACE: transcription factor footprinting using chromatin accessibility data and DNA sequence	calls
+PPR/PPR987300	10.1101/2025.03.03.641287	2025-03-11	Methylation pseudotime analysis for label-free profiling of the temporal chromatin landscape with long-read sequencing	smf
+PPR/PPR998799	10.1101/2025.03.31.646464	2025-04-05	FootprintCharter: unsupervised detection and quantification of footprints in single molecule footprinting data	smf,tools

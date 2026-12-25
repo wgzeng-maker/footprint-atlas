@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="465" viewBox="0 0 1120 465" role="img" aria-labelledby="title desc">
+<title id="title">The same molecule with three treatments of position 755</title>
+<desc id="desc">Recorded as accessible, position 755 separates two long stretches. Omitting the position joins them. Keeping the position as unknown permits either answer.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="463" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="43" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">How one reading changes a footprint</text>
+<text x="36" y="77" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Mouse DNA   /   chr17:33513079-33515193   /   read 2</text>
+<circle cx="788" cy="42" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="808" y="49" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Protected</text>
+<circle cx="940" cy="42" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="960" y="49" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Accessible</text>
+<path d="M36 102 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="606" y="115" width="48" height="274" fill="#ffebce" rx="12" stroke="none" stroke-width="1.5"/>
+<text x="36" y="143" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Position</text>
+<text x="214" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">596</text>
+<text x="266" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">620</text>
+<text x="318" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">627</text>
+<text x="370" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">650</text>
+<text x="422" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">664</text>
+<text x="474" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">670</text>
+<text x="526" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">693</text>
+<text x="578" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">702</text>
+<text x="630" y="143" font-size="17" fill="#9b470b" font-weight="700" text-anchor="middle">755</text>
+<text x="682" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">808</text>
+<text x="734" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">878</text>
+<text x="786" y="143" font-size="17" fill="#445f74" font-weight="400" text-anchor="middle">911</text>
+<text x="840" y="143" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Call at 702 and 808</text>
+<text x="36" y="200" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">As recorded</text>
+<text x="840" y="200" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">Two stretches</text>
+<path d="M214 193 H786" stroke="#b3c6d1" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M266 193 H578" stroke="#00746b" stroke-width="7" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M682 193 H734" stroke="#00746b" stroke-width="7" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="214" cy="193" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="266" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="318" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="370" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="422" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="474" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="526" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="578" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="630" cy="193" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="682" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="734" cy="193" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="786" cy="193" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="36" y="280" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">Site omitted</text>
+<text x="840" y="280" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">One stretch</text>
+<path d="M214 273 H786" stroke="#b3c6d1" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M266 273 H578" stroke="#00746b" stroke-width="7" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M682 273 H734" stroke="#00746b" stroke-width="7" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M578 273 H682" stroke="#00746b" stroke-width="7" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="214" cy="273" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="266" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="318" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="370" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="422" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="474" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="526" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="578" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="682" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="734" cy="273" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="786" cy="273" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="36" y="360" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">Call unknown</text>
+<text x="840" y="360" font-size="21" fill="#9b470b" font-weight="700" text-anchor="start">Either is possible</text>
+<path d="M214 353 H786" stroke="#b3c6d1" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M266 353 H578" stroke="#00746b" stroke-width="7" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M682 353 H734" stroke="#00746b" stroke-width="7" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M578 353 H682" stroke="#9b470b" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"/>
+<rect x="617" y="337" width="26" height="32" fill="#ffebce" rx="0" stroke="none" stroke-width="1.5"/>
+<text x="630" y="362" font-size="28" fill="#9b470b" font-weight="700" text-anchor="middle">?</text>
+<circle cx="214" cy="353" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="266" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="318" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="370" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="422" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="474" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="526" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="578" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="682" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="734" cy="353" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="786" cy="353" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<path d="M36 404 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="441" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Positions are local. Spacing is schematic. Lines group the calls under the footprint rule.</text>
+</g>
+</svg>

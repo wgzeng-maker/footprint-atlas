@@ -1,0 +1,3 @@
+numpy==2.3.5
+# Optional. Required only for the official HDF5 interface, raw-source check and HDF5 fixture.
+h5py==3.16.0

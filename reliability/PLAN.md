@@ -1,0 +1,40 @@
+# What does an extra uncertainty calculation buy?
+
+This plan precedes new outcome calculations. The earlier project has already examined all 900 active regions, especially the 110 archived edit examples. The separate 900-region background file has been located and its public digest checked. Reserve its outcome analysis until the rules below are set and the active workflow passes tests. Use the authors' published caller and existing support code. Freeze all thresholds before inspecting background outcomes.
+
+## Claim to challenge
+
+On a common grid, fill every unknown with 0 and then every unknown with 1. If both completed rows place two positions in one long run, or if both place them in different long runs, is the connection settled? We expect yes under the default 70-base cutoff and 50-base protected border. A simple rule may suffice. A different problem is the population fraction sharing one run *among the molecules on which both sites are long*. Different completions can change that group. Determine when exact constraints on a possible split improve those frequency bounds.
+
+## Original measurements
+
+Use the central 1,024 bases of the 2,114-base demo records, the supplied reference and the CpG/GpC union. Expand omitted eligible columns as unknown. Drop windows with unknown DNA inside the crop or either adjacent base. Keep a read ID once within a region and record any conflicting duplicate. For the transfer check exclude background reads with IDs in the active file, and background regions overlapping any active region on the reference. Within each group count the first occurrence of a read ID in sorted demo order to prevent repeated rows from contributing twice. The units for uncertainty summaries are regions. Designation as background is supplied with the data, not inferred from the marks.
+
+Use **all** pairs with at least one measurement position strictly inside and endpoint distance 20–250 bases inclusive. This range covers local contacts on either side of the 70-base cutoff. No motif filter. Report the number of windows, reads, positions, pairs and qualifying observations. Pairs sharing reads do not count as independent biological observations.
+
+## Two ways to hide recorded data
+
+1. Primary challenge. Within each region, randomly permute the deduplicated rows using a fixed seed derived from the region ID. Assign the next row in the cycle as donor. Hide every call missing on that donor, preserving earlier missing entries. Keep empty donors. No read can donate to itself. Exclude regions with fewer than two rows.
+2. Sequence challenge. Hide every assayable C followed by G without a G immediately before it. Keep every position with an upstream G, including GCG. Keep the full coordinate grid. For evaluation require both endpoints to have the upstream G. This is selective erasure on measured molecules. It does not simulate a change in the molecule or recreate the chemistry of a different assay.
+
+Reference membership for a given pair requires both original endpoints protected, a direct accessible reading outside on each side and all grid calls between the nearest such readings recorded. No completion of other unknowns can change the reference outcome. This enriches well-covered segments and excludes signals in unmeasured gaps. The methods never see the withheld values. Truth is the recorded caller outcome on this local grid, without a claim of true protein binding.
+
+## Comparisons
+
+**Connection decisions.** Among reference-eligible rows, ask when a masked row can support a claim of one long run versus two. The denominator for retention is the set of claims made with two directly protected long labels by the published caller after masking. An error includes a reference with a different connection or without two long labels. Report the number with no proposal separately. Compare accepting all proposals, 85% global coverage, every site between the anchors observed, resolving an intervening zero even when other calls are missing, complete coverage through both flanks, agreement under two extreme fills and the exact check. Verify the two extreme fills against the exact check row by row. Show both error and retention. Zero errors under a proven rule are a correctness check. Measure how many calls must be forgone to achieve it.
+
+**Population question.** Use the entire eligible reference cohort, including rows whose endpoints are then hidden. Require at least 20 reference rows per pair and 10 molecules classified as double-long on the original data before masking. No minimum on the masked group. Recover the reference fraction in one run conditional on both sites being long. Compare the envelope of the fractions from two global fills, an interval using only the two outcomes per row, a conservative interval allowing any intermediate category, and the sharp interval from the previous algorithm. If a global fill has no qualifying rows, count it as undefined separately. Report how often valid intervals miss the original fraction, the gain in width over conservative bounds, and the fraction of pairs for which the sharp range resolves a majority (above or below one half, strictly) beyond the conservative range. Report distribution bounds as well for the original incomplete tables, avoiding reference selection. Allow for zero qualifying rows. Keep the conditions explicit.
+
+**Decision rule.** Prefer the simple two-run check for individual links if equivalent. For conditional proportions keep the extra computation where it prevents logically invalid bounds or materially improves valid ones. Treat an average reduction of at least five percentage points in interval width or at least 5% additional majority decisions on both data groups in the primary challenge as practically useful for this pilot. These are project thresholds, not a standard of the field. Also report the size of any gain without applying a threshold. Hold off on expensive predictions regardless of the result. We are testing how to interpret data that already exist.
+
+Estimate the mean rate within each evaluable region, then average regions equally. Also show raw pooled counts. For the primary differences provide a descriptive 95% percentile interval from 2,000 bootstrap resamples of regions. Use a separate chromosome-level sensitivity summary. Regional resampling does not create independent experimental replicates or identify errors due to informative missingness.
+
+### Implementation clarifications before scoring
+
+For the original incomplete-data sensitivity include all rows and require at least 20 total and 10 forced double-long rows per pair. No outcome error is assigned to this sensitivity because its true fraction is unknown.
+
+Add a stronger conservative comparator using the coordinates. A split is possible under this shortcut only when both endpoints can be long and a known zero or an unknown is present strictly between the anchors. This rule ignores whether a potential separator leaves enough space for two long runs, so it can still be too permissive. Use this stronger baseline as well as the ordered-category baseline when judging the value of the sharp calculation. We already know the theoretical weakness of the two global fills. Avoid awarding credit just for beating a logically invalid procedure.
+
+For the short and long labels this stage focuses solely on **two long endpoints**. Extrapolation to all five labels is outside scope.
+
+One shortcut to check before inspecting results. A proposal for separate long runs in this analysis already requires an observed zero in between. Such a break cannot disappear. If a proposal for one run survives assigning zero to every unknown, filling any subset with one preserves the joined run. Thus, for checking the **positive proposals only**, compare the proposal with one additional all-zero pass. Verify this shortcut against both complete passes and the exact support. An arbitrary pair with no proposal still needs separate treatment. For context also report the retention of proposals on the unmasked input (no error rates known there).

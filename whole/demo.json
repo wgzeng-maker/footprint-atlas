@@ -1,0 +1,21 @@
+{
+  "windows": [
+    {
+      "name": "demo",
+      "interval": [0,28],
+      "samples": {
+        "WT": {
+          "dna": "GCTTGCTTGCTTGCTTGCTTGCTTGCTT",
+          "positions": [1,5,9,13,17,21,25],
+          "observed": ["0011000","0??1000","???????","0111110"],
+          "model": ["0011000","00111?0"]
+        },
+        "example": {
+          "dna": "GATTGCTCGCTTGCTTGCTTGCTTGCTT",
+          "positions": [5,7,9,13,17,21,25],
+          "model": ["1000010","0011110"]
+        }
+      }
+    }
+  ]
+}

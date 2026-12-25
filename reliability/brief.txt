@@ -1,0 +1,50 @@
+FOOTPRINT ATLAS    /    How much rests on one reading?
+
+Keep the authors' footprint labels. Flag the fragile ones.
+
+         Same measured mouse molecule, three ways to show it
+         Local position           702     755     808
+
+         Recorded                  P       o       P     two stretches
+         Omit that position        P       -       P     one stretch
+         Keep it as unknown        P       ?       P     either answer
+
+P means protected. The accessible mark (o) at 755 separates the
+two long stretches. The surrounding marks also determine their size.
+We changed only the information available to the software.
+
+At this site, 14 different reads supplied 214 overlapping pairs
+whose separation depended on that one position. Count the 14 reads.
+
+Across both mouse panels, 13,501 of 51,496 fully observed breaks
+between neighboring long stretches rested on one accessible mark.
+That is about one in four. It does not tell us how many breaks are
+wrong or how many proteins were present. Unread gaps can hide more.
+
+WHY KEEP THE UNCERTAIN READS?
+
+When we hid recorded marks, discarding uncertain links made the
+population estimate less accurate in both panels. Keep the estimate
+and display the range of answers allowed by the missing readings.
+
+WHY SHOW TWO PERCENTAGES AFTER AN EDIT?
+
+    Saved R01 predictions             Original    G922T
+    All simulated rows                    320      320
+    +-- Both positions labeled long        43      155
+        +-- One joined run                 40      131
+        +-- Separate runs                   3       24
+
+    Joined among all rows               12.5%    40.9%   up
+    Joined among rows with long labels  93.0%    84.5%   down
+
+The group grew faster than the joined count. These additional draws
+come from one locus. The edited DNA was never measured here.
+
+Run these commands in the project folder
+
+    python3 reliability/view.py example
+    python3 reliability/view.py edit R06 G1299T
+    python3 reliability/view.py loss R06 G1299T
+    python3 reliability/view.py network
+    python3 reliability/branches.py --additional --edit G922T --pair 882 956

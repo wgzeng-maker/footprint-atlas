@@ -1,0 +1,49 @@
+{
+  "sampler": "smfnet-ont-939917ca-four-v1",
+  "checkpoint": "kundajelab/smfnet-ont-mesc@939917ca46b4cc75b8bd1ce4b13771156fca1219",
+  "source": "kundajelab/SMFNet@c53dcf2ddd42cc224476fe781f8d957d0a24ffc1",
+  "regions": 10,
+  "single": 439,
+  "double": 40,
+  "excluded": 296,
+  "missing": 0,
+  "complete_measured_original": 970,
+  "full_window_edits": 479,
+  "minimum_reads": 192,
+  "maximum_reads": 3584,
+  "total_simulated_reads": 171136,
+  "reserved_check": {
+    "total": 55,
+    "ready": 55,
+    "complete": true,
+    "first_row": 256,
+    "end_exclusive": 512,
+    "pairs": 256,
+    "alpha": 0.05
+  },
+  "conditional_check": {
+    "total": 52,
+    "ready": 52,
+    "complete": true,
+    "depth": 512,
+    "edit_first_row": 512,
+    "original_first_row": 1024,
+    "alpha": 0.05,
+    "pooled_total": 159
+  },
+  "seed_base": 2099,
+  "reads_per_seed": 16,
+  "input_length": 2048,
+  "output_interval": [
+    512,
+    1536
+  ],
+  "coordinates": "zero-based, end exclusive",
+  "run_defaults": {
+    "gap": 35,
+    "minimum": 2,
+    "short": 45,
+    "long": 110,
+    "ceiling": 190
+  }
+}

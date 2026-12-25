@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="641" viewBox="0 0 1120 641" role="img" aria-labelledby="title desc">
+<title id="title">Selected SMFNet predictions at R01</title>
+<desc id="desc">A sequence change connects to a pair of sites and a position sensitive to missing calls. These selected predictions have no experimental validation.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="639" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="46" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">Which pairs respond to a simulated edit?</text>
+<text x="36" y="81" font-size="19" fill="#445f74" font-weight="400" text-anchor="start">R01   /   Change in the joined share among draws with two long labels</text>
+<path d="M36 105 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="142" font-size="18" fill="#445f74" font-weight="700" text-anchor="start">Sequence edit</text>
+<text x="384" y="142" font-size="18" fill="#445f74" font-weight="700" text-anchor="middle">Change in percentage points</text>
+<text x="659" y="142" font-size="18" fill="#445f74" font-weight="700" text-anchor="middle">Readout pair</text>
+<text x="968" y="142" font-size="18" fill="#445f74" font-weight="700" text-anchor="middle">Sensitive site</text>
+<rect x="36" y="170" width="202" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="137" y="202" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">C917G</text>
+<path d="M238 195 H323" stroke="#00746b" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="384" y="203" font-size="24" fill="#00746b" font-weight="700" text-anchor="middle">+19.6</text>
+<rect x="36" y="255" width="202" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="137" y="287" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">C917T</text>
+<path d="M238 280 H323" stroke="#00746b" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="384" y="288" font-size="24" fill="#00746b" font-weight="700" text-anchor="middle">+17.6</text>
+<rect x="36" y="340" width="202" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="137" y="372" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">G922T</text>
+<path d="M238 365 H323" stroke="#00746b" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="384" y="373" font-size="24" fill="#00746b" font-weight="700" text-anchor="middle">+20.3</text>
+<rect x="36" y="425" width="202" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="137" y="457" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">G922A</text>
+<path d="M238 450 H323" stroke="#00746b" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="384" y="458" font-size="24" fill="#00746b" font-weight="700" text-anchor="middle">+27.3</text>
+<rect x="36" y="510" width="202" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="137" y="542" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">G924A</text>
+<path d="M238 535 H323" stroke="#9b470b" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="384" y="543" font-size="24" fill="#9b470b" font-weight="700" text-anchor="middle">−19.3</text>
+<path d="M442 195 C502 195, 497 195.0, 559 195.0" fill="none" stroke="#00746b" stroke-width="3"/>
+<rect x="559" y="169.0" width="200" height="52" fill="#102d45" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="659" y="203.0" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">1295  /  1377</text>
+<path d="M761 195.0 H903" stroke="#445f74" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<rect x="903" y="170.0" width="130" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="968" y="202.0" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">1307</text>
+<path d="M442 280 C502 280, 497 322.5, 559 322.5" fill="none" stroke="#00746b" stroke-width="3"/>
+<path d="M442 365 C502 365, 497 322.5, 559 322.5" fill="none" stroke="#00746b" stroke-width="3"/>
+<rect x="559" y="296.5" width="200" height="52" fill="#102d45" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="659" y="330.5" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">667  /  800</text>
+<path d="M761 322.5 H903" stroke="#445f74" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<rect x="903" y="297.5" width="130" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="968" y="329.5" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">687</text>
+<path d="M442 450 C502 450, 497 450.0, 559 450.0" fill="none" stroke="#00746b" stroke-width="3"/>
+<rect x="559" y="424.0" width="200" height="52" fill="#102d45" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="659" y="458.0" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">667  /  724</text>
+<path d="M761 450.0 H903" stroke="#445f74" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<rect x="903" y="425.0" width="130" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="968" y="457.0" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">596</text>
+<path d="M442 535 C502 535, 497 535.0, 559 535.0" fill="none" stroke="#9b470b" stroke-width="3"/>
+<rect x="559" y="509.0" width="200" height="52" fill="#102d45" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="659" y="543.0" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">1201  /  1307</text>
+<path d="M761 535.0 H903" stroke="#445f74" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<rect x="903" y="510.0" width="130" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="968" y="542.0" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">1206</text>
+<path d="M36 576 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="612" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Dashed links show where missing calls could change the result. No edited DNA was measured.</text>
+</g>
+</svg>
