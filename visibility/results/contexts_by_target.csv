@@ -1,0 +1,4 @@
+category,positions,in_span,usable,exposed,protected,erased,unknown
+C_replaced,101,217,213,189,111,5,0
+G_at_marker,24,529,527,514,259,12,0
+G_away_from_marker,82,253,246,216,125,12,1

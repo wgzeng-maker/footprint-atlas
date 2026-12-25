@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="407" viewBox="0 0 1120 407" role="img" aria-labelledby="title desc">
+<title id="title">Two marks can depend on one letter</title>
+<desc id="desc">T C G C T on an unchanged mouse sequence. Both C positions depend on the middle G. If G were replaced with A, neither C would be measurable by this rule.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="405" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="49" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">Two accessible marks can depend on one letter</text>
+<text x="36" y="85" font-size="19" fill="#445f74" font-weight="400" text-anchor="start">Measured mouse DNA   /   chr8:92488000-92490114   /   read 3</text>
+<path d="M36 109 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="42" y="153" font-size="23" fill="#102d45" font-weight="700" text-anchor="start">Measured sequence</text>
+<text x="76" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">795</text>
+<text x="150" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">796</text>
+<text x="224" y="190" font-size="18" fill="#9b470b" font-weight="600" text-anchor="middle">797</text>
+<text x="298" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">798</text>
+<text x="372" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">799</text>
+<rect x="42" y="203" width="68" height="47" fill="#ffffff" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="76.0" y="235" font-size="26" fill="#102d45" font-weight="700" text-anchor="middle">T</text>
+<rect x="116" y="203" width="68" height="47" fill="#d4eee9" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="150.0" y="235" font-size="26" fill="#00746b" font-weight="700" text-anchor="middle">C</text>
+<rect x="190" y="203" width="68" height="47" fill="#ffebce" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="224.0" y="235" font-size="26" fill="#9b470b" font-weight="700" text-anchor="middle">G</text>
+<rect x="264" y="203" width="68" height="47" fill="#d4eee9" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="298.0" y="235" font-size="26" fill="#00746b" font-weight="700" text-anchor="middle">C</text>
+<rect x="338" y="203" width="68" height="47" fill="#ffffff" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="372.0" y="235" font-size="26" fill="#102d45" font-weight="700" text-anchor="middle">T</text>
+<text x="42" y="288" font-size="21" fill="#102d45" font-weight="400" text-anchor="start">Both Cs have a G next to them.</text>
+<text x="591" y="153" font-size="23" fill="#102d45" font-weight="700" text-anchor="start">Hypothetical change</text>
+<text x="625" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">795</text>
+<text x="699" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">796</text>
+<text x="773" y="190" font-size="18" fill="#9b470b" font-weight="600" text-anchor="middle">797</text>
+<text x="847" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">798</text>
+<text x="921" y="190" font-size="18" fill="#445f74" font-weight="600" text-anchor="middle">799</text>
+<rect x="591" y="203" width="68" height="47" fill="#ffffff" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="625.0" y="235" font-size="26" fill="#102d45" font-weight="700" text-anchor="middle">T</text>
+<rect x="665" y="203" width="68" height="47" fill="#d4eee9" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="699.0" y="235" font-size="26" fill="#00746b" font-weight="700" text-anchor="middle">C</text>
+<rect x="739" y="203" width="68" height="47" fill="#ffebce" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="773.0" y="235" font-size="26" fill="#9b470b" font-weight="700" text-anchor="middle">A</text>
+<rect x="813" y="203" width="68" height="47" fill="#d4eee9" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="847.0" y="235" font-size="26" fill="#00746b" font-weight="700" text-anchor="middle">C</text>
+<rect x="887" y="203" width="68" height="47" fill="#ffffff" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="921.0" y="235" font-size="26" fill="#102d45" font-weight="700" text-anchor="middle">T</text>
+<text x="591" y="288" font-size="21" fill="#102d45" font-weight="400" text-anchor="start">Neither C has a G next to it.</text>
+<path d="M36 317 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="353" font-size="19" fill="#102d45" font-weight="600" text-anchor="start">If we kept only shared positions, both measured marks would disappear from the comparison.</text>
+<text x="36" y="384" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">This test only changes the list of positions. We have no measured response to this edit.</text>
+</g>
+</svg>

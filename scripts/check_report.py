@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "reliability"
 
 
-def rows(path):
-    source = STUDY / path
+def rows(path, folder=STUDY):
+    source = folder / path
     opener = gzip.open if source.suffix == ".gz" else open
     with opener(source, "rt", encoding="utf-8", newline="") as f:
         yield from csv.DictReader(f)
@@ -59,7 +59,11 @@ def measured():
         for r in rows(f"results/{group}_boundary_cases.csv.gz")
         if int(r["n"]) >= int(case["n"])
     ]
-    check(leaders, [(case["region"], "755")], "unique highest read count for one break site")
+    check(
+        leaders,
+        [(case["region"], "755")],
+        "unique highest read count for one break site",
+    )
     return [f"{counts[k]:,}" for k in ("regions", "reads", "single", "breaks")] + [
         f"{counts['single'] / counts['breaks']:.1%}"
     ]
@@ -123,9 +127,67 @@ def predictions():
     return f"{counts.total():,}"
 
 
+def measurement_audit():
+    """Recount the public summary from intervals rather than summing overlapping pairs."""
+    results = ROOT / "visibility" / "results"
+    fragments = set()
+    lost = set()
+    unresolved = set()
+    strict = set()
+    loci = set()
+    for row in rows("dual_intervals.csv", results):
+        if row["library"] not in {"CI", "CII"}:
+            continue
+        if row["primary_gap"] != "1" or row["ends"] != "PP":
+            continue
+        key = (row["library"], row["fragment"])
+        fragments.add(key)
+        if row["tight"] == "1":
+            strict.add(key)
+        if row["unresolved"] == "1":
+            unresolved.add(key)
+        if row["erased"] == "1":
+            lost.add(key)
+            loci.add(row["locus"])
+    check((len(lost), len(fragments), len(loci)), (29, 417, 18), "hybrid fragments")
+    check((len(unresolved), len(lost & unresolved)), (1, 0), "unresolved fragments")
+    check((len(lost & strict), len(strict)), (24, 349), "strict fragment filter")
+    check(Counter(k[0] for k in lost), Counter(CI=16, CII=13), "libraries")
+    follow = list(rows("follow.csv", results))
+    check(
+        (len(follow), sum(int(r["still_local"]) for r in follow)), (14, 10), "recheck"
+    )
+    screen = list(rows("screen.csv.gz", results))
+    check(
+        (len(screen), sum(bool(r["eligibility"]) for r in screen)),
+        (790, 65),
+        "edit list",
+    )
+    alerts = {
+        (r["window"], r["version"], r["withheld"])
+        for r in rows("selected.csv", results)
+        if r["mode"] == "eligibility" and r["within_sign"] == "unresolved"
+    }
+    check(alerts, {("R06", "G1299T", "1300")}, "site warning")
+    key = f"{len(lost)} of {len(fragments)}"
+    log = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
+    for item in (key, f"{len(lost & strict)} of {len(strict)}", "R06"):
+        if item not in log:
+            raise ValueError(f"Missing evidence in research log: {item}")
+    return key
+
+
 def documents():
     linked = 0
-    for base in [ROOT, ROOT / "docs", STUDY, ROOT / "support", ROOT / "whole"]:
+    for base in [
+        ROOT,
+        ROOT / "docs",
+        STUDY,
+        ROOT / "support",
+        ROOT / "whole",
+        ROOT / "visibility",
+        ROOT / "visibility" / "staging",
+    ]:
         for path in base.glob("*.md"):
             text = path.read_text(encoding="utf-8")
             for link in re.findall(r"\]\(([^\s)]+)", text):
@@ -152,13 +214,13 @@ def documents():
 
 
 if __name__ == "__main__":
-    stats = measured() + [predictions()]
+    stats = measured() + [predictions(), measurement_audit()]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for value in stats:
         if value not in readme:
             raise ValueError(f"Missing count in project overview: {value}")
     print(
-        "Verified measured counts, all edit pairs, selected examples and",
+        "Verified measured counts, all edit pairs, hybrid fragments, the research log and",
         documents(),
         "local links.",
     )

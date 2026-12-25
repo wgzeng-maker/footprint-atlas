@@ -1,0 +1,15 @@
+locus,version,library,fragment,left,right,originally_lost,same_span,shared_accessible,still_local
+5,CAST,CII,488,-18,26,1,other_accessible,-17|-15|4|8,0
+5,CAST,CI,2445,-18,26,1,still_hidden,,1
+7,B6,CII,213,14,114,104,still_hidden,,1
+8,CAST,CII,555,-207,-199,-203,still_hidden,,1
+18,B6,CI,1396,-57,13,1,still_hidden,,1
+21,CAST,CII,47,-21,29,1,still_hidden,,1
+21,CAST,CII,463,-21,29,1,still_hidden,,1
+31,CAST,CII,473,-9,25,-1,now_shared,-1|10,0
+40,CAST,CII,136,-30,10,1,still_hidden,,1
+40,B6,CI,1815,-30,10,-1,now_shared,-3|-1,0
+56,CAST,CII,259,55,75,69,still_hidden,,1
+62,CAST,CI,1253,-25,17,1,still_hidden,,1
+64,CAST,CII,276,-17,33,-1,now_shared,-4|-1,0
+67,B6,CI,1198,-31,7,-9,still_hidden,,1

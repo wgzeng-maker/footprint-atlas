@@ -1,0 +1,6 @@
+rule,total,span,exposed,protected,erased,unresolved,erased_loci,repeated_keys,bracketed,long70,short_protected,short_erased,short_unresolved,same_context_calls,different_context_calls,version_only_calls,common_positions,version_only_positions
+original_GCH,2645,480,474,179,14,0,11,1,1,0,12,0,1,28966,120,541,3704,104
+any_GCH,2645,503,497,186,14,0,11,1,1,0,12,0,1,28966,120,541,3704,104
+both_enzymes,2645,773,755,417,29,1,18,3,7,0,40,2,1,49568,482,986,6693,207
+both_identical_triplets,2645,692,674,382,27,1,17,3,7,0,37,2,1,49568,482,986,6693,207
+exclude_GCG,2645,873,856,454,33,3,19,3,6,0,39,1,1,42842,214,1095,5619,219

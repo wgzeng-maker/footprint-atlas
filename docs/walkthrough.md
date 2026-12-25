@@ -8,7 +8,7 @@ Single-molecule footprinting records chemical marks at certain DNA positions. Th
 
 **Why choose 755?** We looked for a position where several molecules depended on one mark. In each region, the scanner found the position that was most often the only accessible mark separating two long protected stretches. Position 755 in this region led both panels with 14 such reads. We show the first qualifying read. This deliberately sensitive example explains the mechanism. The [full count](../reliability/REPORT.md#how-common-was-this) tells us how common single-mark breaks were.
 
-**Why delete it in a copy?** A DNA difference can make a site readable on one sequence only. Keeping just the sites the two versions share could throw away a real measurement. We simulated that filtering decision on a single measured molecule. There was no DNA edit at 755. A failed reading at a known site is a separate situation, shown in the last row.
+**Why delete it in a copy?** At positions 754–756 the original sequence reads `GCT`. If the G at 754 changed to A, the new sequence would read `ACT`. Its C at 755 would lack the neighboring G required for this assay. Keeping only sites shared by both versions would throw away the real reading at 755. We simulated that filtering decision on a copy of one measured molecule. A failed reading at a known site is a separate situation, shown in the last row.
 
 A filled dot is a protected call. An open dot is an accessible call. The numbers are zero-based positions within the model input. The spacing in the diagram is schematic.
 
@@ -66,6 +66,19 @@ python3 reliability/branches.py --window R01 --edit G922T --additional --pair 88
 ```
 
 **How stable are striking changes?** In a retrospective split of the saved predictions, 24 edits had a selected pair moving at least ten percentage points in opposite directions on the first half. Only 10 repeated both directions at that size on the other half. The additional draws above come from one selected locus. [Read the denominator study](../reliability/DENOMINATORS.md) for the criteria and caveats.
+
+## Why R06 has two different site numbers
+
+The [R06 diagram](networks.md#r06) shows **1178** in the right column and **1300** in a warning. Both concern the same predicted change at the pair 1175 and 1307. They come from two different questions.
+
+* The dashed line comes from searching the measured positions in the model output for a place where missing values could change the direction. The result was 1178.
+* The warning starts from the DNA sequence. The edit `G1299T` changes `GCG` to `TCG` around 1300. The C remains readable, but it loses one of two labeling routes. If we withhold 1300 on both versions the direction becomes uncertain. Withholding it only on the edited sequence still gives a decrease.
+
+```sh
+python3 -S visibility/review.py network R06
+```
+
+We cannot tell from these checks that any recorded call is wrong. The [measurement audit](../visibility/README.md#3-did-the-earlier-smfnet-screen-have-this-problem) shows how much each assumption matters.
 
 ## What to do with a flagged result
 

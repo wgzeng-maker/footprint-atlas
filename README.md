@@ -4,19 +4,21 @@
 
 Footprint Atlas screens the effects of DNA edits using [SMFNet](https://github.com/kundajelab/SMFNet). It scans all pairs of readable positions, draws a network of the changes, and checks how much evidence supports each pattern. The goal is to help a researcher decide which predictions deserve an experiment.
 
-**Research prototype** · [Project status and decisions](PROGRESS.md) · [Walkthrough](docs/walkthrough.md) · [Data and attribution](reliability/DATA.md)
+**Research prototype** · [Latest results and decisions](PROGRESS.md) · [Walkthrough](docs/walkthrough.md) · [Data and attribution](NOTICE.md)
 
 ## Where the project stands
 
-* **Working now.** [Explore 14 networks](docs/networks.md) built from 32 selected simulated edits. A link shows a predicted change in how often two positions fall in one long protected stretch. The edited DNA has yet to be measured experimentally.
-* **What we learned.** On measured mouse DNA, about one in four fully observed breaks between long protected stretches depended on one accessible mark. Counting every pair that crosses a break can make one observation look like many independent discoveries.
-* **Current question.** A DNA change can also change where the experiment can measure accessibility. How often would comparing only positions readable on both versions hide a real observation? [Follow this test](PROGRESS.md).
+* **Measured DNA.** We compared two natural DNA versions from the same mouse cell line. Keeping only positions readable on both would hide an accessible mark on **29 of 417** fragments that could answer this question. [See two real examples](visibility/README.md#2-what-happens-when-we-use-real-genetic-differences).
+* **Model predictions.** [Explore 14 networks](docs/networks.md) built from 32 selected simulated edits. A link shows a predicted change in how often two positions fall in one long protected stretch. At [R06](docs/networks.md#r06), even the direction becomes uncertain if we withhold one position on both DNA versions.
+* **Next decision.** Can we verify predictions with measurements of the same edits? The mouse fragments establish that filtering can hide a reading. They do not test those edits. [Review the evidence and next step](PROGRESS.md).
 
-## Why would we hide a measurement?
+## How can a DNA change hide a measurement?
 
 Single-molecule footprinting uses an enzyme to label accessible DNA at specific sequence patterns. A sequence change can remove one of those patterns. When comparing two versions, an analyst might keep only positions that both versions share. That can discard a useful reading from one version.
 
-We tested that risk on **one unchanged mouse DNA molecule**. The experiment recorded position 755 as accessible. We picked it because it was the only accessible mark between two long protected stretches on this read. Then we deliberately hid it in a copy to see what the software would conclude.
+Consider a real mouse molecule. The enzyme marked the C at position **755** as accessible. The G next to it makes that C readable. If the G changed to A (`GCT` → `ACT`), the C would stay in place but lose its labeling site. A filter that kept only shared sites would then drop 755 from the original molecule.
+
+We chose 755 because it was the only accessible mark separating two long protected stretches on this read. We tested the filter on a **copy of the original read**. The change to A is hypothetical.
 
 ![Only the first row is the recorded mouse molecule. Removing position 755 makes the software join two stretches. Retaining its position with an unknown value allows either answer.](docs/one-reading.svg)
 
@@ -27,12 +29,12 @@ The first row is the measurement. The other two are tests. The software joins th
 From the project root, these commands work offline with Python alone.
 
 ```sh
-python3 reliability/view.py example
-python3 reliability/view.py network --window W13
-python3 reliability/run.py
+python3 -S visibility/review.py
+python3 -S visibility/review.py example
+python3 -S visibility/review.py network R06
 ```
 
-The first command prints the measured example above. The second shows three simulated edits. The third checks the archived files against their recorded hashes. No GPU or model download is required.
+The commands print the current findings, the example above and the prediction that depends on one position. No GPU or model download is required.
 
 ## What the analysis found
 
@@ -60,7 +62,7 @@ make check
 
 The screen checks all 1,326 pairs in that region. `--show 3` limits the printed results. The second example compares the two percentages for one edit. NumPy powers the calculations. h5py enables the original HDF5 input format and its tests.
 
-For a full offline replay, run `python3 reliability/run.py --replay --networks`. Allow roughly 10–13 minutes on two CPU cores. The command rebuilds 63 study outputs and three network exports from the included measurement grids and saved model draws. [Reproducibility notes](docs/reproduce.md) explain how to verify the original data and where the replay starts.
+Run `make audit` to reproduce the [measurement checks](visibility/README.md) in about a minute. For the full offline replay, run `make reproduce`. Allow roughly 11–14 minutes on two CPU cores. The [reproducibility notes](docs/reproduce.md) explain how to verify the original data and where the replay starts.
 
 ## What this project adds
 
@@ -68,7 +70,7 @@ The [SMFNet team](https://github.com/kundajelab/SMFNet) provides the model, data
 
 * **Missing readings.** Which conclusions hold for every possible assignment of unknown calls at the listed positions?
 * **Shared evidence.** How many distinct molecules support a pattern when many pairs depend on the same measurement?
-* **Edit comparisons.** Do both sequences have the same readable sites, and does the conclusion change when the group of molecules being counted changes?
+* **Edit comparisons.** [Which readings would a shared list discard?](visibility/README.md) Can the prediction change direction if we withhold readings whose local sequence changed? What happens when we count a different group of molecules?
 
 [Scientific report](reliability/REPORT.md) · [Methods](reliability/METHODS.md) · [Use your own data](reliability/USAGE.md) · [Related work](reliability/PRIOR.md) · [Credits and reuse](NOTICE.md)
 

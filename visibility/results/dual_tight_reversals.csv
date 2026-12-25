@@ -1,0 +1,5 @@
+locus,left,right,library,version,n,shared,native,shared_unknown,native_unknown
+5,-17,4,CII,B6,12,9,9,0,0
+5,-17,4,CII,CAST,14,11,10,0,0
+5,-17,4,CI,B6,23,11,11,0,0
+5,-17,4,CI,CAST,30,15,14,0,0

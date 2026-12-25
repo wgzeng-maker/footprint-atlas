@@ -6,6 +6,8 @@ The earlier screen selected one pair per edit based on the change in the joined 
 
 **Each table gives both denominators.** The first fraction uses all draws. The second uses only draws with long protection at both positions. The last column gives the smallest number of deliberately hidden calls at the indicated site that allows a tie or reversal. A smaller number means the direction requires fewer missing calls to challenge. It does not estimate how likely that loss is.
 
+**The sequence check asks a separate question.** Which predictions would lose their direction if readings near the edit were uncertain on both versions? The first check uses retained sites where the available labeling routes change, for example from both CpG and GpC to CpG alone. The wider check uses all sites within five bases of an edit. The diagram flags either loss of direction. The dashed line still shows a site chosen by the earlier sensitivity analysis. [What these warnings mean](../visibility/README.md#3-did-the-earlier-smfnet-screen-have-this-problem) · [Why R06 has two different site numbers](walkthrough.md#why-r06-has-two-different-site-numbers)
+
 The 32 comparisons are exploratory. None passed the original multiple-testing correction. Positions are local to each input. Coordinates identify the measured reference region. No edited DNA was measured.
 
 [R01](#r01) · [R03](#r03) · [R06](#r06) · [W04](#w04) · [W13](#w13) · [W14](#w14) · [W22](#w22) · [W29](#w29) · [W35](#w35) · [W40](#w40) · [W44](#w44) · [W48](#w48) · [W66](#w66) · [W91](#w91)
@@ -24,6 +26,8 @@ The 32 comparisons are exploratory. None passed the original multiple-testing co
 | `G922A` | 667 / 724 | 30/128 → 62/128 | 30/50 → 62/71 | 16 at 596 |
 | `G924A` | 1201 / 1307 | 25/128 → 20/128 | 25/32 → 20/34 | 7 at 1206 |
 
+* **Labeling context** for `C917G` assumes unknown readings at 916 on both sequences. The direction holds.
+
 ## R03
 
 `chr8:71456422-71458536` · `python3 reliability/view.py network --window R03`
@@ -36,6 +40,8 @@ The 32 comparisons are exploratory. None passed the original multiple-testing co
 | `A1341T+C1366A` | 1200 / 1298 | 37/128 → 38/128 | 37/45 → 38/55 | 6 at 1213 |
 | `C1334T+C1365T` | 1200 / 1304 | 25/128 → 28/128 | 25/36 → 28/48 | 4 at 1213 |
 
+* **Wider check** for `C1334T+C1365T` assumes unknown readings at 1331, 1362, 1364 on both sequences. The change can range from -35.4 to +23.9 percentage points.
+
 ## R06
 
 `chr8:10153049-10155163` · `python3 reliability/view.py network --window R06`
@@ -45,6 +51,8 @@ The 32 comparisons are exploratory. None passed the original multiple-testing co
 | Edit | Readout pair | Joined / all, original → edited | Joined / both long, original → edited | Calls hidden at site |
 | --- | --- | --- | --- | --- |
 | `G1299T` | 1175 / 1307 | 13/128 → 11/128 | 13/33 → 11/38 | 4 at 1178 |
+
+* **Labeling context** for `G1299T` assumes unknown readings at 1300 on both sequences. The change can range from -51.6 to +33.3 percentage points.
 
 ## W04
 
@@ -70,6 +78,10 @@ The 32 comparisons are exploratory. None passed the original multiple-testing co
 | `G913T` | 1123 / 1176 | 25/128 → 58/128 | 25/65 → 58/70 | 35 at 1086 |
 | `C908G+G913T` | 1123 / 1176 | 25/128 → 59/128 | 25/65 → 59/72 | 35 at 1086 |
 
+* **Labeling context** for `C908G` assumes unknown readings at 907 on both sequences. The direction holds.
+
+* **Labeling context** for `C908G+G913T` assumes unknown readings at 907 on both sequences. The direction holds.
+
 ## W14
 
 `chr16:34966872-34968986` · `python3 reliability/view.py network --window W14`
@@ -91,6 +103,10 @@ The 32 comparisons are exploratory. None passed the original multiple-testing co
 | `C937G` | 1326 / 1492 | 46/128 → 64/128 | 46/79 → 64/80 | 18 at 1359 |
 | `G942C` | 1140 / 1228 | 34/128 → 55/128 | 34/83 → 55/74 | 25 at 1145 |
 | `G942C+C937G` | 1140 / 1228 | 34/128 → 56/128 | 34/83 → 56/73 | 27 at 1145 |
+
+* **Labeling context** for `C937G` assumes unknown readings at 936 on both sequences. The direction holds.
+
+* **Labeling context** for `G942C+C937G` assumes unknown readings at 936 on both sequences. The direction holds.
 
 ## W29
 
@@ -135,6 +151,12 @@ The 32 comparisons are exploratory. None passed the original multiple-testing co
 | `C908A` | 968 / 1079 | 17/128 → 16/128 | 17/38 → 16/55 | 6 at 981 |
 | `G913A` | 968 / 1079 | 17/128 → 17/128 | 17/38 → 17/55 | 6 at 981 |
 | `G913A+C908A` | 968 / 1079 | 17/128 → 16/128 | 17/38 → 16/57 | 7 at 981 |
+
+* **Wider check** for `C908A` assumes unknown readings at 911 on both sequences. The change can range from -44.8 to +5.3 percentage points.
+
+* **Wider check** for `G913A` assumes unknown readings at 911 on both sequences. The change can range from -43.0 to +6.8 percentage points.
+
+* **Wider check** for `G913A+C908A` assumes unknown readings at 911 on both sequences. The change can range from -45.8 to +5.3 percentage points.
 
 ## W48
 

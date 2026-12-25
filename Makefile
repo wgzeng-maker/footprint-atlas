@@ -1,18 +1,24 @@
 PYTHON ?= python3
 
-.PHONY: demo check reproduce figures
+.PHONY: demo check audit reproduce figures
 
 demo:
-	$(PYTHON) reliability/view.py example
-	$(PYTHON) reliability/view.py network --window W13
+	$(PYTHON) -S visibility/review.py
+	$(PYTHON) -S visibility/review.py example
+	$(PYTHON) -S visibility/review.py network R06
 
 check:
 	$(PYTHON) reliability/run.py
+	$(PYTHON) -S visibility/run.py
 	$(PYTHON) -m unittest discover -s reliability -q
+	$(PYTHON) -m unittest discover -s visibility -q
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
 
-reproduce:
+audit:
+	$(PYTHON) visibility/run.py --crosscheck --replay
+
+reproduce: audit
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:

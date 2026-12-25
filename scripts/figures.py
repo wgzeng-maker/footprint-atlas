@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "reliability"
 sys.path.insert(0, str(STUDY))
+sys.path.insert(0, str(ROOT / "visibility"))
 from records import read  # noqa: E402
 
 INK = "#102d45"
@@ -60,6 +61,180 @@ class Figure:
         return "\n".join(self.svg + ["</g>", "</svg>", ""])
 
 
+def sequence_from_cache(region, start, end):
+    with gzip.open(ROOT / "visibility/inputs/contexts.csv.gz", "rt") as f:
+        (s,) = (r["context"] for r in csv.DictReader(f) if r["region"] == region)
+    return s[start - 510 : end - 510]
+
+
+def letters(fig, x, y, seq, focus, changed, step=52):
+    for k, base in enumerate(seq):
+        left = x + step * k
+        bg = "#d4eee9" if k in focus else ("#ffebce" if k == changed else "#ffffff")
+        color = TEAL if k in focus else (OCHRE if k == changed else INK)
+        fig.rect(left, y, step - 6, 47, bg, 7, PALE)
+        fig.text(left + (step - 6) / 2, y + 32, base, 26, color, 700, "middle")
+
+
+def two_readings():
+    region = "chr8:92488000-92490114"
+    seq = sequence_from_cache(region, 795, 800)
+    with gzip.open(ROOT / "visibility/results/ont_events.csv.gz", "rt") as f:
+        events = [
+            r
+            for r in csv.DictReader(f)
+            if r["region"] == region
+            and r["edit_position"] == "797"
+            and r["separator"] == "796|798"
+        ]
+    if len(events) != 12 or seq != "TCGCT":
+        raise ValueError("Double-mark example changed")
+    fig = Figure(
+        407,
+        "Two marks can depend on one letter",
+        "T C G C T on an unchanged mouse sequence. Both C positions depend on the middle G. "
+        "If G were replaced with A, neither C would be measurable by this rule.",
+    )
+    fig.text(36, 49, "Two accessible marks can depend on one letter", 31, INK, 700)
+    fig.text(
+        36,
+        85,
+        f"Measured mouse DNA   /   {region}   /   read {events[0]['read']}",
+        19,
+        MUTED,
+    )
+    fig.line(36, 109, WIDTH - 36)
+    for x, head, dna, caption in [
+        (42, "Measured sequence", seq, "Both Cs have a G next to them."),
+        (
+            591,
+            "Hypothetical change",
+            seq[:2] + "A" + seq[3:],
+            "Neither C has a G next to it.",
+        ),
+    ]:
+        fig.text(x, 153, head, 23, INK, 700)
+        for h in range(5):
+            fig.text(
+                x + 34 + 74 * h,
+                190,
+                795 + h,
+                18,
+                OCHRE if h == 2 else MUTED,
+                600,
+                "middle",
+            )
+        letters(fig, x, 203, dna, (1, 3), 2, 74)
+        fig.text(x, 288, caption, 21, INK)
+    fig.line(36, 317, WIDTH - 36)
+    fig.text(
+        36,
+        353,
+        "If we kept only shared positions, both measured marks would disappear from the comparison.",
+        19,
+        INK,
+        600,
+    )
+    fig.text(
+        36,
+        384,
+        "This test only changes the list of positions. We have no measured response to this edit.",
+        18,
+        MUTED,
+    )
+    return fig.render()
+
+
+def fragment_filters():
+    from records_io import load, restrict
+
+    dual = load(rule="dual")
+    fig = Figure(
+        698,
+        "Two measured fragments viewed with different filters",
+        "Fragment 1815 has two shared accessible calls when both types of target are used. "
+        "Fragment 2445 has a single accessible call on its own version that both filters drop.",
+    )
+    fig.text(36, 48, "What does the filter leave visible?", 31, INK, 700)
+    fig.text(
+        36,
+        87,
+        "Each panel shows one measured mouse fragment. Only the list of positions changes.",
+        20,
+        MUTED,
+    )
+    fig.dot(52, 125, True)
+    fig.text(72, 132, "Protected", 18, INK)
+    fig.dot(229, 125, False)
+    fig.text(249, 132, "Accessible", 18, INK)
+    fig.text(431, 132, "–   Filtered out", 18, INK)
+    fig.text(640, 132, "×   No target on this DNA version", 18, INK)
+    for row, (fid, left, right, title, caption) in enumerate(
+        [
+            (
+                1815,
+                -30,
+                10,
+                "Using both enzyme targets restores two accessible marks",
+                "The extra readings show an interruption.",
+            ),
+            (
+                2445,
+                -18,
+                26,
+                "Even with both targets, the shared list loses the only accessible mark",
+                "The C at +1 can be read on CAST only.",
+            ),
+        ]
+    ):
+        top = 157 + 247 * row
+        fig.line(36, top, WIDTH - 36)
+        w, f = next((w, f) for w in dual for f in w.fragments if f.id == fid)
+        keep = {s.pos for s in restrict([w], "gch")[0].sites if s.shared}
+        cells = [(s, c) for s, c in zip(w.sites, f.calls) if left <= s.pos <= right]
+        fig.text(36, top + 36, title, 23, INK, 700)
+        fig.text(
+            36,
+            top + 69,
+            f"Fragment {fid}   /   {('B6', 'CAST')[f.version]}",
+            17,
+            MUTED,
+            700,
+        )
+        fig.text(805, top + 69, "Accessible marks kept", 17, MUTED, 700)
+        for t, (s, _) in enumerate(cells):
+            fig.text(250 + 59 * t, top + 69, f"{s.pos:+d}", 17, MUTED, 600, "middle")
+        for k, label in enumerate(["As recorded", "Shared GCH only", "Both, shared"]):
+            y = top + 102 + 40 * k
+            fig.text(36, y + 7, label, 19, INK, 600)
+            n = 0
+            for t, (s, c) in enumerate(cells):
+                x = 250 + 59 * t
+                included = (True, s.pos in keep, s.both)[k]
+                if not included:
+                    fig.text(x, y + 7, "–", 23, MUTED, 500, "middle")
+                elif c == ".":
+                    fig.text(x, y + 7, "×", 21, MUTED, 500, "middle")
+                elif c in ("P", "o"):
+                    if c == "o":
+                        n += 1
+                        fig.rect(x - 16, y - 16, 32, 32, "#ffebce", 8)
+                    fig.dot(x, y, c == "P")
+                else:
+                    raise ValueError("Unexpected call")
+            fig.text(805, y + 7, n, 21, TEAL if n else OCHRE, 700)
+        fig.text(36, top + 226, caption, 18, INK)
+    fig.line(36, 648, WIDTH - 36)
+    fig.text(
+        36,
+        679,
+        "Positions are offsets from a strain marker. The shorter list keeps only identical GCH triplets.",
+        18,
+        MUTED,
+    )
+    return fig.render()
+
+
 def molecule():
     region = "chr17:33513079-33515193"
     with gzip.open(STUDY / "results/active_boundary_cases.csv.gz", "rt") as f:
@@ -75,7 +250,7 @@ def molecule():
     if marks != [0] + [1] * (middle - 1) + [0] + [1] * (len(pos) - middle - 2) + [0]:
         raise ValueError("The selected read no longer has the illustrated break.")
     fig = Figure(
-        465,
+        576,
         "The same molecule with three treatments of position 755",
         "Recorded as accessible, position 755 separates two long stretches. "
         "Omitting the position joins them. Keeping the position as unknown permits either answer.",
@@ -86,6 +261,17 @@ def molecule():
     fig.text(808, 49, "Protected", 19, INK)
     fig.dot(940, 42, False)
     fig.text(960, 49, "Accessible", 19, INK)
+    fig.line(36, 102, WIDTH - 36)
+    seq = sequence_from_cache(region, 754, 757)
+    if seq != "GCT":
+        raise ValueError("Unexpected reference")
+    fig.text(36, 143, "Measured sequence", 17, MUTED, 700)
+    letters(fig, 36, 153, seq, (1,), 0)
+    fig.text(258, 143, "Hypothetical change", 17, MUTED, 700)
+    letters(fig, 258, 153, "A" + seq[1:], (1,), 0)
+    fig.text(509, 154, "If G at 754 became A, the C at 755 would stay.", 21, INK, 700)
+    fig.text(509, 187, "The enzyme would lose its target at 755.", 20, INK)
+    fig.svg.append('<g transform="translate(0 111)">')
     fig.line(36, 102, WIDTH - 36)
     xs = [214 + i * 52 for i in range(len(pos))]
     pivot = xs[middle]
@@ -126,16 +312,18 @@ def molecule():
         18,
         MUTED,
     )
+    fig.svg.append("</g>")
     return fig.render()
 
 
-def network(window, rows):
-    height = 301 + 85 * (len(rows) - 1)
+def network(window, rows, warning):
+    height = 301 + 85 * (len(rows) - 1) + (58 if warning else 0)
     fig = Figure(
         height,
         f"Selected SMFNet predictions at {window}",
         "A sequence change connects to a pair of sites and a position sensitive to missing calls. "
-        "These selected predictions have no experimental validation.",
+        "These selected predictions have no experimental validation."
+        + (" " + warning if warning else ""),
     )
     fig.text(36, 46, "Which pairs respond to a simulated edit?", 30, INK, 700)
     fig.text(
@@ -182,6 +370,9 @@ def network(window, rows):
         fig.line(761, center, 903, MUTED, 2, "5 6")
         fig.rect(903, center - 25, 130, 50, "#ffffff", 9, PALE)
         fig.text(968, center + 7, site, 21, INK, 700, "middle")
+    if warning:
+        fig.rect(36, height - 118, WIDTH - 72, 42, "#ffebce", 7)
+        fig.text(50, height - 90, warning, 18, OCHRE, 700)
     fig.line(36, height - 65, WIDTH - 36)
     fig.text(
         36,
@@ -208,6 +399,8 @@ def gallery():
     with (STUDY / "results/loss_links.csv").open() as f:
         loci = {r["window"]: r["region"] for r in csv.DictReader(f)}
 
+    with (ROOT / "visibility/results/selected.csv").open() as f:
+        audits = {(r["window"], r["version"], r["mode"]): r for r in csv.DictReader(f)}
     doc = [
         "# Selected SMFNet edit networks",
         "",
@@ -220,6 +413,11 @@ def gallery():
         "**Each table gives both denominators.** The first fraction uses all draws. The second uses only draws with long protection at both positions. "
         "The last column gives the smallest number of deliberately hidden calls at the indicated site that allows a tie or reversal. "
         "A smaller number means the direction requires fewer missing calls to challenge. It does not estimate how likely that loss is.",
+        "",
+        "**The sequence check asks a separate question.** Which predictions would lose their direction if readings near the edit were uncertain on both versions? "
+        "The first check uses retained sites where the available labeling routes change, for example from both CpG and GpC to CpG alone. The wider check uses all sites within five bases of an edit. "
+        "The diagram flags either loss of direction. The dashed line still shows a site chosen by the earlier sensitivity analysis. "
+        "[What these warnings mean](../visibility/README.md#3-did-the-earlier-smfnet-screen-have-this-problem) · [Why R06 has two different site numbers](walkthrough.md#why-r06-has-two-different-site-numbers)",
         "",
         "The 32 comparisons are exploratory. None passed the original multiple-testing correction. "
         "Positions are local to each input. Coordinates identify the measured reference region. No edited DNA was measured.",
@@ -234,7 +432,30 @@ def gallery():
             for row in sorted(group, key=lambda r: int(r["changes"]))
         ]
         path = f"networks/{window}.svg"
-        yield path, network(window, rows)
+        alerts = []
+        for r in rows:
+            for mode in ("eligibility", "eleven"):
+                a = audits[window, r["version"], mode]
+                if a["within_sign"] == "unresolved":
+                    alerts.append(a)
+                    break
+        warning = ""
+        if alerts:
+            if len(alerts) == 1:
+                row = alerts[0]
+                marks = row["withheld"].replace("|", ", ")
+                what = (
+                    "Labeling context"
+                    if row["mode"] == "eligibility"
+                    else "Wider check"
+                )
+                warning = f"{what}   /   {row['version']} could go either way if calls at {marks} are unknown."
+            else:
+                marks = sorted(
+                    set(x for a in alerts for x in a["withheld"].split("|")), key=int
+                )
+                warning = f"Wider check   /   {len(alerts)} directions become uncertain if calls at {', '.join(marks)} are unknown."
+        yield path, network(window, rows, warning)
         doc.extend(
             [
                 f"## {window}",
@@ -256,6 +477,23 @@ def gallery():
                 f"{r['minimum']} at {r['site']} |"
             )
         doc.append("")
+        for r in rows:
+            narrow, wide = [
+                audits[window, r["version"], m] for m in ("eligibility", "eleven")
+            ]
+            if not narrow["withheld"] and wide["within_sign"] != "unresolved":
+                continue
+            a = narrow if narrow["withheld"] else wide
+            label = "Labeling context" if a is narrow else "Wider check"
+            sites = a["withheld"].replace("|", ", ")
+            result = "The direction holds."
+            if a["within_sign"] == "unresolved":
+                lo, hi = [float(a["within_" + b]) * 100 for b in ("min", "max")]
+                result = f"The change can range from {lo:+.1f} to {hi:+.1f} percentage points."
+            doc.append(
+                f"* **{label}** for `{r['version']}` assumes unknown readings at {sites} on both sequences. {result}"
+            )
+            doc.append("")
     doc += [
         "[Selected results](../reliability/results/edit_links.csv) · [All pair summaries](../reliability/exports/summary.csv) · [Missing readings](../reliability/SITE_LOSS.md)",
         "",
@@ -269,7 +507,12 @@ def main():
         "--check", action="store_true", help="Verify generated files without writing"
     )
     args = parser.parse_args()
-    files = {"one-reading.svg": molecule(), **dict(gallery())}
+    files = {
+        "one-reading.svg": molecule(),
+        "two-readings.svg": two_readings(),
+        "fragment-filters.svg": fragment_filters(),
+        **dict(gallery()),
+    }
     for name, content in files.items():
         target = ROOT / "docs" / name
         data = content.encode("utf-8")

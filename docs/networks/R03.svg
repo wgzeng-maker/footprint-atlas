@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="471" viewBox="0 0 1120 471" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="529" viewBox="0 0 1120 529" role="img" aria-labelledby="title desc">
 <title id="title">Selected SMFNet predictions at R03</title>
-<desc id="desc">A sequence change connects to a pair of sites and a position sensitive to missing calls. These selected predictions have no experimental validation.</desc>
+<desc id="desc">A sequence change connects to a pair of sites and a position sensitive to missing calls. These selected predictions have no experimental validation. Wider check   /   C1334T+C1365T could go either way if calls at 1331, 1362, 1364 are unknown.</desc>
 <g font-family="Arial, Helvetica, sans-serif">
-<rect x="1" y="1" width="1118" height="469" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<rect x="1" y="1" width="1118" height="527" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
 <text x="36" y="46" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">Which pairs respond to a simulated edit?</text>
 <text x="36" y="81" font-size="19" fill="#445f74" font-weight="400" text-anchor="start">R03   /   Change in the joined share among draws with two long labels</text>
 <path d="M36 105 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
@@ -35,7 +35,9 @@
 <path d="M761 365.0 H903" stroke="#445f74" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
 <rect x="903" y="340.0" width="130" height="50" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
 <text x="968" y="372.0" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">1213</text>
-<path d="M36 406 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
-<text x="36" y="442" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Dashed links show where missing calls could change the result. No edited DNA was measured.</text>
+<rect x="36" y="411" width="1048" height="42" fill="#ffebce" rx="7" stroke="none" stroke-width="1.5"/>
+<text x="50" y="439" font-size="18" fill="#9b470b" font-weight="700" text-anchor="start">Wider check   /   C1334T+C1365T could go either way if calls at 1331, 1362, 1364 are unknown.</text>
+<path d="M36 464 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="500" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Dashed links show where missing calls could change the result. No edited DNA was measured.</text>
 </g>
 </svg>

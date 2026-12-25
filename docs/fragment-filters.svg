@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="698" viewBox="0 0 1120 698" role="img" aria-labelledby="title desc">
+<title id="title">Two measured fragments viewed with different filters</title>
+<desc id="desc">Fragment 1815 has two shared accessible calls when both types of target are used. Fragment 2445 has a single accessible call on its own version that both filters drop.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="696" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="48" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">What does the filter leave visible?</text>
+<text x="36" y="87" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">Each panel shows one measured mouse fragment. Only the list of positions changes.</text>
+<circle cx="52" cy="125" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="72" y="132" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">Protected</text>
+<circle cx="229" cy="125" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="249" y="132" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">Accessible</text>
+<text x="431" y="132" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">–   Filtered out</text>
+<text x="640" y="132" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">×   No target on this DNA version</text>
+<path d="M36 157 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="193" font-size="23" fill="#102d45" font-weight="700" text-anchor="start">Using both enzyme targets restores two accessible marks</text>
+<text x="36" y="226" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Fragment 1815   /   B6</text>
+<text x="805" y="226" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Accessible marks kept</text>
+<text x="250" y="226" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-30</text>
+<text x="309" y="226" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-3</text>
+<text x="368" y="226" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-1</text>
+<text x="427" y="226" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">+1</text>
+<text x="486" y="226" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">+10</text>
+<text x="36" y="266" font-size="19" fill="#102d45" font-weight="600" text-anchor="start">As recorded</text>
+<circle cx="250" cy="259" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<rect x="293" y="243" width="32" height="32" fill="#ffebce" rx="8" stroke="none" stroke-width="1.5"/>
+<circle cx="309" cy="259" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<rect x="352" y="243" width="32" height="32" fill="#ffebce" rx="8" stroke="none" stroke-width="1.5"/>
+<circle cx="368" cy="259" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="427" y="266" font-size="21" fill="#445f74" font-weight="500" text-anchor="middle">×</text>
+<circle cx="486" cy="259" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="805" y="266" font-size="21" fill="#00746b" font-weight="700" text-anchor="start">2</text>
+<text x="36" y="306" font-size="19" fill="#102d45" font-weight="600" text-anchor="start">Shared GCH only</text>
+<circle cx="250" cy="299" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="309" y="306" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="368" y="306" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="427" y="306" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<circle cx="486" cy="299" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="805" y="306" font-size="21" fill="#9b470b" font-weight="700" text-anchor="start">0</text>
+<text x="36" y="346" font-size="19" fill="#102d45" font-weight="600" text-anchor="start">Both, shared</text>
+<circle cx="250" cy="339" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<rect x="293" y="323" width="32" height="32" fill="#ffebce" rx="8" stroke="none" stroke-width="1.5"/>
+<circle cx="309" cy="339" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<rect x="352" y="323" width="32" height="32" fill="#ffebce" rx="8" stroke="none" stroke-width="1.5"/>
+<circle cx="368" cy="339" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="427" y="346" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<circle cx="486" cy="339" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="805" y="346" font-size="21" fill="#00746b" font-weight="700" text-anchor="start">2</text>
+<text x="36" y="383" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">The extra readings show an interruption.</text>
+<path d="M36 404 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="440" font-size="23" fill="#102d45" font-weight="700" text-anchor="start">Even with both targets, the shared list loses the only accessible mark</text>
+<text x="36" y="473" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Fragment 2445   /   CAST</text>
+<text x="805" y="473" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Accessible marks kept</text>
+<text x="250" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-18</text>
+<text x="309" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-17</text>
+<text x="368" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-15</text>
+<text x="427" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-8</text>
+<text x="486" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">-1</text>
+<text x="545" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">+1</text>
+<text x="604" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">+4</text>
+<text x="663" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">+8</text>
+<text x="722" y="473" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">+26</text>
+<text x="36" y="513" font-size="19" fill="#102d45" font-weight="600" text-anchor="start">As recorded</text>
+<circle cx="250" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="309" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="368" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="427" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="486" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<rect x="529" y="490" width="32" height="32" fill="#ffebce" rx="8" stroke="none" stroke-width="1.5"/>
+<circle cx="545" cy="506" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="604" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="663" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="722" cy="506" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="805" y="513" font-size="21" fill="#00746b" font-weight="700" text-anchor="start">1</text>
+<text x="36" y="553" font-size="19" fill="#102d45" font-weight="600" text-anchor="start">Shared GCH only</text>
+<circle cx="250" cy="546" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="309" y="553" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="368" y="553" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="427" y="553" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="486" y="553" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="545" y="553" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="604" y="553" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="663" y="553" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<circle cx="722" cy="546" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="805" y="553" font-size="21" fill="#9b470b" font-weight="700" text-anchor="start">0</text>
+<text x="36" y="593" font-size="19" fill="#102d45" font-weight="600" text-anchor="start">Both, shared</text>
+<circle cx="250" cy="586" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="309" cy="586" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="368" cy="586" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="427" cy="586" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="486" y="593" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<text x="545" y="593" font-size="23" fill="#445f74" font-weight="500" text-anchor="middle">–</text>
+<circle cx="604" cy="586" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="663" cy="586" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="722" cy="586" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="805" y="593" font-size="21" fill="#9b470b" font-weight="700" text-anchor="start">0</text>
+<text x="36" y="630" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">The C at +1 can be read on CAST only.</text>
+<path d="M36 648 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="679" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Positions are offsets from a strain marker. The shorter list keeps only identical GCH triplets.</text>
+</g>
+</svg>

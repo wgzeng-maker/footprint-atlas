@@ -1,16 +1,18 @@
 # Reproduce the analysis
 
-Use Python 3.12 from the project root. All computations in the default workflow run locally on the CPU. The commands use two compact measurement grids, 32 saved SMFNet contrasts and five additional sets of model draws. They do not require training data, a GPU or an inference service.
+Use Python 3.12 from the project root. The default workflow uses saved mouse measurement grids, selected hybrid mouse fragments, a list of 790 edits, 32 saved SMFNet contrasts and five additional sets of model draws. Everything runs locally on the CPU. No training data, GPU or inference service is required.
 
 ## Choose the level of verification
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Check the measurement audit and independently recount the main examples | `python3 -S visibility/run.py --crosscheck` | Python standard library |
+| Rebuild the 28 measurement audit tables and cross-check them | `make audit` | NumPy |
 | Check the frozen protocol, dependencies and study files | `python3 reliability/run.py` | Python standard library |
 | Check tests, figures, counts and links | `make check` | NumPy, h5py for the HDF5 tests |
 | Rebuild the three network exports | `python3 reliability/run.py --networks` | NumPy |
-| Rebuild the 63 study files and all three network exports | `make reproduce` | NumPy |
+| Rebuild the audit, 63 study files and three network exports | `make reproduce` | NumPy |
 | Regenerate the diagrams and network gallery | `make figures` | NumPy |
 
 The [Makefile](../Makefile) lists the Python commands for systems without Make. The examples are terminal friendly. The figure generator writes plain SVG and has no plotting dependencies.
@@ -27,6 +29,10 @@ make check
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
 
 ## Rebuild the evidence
+
+For the latest [measurement audit](../visibility/README.md), run `make audit`. Allow about a minute. The audit starts from the bundled tables and existing model draws. Its [data notes](../visibility/DATA.md) describe additional checks using the published reference and locally staged alignments. The default workflow never downloads raw reads.
+
+Run `make reproduce` for the audit and the earlier study together. For the earlier study alone, run the following command.
 
 ```sh
 python3 reliability/run.py --replay --networks

@@ -1,14 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="465" viewBox="0 0 1120 465" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="576" viewBox="0 0 1120 576" role="img" aria-labelledby="title desc">
 <title id="title">The same molecule with three treatments of position 755</title>
 <desc id="desc">Recorded as accessible, position 755 separates two long stretches. Omitting the position joins them. Keeping the position as unknown permits either answer.</desc>
 <g font-family="Arial, Helvetica, sans-serif">
-<rect x="1" y="1" width="1118" height="463" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<rect x="1" y="1" width="1118" height="574" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
 <text x="36" y="43" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">What if we hide one measured mark?</text>
 <text x="36" y="77" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Mouse DNA   /   chr17:33513079-33515193   /   read 2</text>
 <circle cx="788" cy="42" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
 <text x="808" y="49" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Protected</text>
 <circle cx="940" cy="42" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
 <text x="960" y="49" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Accessible</text>
+<path d="M36 102 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="143" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Measured sequence</text>
+<rect x="36" y="153" width="46" height="47" fill="#ffebce" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="59.0" y="185" font-size="26" fill="#9b470b" font-weight="700" text-anchor="middle">G</text>
+<rect x="88" y="153" width="46" height="47" fill="#d4eee9" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="111.0" y="185" font-size="26" fill="#00746b" font-weight="700" text-anchor="middle">C</text>
+<rect x="140" y="153" width="46" height="47" fill="#ffffff" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="163.0" y="185" font-size="26" fill="#102d45" font-weight="700" text-anchor="middle">T</text>
+<text x="258" y="143" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Hypothetical change</text>
+<rect x="258" y="153" width="46" height="47" fill="#ffebce" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="281.0" y="185" font-size="26" fill="#9b470b" font-weight="700" text-anchor="middle">A</text>
+<rect x="310" y="153" width="46" height="47" fill="#d4eee9" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="333.0" y="185" font-size="26" fill="#00746b" font-weight="700" text-anchor="middle">C</text>
+<rect x="362" y="153" width="46" height="47" fill="#ffffff" rx="7" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="385.0" y="185" font-size="26" fill="#102d45" font-weight="700" text-anchor="middle">T</text>
+<text x="509" y="154" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">If G at 754 became A, the C at 755 would stay.</text>
+<text x="509" y="187" font-size="20" fill="#102d45" font-weight="400" text-anchor="start">The enzyme would lose its target at 755.</text>
+<g transform="translate(0 111)">
 <path d="M36 102 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
 <rect x="606" y="115" width="48" height="274" fill="#ffebce" rx="12" stroke="none" stroke-width="1.5"/>
 <text x="36" y="143" font-size="17" fill="#445f74" font-weight="700" text-anchor="start">Position</text>
@@ -80,5 +98,6 @@
 <circle cx="786" cy="353" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
 <path d="M36 404 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
 <text x="36" y="441" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Only the top row was measured. Both tests use copies of this read. Spacing is schematic.</text>
+</g>
 </g>
 </svg>
