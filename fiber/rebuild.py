@@ -1,6 +1,7 @@
 """Reproduce the GM12878 study from public sources or a local cache."""
 
 import argparse
+import os
 from pathlib import Path
 import sys
 
@@ -23,6 +24,10 @@ def attach(path):
 
 
 def main():
+    # The resampling calculations use small, repeated matrix products.
+    # Use one thread here, as in the benchmark. Other processes are unaffected.
+    for name in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+        os.environ[name] = "1"
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--cache", type=Path, required=True, help="Directory outside the repository"
@@ -76,6 +81,10 @@ def main():
         import regional
         import precision
         import radius
+        import patterns
+        import compression
+        import pool
+        import matched
 
         benchmark.run(d, dest)
         observed.run(d, dest)
@@ -87,6 +96,10 @@ def main():
         regional.run(d, dest)
         precision.run(d, dest)
         radius.run(d, dest)
+        patterns.run(d, dest)
+        compression.run(d, dest)
+        pool.run(d, dest)
+        matched.run(d, dest)
         print("Aggregate tables are in the cache under aggregate.")
 
 

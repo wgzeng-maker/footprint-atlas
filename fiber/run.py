@@ -161,6 +161,73 @@ def check_precision():
         )
 
 
+def check_patterns(regions):
+    def key(r):
+        return r["region"], int(r["radius"]), int(r["threshold"])
+
+    cases = read("patterns")
+    keys = {key(r) for r in cases}
+    check(
+        len(cases) == len(keys)
+        and keys
+        == {(k, a, b) for k in regions for a in [64, 128, 192] for b in [35, 50, 65]},
+        "Annotation grid",
+    )
+    meta = {r["region"]: r for r in read("regional") if r["method"] == "smfnet"}
+    groups = {}
+    for r in read("states"):
+        check(key(r) in keys, "Unknown grouping")
+        groups.setdefault(key(r), []).append(r)
+    for p in cases:
+        sizes = [int(p["n_" + t]) for t in ("ref", "alt")]
+        full = meta[p["region"]]
+        check(sum(sizes) == int(full["reads"]), "Read totals differ")
+        check(
+            sum(int(p[f]) for f in ("left", "right", "outer_left", "outer_right"))
+            == int(full["complete"]),
+            "Lost sites",
+        )
+        check(
+            sum(int(p[f]) for f in ("left_targets", "right_targets", "outer_targets"))
+            == int(full["targets"]),
+            "Target totals",
+        )
+        usable = (
+            min(int(p[f]) for f in ("left", "right", "outer_left", "outer_right")) >= 5
+        )
+        check(p["status"] == ("usable" if usable else "unresolved"), "Support rule")
+        if not usable:
+            check(key(p) not in groups, "State guessed from missing information")
+            continue
+        group = groups[key(p)]
+        check([r["state"] for r in group] == ["LL", "LH", "HL", "HH"], "State list")
+        for t, n in zip(("ref", "alt"), sizes):
+            check(sum(int(r[t]) for r in group) == n, "Molecule total")
+            for r in group:
+                close(int(r[t]) / n, r["p_" + t], "State frequency")
+                check((int(r[t]) >= 5) == bool(r["sd_" + t]), "Sparse dispersion")
+                check(
+                    (int(r[t]) >= 5) == bool(r["outer_" + t]), "Sparse cell disclosure"
+                )
+        common = within = 0.0
+        for r in group:
+            a, b = float(r["p_ref"]), float(r["p_alt"])
+            close(a - b, r["delta"], "State change")
+            s = min(a, b) if min(int(r["ref"]), int(r["alt"])) >= 5 else 0.0
+            close(r["shared_mass"], s, "Matching weight")
+            common += s
+            if s:
+                within += s * (float(r["outer_ref"]) - float(r["outer_alt"]))
+        close(common, p["common"], "Supported common mass")
+        close(within, p["within"], "Within-label component")
+        close(
+            float(p["outer_ref"]) - float(p["outer_alt"]),
+            p["difference"],
+            "Distant protection",
+        )
+        close(within + float(p["remaining"]), p["difference"], "Decomposition")
+
+
 def verify():
     sys.path.append(str(HERE.parent / "replication"))
     check(LEDGER.read_text() == inventory(), "Changed or missing aggregate")
@@ -342,6 +409,7 @@ def verify():
         "Holdout decision",
     )
     check_regional(set(kept) | extra)
+    check_patterns(set(kept) | extra)
     print(
         "Verified the human panel, published tables, extreme examples and mean contrasts."
     )
@@ -363,6 +431,32 @@ def compare(got, want, rel=2e-8, absolute=2e-10):
 
 def recalc():
     check_precision()
+    import compression
+    import pool
+    import matched
+
+    folds = read("compression_folds")
+    compare(compression.summarize(folds), read("compression"))
+    second = read("pool_folds")
+    compare(pool.aggregate(second), read("pool"))
+    compare(matched.summaries(read("matched_regions")), read("matched"))
+    baseline = {(r["region"], r["version"], r["test_strand"]): r for r in folds}
+    check(
+        len(baseline) == len(folds) == 332 and len(second) == 664,
+        "Directional test folds",
+    )
+    for r in second:
+        if r["beyond"] == "128":
+            original = baseline[r["region"], r["version"], r["test_strand"]]
+            for part in compression.PARTS:
+                col = "baseline_" + part
+                close(original[col], r[col], "Shared baseline changed")
+        for m in pool.MODELS:
+            close(
+                float(r[m + "_shape"]) + float(r[m + "_amount"]),
+                r[m + "_total"],
+                "Error decomposition",
+            )
     import radius
 
     radius_rows = read("radius")
