@@ -65,7 +65,28 @@ The first row describes the default four-group definition. Nineteen edits still 
 
 The 28 selected edits come from just seven windows. Sixteen are in R01. The remaining six windows had no additional model draws. Of the 28 edits, ten had additional predictions. **All ten repeated the same left-flank contrast in R01**. The result is promising for that one region and criterion. All ten share the same locus and original draws. They cannot establish a reliable success rate elsewhere, or show that a two-flank interaction is necessary.
 
-### What does the extra filter cost?
+## Does keeping the two sides paired help?
+
+Suppose the only numbers retained for each DNA version were the percentage of molecules with high protection on the left and the percentage with high protection on the right. How many additional edits pass a ten-point cutoff when we also know which two labels belonged to the same molecule?
+
+| Data used | Edits compared | Separate percentages | Paired labels | Added |
+| --- | ---: | ---: | ---: | ---: |
+| Complete predictions | 719 | 54 | 62 | 8 |
+| With all original gaps | 719 | 0 | 0 | 0 |
+| Complete predictions in the subset below | 510 | 50 | 57 | 7 |
+| Gaps from reads with calls beyond both flanks | 510 | 28 | 28 | 0 |
+
+This is an exploratory comparison prompted by the repeated left-flank result. We use the same group definitions and ten-point cutoff throughout. The separate percentages give the largest minimum change on either flank. The paired labels give the minimum total variation across all four groups. [Why both bounds are sharp](METHODS.md#how-much-does-retaining-the-pairing-add)
+
+**Eight edits in four windows crossed the cutoff only with paired labels in the complete predictions.** Three had additional predictions, all in R01. In those draws the full differences were 7.5, 8.5 and 9.7 points. None reached ten again. The other five edits have no further draws. This small, selected check cannot estimate a replication rate.
+
+Try `python3 -S review.py masks R01-C930A`. The two sides separately changed by 9.4 and 7.0 points. The paired difference was 11.7 points, then 9.7 points on additional draws. Its minimum fell to zero after applying the original gaps. In contrast, `R01-G922T` cleared the cutoff using just the left side in the selected reads.
+
+Pairing raised the minimum by some amount in 193 complete comparisons, zero with all gaps and five under the coverage restriction. It need not change the decision. At a 15-point cutoff **one** restricted comparison changes decision. Each flank already summarizes multiple positions. These results do not test whether a single DNA position suffices, and they do not measure protein cooperation.
+
+[Counts at 5, 10 and 15 points](results/flank_summary.csv) · [Individual comparisons](results/flanks.csv) · [Independent recount](flanks.py)
+
+## What does the extra filter cost?
 
 Across 105 supported windows, 10,671 original reads had calls beyond both flanks. Of those, 8,186 (76.7%) had a definite group. Only 1,173 had every retained flank position called. Grouping allows some missing calls. In the remaining 8,750 reads just 2,670 (30.5%) had a definite group.
 

@@ -226,6 +226,7 @@ def detail(base, r, config, positions=None):
     if "distance" in h:
         low, high = (h["distance"][k] for k in ("low", "high"))
         print("Overall group difference (total variation)   " + bounds(low, high))
+        show_flanks(h["distance"])
     if r.get("stress"):
         print("Sensitivity to missing calls   predicted group difference")
         for label, key in (
@@ -235,11 +236,24 @@ def detail(base, r, config, positions=None):
             if key in r["stress"]:
                 t = r["stress"][key]
                 print(f"   {label} ({t['masks']})    {bounds(t['low'], t['high'])}")
+                show_flanks(t)
         print("Assumes the original missing-call patterns apply to both sequences.")
         print(
             "Ranges cover unknown labels only. Selecting rows can change the population."
         )
     print("Binding identity and event order are unknown.")
+
+
+def show_flanks(d):
+    if f := d.get("flanks"):
+        print(
+            f"      Minimum by side   left {100 * f['left']:.1f} pp, right {100 * f['right']:.1f} pp."
+            f" Keeping the two labels paired adds {100 * f['gain']:.1f} pp."
+        )
+        if f["crosses"]:
+            print(
+                "      Only the four groups reach 10 points. Neither side alone does."
+            )
 
 
 def explain_site(r, at):

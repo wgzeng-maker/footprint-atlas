@@ -18,6 +18,10 @@ The [offline package](footprint_atlas/USAGE.md) takes saved calls through rankin
 
 ![The third of three human single-site findings was outside both lists.](docs/held-sites.svg)
 
+### What does the same molecule add?
+
+At a ten-point cutoff, the paired labels added eight candidates in complete predictions. Only three had more predictions, and none reached the threshold again. Under the restricted coverage rule, separate flank percentages found all 28 candidates. This [simpler comparison](reference/README.md#does-keeping-the-two-sides-paired-help) is now included for every supported map. Select **Only paired flanks ≥10 pp** or try `python3 -S review.py masks R01-C930A`.
+
 ### Review before spending more compute
 
 The operational question is whether a new batch would answer something the current panel cannot. More variants near R01 would still share one sequence context. Evidence across unrelated loci or a public study measuring both sequence versions under comparable conditions would change what we could claim. The strongest immediate application is comparing the robustness of candidate effects to the assay and the grouping rule.

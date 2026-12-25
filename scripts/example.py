@@ -15,7 +15,7 @@ EXAMPLE = ROOT / "docs/example.html"
 
 
 def include(window, edit):
-    return window in {"W12", "W13", "W17"} or edit in {"R01-G922T", "R01-G922A"}
+    return window in {"W12", "W13", "W17"} or edit in {"R01-G922T", "R01-C930A"}
 
 
 def payload():

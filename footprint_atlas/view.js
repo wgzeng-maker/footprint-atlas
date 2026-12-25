@@ -93,6 +93,7 @@ function init() {
         ]
       : []),
     ['links', 'Large pair shift'],
+    ['paired', 'Only paired flanks ≥10 pp'],
     ...(records.some((r) => r.stress)
       ? [
           ['masked', 'All masks · ≥10 pp'],
@@ -132,6 +133,7 @@ function filter(keep) {
     if (scope === 'all') return true;
     if (scope === 'masked') return r.stress?.all?.low >= 0.1;
     if (scope === 'bracketed') return r.stress?.bracketed?.low >= 0.1;
+    if (scope === 'paired') return r.map.distance?.flanks?.crosses;
     if (scope === 'links') return r.pairs.large > 0;
     if (scope === 'quiet') return r.pairs.quiet > 0;
     if (scope === 'gap')
@@ -155,15 +157,17 @@ function filter(keep) {
       const note =
         r.grid !== 'matched'
           ? shield('grid_changed')
-          : r.pairs.status !== 'scored'
-            ? shield(r.pairs.status)
-            : r.pairs.quiet > 0
-              ? 'Quiet endpoints'
-              : r.pairs.large > 0
-                ? 'Large pair shift'
-                : r.map.status !== 'complete'
-                  ? shield(r.map.status)
-                  : 'No flagged pairs';
+          : r.map.distance?.flanks?.crosses
+            ? 'Only paired flanks ≥10 pp'
+            : r.pairs.status !== 'scored'
+              ? shield(r.pairs.status)
+              : r.pairs.quiet > 0
+                ? 'Quiet endpoints'
+                : r.pairs.large > 0
+                  ? 'Large pair shift'
+                  : r.map.status !== 'complete'
+                    ? shield(r.map.status)
+                    : 'No flagged site pairs';
       b.innerHTML = `<span class="name"><b>${esc(r.edit)}</b><small>${esc(note)}</small></span><span class="rank">${d?.rank ? '#' + d.rank : ''}</span>`;
       b.setAttribute('aria-current', String(current === r));
       b.onclick = () => {
@@ -357,6 +361,29 @@ const winningSet = (s) =>
     'LL|LH': 'Low on left',
     'LL|HL': 'Low on right',
   })[s] || (s ? s.split('|').join(' or ') : '—');
+function flankComparison(r) {
+  const g = r.map.distance;
+  if (!g?.flanks) return '';
+  const scenarios = [[r.stress ? 'Complete predictions' : 'Supplied data', g]];
+  if (r.stress) {
+    scenarios.push(['All original masks', r.stress.all]);
+    if (r.stress.bracketed) scenarios.push(['Calls on both sides', r.stress.bracketed]);
+  }
+  const rows = scenarios.map(([title, d]) => [
+    title,
+    ...[d.flanks.left, d.flanks.right, d.low, d.flanks.gain].map((v) => spanPoints(v, v)),
+    d.flanks.crosses ? 'Only paired' : d.low >= 0.1 ? 'Either method' : 'Neither',
+  ]);
+  const claim = g.flanks.crosses
+    ? 'Only paired flanks reach 10 points in the supplied data.'
+    : g.low >= 0.1
+      ? 'A single flank already reaches 10 points.'
+      : 'Neither comparison requires a difference of 10 points.';
+  return `<details id="flankCheck"><summary>Does keeping the two sides paired help?</summary>
+    <p class="dim">${claim} Each side summarizes protection on a molecule as high or low. The paired comparison keeps track of which left and right labels occur on the same molecule.</p>
+    ${table(['Data', 'Left', 'Right', 'Paired', 'Added', 'At 10 pp'], rows)}
+    <p class="fine">Values are minimum differences in percentage points. Added is the paired minimum minus the larger of the two single-side minima. This compares summaries. Sampling noise or small changes on both sides can produce a gain without protein cooperation.</p></details>`;
+}
 function uncertainty(r) {
   const g = r.map.distance,
     q = r.stress;
@@ -461,7 +488,15 @@ function groups(r) {
      <p class="fine">Outside is the mean protection per row. Spread is its standard deviation. A dash indicates fewer than five definite members, insufficient sites or uncertain spread.</p></details>`;
   } else
     head += `<div class="notice">${shield(h.status)}. The group comparison stays unresolved.</div>`;
-  return head + originalBox(r) + uncertainty(r) + breakdown(h) + settingsTable(r) + profile(r);
+  return (
+    head +
+    originalBox(r) +
+    uncertainty(r) +
+    flankComparison(r) +
+    breakdown(h) +
+    settingsTable(r) +
+    profile(r)
+  );
 }
 function profile(r) {
   const options = r.map.groups

@@ -78,6 +78,7 @@ reference:
 	$(PYTHON) reference/masks.py
 	$(PYTHON) reference/spanning.py
 	$(PYTHON) reference/repeat.py
+	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
 reproduce: audit replication human variants transfer hidden field reference workflow

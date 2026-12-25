@@ -10,6 +10,7 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Inspect a group or the effect of missing calls | `python3 -S review.py edit R01-G922T --group HH --site 534` or `python3 -S review.py masks` | Python standard library |
 | Review the human measurement results | `python3 -S review.py validation` or `python3 -S field/recount.py` | Python standard library |
 | Recompute all [reference coverage and group bounds](../reference/README.md) from the saved draws and original measurements | `make reference` | NumPy |
+| Count which decisions change when left and right protection labels are kept together on each molecule | `python3 -S reference/flanks.py` | Python standard library |
 | Recompute the [human ranking and local tests](../field/README.md) and [DNase comparisons](../orthogonal/README.md) from the released ledgers | `make field` | NumPy |
 | Rebuild the package's complete report and independently check positions, pairs, coverage, group profiles, graphs and the ten-edit excerpt | `make workflow` | NumPy |
 | Review an [individual pair](../hidden/USAGE.md) | `python3 -S review.py hidden W17-C924G --pair 1068 1115` | Python standard library |

@@ -1,0 +1,16 @@
+scope,panel,threshold,eligible,positive_gain,separate,joint,crossing,windows_crossing
+complete,eligible,5,719,193,116,131,15,9
+complete,eligible,10,719,193,54,62,8,4
+complete,eligible,15,719,193,40,41,1,1
+complete,matched,5,510,133,95,100,5,5
+complete,matched,10,510,133,50,57,7,3
+complete,matched,15,510,133,39,39,0,0
+all,eligible,5,719,0,6,6,0,0
+all,eligible,10,719,0,0,0,0,0
+all,eligible,15,719,0,0,0,0,0
+all,matched,5,510,0,6,6,0,0
+all,matched,10,510,0,0,0,0,0
+all,matched,15,510,0,0,0,0,0
+bracketed,matched,5,510,5,35,35,0,0
+bracketed,matched,10,510,5,28,28,0,0
+bracketed,matched,15,510,5,24,25,1,1

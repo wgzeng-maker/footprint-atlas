@@ -51,6 +51,9 @@ async function inspect(browser, filename) {
     await page.selectOption('#scope', 'all');
   }
   if (native.count === 790) {
+    await page.selectOption('#scope', 'paired');
+    assert.equal(await page.locator('#list button').count(), 8);
+    assert.match(await read('#list'), /W04-C1211G/);
     await page.selectOption('#scope', 'masked');
     assert.equal(await page.locator('#list button').count(), 0);
     assert.equal(await page.locator('#view').isVisible(), false);
@@ -60,6 +63,16 @@ async function inspect(browser, filename) {
     assert.equal(await page.locator('#list button').count(), 5);
     await page.selectOption('#scope', 'links');
     assert.equal(await page.locator('#list button').count(), 118);
+    await page.selectOption('#scope', 'all');
+  }
+  if (native.portable) {
+    await page.selectOption('#scope', 'paired');
+    assert.equal(await page.locator('#list button').count(), 1);
+    assert.match(await read('#list'), /Only paired flanks/);
+    assert.equal(await read('h1'), 'R01-C930A');
+    await page.locator('#flankCheck summary').click();
+    assert.match(await read('#flankCheck'), /Only paired flanks reach/);
+    assert.match(await read('#flankCheck'), /11\.7 pp/);
     await page.selectOption('#scope', 'all');
   }
   let inspected = 0;
@@ -85,6 +98,19 @@ async function inspect(browser, filename) {
         assert.equal(await page.locator('.groupRow').count(), 4);
         await page.locator('details summary').first().click();
         assert.equal(await page.locator('details').first().locator('tbody tr').count(), 8);
+        await page.locator('#flankCheck summary').click();
+        const actual = await page.locator('#flankCheck tbody tr').allTextContents();
+        const expected = await page.evaluate(() => {
+          const cuts = [current.map.distance, ...Object.values(current.stress || {})];
+          return cuts.map((d) =>
+            d.flanks.crosses ? 'Only paired' : d.low >= 0.1 ? 'Either method' : 'Neither',
+          );
+        });
+        assert.deepEqual(
+          actual.map((s, i) => s.endsWith(expected[i])),
+          expected.map(() => true),
+        );
+        await size(320);
       }
       if (h.total) {
         await page.locator('#strip').press('ArrowRight');

@@ -101,6 +101,20 @@ def score_record(r):
         mask_max=r.get("stress", {}).get("all", {}).get("high"),
         bracketed_min=r.get("stress", {}).get("bracketed", {}).get("low"),
         bracketed_max=r.get("stress", {}).get("bracketed", {}).get("high"),
+        **{
+            prefix + "_" + name: bound.get("flanks", {}).get(key)
+            for prefix, bound in (
+                ("group", r["map"].get("distance", {})),
+                ("mask", r.get("stress", {}).get("all", {})),
+                ("bracketed", r.get("stress", {}).get("bracketed", {})),
+            )
+            for name, key in (
+                ("left_min", "left"),
+                ("right_min", "right"),
+                ("pairing_gain", "gain"),
+                ("pairing_crosses_10", "crosses"),
+            )
+        },
         center=r["map"]["center"],
         targets=s["targets"],
         pairs=s["pairs"],

@@ -69,6 +69,29 @@ def display(edit=None):
             )
     else:
         print("  Fewer than 20 original reads have calls beyond both flanks.")
+    print("\nMinimum difference in points     Left     Right    Paired    Added")
+    for row in load("flanks"):
+        if row["edit"] != edit:
+            continue
+        title = {
+            "complete": "Predictions",
+            "all": "All masks",
+            "bracketed": "Calls beyond both flanks",
+        }[row["scope"]]
+        print(
+            f"  {title:<27}"
+            + "".join(
+                f"{100 * int(row[k]) / int(row['units']):9.1f}"
+                for k in ("left", "right", "joint", "gain")
+            )
+        )
+        if row["crosses_10"] == "True":
+            print("    Only the paired groups reach 10 points here.")
+            if row["extra_joint"]:
+                print(
+                    f"    In {row['extra_draws']} additional draws per version, the full difference was {number(row['extra_joint'])} points."
+                )
+    print("Added compares the paired labels with the larger single-side minimum.")
     print("\nEach mask hides exactly the positions missing in one original read.")
     print("The ranges let each unknown vary freely. They assume missing patterns")
     print("transfer to both versions. Selecting reads can change the population.")
@@ -106,6 +129,25 @@ def overview():
     )
     print(
         f"  {len(t)} had more draws. {sum(v['repeated'] == 'True' for v in t)} repeated the same left-flank contrast, all in R01."
+    )
+    single = next(
+        c
+        for c in load("flank_summary")
+        if c["threshold"] == "10"
+        and c["scope"] == "complete"
+        and c["panel"] == "eligible"
+    )
+    limited = next(
+        c
+        for c in load("flank_summary")
+        if c["threshold"] == "10" and c["scope"] == "bracketed"
+    )
+    print("\nDoes keeping the two flank labels paired add candidates at 10 points?")
+    print(
+        f"  Complete predictions   {single['separate']} from separate sides, {single['joint']} using both together."
+    )
+    print(
+        f"  Calls on both sides    {limited['separate']} from separate sides, {limited['joint']} using both together."
     )
     print(
         "\nNo edited DNA was experimentally tested. The ranges cover missing data only."

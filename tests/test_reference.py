@@ -27,6 +27,41 @@ def completions(a, b):
 
 
 class Bounds(unittest.TestCase):
+    def test_paired_and_single_side_rules(self):
+        # The same two single-side percentages can hide opposite arrangements.
+        a = tally([1, 8])
+        b = tally([2, 4])
+        self.assertEqual(
+            comp.limits(a, b)["flanks"], dict(left=0, right=0, gain=1, crosses=True)
+        )
+        # One high-left side can be required even with the right side missing.
+        c = comp.limits(tally([12, 12]), tally([3, 12, 3]))["flanks"]
+        self.assertEqual(c, dict(left=2 / 3, right=0, gain=0, crosses=False))
+        # Preserve exact threshold ties, including a one-flank tie.
+        d = comp.limits(tally([1] * 9 + [8] * 11), tally([1] * 10 + [2] + [8] * 9))
+        self.assertTrue(d["low"] == 0.1 and not d["flanks"]["crosses"])
+        e = comp.limits(tally([1] * 9 + [8] * 11), tally([1] * 9 + [2, 4] + [8] * 9))
+        self.assertEqual(e["low"], 0.1)
+        self.assertTrue(e["flanks"]["crosses"])
+
+    def test_discarding_the_pairing_is_sharp(self):
+        # For each possible pair of margins, enumerate every table of
+        # n=1..5 rows. Contrast the nearest two such tables with the larger
+        # of the two marginal distances. This is independent of the flow code.
+        from collections import defaultdict
+
+        for n in range(1, 6):
+            groups = defaultdict(list)
+            for seq in combinations_with_replacement(range(4), n):
+                counts = tuple(seq.count(i) for i in range(4))
+                groups[counts[2] + counts[3], counts[1] + counts[3]].append(counts)
+            for a, b in product(groups, repeat=2):
+                nearest = min(
+                    sum(abs(i - j) for i, j in zip(u, v, strict=True)) // 2
+                    for u, v in product(groups[a], groups[b])
+                )
+                self.assertEqual(nearest, max(abs(a[0] - b[0]), abs(a[1] - b[1])))
+
     def test_joint_constraint(self):
         # Every group separately fits. Both first labels together need more than
         # half of the mass and only one of two rows can supply them.

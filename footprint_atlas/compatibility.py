@@ -72,6 +72,19 @@ def limits(alternative, original):
         can_enter(alternative, s) * m - forced_in(original, s) * n for s in MASKS
     )
     check(0 <= out["numerator"] <= high <= n * m, "Invalid group comparison limits")
+
+    # The high-left set is HL or HH, high-right is LH or HH. Ask how
+    # much difference remains if the two labels are no longer paired.
+    def one_side(s):
+        return max(
+            0,
+            forced_in(alternative, s) * m - can_enter(original, s) * n,
+            forced_in(original, s) * n - can_enter(alternative, s) * m,
+        )
+
+    left, right = one_side(4 | 8), one_side(2 | 8)
+    separate = max(left, right)
+    check(separate <= out["numerator"], "Coarsening increased the required difference")
     return dict(
         low=out["distance"],
         high=high / (n * m),
@@ -79,6 +92,12 @@ def limits(alternative, original):
         denominator=n * m,
         high_numerator=high,
         witness=out["witness"],
+        flanks=dict(
+            left=left / (n * m),
+            right=right / (n * m),
+            gain=(out["numerator"] - separate) / (n * m),
+            crosses=10 * separate < n * m <= 10 * out["numerator"],
+        ),
     )
 
 

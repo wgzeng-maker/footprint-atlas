@@ -55,6 +55,7 @@ Open `my_analysis/mouse/report.html` for the interactive maps. The same director
 
 | Question | Result |
 | --- | --- |
+| [When does keeping both sides paired help?](reference/README.md#does-keeping-the-two-sides-paired-help) | At a ten-point cutoff, pairing added eight edits to the 54 identified by separate flank percentages in complete predictions. Three of the eight had additional predictions. None of those three reached ten points again. Under the stricter coverage check, all 28 could be identified from the separate percentages. |
 | [Can we prioritize with fewer draws?](hidden/README.md#what-to-do-with-the-software) | The first 64 draws let us keep 287 of 790 edits. Ranking by mean absolute site change retained all 118 later pair flags. Using the largest site change kept 117 of 118. Of the flagged edits with extra draws, only 22 of 44 repeated at the chosen pair. |
 | [What can averages hide?](hidden/RESULTS.md) | At W13-G913T the predicted average over 60 sites shifted by +0.03 percentage points while one site rose by 58.6 points. We checked 2,766,818 edit–pair comparisons. |
 | [How much can the maps resolve?](reference/README.md) | Of 790 simulated mouse edits, 719 had enough sites for the default map and 71 were unresolved. Under the stricter coverage selection, 28 of 510 had a group difference of at least ten points even allowing for missing labels. Ten had additional draws. All ten repeated one left-flank contrast at the same locus. |

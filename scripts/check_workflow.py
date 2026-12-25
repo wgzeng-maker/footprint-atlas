@@ -246,6 +246,10 @@ def check_reference(path, report):
     ]
     expected = {q["window"]: q for q in assignments}
     bridges = index("reference/results/spanning.csv")
+    separated = {
+        (q["edit"], q["scope"]): q for q in cards("reference/results/flanks.csv")
+    }
+    scores = index(path / "scores.csv")
     ranges = {
         (q["window"], int(q["width"])): q
         for q in cards("reference/results/observability.csv")
@@ -297,6 +301,35 @@ def check_reference(path, report):
         k = r["edit"]
         avail = r.get("stress", {})
         check((k in bridges) == bool(avail), "Unsupported stress row")
+        for scope, tag, bound in (
+            ("complete", "group", r["map"].get("distance")),
+            ("all", "mask", avail.get("all")),
+            ("bracketed", "bracketed", avail.get("bracketed")),
+        ):
+            ref = separated.pop((k, scope), None)
+            check(bool(bound) == bool(ref), "Mismatched flank eligibility")
+            for field, column in (
+                ("left", "left_min"),
+                ("right", "right_min"),
+                ("gain", "pairing_gain"),
+            ):
+                value = scores[k][tag + "_" + column]
+                if ref:
+                    calculated = int(ref[field]) / int(ref["units"])
+                    check(
+                        calculated == bound["flanks"][field] == float(value),
+                        "Incorrect separate flank baseline",
+                    )
+                else:
+                    check(value == "", "Missing comparison became zero")
+            decision = scores[k][tag + "_pairing_crosses_10"]
+            if ref:
+                check(
+                    decision == ref["crosses_10"] == str(bound["flanks"]["crosses"]),
+                    "Incorrect pairing decision",
+                )
+            else:
+                check(decision == "", "Decision on unavailable groups")
         if avail:
             old = bridges[k]
             check(
@@ -313,6 +346,7 @@ def check_reference(path, report):
                         abs(float(old[part + "_" + side]) - s[side]) < 1e-10,
                         "Different masked bounds",
                     )
+    check(not separated, "Unaccounted flank comparisons")
     print(
         f"Verified {count:,} original mouse pair tables across {len(origins)} windows and both mask scenarios."
     )

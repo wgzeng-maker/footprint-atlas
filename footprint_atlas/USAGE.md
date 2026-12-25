@@ -30,6 +30,10 @@ Open `report.html` locally. The report has no external scripts or network depend
 3. **Coverage** inventories all positions, including excluded ones. Move a 15, 30, 50 or 147 base interval along the sequence and compare no calls, one call and multiple calls. Having an eligible position cannot establish TF binding or nucleosome occupancy.
 4. **Window** compares all supplied alternatives at this locus. Click an edit to open it. One original sample serves as the reference throughout the window.
 
+To find differences that would be missed by keeping two percentages, select **Only paired flanks ≥10 pp**. Each flank gives one label per molecule. The filter selects cases where the minimum difference in the four group frequencies reaches ten percentage points while the minima for the left and right labels are both smaller. It uses the supplied calls. Expand **Does keeping the two sides paired help?** to compare this against the original read gaps where available. A pair of flank labels is a different summary from a pair of individual site calls in the Site pairs tab.
+
+In `R01-C930A` the separate flank changes are 9.4 and 7.0 points, while the joint difference is 11.7. With gaps from the original reads the minimum drops to zero. Even with complete calls, 320 more saved predictions per version gave 9.7 points. The ten-point cutoff is a screening choice. It has no special biological or statistical meaning.
+
 The archive includes measured **original mouse DNA only**. Measured counts appear separately. Predictions of edited DNA have no matched experimental measurements. Links describe frequencies or agreement. They have no time direction.
 
 ## Use your own data
@@ -152,6 +156,8 @@ Values in CSV files are generally fractions or integer counts. Multiply a differ
 | `context.csv`, `sensitivity.csv`, `confirmation.csv` | Changes at a pilot-selected position and neighboring bands, alternative group rules and optional measured tests |
 | `networks/*.graphml`, `groups.graphml` | Per-edit group frequencies, every supported within-group outside position and flagged agreement edges. The combined map shares one original per window and source. The networks are undirected. |
 | `report.html`, `report.json.gz`, `manifest.json` | Portable viewer, numeric summaries and SHA-256 integrity checks. `verify` checks the files against this manifest. It does not authenticate an untrusted sender. |
+
+In `scores.csv` the prefixes `group_`, `mask_` and `bracketed_` refer to supplied calls, all original masks and the subset with calls beyond both flanks. For each prefix, `left_min` and `right_min` are the smallest possible absolute differences in the fraction labeled high. `pairing_gain` is the joint minimum minus the larger of the two separate minima. `pairing_crosses_10` marks a change in the ten-point decision. A blank means unavailable. [Mathematical derivation](https://github.com/wgzeng-maker/footprint-atlas/blob/main/reference/METHODS.md)
 
 The overall outside change on complete maps is split into a within-group component and a remainder. Each supported group contributes its change in mean outside protection times the smaller of its two shares. The remainder includes excess shares and groups with insufficient support. It cannot be interpreted as a pure causal change in composition.
 

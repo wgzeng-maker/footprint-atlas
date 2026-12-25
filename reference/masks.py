@@ -63,7 +63,10 @@ def stress_case(w, tag, name, cfg):
             result["numerator"] == unmatched(result["alt"], result["wt"]),
             "Flow disagreement",
         )
-        row.update(result, status="available")
+        # The unpaired comparison is counted separately from these histograms.
+        row.update(
+            {k: v for k, v in result.items() if k != "flanks"}, status="available"
+        )
         for key in ("wt", "alt"):
             row[key] = "|".join(map(str, result[key][1:]))
     return row

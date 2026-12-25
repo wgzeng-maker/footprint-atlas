@@ -48,6 +48,24 @@ In [W75](results/windows.csv), the four original prediction counts are 8, 21, 18
 
 The `single` diagnostic uses subsets containing either one or three groups, so it includes both directions for each single group. `joint_only` counts strictly positive gaps when that diagnostic is zero. `witness` supplies a maximizing label subset. In a tie we choose the fewest labels then the smallest bit mask. All threshold decisions compare integer counts before rounding.
 
+## How much does retaining the pairing add?
+
+Here the baseline keeps the two percentages of high protection, one for each flank. It throws away which left label went with which right label. A flank can contain many measured positions. This baseline differs from checking the four group percentages one at a time.
+
+For a side $j$, let $H_j$ be the two labels high on that side. The possible fraction high in sample $X$ is the entire interval $I_{Xj}=[F_X(H_j),P_X(H_j)]$ under fractional allocation. Let $d_j$ be the gap between the two samples' intervals, zero for overlap. The smallest joint total variation required by the separate percentages alone is exactly
+
+$$
+D_{\mathrm{separate}}=\max(d_{\mathrm{left}},d_{\mathrm{right}}).
+$$
+
+Taking a marginal cannot increase total variation. This proves the lower bound. For attainability, choose closest endpoints or a common point in each pair of intervals. Both choices are possible at the same time because each original row permits a Cartesian product of left and right labels. After discarding pairing, we can rearrange the two columns freely within a sample.
+
+To construct two compatible tables, use a uniform variable on the unit interval. For each side $j$, make the two samples disagree on the first $d_j$ units of the interval. Assign high there to the sample with more high labels. On the rest, assign high to both samples on a segment of length equal to the smaller high fraction, and low to both elsewhere. This fits both marginal frequencies exactly. The disagreement intervals start at zero for both sides, so the fraction on which the full labels disagree is their larger length. Total variation is at most the disagreement probability in any such construction. This proves equality. With equal integer sample sizes one can perform the construction in row units.
+
+The difference $D_{\min}-D_{\mathrm{separate}}$ measures the increase in the lower bound from keeping the pairing. It is nonnegative by construction. For example, samples split equally between LL and HH versus LH and HL have equal high fractions on each side while the four-group distance is one. A positive gain alone cannot establish a change in association or protein interaction. Even independent flanks with slightly different high rates can yield a gain, and finite sampling affects the comparison.
+
+The software uses integer products for threshold decisions. An edit is added by the paired rule exactly when the separate minimum is strictly below ten points and the paired minimum is at least ten. The [independent recount](flanks.py) spells out allowed labels and uses [matching](flow.py) for the paired result. The [tests](../tests/test_reference.py) enumerate all pairs of possible marginal counts and all compatible joint tables with up to five rows per sample.
+
 ## What varies inside a group?
 
 A per-position value can itself influence whether the molecule qualifies for a group. Among $n$ definite members, suppose $m$ have a known value at the position, of which $z$ are protected. Let $a$ be the number of optional members that can join **with a zero at this site**, and $b$ the number that can join **with a one**. These sets can overlap. The position's protection fraction is bounded by
@@ -74,4 +92,5 @@ Run `make reference`. The scripts compute into memory and compare with the publi
 * [run.py](run.py) computes placement totals two ways, using cumulative counts and gaps between known marks. It checks the minimum distances for all windows and group settings against direct matching. The [per-window coverage table](results/observability.csv) weights positions on each sequence. The [pooled table](results/coverage.csv) divides sequence totals by all starts and call totals by all start–row combinations.
 * [masks.py](masks.py) partitions empty intervals and recomputes both distances for every supported edit at each setting. `*_window_rate` averages per-window fractions. `*_window_median` is the median of per-window medians.
 * [spanning.py](spanning.py) rechecks the bracketing requirement on the same 719 edits. [repeat.py](repeat.py) checks both mask rules on all 102 available additional batches, recording the fixed subset's signed contrast where applicable.
+* [flanks.py](flanks.py) recovers the original complete groups from the earlier [patterns](../variants/results/default/patterns.csv) and both masked comparisons from the archived histograms. In [flanks.csv](results/flanks.csv), divide `left`, `right`, `joint` and `gain` by `units` to obtain fractions. `extra_joint` is already a fraction, the total variation on complete supplemental draws. Empty fields mean no additional comparison. The paired mask counts use the product of masks and draws as units, never as an independent sample size.
 * `make workflow` independently verifies the release CLI outputs against these ledgers, the original packed calls and previous studies. The [reproduction guide](../docs/reproduce.md) distinguishes offline verification from optional raw-data extraction.
