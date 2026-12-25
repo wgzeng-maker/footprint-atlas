@@ -2,7 +2,38 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 25 December 2026 · Version 0.1.0
+## Current review · 25 December 2026 · Two tests on measured reporters
+
+**Stop the clustering forecast. Keep the comparison of DNA regions as an exploratory result. Hold a standalone manuscript.** The two studies answer different questions. Neither tests a simulated edit. No further SMFNet runs were needed.
+
+### Does early binding predict later promoter activity?
+
+In [Doughty and colleagues' time course](activation/README.md), the model uses summaries of individual binding frequencies and the promoter fraction at 2 hours. Does it help to know whether binding sites were occupied together on each molecule? Adding that summary made the average 8-hour error **worse**, from 4.11 to 4.58 percentage points in the main series and 4.87 to 5.23 in other samples. A simple equation driven by mean occupancy did better in both. The promoter label comes from footprints.
+
+There were too few well-matched reporter designs to isolate the biology of clustering. We also found an [unresolved difference between a figure caption and the fitted rates](activation/METHODS.md#checking-the-published-curve). The held forecasts used their own training data.
+
+### What is gained by reading more of the molecule?
+
+The [second study](expression/README.md) used one DNA reporter sorted into On and Off expression groups at four drug doses. Given an On read and an Off read at the same dose, how often did the model rank On higher?
+
+| What the model sees | Ranking score |
+| --- | ---: |
+| Marks at the 14 motif edges and their total | 55.6% |
+| Add all 91 pairs among those positions | 59.0% |
+| Keep three counts covering the 14 edges, 13 intervening sites and 26 outer sites | **62.6%** |
+| Use all 53 sites, count terms and 1,378 pairs | 64.3% |
+
+The difference between the expression groups depends on dose. Even after matching the number of marks at motif edges and on the whole molecule, On samples had more marks between motifs at each dose. Compare low-dose On with higher-dose Off and the direction reversed in both replicates. This limits what we can conclude from a footprint alone.
+
+![Marks between motifs in the two biological replicates, after giving all groups the same distribution of total and motif-edge counts.](expression/dose.svg)
+
+An independent reporter with both expression groups measured at multiple matched doses could change the decision. [Prior work and decision](activation/PRIOR.md) · [Source checks](expression/METHODS.md#which-symbol-means-accessible) · [Reproduce](docs/reproduce.md#reporter-studies)
+
+```sh
+python3 -S review.py reporters
+```
+
+## Earlier review · 25 December 2026 · Version 0.1.0
 
 **Use the software for screening. Keep every candidate available for review. Hold further simulations.**
 

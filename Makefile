@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: demo check audit replication human variants transfer hidden reproduce figures field workflow reference
+.PHONY: demo check audit replication human variants transfer hidden reproduce figures field workflow reference reporters reporter-check
 
 demo:
 	$(PYTHON) -S review.py masks R01-G922T
@@ -11,7 +11,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference
+check: field reference reporter-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -33,6 +33,25 @@ check: field reference
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+reporter-check:
+	$(PYTHON) -S scripts/check_reporters.py
+	$(PYTHON) -S -m expression.bounds
+	$(PYTHON) -S scripts/reporter_figures.py
+	$(PYTHON) -S review.py reporters
+
+# Keep SciPy optional for users of the main software. See activation/requirements.txt.
+reporters: export OPENBLAS_NUM_THREADS=1
+reporters: export MKL_NUM_THREADS=1
+reporters: export OMP_NUM_THREADS=1
+reporters: reporter-check
+	$(PYTHON) -m unittest -q activation.test_activation expression.test_expression
+	$(PYTHON) -m activation.run
+	$(PYTHON) -m expression.polarity
+	$(PYTHON) -m expression.run
+	$(PYTHON) -m expression.geometry
+	$(PYTHON) -m expression.regions
+	$(PYTHON) -m expression.information
 
 audit:
 	$(PYTHON) visibility/run.py --crosscheck --replay
@@ -85,6 +104,7 @@ reproduce: audit replication human variants transfer hidden field reference work
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/reporter_figures.py --write
 	$(PYTHON) -S field/figure.py
 	$(PYTHON) scripts/example.py
 	$(PYTHON) scripts/figures.py

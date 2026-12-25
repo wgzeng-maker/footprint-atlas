@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<key id="position" for="node" attr.name="reporter_position" attr.type="int"/>
+<key id="repeat" for="node" attr.name="motif_number" attr.type="int"/>
+<key id="spacing" for="edge" attr.name="spacing" attr.type="int"/>
+<key id="mean_delta_pp" for="edge" attr.name="mean_delta_pp" attr.type="double"/>
+<key id="mean_residual_pp" for="edge" attr.name="mean_residual_pp" attr.type="double"/>
+<key id="positive" for="edge" attr.name="positive" attr.type="int"/>
+<key id="minimum_pp" for="edge" attr.name="minimum_pp" attr.type="double"/>
+<key id="maximum_pp" for="edge" attr.name="maximum_pp" attr.type="double"/>
+<graph id="sort_group_differences" edgedefault="undirected">
+<desc>Difference in mismatch rates by expression group, On minus Off. Descriptive contrasts. No physical or temporal edges.</desc>
+<node id="p274"><data key="position">274</data><data key="repeat">1</data></node>
+<node id="p295"><data key="position">295</data><data key="repeat">1</data></node>
+<node id="p314"><data key="position">314</data><data key="repeat">2</data></node>
+<node id="p335"><data key="position">335</data><data key="repeat">2</data></node>
+<node id="p354"><data key="position">354</data><data key="repeat">3</data></node>
+<node id="p375"><data key="position">375</data><data key="repeat">3</data></node>
+<node id="p394"><data key="position">394</data><data key="repeat">4</data></node>
+<node id="p415"><data key="position">415</data><data key="repeat">4</data></node>
+<node id="p434"><data key="position">434</data><data key="repeat">5</data></node>
+<node id="p455"><data key="position">455</data><data key="repeat">5</data></node>
+<node id="p474"><data key="position">474</data><data key="repeat">6</data></node>
+<node id="p495"><data key="position">495</data><data key="repeat">6</data></node>
+<node id="p514"><data key="position">514</data><data key="repeat">7</data></node>
+<node id="p535"><data key="position">535</data><data key="repeat">7</data></node>
+<edge id="e0" source="p274" target="p295">
+<data key="spacing">21</data>
+<data key="mean_delta_pp">1.2440047662</data>
+<data key="mean_residual_pp">-0.3228825277</data>
+<data key="positive">3</data>
+<data key="minimum_pp">-1.7464448357</data>
+<data key="maximum_pp">1.1976989459</data>
+</edge>
+<edge id="e1" source="p274" target="p314">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">1.3271641872</data>
+<data key="mean_residual_pp">0.4929934147</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.4590181883</data>
+<data key="maximum_pp">1.3571653047</data>
+</edge>
+<edge id="e2" source="p274" target="p335">
+<data key="spacing">61</data>
+<data key="mean_delta_pp">1.2484610428</data>
+<data key="mean_residual_pp">-0.3537391410</data>
+<data key="positive">2</data>
+<data key="minimum_pp">-0.8783763127</data>
+<data key="maximum_pp">0.5346504432</data>
+</edge>
+<edge id="e3" source="p274" target="p354">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-1.7899525693</data>
+<data key="mean_residual_pp">-2.6359537104</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.0528631652</data>
+<data key="maximum_pp">-0.8238431350</data>
+</edge>
+<edge id="e4" source="p274" target="p375">
+<data key="spacing">101</data>
+<data key="mean_delta_pp">-2.1366894020</data>
+<data key="mean_residual_pp">-2.5946456730</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.7789683286</data>
+<data key="maximum_pp">-0.8457228509</data>
+</edge>
+<edge id="e5" source="p274" target="p394">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-4.2512095361</data>
+<data key="mean_residual_pp">-3.8779211133</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-6.0738351743</data>
+<data key="maximum_pp">-2.5997270878</data>
+</edge>
+<edge id="e6" source="p274" target="p415">
+<data key="spacing">141</data>
+<data key="mean_delta_pp">-3.2145439409</data>
+<data key="mean_residual_pp">-3.1375265124</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.4252306590</data>
+<data key="maximum_pp">-2.1092397799</data>
+</edge>
+<edge id="e7" source="p274" target="p434">
+<data key="spacing">160</data>
+<data key="mean_delta_pp">-0.9998577323</data>
+<data key="mean_residual_pp">-0.9084413137</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-2.0649997239</data>
+<data key="maximum_pp">0.1520058471</data>
+</edge>
+<edge id="e8" source="p274" target="p455">
+<data key="spacing">181</data>
+<data key="mean_delta_pp">2.0280240194</data>
+<data key="mean_residual_pp">0.6427873427</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.6202294366</data>
+<data key="maximum_pp">1.4701265648</data>
+</edge>
+<edge id="e9" source="p274" target="p474">
+<data key="spacing">200</data>
+<data key="mean_delta_pp">2.9536946523</data>
+<data key="mean_residual_pp">2.2305801083</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.2452511489</data>
+<data key="maximum_pp">3.0884351742</data>
+</edge>
+<edge id="e10" source="p274" target="p495">
+<data key="spacing">221</data>
+<data key="mean_delta_pp">3.6307825943</data>
+<data key="mean_residual_pp">1.4487735400</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.7018800682</data>
+<data key="maximum_pp">2.8181047116</data>
+</edge>
+<edge id="e11" source="p274" target="p514">
+<data key="spacing">240</data>
+<data key="mean_delta_pp">2.3809688110</data>
+<data key="mean_residual_pp">1.5164959512</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.6149359560</data>
+<data key="maximum_pp">2.0516265072</data>
+</edge>
+<edge id="e12" source="p274" target="p535">
+<data key="spacing">261</data>
+<data key="mean_delta_pp">2.6150495397</data>
+<data key="mean_residual_pp">1.1934246539</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.6756244771</data>
+<data key="maximum_pp">2.1562087375</data>
+</edge>
+<edge id="e13" source="p295" target="p314">
+<data key="spacing">19</data>
+<data key="mean_delta_pp">4.8758341290</data>
+<data key="mean_residual_pp">2.0259864418</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.2824857755</data>
+<data key="maximum_pp">2.9354716102</data>
+</edge>
+<edge id="e14" source="p295" target="p335">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">1.9668914097</data>
+<data key="mean_residual_pp">0.6050912255</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.3362404945</data>
+<data key="maximum_pp">1.2287370406</data>
+</edge>
+<edge id="e15" source="p295" target="p354">
+<data key="spacing">59</data>
+<data key="mean_delta_pp">1.0320623143</data>
+<data key="mean_residual_pp">-1.2273857507</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.4575291128</data>
+<data key="maximum_pp">-0.4436541657</data>
+</edge>
+<edge id="e16" source="p295" target="p375">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-2.0190984494</data>
+<data key="mean_residual_pp">-1.6682933011</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.5664620626</data>
+<data key="maximum_pp">-0.5743590109</data>
+</edge>
+<edge id="e17" source="p295" target="p394">
+<data key="spacing">99</data>
+<data key="mean_delta_pp">-2.2546318699</data>
+<data key="mean_residual_pp">-3.1085608619</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.8095765660</data>
+<data key="maximum_pp">-1.7668951220</data>
+</edge>
+<edge id="e18" source="p295" target="p415">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-4.1029864646</data>
+<data key="mean_residual_pp">-3.1784671197</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.1208996307</data>
+<data key="maximum_pp">-2.3017433452</data>
+</edge>
+<edge id="e19" source="p295" target="p434">
+<data key="spacing">139</data>
+<data key="mean_delta_pp">-1.4987668258</data>
+<data key="mean_residual_pp">-2.5134311479</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.1245054587</data>
+<data key="maximum_pp">-1.7969315345</data>
+</edge>
+<edge id="e20" source="p295" target="p455">
+<data key="spacing">160</data>
+<data key="mean_delta_pp">0.2842111839</data>
+<data key="mean_residual_pp">-0.5546027963</data>
+<data key="positive">2</data>
+<data key="minimum_pp">-1.3932013961</data>
+<data key="maximum_pp">0.6942948269</data>
+</edge>
+<edge id="e21" source="p295" target="p474">
+<data key="spacing">179</data>
+<data key="mean_delta_pp">5.2169411277</data>
+<data key="mean_residual_pp">2.2194214261</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.0433868424</data>
+<data key="maximum_pp">3.3314907377</data>
+</edge>
+<edge id="e22" source="p295" target="p495">
+<data key="spacing">200</data>
+<data key="mean_delta_pp">2.8968564697</data>
+<data key="mean_residual_pp">1.5547242352</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.6110798583</data>
+<data key="maximum_pp">2.8996064781</data>
+</edge>
+<edge id="e23" source="p295" target="p514">
+<data key="spacing">219</data>
+<data key="mean_delta_pp">4.9470136937</data>
+<data key="mean_residual_pp">2.3128578327</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.5782416050</data>
+<data key="maximum_pp">2.9989741060</data>
+</edge>
+<edge id="e24" source="p295" target="p535">
+<data key="spacing">240</data>
+<data key="mean_delta_pp">2.5016712800</data>
+<data key="mean_residual_pp">1.5803644405</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.1309086790</data>
+<data key="maximum_pp">2.4082364286</data>
+</edge>
+<edge id="e25" source="p314" target="p335">
+<data key="spacing">21</data>
+<data key="mean_delta_pp">3.4944587893</data>
+<data key="mean_residual_pp">0.9166842340</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.2779053824</data>
+<data key="maximum_pp">2.5445672618</data>
+</edge>
+<edge id="e26" source="p314" target="p354">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">1.3836525413</data>
+<data key="mean_residual_pp">0.4743660122</data>
+<data key="positive">6</data>
+<data key="minimum_pp">-0.7536776822</data>
+<data key="maximum_pp">1.2977086282</data>
+</edge>
+<edge id="e27" source="p314" target="p375">
+<data key="spacing">61</data>
+<data key="mean_delta_pp">1.3700940388</data>
+<data key="mean_residual_pp">-0.0607878639</data>
+<data key="positive">3</data>
+<data key="minimum_pp">-0.5810829592</data>
+<data key="maximum_pp">0.5816437637</data>
+</edge>
+<edge id="e28" source="p314" target="p394">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-1.9021216293</data>
+<data key="mean_residual_pp">-1.7781338569</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.3494020682</data>
+<data key="maximum_pp">-1.0741058252</data>
+</edge>
+<edge id="e29" source="p314" target="p415">
+<data key="spacing">101</data>
+<data key="mean_delta_pp">-1.5700164089</data>
+<data key="mean_residual_pp">-1.6962188568</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.7319922055</data>
+<data key="maximum_pp">-0.8333813149</data>
+</edge>
+<edge id="e30" source="p314" target="p434">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-3.5080725261</data>
+<data key="mean_residual_pp">-3.0645863005</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.7433662282</data>
+<data key="maximum_pp">-2.2876824385</data>
+</edge>
+<edge id="e31" source="p314" target="p455">
+<data key="spacing">141</data>
+<data key="mean_delta_pp">0.1456519050</data>
+<data key="mean_residual_pp">-1.3338579799</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-2.3001316875</data>
+<data key="maximum_pp">0.5966475093</data>
+</edge>
+<edge id="e32" source="p314" target="p474">
+<data key="spacing">160</data>
+<data key="mean_delta_pp">1.7851736202</data>
+<data key="mean_residual_pp">1.0058700358</data>
+<data key="positive">6</data>
+<data key="minimum_pp">-0.9243796663</data>
+<data key="maximum_pp">2.7601421665</data>
+</edge>
+<edge id="e33" source="p314" target="p495">
+<data key="spacing">181</data>
+<data key="mean_delta_pp">4.2821917636</data>
+<data key="mean_residual_pp">1.3015653060</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.5530908846</data>
+<data key="maximum_pp">2.6602884638</data>
+</edge>
+<edge id="e34" source="p314" target="p514">
+<data key="spacing">200</data>
+<data key="mean_delta_pp">3.9222317881</data>
+<data key="mean_residual_pp">2.8135617446</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.2220991082</data>
+<data key="maximum_pp">4.4628126924</data>
+</edge>
+<edge id="e35" source="p314" target="p535">
+<data key="spacing">221</data>
+<data key="mean_delta_pp">5.1100476693</data>
+<data key="mean_residual_pp">2.6434601723</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.4593914306</data>
+<data key="maximum_pp">3.7416587920</data>
+</edge>
+<edge id="e36" source="p335" target="p354">
+<data key="spacing">19</data>
+<data key="mean_delta_pp">4.7249162677</data>
+<data key="mean_residual_pp">2.0322346023</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.0034881951</data>
+<data key="maximum_pp">3.8643883741</data>
+</edge>
+<edge id="e37" source="p335" target="p375">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">1.4075655891</data>
+<data key="mean_residual_pp">0.9561248423</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.2068433834</data>
+<data key="maximum_pp">1.7465489216</data>
+</edge>
+<edge id="e38" source="p335" target="p394">
+<data key="spacing">59</data>
+<data key="mean_delta_pp">0.8449617282</data>
+<data key="mean_residual_pp">-0.3816661291</data>
+<data key="positive">3</data>
+<data key="minimum_pp">-1.4887993920</data>
+<data key="maximum_pp">0.7692943251</data>
+</edge>
+<edge id="e39" source="p335" target="p415">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-1.5941133692</data>
+<data key="mean_residual_pp">-0.8660990010</data>
+<data key="positive">2</data>
+<data key="minimum_pp">-2.5285454232</data>
+<data key="maximum_pp">0.1717796185</data>
+</edge>
+<edge id="e40" source="p335" target="p434">
+<data key="spacing">99</data>
+<data key="mean_delta_pp">-1.9537884434</data>
+<data key="mean_residual_pp">-2.6207291216</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.8683736792</data>
+<data key="maximum_pp">-1.6840812327</data>
+</edge>
+<edge id="e41" source="p335" target="p455">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-2.3590563604</data>
+<data key="mean_residual_pp">-2.7795699267</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.3250363829</data>
+<data key="maximum_pp">-1.1192334392</data>
+</edge>
+<edge id="e42" source="p335" target="p474">
+<data key="spacing">139</data>
+<data key="mean_delta_pp">1.9894945457</data>
+<data key="mean_residual_pp">-0.7728266766</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-1.8892982846</data>
+<data key="maximum_pp">-0.1335599979</data>
+</edge>
+<edge id="e43" source="p335" target="p495">
+<data key="spacing">160</data>
+<data key="mean_delta_pp">0.9015558332</data>
+<data key="mean_residual_pp">-0.3958763324</data>
+<data key="positive">3</data>
+<data key="minimum_pp">-1.7862670361</data>
+<data key="maximum_pp">0.7207632295</data>
+</edge>
+<edge id="e44" source="p335" target="p514">
+<data key="spacing">179</data>
+<data key="mean_delta_pp">4.1863473999</data>
+<data key="mean_residual_pp">1.5865657448</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.1865158861</data>
+<data key="maximum_pp">3.0074112964</data>
+</edge>
+<edge id="e45" source="p335" target="p535">
+<data key="spacing">200</data>
+<data key="mean_delta_pp">2.8689434212</data>
+<data key="mean_residual_pp">1.5826141207</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.1773759179</data>
+<data key="maximum_pp">2.7127485985</data>
+</edge>
+<edge id="e46" source="p354" target="p375">
+<data key="spacing">21</data>
+<data key="mean_delta_pp">2.0593301561</data>
+<data key="mean_residual_pp">0.7659202813</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.0896219781</data>
+<data key="maximum_pp">1.5366402067</data>
+</edge>
+<edge id="e47" source="p354" target="p394">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">2.9228613440</data>
+<data key="mean_residual_pp">2.8751989052</data>
+<data key="positive">8</data>
+<data key="minimum_pp">2.2183859131</data>
+<data key="maximum_pp">3.7982738414</data>
+</edge>
+<edge id="e48" source="p354" target="p415">
+<data key="spacing">61</data>
+<data key="mean_delta_pp">1.8741101459</data>
+<data key="mean_residual_pp">1.9843092081</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.3127194948</data>
+<data key="maximum_pp">2.7665270654</data>
+</edge>
+<edge id="e49" source="p354" target="p434">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-1.6504956950</data>
+<data key="mean_residual_pp">-1.0189776687</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-1.7300178677</data>
+<data key="maximum_pp">0.3684134108</data>
+</edge>
+<edge id="e50" source="p354" target="p455">
+<data key="spacing">101</data>
+<data key="mean_delta_pp">-1.1801611066</data>
+<data key="mean_residual_pp">-2.1110244243</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.3056632432</data>
+<data key="maximum_pp">-1.4518630654</data>
+</edge>
+<edge id="e51" source="p354" target="p474">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-1.7808531102</data>
+<data key="mean_residual_pp">-2.4046185168</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.2902204247</data>
+<data key="maximum_pp">-1.3140840337</data>
+</edge>
+<edge id="e52" source="p354" target="p495">
+<data key="spacing">141</data>
+<data key="mean_delta_pp">0.6206704628</data>
+<data key="mean_residual_pp">-1.5615812107</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.6572931951</data>
+<data key="maximum_pp">-0.0670910446</data>
+</edge>
+<edge id="e53" source="p354" target="p514">
+<data key="spacing">160</data>
+<data key="mean_delta_pp">1.4912359536</data>
+<data key="mean_residual_pp">0.5970687358</data>
+<data key="positive">6</data>
+<data key="minimum_pp">-0.9315004122</data>
+<data key="maximum_pp">1.8400199578</data>
+</edge>
+<edge id="e54" source="p354" target="p535">
+<data key="spacing">181</data>
+<data key="mean_delta_pp">3.6870221245</data>
+<data key="mean_residual_pp">1.5004111631</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.0202983360</data>
+<data key="maximum_pp">2.6684271785</data>
+</edge>
+<edge id="e55" source="p375" target="p394">
+<data key="spacing">19</data>
+<data key="mean_delta_pp">6.8719631953</data>
+<data key="mean_residual_pp">4.6679134476</data>
+<data key="positive">8</data>
+<data key="minimum_pp">3.2015380234</data>
+<data key="maximum_pp">6.4560161401</data>
+</edge>
+<edge id="e56" source="p375" target="p415">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">3.4533946000</data>
+<data key="mean_residual_pp">3.3964696016</data>
+<data key="positive">8</data>
+<data key="minimum_pp">2.5300178266</data>
+<data key="maximum_pp">4.9416264597</data>
+</edge>
+<edge id="e57" source="p375" target="p434">
+<data key="spacing">59</data>
+<data key="mean_delta_pp">1.3585509187</data>
+<data key="mean_residual_pp">0.7637970349</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.2729609482</data>
+<data key="maximum_pp">1.8021915491</data>
+</edge>
+<edge id="e58" source="p375" target="p455">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-1.6819883407</data>
+<data key="mean_residual_pp">-1.2099213859</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.9326280624</data>
+<data key="maximum_pp">-0.0626910726</data>
+</edge>
+<edge id="e59" source="p375" target="p474">
+<data key="spacing">99</data>
+<data key="mean_delta_pp">-0.7814470646</data>
+<data key="mean_residual_pp">-2.3940860026</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.2169580509</data>
+<data key="maximum_pp">-0.9536103624</data>
+</edge>
+<edge id="e60" source="p375" target="p495">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-2.0761162101</data>
+<data key="mean_residual_pp">-1.9005547104</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.3475403970</data>
+<data key="maximum_pp">-0.3532556133</data>
+</edge>
+<edge id="e61" source="p375" target="p514">
+<data key="spacing">139</data>
+<data key="mean_delta_pp">-0.0656396522</data>
+<data key="mean_residual_pp">-1.4031571772</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.2519119153</data>
+<data key="maximum_pp">-0.4169280311</data>
+</edge>
+<edge id="e62" source="p375" target="p535">
+<data key="spacing">160</data>
+<data key="mean_delta_pp">-0.1605253654</data>
+<data key="mean_residual_pp">-0.5006157316</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-1.1291564062</data>
+<data key="maximum_pp">0.5283011590</data>
+</edge>
+<edge id="e63" source="p394" target="p415">
+<data key="spacing">21</data>
+<data key="mean_delta_pp">1.3648527871</data>
+<data key="mean_residual_pp">0.7203027418</data>
+<data key="positive">6</data>
+<data key="minimum_pp">-0.6121549371</data>
+<data key="maximum_pp">1.7862877286</data>
+</edge>
+<edge id="e64" source="p394" target="p434">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">1.3483226192</data>
+<data key="mean_residual_pp">1.7433439642</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.4125474088</data>
+<data key="maximum_pp">2.9179766754</data>
+</edge>
+<edge id="e65" source="p394" target="p455">
+<data key="spacing">61</data>
+<data key="mean_delta_pp">-0.7606607346</data>
+<data key="mean_residual_pp">-1.2590183199</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.4538253793</data>
+<data key="maximum_pp">-0.6216486369</data>
+</edge>
+<edge id="e66" source="p394" target="p474">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-2.4880097247</data>
+<data key="mean_residual_pp">-2.3332384044</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.1409380873</data>
+<data key="maximum_pp">-1.5371108181</data>
+</edge>
+<edge id="e67" source="p394" target="p495">
+<data key="spacing">101</data>
+<data key="mean_delta_pp">-1.0724695548</data>
+<data key="mean_residual_pp">-2.3809990956</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.9052124286</data>
+<data key="maximum_pp">-0.8879251645</data>
+</edge>
+<edge id="e68" source="p394" target="p514">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-2.4101877529</data>
+<data key="mean_residual_pp">-2.2071439605</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-4.3599137748</data>
+<data key="maximum_pp">-1.3992540382</data>
+</edge>
+<edge id="e69" source="p394" target="p535">
+<data key="spacing">141</data>
+<data key="mean_delta_pp">-0.2291269228</data>
+<data key="mean_residual_pp">-1.2771650897</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-3.0147573358</data>
+<data key="maximum_pp">-0.2586873432</data>
+</edge>
+<edge id="e70" source="p415" target="p434">
+<data key="spacing">19</data>
+<data key="mean_delta_pp">4.8327602398</data>
+<data key="mean_residual_pp">3.2779868284</data>
+<data key="positive">8</data>
+<data key="minimum_pp">2.2040531547</data>
+<data key="maximum_pp">4.8519022571</data>
+</edge>
+<edge id="e71" source="p415" target="p455">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">0.4377219601</data>
+<data key="mean_residual_pp">0.1535195999</data>
+<data key="positive">6</data>
+<data key="minimum_pp">-0.3710321402</data>
+<data key="maximum_pp">0.6252459977</data>
+</edge>
+<edge id="e72" source="p415" target="p474">
+<data key="spacing">59</data>
+<data key="mean_delta_pp">-0.0353262897</data>
+<data key="mean_residual_pp">-0.9255546434</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-3.2922388385</data>
+<data key="maximum_pp">0.5526511809</data>
+</edge>
+<edge id="e73" source="p415" target="p495">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-1.6748230525</data>
+<data key="mean_residual_pp">-1.4886046239</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-3.0834197825</data>
+<data key="maximum_pp">0.4139244324</data>
+</edge>
+<edge id="e74" source="p415" target="p514">
+<data key="spacing">99</data>
+<data key="mean_delta_pp">-1.2982103014</data>
+<data key="mean_residual_pp">-1.7304525345</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-3.2203999692</data>
+<data key="maximum_pp">0.0812971847</data>
+</edge>
+<edge id="e75" source="p415" target="p535">
+<data key="spacing">120</data>
+<data key="mean_delta_pp">-2.1881142414</data>
+<data key="mean_residual_pp">-1.3735302989</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.6886816560</data>
+<data key="maximum_pp">-0.0906330581</data>
+</edge>
+<edge id="e76" source="p434" target="p455">
+<data key="spacing">21</data>
+<data key="mean_delta_pp">0.7260946607</data>
+<data key="mean_residual_pp">-0.6946422986</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-1.6015466883</data>
+<data key="maximum_pp">0.4116321501</data>
+</edge>
+<edge id="e77" source="p434" target="p474">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">1.3244497309</data>
+<data key="mean_residual_pp">1.2045855983</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.0632316271</data>
+<data key="maximum_pp">2.1434849603</data>
+</edge>
+<edge id="e78" source="p434" target="p495">
+<data key="spacing">61</data>
+<data key="mean_delta_pp">1.3997116941</data>
+<data key="mean_residual_pp">-0.4349682009</data>
+<data key="positive">3</data>
+<data key="minimum_pp">-1.4683083678</data>
+<data key="maximum_pp">0.5756482120</data>
+</edge>
+<edge id="e79" source="p434" target="p514">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">-0.8885403754</data>
+<data key="mean_residual_pp">-1.0338958080</data>
+<data key="positive">0</data>
+<data key="minimum_pp">-2.8904807594</data>
+<data key="maximum_pp">-0.1001652690</data>
+</edge>
+<edge id="e80" source="p434" target="p535">
+<data key="spacing">101</data>
+<data key="mean_delta_pp">-0.1906143616</data>
+<data key="mean_residual_pp">-1.1979542990</data>
+<data key="positive">1</data>
+<data key="minimum_pp">-3.8325418430</data>
+<data key="maximum_pp">0.9028452028</data>
+</edge>
+<edge id="e81" source="p455" target="p474">
+<data key="spacing">19</data>
+<data key="mean_delta_pp">5.6693939068</data>
+<data key="mean_residual_pp">3.1125878340</data>
+<data key="positive">8</data>
+<data key="minimum_pp">2.1895890880</data>
+<data key="maximum_pp">4.0754795415</data>
+</edge>
+<edge id="e82" source="p455" target="p495">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">2.5665739386</data>
+<data key="mean_residual_pp">1.3026434759</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.5599764139</data>
+<data key="maximum_pp">2.1727850273</data>
+</edge>
+<edge id="e83" source="p455" target="p514">
+<data key="spacing">59</data>
+<data key="mean_delta_pp">2.8982710471</data>
+<data key="mean_residual_pp">0.9764750211</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.3303357907</data>
+<data key="maximum_pp">1.4946634820</data>
+</edge>
+<edge id="e84" source="p455" target="p535">
+<data key="spacing">80</data>
+<data key="mean_delta_pp">0.6663874099</data>
+<data key="mean_residual_pp">0.2079797661</data>
+<data key="positive">6</data>
+<data key="minimum_pp">-0.6683364709</data>
+<data key="maximum_pp">0.9695734620</data>
+</edge>
+<edge id="e85" source="p474" target="p495">
+<data key="spacing">21</data>
+<data key="mean_delta_pp">5.3300472897</data>
+<data key="mean_residual_pp">0.8998333912</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.0129138393</data>
+<data key="maximum_pp">1.9967301423</data>
+</edge>
+<edge id="e86" source="p474" target="p514">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">4.5599895676</data>
+<data key="mean_residual_pp">3.3407322177</data>
+<data key="positive">8</data>
+<data key="minimum_pp">2.0365737834</data>
+<data key="maximum_pp">5.2671239259</data>
+</edge>
+<edge id="e87" source="p474" target="p535">
+<data key="spacing">61</data>
+<data key="mean_delta_pp">5.0812867340</data>
+<data key="mean_residual_pp">1.6919118071</data>
+<data key="positive">8</data>
+<data key="minimum_pp">0.8311752694</data>
+<data key="maximum_pp">3.5700752524</data>
+</edge>
+<edge id="e88" source="p495" target="p514">
+<data key="spacing">19</data>
+<data key="mean_delta_pp">7.2761560368</data>
+<data key="mean_residual_pp">3.7098874740</data>
+<data key="positive">8</data>
+<data key="minimum_pp">2.4013513555</data>
+<data key="maximum_pp">5.7009085249</data>
+</edge>
+<edge id="e89" source="p495" target="p535">
+<data key="spacing">40</data>
+<data key="mean_delta_pp">3.3826631732</data>
+<data key="mean_residual_pp">1.8285765915</data>
+<data key="positive">8</data>
+<data key="minimum_pp">1.1153599824</data>
+<data key="maximum_pp">2.5513179646</data>
+</edge>
+<edge id="e90" source="p514" target="p535">
+<data key="spacing">21</data>
+<data key="mean_delta_pp">4.0162342423</data>
+<data key="mean_residual_pp">0.8159053044</data>
+<data key="positive">7</data>
+<data key="minimum_pp">-0.3740745605</data>
+<data key="maximum_pp">2.0855951557</data>
+</edge>
+</graph>
+</graphml>

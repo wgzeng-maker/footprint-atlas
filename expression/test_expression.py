@@ -95,6 +95,24 @@ class ConditionalScore(TestCase):
         self.assertLess(error, 1e-10)
         np.testing.assert_allclose(null[0], null[1], atol=1e-10)
         self.assertGreater(loss(z1, null), loss(z0, null))
+        from .information import diagnostic
+
+        # Exact bound for this finite table. A coin flip is the best additive
+        # predictor. All of the one remaining bit resides in arrangements.
+        result = diagnostic(test, null, z1 - z0)
+        self.assertAlmostEqual(result["additive_bits"], 1)
+        self.assertAlmostEqual(result["table_divergence_bits"], 1)
+        self.assertAlmostEqual(result["tilt_gain_bits"], 1 - loss(z1 - z0, test))
+        self.assertLess(diagnostic(null, null, z1 - z0)["tilt_gain_bits"], 0)
+
+    def test_forced_histogram_stratum(self):
+        from .information import diagnostic
+
+        test = np.array([[1.0, 0, 0, 0], [0, 0, 0, 1.0]])
+        bits, _ = basis(2)
+        null, _ = allocation(bits, test)
+        result = diagnostic(test, null, np.arange(4))
+        self.assertTrue(all(v == 0 for v in result.values()))
 
     def test_projection_and_flip(self):
         data = counts()
@@ -177,3 +195,110 @@ class ConditionalScore(TestCase):
             check_grad(lambda a: q.objective(a)[0], lambda a: q.objective(a)[1], v),
             1e-6,
         )
+
+
+class RegionalCounts(TestCase):
+    def test_match_weight_and_ties(self):
+        from .regions import conditional, common_support
+
+        # Place 3/4 of Off and 1/2 of On in the first matched stratum.
+        # Half its On rows tie and the other half have one extra gap mark.
+        # In the second stratum Off always has one more. Leftover mass
+        # at an unmatched edge count has no influence on either estimate.
+        joint = np.zeros((2, 3, 2, 2))
+        joint[0, 0, 0, 1] = 0.75
+        joint[0, 1, 1, 0] = 0.25
+        joint[1, 0, 0, 1] = joint[1, 0, 1, 0] = 0.25
+        joint[1, 1, 0, 1] = joint[1, 2, 0, 1] = 0.25
+        s = conditional(joint)
+        self.assertEqual(s["occupied_strata"], 2)
+        self.assertAlmostEqual(s["overlap"], 0.75)
+        self.assertAlmostEqual(s["matched_delta"], 0)
+        self.assertAlmostEqual(s["matched_rank"], 0.5)
+        self.assertAlmostEqual(s["matched_more"], 1 / 3)
+        self.assertAlmostEqual(s["matched_tie"], 1 / 3)
+        self.assertAlmostEqual(s["product_rank"], 0.75 * 6 / 7)
+        self.assertAlmostEqual(s["product_delta"], 2 / 7)
+        mass, n, standard = common_support(joint)
+        self.assertAlmostEqual(mass, s["overlap"])
+        self.assertEqual(n, s["occupied_strata"])
+        self.assertAlmostEqual(standard[1] - standard[0], s["matched_delta"])
+        other = conditional(joint[::-1])
+        self.assertAlmostEqual(other["product_rank"], 1 - s["product_rank"])
+        self.assertAlmostEqual(other["product_delta"], -s["product_delta"])
+        disjoint = np.zeros_like(joint)
+        disjoint[0, 0, 0, 1] = disjoint[1, 0, 1, 1] = 1
+        with self.assertRaises(ValueError):
+            conditional(disjoint)
+
+    def test_histogram_and_regions(self):
+        from .regions import partition, summarize
+        from .source import DOSES, REPS, LABELS
+        from itertools import product
+
+        valid = list(range(53))
+        selected = [b + i for b in range(13, 38, 4) for i in (0, 1)]
+        # Put the thirteenth inter-motif site before the last motif.
+        selected[-2:] = [38, 39]
+        a, b, c = partition(valid, selected, "reporter")
+        self.assertEqual([len(a), len(b), len(c)], [14, 13, 26])
+        self.assertEqual(sorted(a + b + c), valid)
+        x = np.ones((3, 53), dtype=np.uint8)
+        x[0, a] = x[1, b] = x[2, c] = 0
+        data = {k: x for k in product(DOSES, REPS, LABELS)}
+        row = summarize(data, valid, selected, "dedup", "reporter")[0]
+        hist = np.array(row["counts"].split("|"), int).reshape(15, 14, 27)
+        self.assertEqual(hist.sum(), 3)
+        self.assertEqual(hist[14, 0, 0] + hist[0, 13, 0] + hist[0, 0, 26], 3)
+        x[1, 5] = 2
+        with self.assertRaises(ValueError):
+            summarize(data, valid, selected, "dedup", "reporter")
+
+
+class MissingRows(TestCase):
+    def test_mixture_bound(self):
+        from .bounds import score_bounds
+        from itertools import product
+
+        def rank(a, b):
+            return np.mean([int(y > x) + 0.5 * int(y == x) for x, y in product(a, b)])
+
+        x = [[0, 0, 2, 1], [0, 0, 1]]
+        y = [[2, 1, 2, 2], [2, 1, 1]]
+        gain = rank(*y) - rank(*x)
+        self.assertEqual(score_bounds(gain, 0, 0), (gain, gain))
+        lo, hi = score_bounds(gain, 1 / 4, 1 / 5)
+        values = []
+        for a_off, a_on, b_off, b_on in product((-1, 1, 3), repeat=4):
+            before = rank(x[0] + [a_off], x[1] + [a_on])
+            after = rank(y[0] + [b_off], y[1] + [b_on])
+            values.append(after - before)
+        self.assertAlmostEqual(min(values), lo)
+        self.assertAlmostEqual(max(values), hi)
+
+    def test_overlap_bound(self):
+        from .regions import common_support
+        from .bounds import radius
+        from itertools import product
+
+        x = np.array(
+            [[[[10, 18], [7, 1]]], [[[11, 9], [5, 8]]], [[[20, 8], [8, 4]]]],
+            dtype=float,
+        )
+        x[2, 0, 1, 1] = 0
+
+        def calc(z):
+            p, _, mu = common_support(z / z.sum(axis=(1, 2, 3), keepdims=True))
+            return p, mu[1] - mu[0]
+
+        w, original = calc(x)
+        self.assertEqual(radius(1, w, dict.fromkeys(range(3), 0), 1, 0), 0)
+        fractions = {i: 1 / (v.sum() + 1) for i, v in enumerate(x)}
+        r = radius(1, w, fractions, 1, 0)
+        self.assertLess(r, 0.5)
+        for completion in product(range(4), repeat=3):
+            z = x.copy()
+            for i, t in enumerate(completion):
+                z[i, 0, t // 2, t % 2] += 1
+            _, new = calc(z)
+            self.assertLessEqual(abs(original - new), r)

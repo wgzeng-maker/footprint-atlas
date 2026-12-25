@@ -518,6 +518,8 @@ def documents():
     for base in [
         ROOT,
         ROOT / "docs",
+        ROOT / "activation",
+        ROOT / "expression",
         ROOT / "field",
         ROOT / "orthogonal",
         ROOT / "reference",

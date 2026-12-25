@@ -3,6 +3,7 @@
 import argparse
 import csv
 from pathlib import Path
+from statistics import mean
 
 BASE = Path(__file__).resolve().parent
 
@@ -560,8 +561,96 @@ def region(key, parser):
     print("Both DNA versions occur naturally. No experimental edit was made.")
 
 
+def activation():
+    print("1  Can early TF clustering improve a promoter forecast?")
+    print("   Measured reporter samples. Predict 8 hours using the 2-hour state.")
+    print("   Mean absolute error in percentage points. Smaller is better.\n")
+    print("                    Site baseline   Add clustering   Mean-TF equation")
+    scores = {
+        (x["panel"], x["model"]): float(x["mae_pp"])
+        for x in read("scores", "activation")
+    }
+    for name, label in [("main", "Main study"), ("control", "Other samples")]:
+        values = (
+            scores[name, method] for method in ("baseline", "cluster", "constant")
+        )
+        print(
+            f"   {label:<17}" + "".join(f"{x:>9.2f}        " for x in values).rstrip()
+        )
+    print("\n   Clustering worsened both forecasts. Each line covers the same")
+    print("   21 designs measured twice. Activity is a promoter footprint call.")
+    print("   No individual molecule was followed through time.")
+
+
+def expression():
+    print("2  Can we tell which group a DNA molecule came from?")
+    print("   A separate study sorted cells by expression. Each comparison")
+    print("   ranks one On row against one Off row at the same dose.\n")
+    print("       Motif   |===|   |===|   |===|   |===|   |===|   |===|   |===|")
+    print("       Edges   o   o   o   o   o   o   o   o   o   o   o   o   o   o")
+    print("     Between        ++      ++      ++      ++      ++      +++")
+    print("   Schematic. Each o or + is one position that can carry a mark.\n")
+    gaps = [r for r in read("gaps_dedup", "expression") if r["on"] == r["off"]]
+    wide = [
+        r for r in read("all_pairs_dedup", "expression") if r["assay"] == "reporter"
+    ]
+    counts = [
+        r
+        for r in read("regions", "expression")
+        if r["assay"] == "reporter" and r["mode"] == "dedup" and r["on"] == r["off"]
+    ]
+    print("   Chance is 50%. Higher means the On row tends to rank first.")
+    for title, data, field in (
+        ("14 motif positions and their total", gaps, "baseline_auc"),
+        ("Add all 91 pairs among those 14", gaps, "full_auc"),
+        ("Add one count between motifs instead", gaps, "gaps_baseline_auc"),
+        ("Just three counts, edges / between / outside", counts, "three_auc"),
+        ("All 53 positions and count effects", wide, "baseline_auc"),
+        ("Add all 1,378 pairs across the region", wide, "paired_auc"),
+    ):
+        print(f"   {title:<44} {mean(float(x[field]) for x in data):5.1%}")
+    print("\n   The three-count model uses 14 edge, 13 intervening and 26 outer")
+    print("   positions. The whole study uses one reporter and two replicates.")
+    print("   The dose comparison below checks a different question.")
+    print()
+    dose()
+
+
+def dose():
+    print("3  Does the direction hold when the drug dose changes?")
+    print("   Average marks between motifs, out of 13. All samples use the")
+    print("   same mix of total and motif-edge counts. This is descriptive.\n")
+    data = [
+        r
+        for r in read("standardized", "expression")
+        if r["assay"] == "reporter" and r["mode"] == "dedup"
+    ]
+    values = {(r["rep"], r["sort"], r["dose"]): float(r["between"]) for r in data}
+    print("   Doxycycline (ng/mL)       2       3       4       5")
+    for rep in ("1", "2"):
+        for label in ("ON", "OFF"):
+            title = f"Replicate {rep}  {label.title()}"
+            nums = "".join(f"{values[rep, label, d]:8.2f}" for d in "2345")
+            print(f"   {title:<19}{nums}")
+    print(
+        f"\n   The common mix covers {float(data[0]['overlap']):.0%} of each library by weight."
+    )
+    print("   Read one column. On is higher at the same dose.")
+    print("   Read across. On at 2 is lower than Off at 4 or 5 in both repeats.")
+
+
+def reporters():
+    activation()
+    print()
+    expression()
+
+
 if __name__ == "__main__":
     choices = {
+        "reporters": reporters,
+        "dose": dose,
+        "activation": activation,
+        "expression": expression,
         "summary": summary,
         "validation": validation,
         "screening": screening,

@@ -6,6 +6,8 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+**New research comparison.** How much of a molecule is worth keeping? In two published reporter datasets, [early TF clustering failed to improve a later promoter forecast](activation/README.md), while [the DNA between motifs helped distinguish expression groups at the same dose](expression/README.md). Both analyses use measured samples. They are separate from the simulated edits below.
+
 ![The interactive report for R01-G922T shows how the fractions in four protection groups change. Most alternative draws fall in the high/high group.](docs/example.png)
 
 **[Download the interactive example](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/docs/example.html)** and open the saved HTML file locally. It contains ten edits and works offline. GitHub's code view displays the source. The entire project can also be reviewed in a terminal.
@@ -33,6 +35,7 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py reporters
 python3 -S review.py masks R01-G922T
 python3 -S review.py edit R01-G922T --group HH --site 534
 python3 -S review.py validation

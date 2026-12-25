@@ -7,6 +7,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Read both [reporter studies](#reporter-studies) and check the aggregate evidence | `make reporter-check` | Python standard library |
+| Refit the promoter forecasts, motif classifiers, regional count models and the conditional checks | `make reporters` | [Optional dependencies](../activation/requirements.txt) |
 | Inspect a group or the effect of missing calls | `python3 -S review.py edit R01-G922T --group HH --site 534` or `python3 -S review.py masks` | Python standard library |
 | Review the human measurement results | `python3 -S review.py validation` or `python3 -S field/recount.py` | Python standard library |
 | Recompute all [reference coverage and group bounds](../reference/README.md) from the saved draws and original measurements | `make reference` | NumPy |
@@ -45,6 +47,46 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Reporter studies
+
+These are independent research analyses in the source checkout. The installed Footprint Atlas application has no additional requirements. `python3 -S review.py reporters` gives a plain-text overview. Use `activation`, `expression` or `dose` in place of `reporters` to focus on one question.
+
+**Offline.** The [standard-library checker](../scripts/check_reporters.py) recomputes errors from frozen predictions, checks molecule counts, reweights the dose groups from their histograms and checks the network. The optional fit command uses the [Doughty ledger](../activation/panel.csv) and Costa [pattern](../expression/counts.csv.gz), [regional](../expression/regions.csv.gz) and [methylation](../expression/methylation.csv.gz) summaries. Allow roughly 20–40 seconds of CPU time for the optional fits on a small Linux machine.
+
+```sh
+make reporter-check
+python3 -m pip install -r activation/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+make reporters
+```
+
+**Original public files.** Optional. Run in the same environment from the repository root. The two downloads occupy about 620 MiB together. The `data` folder is excluded from Git. The first check recounts the calls in Table 4 and verifies the ledger against Table 3. The second reads the workbooks and flow table. [Doughty methods and checksum](../activation/METHODS.md)
+
+```sh
+mkdir -p data
+curl -fL -o data/doughty.zip 'https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08219-w/MediaObjects/41586_2024_8219_MOESM4_ESM.zip'
+python3 -S activation/extract.py data/doughty.zip
+python3 -m activation.inventory data/doughty.zip
+```
+
+For Costa, the first command fetches missing files from GEO and checks all 97 hashes. With the files already saved in one directory under the original names, omit `--download` and use the existing directory. The next commands independently verify the matrix summaries, orientation and regional histograms from the public files. [Methods](../expression/METHODS.md) · [Manifest](../expression/manifest.csv)
+
+```sh
+python3 -m expression.reproduce --directory data/costa --download --inputs-only
+python3 -m expression.source --directory data/costa
+python3 -m expression.polarity --directory data/costa
+python3 -m expression.regions --directory data/costa
+```
+
+**Expensive optional refits.** The broad classifiers require complete, unaggregated patterns from the source matrices. The aggregate release supports checking their results and sample sizes offline. To refit, allow about 8 minutes for deduplicated matrices and 25 minutes for full matrices on a single CPU core, depending on hardware. The second check reuses the same measurements with different counting. Run them sequentially on a machine with several GB of RAM. Neither downloads weights nor runs SMFNet.
+
+```sh
+python3 -m expression.reproduce --directory data/costa --mode dedup
+python3 -m expression.reproduce --directory data/costa --mode full
+```
+
+Each refit checks the intervening count, wider baselines, all pairs on the reporter and all pairs on control DNA. Numeric checks allow small solver rounding differences. The commands above preserve released tables. `python3 -S scripts/reporter_figures.py` verifies the four SVGs and GraphML offline. Add `--write` to regenerate the figures from tables.
 
 ## Rebuild the application report
 
