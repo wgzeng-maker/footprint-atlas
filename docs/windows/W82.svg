@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="605" viewBox="0 0 1120 605" role="img" aria-labelledby="title desc">
+<title id="title">W82    ·    Comparing 5 edits</title>
+<desc id="desc">Each row compares one prediction with the same original. The left group of four columns shows changes in frequency. The right group shows changes in protection outside the flanks within each pattern.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="603" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">W82    ·    Comparing 5 edits</text>
+<text x="36" y="91" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">SMFNet simulation    ·    Edited minus original in percentage points</text>
+<text x="36" y="128" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Center 952   |   192 bases per flank   |   High at 50%   |   Buffer 5 bases</text>
+<text x="36" y="158" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Original grid    Left 20/23    Right 18/22    Outside 54/54 positions after filtering</text>
+<path d="M36 178 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="408" y="218" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">Change in group share</text>
+<text x="258.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / low</text>
+<text x="358.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / high</text>
+<text x="458.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / low</text>
+<text x="558.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / high</text>
+<text x="863" y="218" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">Outside change within group</text>
+<text x="713.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / low</text>
+<text x="813.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / high</text>
+<text x="913.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / low</text>
+<text x="1013.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / high</text>
+<text x="36" y="254" font-size="18" fill="#102d45" font-weight="700" text-anchor="start">Edit</text>
+<g><title>C819G</title>
+<text x="36" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C819G</text>
+<g><title>C819G · low / low · Original 30/128 · Edited 29/128</title>
+<rect x="210" y="268" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>C819G · low / high · Original 5/128 · Edited 6/128</title>
+<rect x="310" y="268" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C819G · high / low · Original 59/128 · Edited 59/128</title>
+<rect x="410" y="268" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="291" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C819G · high / high · Original 34/128 · Edited 34/128</title>
+<rect x="510" y="268" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="291" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C819G · low / low · Original 30/128 · Edited 29/128 · Outside 52.8% to 49.6%</title>
+<rect x="665" y="268" width="96" height="34" fill="#f4ece5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.2</text>
+</g>
+<g><title>C819G · low / high · Original 5/128 · Edited 6/128 · Outside 68.9% to 67.0%</title>
+<rect x="765" y="268" width="96" height="34" fill="#f9f3ef" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.9</text>
+</g>
+<g><title>C819G · high / low · Original 59/128 · Edited 59/128 · Outside 62.6% to 64.5%</title>
+<rect x="865" y="268" width="96" height="34" fill="#eef6f5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.9</text>
+</g>
+<g><title>C819G · high / high · Original 34/128 · Edited 34/128 · Outside 63.6% to 63.5%</title>
+<rect x="965" y="268" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+</g>
+<g><title>C909G</title>
+<text x="36" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C909G</text>
+<g><title>C909G · low / low · Original 30/128 · Edited 29/128</title>
+<rect x="210" y="306" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>C909G · low / high · Original 5/128 · Edited 5/128</title>
+<rect x="310" y="306" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="329" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C909G · high / low · Original 59/128 · Edited 58/128</title>
+<rect x="410" y="306" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>C909G · high / high · Original 34/128 · Edited 36/128</title>
+<rect x="510" y="306" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>C909G · low / low · Original 30/128 · Edited 29/128 · Outside 52.8% to 49.5%</title>
+<rect x="665" y="306" width="96" height="34" fill="#f4ebe4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.3</text>
+</g>
+<g><title>C909G · low / high · Original 5/128 · Edited 5/128 · Outside 68.9% to 73.0%</title>
+<rect x="765" y="306" width="96" height="34" fill="#dceceb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+4.1</text>
+</g>
+<g><title>C909G · high / low · Original 59/128 · Edited 58/128 · Outside 62.6% to 64.3%</title>
+<rect x="865" y="306" width="96" height="34" fill="#f0f7f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.8</text>
+</g>
+<g><title>C909G · high / high · Original 34/128 · Edited 36/128 · Outside 63.6% to 63.0%</title>
+<rect x="965" y="306" width="96" height="34" fill="#fdfbfa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.6</text>
+</g>
+</g>
+<g><title>G970T</title>
+<text x="36" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G970T</text>
+<g><title>G970T · low / low · Original 30/128 · Edited 30/128</title>
+<rect x="210" y="344" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="367" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G970T · low / high · Original 5/128 · Edited 6/128</title>
+<rect x="310" y="344" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G970T · high / low · Original 59/128 · Edited 64/128</title>
+<rect x="410" y="344" width="96" height="34" fill="#deedec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.9</text>
+</g>
+<g><title>G970T · high / high · Original 34/128 · Edited 28/128</title>
+<rect x="510" y="344" width="96" height="34" fill="#efe2d9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-4.7</text>
+</g>
+<g><title>G970T · low / low · Original 30/128 · Edited 30/128 · Outside 52.8% to 52.2%</title>
+<rect x="665" y="344" width="96" height="34" fill="#fdfcfa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.6</text>
+</g>
+<g><title>G970T · low / high · Original 5/128 · Edited 6/128 · Outside 68.9% to 66.4%</title>
+<rect x="765" y="344" width="96" height="34" fill="#f7efea" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.5</text>
+</g>
+<g><title>G970T · high / low · Original 59/128 · Edited 64/128 · Outside 62.6% to 62.5%</title>
+<rect x="865" y="344" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="367" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G970T · high / high · Original 34/128 · Edited 28/128 · Outside 63.6% to 61.5%</title>
+<rect x="965" y="344" width="96" height="34" fill="#f8f2ee" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.1</text>
+</g>
+</g>
+<g><title>G1064T</title>
+<text x="36" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1064T</text>
+<g><title>G1064T · low / low · Original 30/128 · Edited 25/128</title>
+<rect x="210" y="382" width="96" height="34" fill="#f2e7df" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.9</text>
+</g>
+<g><title>G1064T · low / high · Original 5/128 · Edited 6/128</title>
+<rect x="310" y="382" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1064T · high / low · Original 59/128 · Edited 55/128</title>
+<rect x="410" y="382" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>G1064T · high / high · Original 34/128 · Edited 42/128</title>
+<rect x="510" y="382" width="96" height="34" fill="#cae2e0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+6.2</text>
+</g>
+<g><title>G1064T · low / low · Original 30/128 · Edited 25/128 · Outside 52.8% to 55.4%</title>
+<rect x="665" y="382" width="96" height="34" fill="#e9f3f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.6</text>
+</g>
+<g><title>G1064T · low / high · Original 5/128 · Edited 6/128 · Outside 68.9% to 64.8%</title>
+<rect x="765" y="382" width="96" height="34" fill="#f1e6de" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-4.1</text>
+</g>
+<g><title>G1064T · high / low · Original 59/128 · Edited 55/128 · Outside 62.6% to 63.3%</title>
+<rect x="865" y="382" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1064T · high / high · Original 34/128 · Edited 42/128 · Outside 63.6% to 63.8%</title>
+<rect x="965" y="382" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+</g>
+<g><title>G1085T</title>
+<text x="36" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1085T</text>
+<g><title>G1085T · low / low · Original 30/128 · Edited 24/128</title>
+<rect x="210" y="420" width="96" height="34" fill="#efe2d9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-4.7</text>
+</g>
+<g><title>G1085T · low / high · Original 5/128 · Edited 8/128</title>
+<rect x="310" y="420" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>G1085T · high / low · Original 59/128 · Edited 60/128</title>
+<rect x="410" y="420" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1085T · high / high · Original 34/128 · Edited 36/128</title>
+<rect x="510" y="420" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1085T · low / low · Original 30/128 · Edited 24/128 · Outside 52.8% to 54.2%</title>
+<rect x="665" y="420" width="96" height="34" fill="#f3f8f8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.5</text>
+</g>
+<g><title>G1085T · low / high · Original 5/128 · Edited 8/128 · Outside 68.9% to 63.2%</title>
+<rect x="765" y="420" width="96" height="34" fill="#ecdcd1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.7</text>
+</g>
+<g><title>G1085T · high / low · Original 59/128 · Edited 60/128 · Outside 62.6% to 64.4%</title>
+<rect x="865" y="420" width="96" height="34" fill="#f0f7f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.8</text>
+</g>
+<g><title>G1085T · high / high · Original 34/128 · Edited 36/128 · Outside 63.6% to 62.0%</title>
+<rect x="965" y="420" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+</g>
+<path d="M36 494 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="527" font-size="19" fill="#102d45" font-weight="700" text-anchor="start">Left and right labels define the groups. Outside means positions beyond both flanks.</text>
+<text x="36" y="557" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Each comparison uses 128 draws per version. A dash means fewer than five in a group on either version.</text>
+<text x="36" y="584" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Green indicates an increase and brown a decrease. Color saturates at 30 points. Small changes can be noise.</text>
+</g>
+</svg>

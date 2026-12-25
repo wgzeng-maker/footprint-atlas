@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="source" for="graph" attr.name="source" attr.type="string" />
+  <key id="window" for="graph" attr.name="window" attr.type="string" />
+  <key id="center" for="graph" attr.name="center" attr.type="int" />
+  <key id="guard" for="graph" attr.name="guard" attr.type="int" />
+  <key id="threshold" for="graph" attr.name="threshold" attr.type="int" />
+  <key id="radius" for="graph" attr.name="radius" attr.type="int" />
+  <key id="left" for="graph" attr.name="left" attr.type="int" />
+  <key id="right" for="graph" attr.name="right" attr.type="int" />
+  <key id="outer_left" for="graph" attr.name="outer_left" attr.type="int" />
+  <key id="outer_right" for="graph" attr.name="outer_right" attr.type="int" />
+  <key id="label" for="node" attr.name="label" attr.type="string" />
+  <key id="kind" for="node" attr.name="kind" attr.type="string" />
+  <key id="status" for="node" attr.name="status" attr.type="string" />
+  <key id="reason" for="node" attr.name="reason" attr.type="string" />
+  <key id="substitutions" for="node" attr.name="substitutions" attr.type="string" />
+  <key id="draws" for="node" attr.name="draws" attr.type="int" />
+  <key id="count" for="edge" attr.name="count" attr.type="int" />
+  <key id="fraction" for="edge" attr.name="fraction" attr.type="double" />
+  <key id="outside_mean" for="edge" attr.name="outside_mean" attr.type="double" />
+  <key id="outside_sd" for="edge" attr.name="outside_sd" attr.type="double" />
+  <graph id="overview" edgedefault="undirected">
+    <data key="source">SMFNet simulation</data>
+    <data key="window">W35</data>
+    <data key="center">733</data>
+    <data key="guard">5</data>
+    <data key="threshold">50</data>
+    <data key="radius">192</data>
+    <data key="left">11</data>
+    <data key="right">12</data>
+    <data key="outer_left">1</data>
+    <data key="outer_right">32</data>
+    <node id="LL">
+      <data key="label">low / low</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="LH">
+      <data key="label">low / high</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="HL">
+      <data key="label">high / low</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="HH">
+      <data key="label">high / high</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="wt">
+      <data key="kind">DNA version</data>
+      <data key="label">WT</data>
+      <data key="status">usable</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit1">
+      <data key="kind">DNA version</data>
+      <data key="label">G685C</data>
+      <data key="status">usable</data>
+      <data key="substitutions">685</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit2">
+      <data key="kind">DNA version</data>
+      <data key="label">G782C</data>
+      <data key="status">usable</data>
+      <data key="substitutions">782</data>
+      <data key="draws">128</data>
+    </node>
+    <edge source="wt" target="LL">
+      <data key="count">10</data>
+      <data key="fraction">0.078125</data>
+      <data key="outside_mean">0.493939393939</data>
+      <data key="outside_sd">0.124574574491</data>
+    </edge>
+    <edge source="wt" target="LH">
+      <data key="count">5</data>
+      <data key="fraction">0.0390625</data>
+      <data key="outside_mean">0.587878787879</data>
+      <data key="outside_sd">0.13820308183</data>
+    </edge>
+    <edge source="wt" target="HL">
+      <data key="count">54</data>
+      <data key="fraction">0.421875</data>
+      <data key="outside_mean">0.636924803591</data>
+      <data key="outside_sd">0.108141914594</data>
+    </edge>
+    <edge source="wt" target="HH">
+      <data key="count">59</data>
+      <data key="fraction">0.4609375</data>
+      <data key="outside_mean">0.747303543914</data>
+      <data key="outside_sd">0.137676274795</data>
+    </edge>
+    <edge source="edit1" target="LL">
+      <data key="count">11</data>
+      <data key="fraction">0.0859375</data>
+      <data key="outside_mean">0.498622589532</data>
+      <data key="outside_sd">0.125940820393</data>
+    </edge>
+    <edge source="edit1" target="LH">
+      <data key="count">5</data>
+      <data key="fraction">0.0390625</data>
+      <data key="outside_mean">0.515151515152</data>
+      <data key="outside_sd">0.218518259119</data>
+    </edge>
+    <edge source="edit1" target="HL">
+      <data key="count">55</data>
+      <data key="fraction">0.4296875</data>
+      <data key="outside_mean">0.629752066116</data>
+      <data key="outside_sd">0.114679597267</data>
+    </edge>
+    <edge source="edit1" target="HH">
+      <data key="count">57</data>
+      <data key="fraction">0.4453125</data>
+      <data key="outside_mean">0.756512493355</data>
+      <data key="outside_sd">0.126243637974</data>
+    </edge>
+    <edge source="edit2" target="LL">
+      <data key="count">16</data>
+      <data key="fraction">0.125</data>
+      <data key="outside_mean">0.573863636364</data>
+      <data key="outside_sd">0.192758002124</data>
+    </edge>
+    <edge source="edit2" target="LH">
+      <data key="count">7</data>
+      <data key="fraction">0.0546875</data>
+      <data key="outside_mean">0.649350649351</data>
+      <data key="outside_sd">0.115863221738</data>
+    </edge>
+    <edge source="edit2" target="HL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.615702479339</data>
+      <data key="outside_sd">0.10678432267</data>
+    </edge>
+    <edge source="edit2" target="HH">
+      <data key="count">83</data>
+      <data key="fraction">0.6484375</data>
+      <data key="outside_mean">0.721066082512</data>
+      <data key="outside_sd">0.132744030989</data>
+    </edge>
+  </graph>
+</graphml>

@@ -358,6 +358,10 @@ def _export(windows, dest, radius, threshold, guard, maps, writer):
             "region position part eligible_ref eligible_alt nearest_window_edit in_buffer used original_protection edited_protection".split(),
         )
         output(dest / "visibility.csv", placements)
+        if maps == "all":
+            from variants import overview
+
+            overview.export(overview.load(dest), dest / "windows")
     print(
         f"Guard {guard}    {len(all_rows)} edits    {sum(r['status'] == 'usable' for r in all_rows)} interpretable on this grid"
     )

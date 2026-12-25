@@ -16,6 +16,7 @@ from records import read  # noqa: E402
 sys.path.insert(0, str(ROOT))
 from scripts.atlas_svg import Figure, INK, MUTED, TEAL, OCHRE, PALE, WIDTH  # noqa: E402
 from fiber.networks import data as human_panels, graphic  # noqa: E402
+from variants import overview  # noqa: E402
 
 
 def sequence_from_cache(region, start, end):
@@ -1049,6 +1050,70 @@ def transfer_plot():
     return fig.render()
 
 
+def window_gallery():
+    """Pair each change matrix with the underlying multi-edit frequency graph."""
+    edits = overview.load(ROOT / "variants/results/default")
+    full = overview.load(ROOT / "variants/results/full")
+    picks = {
+        r["window"]: r["profile_choice"]
+        for r in results("variants", "default/choices")
+        if r["target"] == "pattern"
+    }
+    if set(edits) != set(full):
+        raise ValueError("Windows differ between settings")
+    lines = [
+        "# Browse the mutation screen",
+        "",
+        "[Project](../README.md) · [Why the settings matter](../variants/README.md) · [Export new maps](../variants/USAGE.md) · [Earlier pair diagrams](networks.md)",
+        "",
+        "Open a window to compare all its simulated edits with the same original. Start with **[W13](windows/W13.svg)** for four edits or **[R01](windows/R01.svg)** for fifty. All entries come from SMFNet predictions. No edited sequences were measured.",
+        "",
+        "![One row per simulated edit in W13. The four left columns show changes in the fractions of draws and the four right columns show changes in outside protection.](windows/W13.svg)",
+        "",
+        "**Read across a row.** On the left, each number is the change in how common that left/right pattern is. On the right, ask how much protection changed farther away inside that group. A dash means fewer than five draws in the group on one or both DNA versions. The same draw contributes to one group per comparison.",
+        "",
+        "In W13, C908G and G913T each raise the high/high fraction from 43 of 128 draws to about 100 of 128. Their double substitution gives 103 of 128. Adding the two individual increases to the original would exceed 100%. This comparison alone cannot distinguish a biological interaction from the limits of the percentage scale or the model.",
+        "",
+        "### Use the tables",
+        "",
+        "* **Window** opens the default chart. **Graph** links to a GraphML file containing the counts, proportions and supported outside means and standard deviations. Each version connects to its groups. Each graph represents the original once, regardless of how many edits were compared.",
+        "* **Sites** counts retained positions out of all predicted positions. **Default** and **All sites** give the number of supported edits with the five-base buffer and with no buffer. An unresolved edit stays in the index even if it has no edges.",
+        "* **First choice** is the single substitution selected using site averages in the first 64 draws. Each chart shows the next 128 draws. A choice is a lead for review. No threshold for biological activity was used.",
+        "",
+        "```sh",
+        "python3 -S review.py window W13",
+        "python3 -S review.py edit W13-C908G",
+        "python3 -S review.py window W13 --results variants/results/full",
+        "```",
+        "",
+        "[R windows](#r-windows) · [W windows](#w-windows)",
+        "",
+    ]
+    for group in "RW":
+        lines.extend(
+            [
+                f"## {group} windows",
+                "",
+                "| Window | Edits | Sites | Default | All sites | First choice | Graph |",
+                "| --- | ---: | ---: | ---: | ---: | --- | --- |",
+            ]
+        )
+        for k, v in edits.items():
+            if not k.startswith(group):
+                continue
+            m = v[0].meta
+            a = sum(bool(e.states) for e in v)
+            b = sum(bool(e.states) for e in full[k])
+            pick = picks.get(k, "Unresolved")
+            yield f"windows/{k}.svg", overview.graphic(v)
+            yield f"windows/{k}.graphml", overview.graphml(v)
+            lines.append(
+                f"| [{k}](windows/{k}.svg) | {len(v)} | {m['retained']}/{m['sites']} | {a} | {b} | {pick} | [GraphML](windows/{k}.graphml) |"
+            )
+        lines.append("")
+    yield "windows.md", "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1057,6 +1122,7 @@ def main():
     args = parser.parse_args()
     panels = human_panels()
     files = {
+        **dict(window_gallery()),
         "pattern-1-30.svg": graphic(*panels["1-30", 128, 50]),
         "pattern-3-20.svg": graphic(*panels["3-20", 128, 50]),
         "edit-R01-G922T.svg": example_edit(),
@@ -1083,8 +1149,10 @@ def main():
             target.write_bytes(data)
     print(
         "Verified" if args.check else "Wrote",
-        len(files) - 1,
-        "figures and the network index.",
+        sum(k.endswith(".svg") for k in files),
+        "figures,",
+        sum(k.endswith(".graphml") for k in files),
+        "GraphML networks and both indexes.",
     )
 
 

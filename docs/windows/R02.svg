@@ -1,0 +1,2162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="2733" viewBox="0 0 1120 2733" role="img" aria-labelledby="title desc">
+<title id="title">R02    ·    Comparing 61 edits</title>
+<desc id="desc">Each row compares one prediction with the same original. The left group of four columns shows changes in frequency. The right group shows changes in protection outside the flanks within each pattern.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="2731" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">R02    ·    Comparing 61 edits</text>
+<text x="36" y="91" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">SMFNet simulation    ·    Edited minus original in percentage points</text>
+<text x="36" y="128" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Center 1424   |   192 bases per flank   |   High at 50%   |   Buffer 5 bases</text>
+<text x="36" y="158" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Original grid    Left 5/6    Right 8/9    Outside 60/60 positions after filtering</text>
+<path d="M36 178 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="408" y="218" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">Change in group share</text>
+<text x="258.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / low</text>
+<text x="358.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / high</text>
+<text x="458.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / low</text>
+<text x="558.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / high</text>
+<text x="863" y="218" font-size="21" fill="#102d45" font-weight="700" text-anchor="middle">Outside change within group</text>
+<text x="713.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / low</text>
+<text x="813.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">low / high</text>
+<text x="913.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / low</text>
+<text x="1013.0" y="254" font-size="16" fill="#445f74" font-weight="700" text-anchor="middle">high / high</text>
+<text x="36" y="254" font-size="18" fill="#102d45" font-weight="700" text-anchor="start">Edit</text>
+<g><title>A1392C</title>
+<text x="36" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1392C</text>
+<g><title>A1392C · low / low · Original 14/128 · Edited 11/128</title>
+<rect x="210" y="268" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1392C · low / high · Original 15/128 · Edited 13/128</title>
+<rect x="310" y="268" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>A1392C · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="268" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>A1392C · high / high · Original 58/128 · Edited 60/128</title>
+<rect x="510" y="268" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1392C · low / low · Original 14/128 · Edited 11/128 · Outside 50.2% to 51.2%</title>
+<rect x="665" y="268" width="96" height="34" fill="#f7fafa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.0</text>
+</g>
+<g><title>A1392C · low / high · Original 15/128 · Edited 13/128 · Outside 68.8% to 67.2%</title>
+<rect x="765" y="268" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>A1392C · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 68.2%</title>
+<rect x="865" y="268" width="96" height="34" fill="#fbf8f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.2</text>
+</g>
+<g><title>A1392C · high / high · Original 58/128 · Edited 60/128 · Outside 68.1% to 67.9%</title>
+<rect x="965" y="268" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="291" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+</g>
+<g><title>A1392T</title>
+<text x="36" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1392T</text>
+<g><title>A1392T · low / low · Original 14/128 · Edited 11/128</title>
+<rect x="210" y="306" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1392T · low / high · Original 15/128 · Edited 13/128</title>
+<rect x="310" y="306" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>A1392T · high / low · Original 41/128 · Edited 49/128</title>
+<rect x="410" y="306" width="96" height="34" fill="#cae2e0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+6.2</text>
+</g>
+<g><title>A1392T · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="306" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1392T · low / low · Original 14/128 · Edited 11/128 · Outside 50.2% to 53.2%</title>
+<rect x="665" y="306" width="96" height="34" fill="#e6f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.9</text>
+</g>
+<g><title>A1392T · low / high · Original 15/128 · Edited 13/128 · Outside 68.8% to 66.7%</title>
+<rect x="765" y="306" width="96" height="34" fill="#f8f2ee" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.1</text>
+</g>
+<g><title>A1392T · high / low · Original 41/128 · Edited 49/128 · Outside 69.3% to 69.3%</title>
+<rect x="865" y="306" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>A1392T · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 67.3%</title>
+<rect x="965" y="306" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="329" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+</g>
+<g><title>C1393A</title>
+<text x="36" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1393A</text>
+<g><title>C1393A · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="344" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1393A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="344" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="367" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1393A · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="344" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>C1393A · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="344" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>C1393A · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 50.0%</title>
+<rect x="665" y="344" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>C1393A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="344" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>C1393A · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 70.0%</title>
+<rect x="865" y="344" width="96" height="34" fill="#f9fcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.7</text>
+</g>
+<g><title>C1393A · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 67.3%</title>
+<rect x="965" y="344" width="96" height="34" fill="#fcfaf8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="367" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+</g>
+<g><title>C1393G</title>
+<text x="36" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1393G</text>
+<g><title>C1393G · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="382" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="405" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1393G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="382" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="405" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1393G · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="382" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>C1393G · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="382" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>C1393G · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 48.6%</title>
+<rect x="665" y="382" width="96" height="34" fill="#f9f5f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.7</text>
+</g>
+<g><title>C1393G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="382" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="405" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1393G · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 69.4%</title>
+<rect x="865" y="382" width="96" height="34" fill="#feffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+<g><title>C1393G · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 67.3%</title>
+<rect x="965" y="382" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="405" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+</g>
+<g><title>C1393T</title>
+<text x="36" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1393T</text>
+<g><title>C1393T · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="420" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1393T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="420" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="443" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1393T · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="420" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>C1393T · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="420" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>C1393T · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 48.6%</title>
+<rect x="665" y="420" width="96" height="34" fill="#f9f5f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.7</text>
+</g>
+<g><title>C1393T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="420" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>C1393T · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 69.9%</title>
+<rect x="865" y="420" width="96" height="34" fill="#fafdfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.5</text>
+</g>
+<g><title>C1393T · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 67.1%</title>
+<rect x="965" y="420" width="96" height="34" fill="#fcf9f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="443" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.0</text>
+</g>
+</g>
+<g><title>A1394C</title>
+<text x="36" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1394C</text>
+<g><title>A1394C · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="458" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1394C · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="458" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1394C · high / low · Original 41/128 · Edited 49/128</title>
+<rect x="410" y="458" width="96" height="34" fill="#cae2e0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+6.2</text>
+</g>
+<g><title>A1394C · high / high · Original 58/128 · Edited 49/128</title>
+<rect x="510" y="458" width="96" height="34" fill="#e8d4c6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-7.0</text>
+</g>
+<g><title>A1394C · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 52.6%</title>
+<rect x="665" y="458" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.4</text>
+</g>
+<g><title>A1394C · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 66.5%</title>
+<rect x="765" y="458" width="96" height="34" fill="#f8f1ed" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.2</text>
+</g>
+<g><title>A1394C · high / low · Original 41/128 · Edited 49/128 · Outside 69.3% to 68.7%</title>
+<rect x="865" y="458" width="96" height="34" fill="#fdfbfa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.6</text>
+</g>
+<g><title>A1394C · high / high · Original 58/128 · Edited 49/128 · Outside 68.1% to 66.1%</title>
+<rect x="965" y="458" width="96" height="34" fill="#f8f3ef" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="481" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.0</text>
+</g>
+</g>
+<g><title>A1394T</title>
+<text x="36" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1394T</text>
+<g><title>A1394T · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="496" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="519" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1394T · low / high · Original 15/128 · Edited 13/128</title>
+<rect x="310" y="496" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>A1394T · high / low · Original 41/128 · Edited 47/128</title>
+<rect x="410" y="496" width="96" height="34" fill="#d7e9e8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+4.7</text>
+</g>
+<g><title>A1394T · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="496" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>A1394T · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 48.8%</title>
+<rect x="665" y="496" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.4</text>
+</g>
+<g><title>A1394T · low / high · Original 15/128 · Edited 13/128 · Outside 68.8% to 68.7%</title>
+<rect x="765" y="496" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>A1394T · high / low · Original 41/128 · Edited 47/128 · Outside 69.3% to 70.1%</title>
+<rect x="865" y="496" width="96" height="34" fill="#f9fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>A1394T · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 66.9%</title>
+<rect x="965" y="496" width="96" height="34" fill="#fbf8f5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="519" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.2</text>
+</g>
+</g>
+<g><title>C1395A</title>
+<text x="36" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1395A</text>
+<g><title>C1395A · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="534" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>C1395A · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="534" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>C1395A · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="534" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="557" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1395A · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="534" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>C1395A · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 51.9%</title>
+<rect x="665" y="534" width="96" height="34" fill="#f1f7f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>C1395A · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 67.9%</title>
+<rect x="765" y="534" width="96" height="34" fill="#fcf9f8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.9</text>
+</g>
+<g><title>C1395A · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 67.8%</title>
+<rect x="865" y="534" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>C1395A · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 66.5%</title>
+<rect x="965" y="534" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="557" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+</g>
+<g><title>C1395T</title>
+<text x="36" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1395T</text>
+<g><title>C1395T · low / low · Original 14/128 · Edited 17/128</title>
+<rect x="210" y="572" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>C1395T · low / high · Original 15/128 · Edited 16/128</title>
+<rect x="310" y="572" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1395T · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="572" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>C1395T · high / high · Original 58/128 · Edited 51/128</title>
+<rect x="510" y="572" width="96" height="34" fill="#edddd3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.5</text>
+</g>
+<g><title>C1395T · low / low · Original 14/128 · Edited 17/128 · Outside 50.2% to 53.2%</title>
+<rect x="665" y="572" width="96" height="34" fill="#e6f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.0</text>
+</g>
+<g><title>C1395T · low / high · Original 15/128 · Edited 16/128 · Outside 68.8% to 67.3%</title>
+<rect x="765" y="572" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.5</text>
+</g>
+<g><title>C1395T · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 67.2%</title>
+<rect x="865" y="572" width="96" height="34" fill="#f8f2ee" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.1</text>
+</g>
+<g><title>C1395T · high / high · Original 58/128 · Edited 51/128 · Outside 68.1% to 66.2%</title>
+<rect x="965" y="572" width="96" height="34" fill="#f9f4f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="595" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.9</text>
+</g>
+</g>
+<g><title>C1396A</title>
+<text x="36" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1396A</text>
+<g><title>C1396A · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="610" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1396A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="610" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="633" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1396A · high / low · Original 41/128 · Edited 46/128</title>
+<rect x="410" y="610" width="96" height="34" fill="#deedec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.9</text>
+</g>
+<g><title>C1396A · high / high · Original 58/128 · Edited 52/128</title>
+<rect x="510" y="610" width="96" height="34" fill="#efe2d9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-4.7</text>
+</g>
+<g><title>C1396A · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 51.0%</title>
+<rect x="665" y="610" width="96" height="34" fill="#f9fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1396A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 66.3%</title>
+<rect x="765" y="610" width="96" height="34" fill="#f7f0eb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.4</text>
+</g>
+<g><title>C1396A · high / low · Original 41/128 · Edited 46/128 · Outside 69.3% to 66.3%</title>
+<rect x="865" y="610" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.0</text>
+</g>
+<g><title>C1396A · high / high · Original 58/128 · Edited 52/128 · Outside 68.1% to 66.5%</title>
+<rect x="965" y="610" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="633" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+</g>
+<g><title>C1396T</title>
+<text x="36" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1396T</text>
+<g><title>C1396T · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="648" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1396T · low / high · Original 15/128 · Edited 16/128</title>
+<rect x="310" y="648" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1396T · high / low · Original 41/128 · Edited 46/128</title>
+<rect x="410" y="648" width="96" height="34" fill="#deedec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.9</text>
+</g>
+<g><title>C1396T · high / high · Original 58/128 · Edited 51/128</title>
+<rect x="510" y="648" width="96" height="34" fill="#edddd3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.5</text>
+</g>
+<g><title>C1396T · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 50.9%</title>
+<rect x="665" y="648" width="96" height="34" fill="#f9fcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.7</text>
+</g>
+<g><title>C1396T · low / high · Original 15/128 · Edited 16/128 · Outside 68.8% to 65.5%</title>
+<rect x="765" y="648" width="96" height="34" fill="#f4ebe5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.3</text>
+</g>
+<g><title>C1396T · high / low · Original 41/128 · Edited 46/128 · Outside 69.3% to 66.6%</title>
+<rect x="865" y="648" width="96" height="34" fill="#f6eee9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.8</text>
+</g>
+<g><title>C1396T · high / high · Original 58/128 · Edited 51/128 · Outside 68.1% to 66.6%</title>
+<rect x="965" y="648" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="671" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.5</text>
+</g>
+</g>
+<g><title>A1397T</title>
+<text x="36" y="709" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1397T</text>
+<g><title>A1397T · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="686" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="709" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1397T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="686" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="709" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1397T · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="686" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="709" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1397T · high / high · Original 58/128 · Edited 58/128</title>
+<rect x="510" y="686" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="709" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1397T · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 48.6%</title>
+<rect x="665" y="686" width="96" height="34" fill="#f9f5f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="709" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.7</text>
+</g>
+<g><title>A1397T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="686" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="709" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1397T · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 69.5%</title>
+<rect x="865" y="686" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="709" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+<g><title>A1397T · high / high · Original 58/128 · Edited 58/128 · Outside 68.1% to 67.7%</title>
+<rect x="965" y="686" width="96" height="34" fill="#fefdfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="709" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.4</text>
+</g>
+</g>
+<g><title>G1398A</title>
+<text x="36" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1398A</text>
+<g><title>G1398A · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="724" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1398A · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="724" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1398A · high / low · Original 41/128 · Edited 39/128</title>
+<rect x="410" y="724" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>G1398A · high / high · Original 58/128 · Edited 60/128</title>
+<rect x="510" y="724" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1398A · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 48.3%</title>
+<rect x="665" y="724" width="96" height="34" fill="#f9f3f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.9</text>
+</g>
+<g><title>G1398A · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 68.1%</title>
+<rect x="765" y="724" width="96" height="34" fill="#fdfbf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.7</text>
+</g>
+<g><title>G1398A · high / low · Original 41/128 · Edited 39/128 · Outside 69.3% to 68.2%</title>
+<rect x="865" y="724" width="96" height="34" fill="#fbf8f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+<g><title>G1398A · high / high · Original 58/128 · Edited 60/128 · Outside 68.1% to 66.6%</title>
+<rect x="965" y="724" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="747" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.5</text>
+</g>
+</g>
+<g><title>G1398C</title>
+<text x="36" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1398C</text>
+<g><title>G1398C · low / low · Original 14/128 · Edited 11/128</title>
+<rect x="210" y="762" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>G1398C · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="762" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="785" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1398C · high / low · Original 41/128 · Edited 42/128</title>
+<rect x="410" y="762" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1398C · high / high · Original 58/128 · Edited 60/128</title>
+<rect x="510" y="762" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1398C · low / low · Original 14/128 · Edited 11/128 · Outside 50.2% to 51.8%</title>
+<rect x="665" y="762" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1398C · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.9%</title>
+<rect x="765" y="762" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+<g><title>G1398C · high / low · Original 41/128 · Edited 42/128 · Outside 69.3% to 67.7%</title>
+<rect x="865" y="762" width="96" height="34" fill="#f9f5f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.7</text>
+</g>
+<g><title>G1398C · high / high · Original 58/128 · Edited 60/128 · Outside 68.1% to 68.7%</title>
+<rect x="965" y="762" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="785" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+</g>
+<g><title>G1398T</title>
+<text x="36" y="823" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1398T</text>
+<g><title>G1398T · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="800" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="823" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1398T · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="800" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="823" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1398T · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="800" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="823" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1398T · high / high · Original 58/128 · Edited 59/128</title>
+<rect x="510" y="800" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="823" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1398T · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 51.9%</title>
+<rect x="665" y="800" width="96" height="34" fill="#f1f7f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="823" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.7</text>
+</g>
+<g><title>G1398T · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 68.2%</title>
+<rect x="765" y="800" width="96" height="34" fill="#fdfcfa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="823" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.6</text>
+</g>
+<g><title>G1398T · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 68.3%</title>
+<rect x="865" y="800" width="96" height="34" fill="#fbf9f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="823" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+<g><title>G1398T · high / high · Original 58/128 · Edited 59/128 · Outside 68.1% to 67.1%</title>
+<rect x="965" y="800" width="96" height="34" fill="#fcf9f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="823" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.0</text>
+</g>
+</g>
+<g><title>A1399G</title>
+<text x="36" y="861" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1399G</text>
+<g><title>A1399G · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="838" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="861" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1399G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="838" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="861" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1399G · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="838" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="861" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1399G · high / high · Original 58/128 · Edited 58/128</title>
+<rect x="510" y="838" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="861" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1399G · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 50.5%</title>
+<rect x="665" y="838" width="96" height="34" fill="#fdfefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="861" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.2</text>
+</g>
+<g><title>A1399G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="838" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="861" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1399G · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 69.1%</title>
+<rect x="865" y="838" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="861" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>A1399G · high / high · Original 58/128 · Edited 58/128 · Outside 68.1% to 68.0%</title>
+<rect x="965" y="838" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="861" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+</g>
+<g><title>A1399T</title>
+<text x="36" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1399T</text>
+<g><title>A1399T · low / low · Original 14/128 · Edited 11/128</title>
+<rect x="210" y="876" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1399T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="876" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="899" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1399T · high / low · Original 41/128 · Edited 40/128</title>
+<rect x="410" y="876" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1399T · high / high · Original 58/128 · Edited 62/128</title>
+<rect x="510" y="876" width="96" height="34" fill="#e4f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.1</text>
+</g>
+<g><title>A1399T · low / low · Original 14/128 · Edited 11/128 · Outside 50.2% to 52.6%</title>
+<rect x="665" y="876" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>A1399T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.9%</title>
+<rect x="765" y="876" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+<g><title>A1399T · high / low · Original 41/128 · Edited 40/128 · Outside 69.3% to 67.8%</title>
+<rect x="865" y="876" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>A1399T · high / high · Original 58/128 · Edited 62/128 · Outside 68.1% to 68.7%</title>
+<rect x="965" y="876" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="899" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+</g>
+<g><title>A1400G</title>
+<text x="36" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1400G</text>
+<g><title>A1400G · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="914" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1400G · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="914" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1400G · high / low · Original 41/128 · Edited 40/128</title>
+<rect x="410" y="914" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1400G · high / high · Original 58/128 · Edited 58/128</title>
+<rect x="510" y="914" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="937" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1400G · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 51.6%</title>
+<rect x="665" y="914" width="96" height="34" fill="#f4f9f8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.3</text>
+</g>
+<g><title>A1400G · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 68.2%</title>
+<rect x="765" y="914" width="96" height="34" fill="#fdfcfa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.6</text>
+</g>
+<g><title>A1400G · high / low · Original 41/128 · Edited 40/128 · Outside 69.3% to 67.3%</title>
+<rect x="865" y="914" width="96" height="34" fill="#f8f2ee" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.1</text>
+</g>
+<g><title>A1400G · high / high · Original 58/128 · Edited 58/128 · Outside 68.1% to 66.8%</title>
+<rect x="965" y="914" width="96" height="34" fill="#faf7f4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="937" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.4</text>
+</g>
+</g>
+<g><title>A1400T</title>
+<text x="36" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1400T</text>
+<g><title>A1400T · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="952" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1400T · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="952" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1400T · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="952" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="975" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1400T · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="952" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1400T · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 51.9%</title>
+<rect x="665" y="952" width="96" height="34" fill="#f1f7f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1400T · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 67.9%</title>
+<rect x="765" y="952" width="96" height="34" fill="#fcf9f8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.9</text>
+</g>
+<g><title>A1400T · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 67.2%</title>
+<rect x="865" y="952" width="96" height="34" fill="#f8f2ee" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.1</text>
+</g>
+<g><title>A1400T · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 66.6%</title>
+<rect x="965" y="952" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="975" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.5</text>
+</g>
+</g>
+<g><title>G1401A</title>
+<text x="36" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1401A</text>
+<g><title>G1401A · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="990" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1401A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="990" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1013" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1401A · high / low · Original 41/128 · Edited 45/128</title>
+<rect x="410" y="990" width="96" height="34" fill="#e4f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.1</text>
+</g>
+<g><title>G1401A · high / high · Original 58/128 · Edited 53/128</title>
+<rect x="510" y="990" width="96" height="34" fill="#f2e7df" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.9</text>
+</g>
+<g><title>G1401A · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 51.2%</title>
+<rect x="665" y="990" width="96" height="34" fill="#f7fafa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.0</text>
+</g>
+<g><title>G1401A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 64.8%</title>
+<rect x="765" y="990" width="96" height="34" fill="#f2e6de" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-4.0</text>
+</g>
+<g><title>G1401A · high / low · Original 41/128 · Edited 45/128 · Outside 69.3% to 66.3%</title>
+<rect x="865" y="990" width="96" height="34" fill="#f5ede6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.0</text>
+</g>
+<g><title>G1401A · high / high · Original 58/128 · Edited 53/128 · Outside 68.1% to 66.6%</title>
+<rect x="965" y="990" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1013" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.5</text>
+</g>
+</g>
+<g><title>G1401C</title>
+<text x="36" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1401C</text>
+<g><title>G1401C · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="1028" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1401C · low / high · Original 15/128 · Edited 16/128</title>
+<rect x="310" y="1028" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1401C · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1028" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>G1401C · high / high · Original 58/128 · Edited 53/128</title>
+<rect x="510" y="1028" width="96" height="34" fill="#f2e7df" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.9</text>
+</g>
+<g><title>G1401C · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 50.0%</title>
+<rect x="665" y="1028" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>G1401C · low / high · Original 15/128 · Edited 16/128 · Outside 68.8% to 63.7%</title>
+<rect x="765" y="1028" width="96" height="34" fill="#eee0d6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.0</text>
+</g>
+<g><title>G1401C · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 67.1%</title>
+<rect x="865" y="1028" width="96" height="34" fill="#f8f1ed" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.2</text>
+</g>
+<g><title>G1401C · high / high · Original 58/128 · Edited 53/128 · Outside 68.1% to 66.8%</title>
+<rect x="965" y="1028" width="96" height="34" fill="#fbf7f4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1051" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.3</text>
+</g>
+</g>
+<g><title>G1401T</title>
+<text x="36" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1401T</text>
+<g><title>G1401T · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="1066" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1401T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1066" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1089" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1401T · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1066" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>G1401T · high / high · Original 58/128 · Edited 53/128</title>
+<rect x="510" y="1066" width="96" height="34" fill="#f2e7df" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.9</text>
+</g>
+<g><title>G1401T · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 50.3%</title>
+<rect x="665" y="1066" width="96" height="34" fill="#feffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+<g><title>G1401T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 64.7%</title>
+<rect x="765" y="1066" width="96" height="34" fill="#f1e6de" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-4.1</text>
+</g>
+<g><title>G1401T · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 66.8%</title>
+<rect x="865" y="1066" width="96" height="34" fill="#f7efea" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.5</text>
+</g>
+<g><title>G1401T · high / high · Original 58/128 · Edited 53/128 · Outside 68.1% to 66.2%</title>
+<rect x="965" y="1066" width="96" height="34" fill="#f9f3ef" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1089" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.9</text>
+</g>
+</g>
+<g><title>A1402G</title>
+<text x="36" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1402G</text>
+<g><title>A1402G · low / low · Original 14/128 · Edited 12/128</title>
+<rect x="210" y="1104" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>A1402G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1104" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1127" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1402G · high / low · Original 41/128 · Edited 39/128</title>
+<rect x="410" y="1104" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>A1402G · high / high · Original 58/128 · Edited 62/128</title>
+<rect x="510" y="1104" width="96" height="34" fill="#e4f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.1</text>
+</g>
+<g><title>A1402G · low / low · Original 14/128 · Edited 12/128 · Outside 50.2% to 48.1%</title>
+<rect x="665" y="1104" width="96" height="34" fill="#f8f2ed" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.2</text>
+</g>
+<g><title>A1402G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="1104" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>A1402G · high / low · Original 41/128 · Edited 39/128 · Outside 69.3% to 68.5%</title>
+<rect x="865" y="1104" width="96" height="34" fill="#fcfaf8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1402G · high / high · Original 58/128 · Edited 62/128 · Outside 68.1% to 69.0%</title>
+<rect x="965" y="1104" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1127" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.9</text>
+</g>
+</g>
+<g><title>A1402T</title>
+<text x="36" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1402T</text>
+<g><title>A1402T · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="1142" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1402T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1142" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1165" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1402T · high / low · Original 41/128 · Edited 43/128</title>
+<rect x="410" y="1142" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1402T · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="1142" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>A1402T · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 51.8%</title>
+<rect x="665" y="1142" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.5</text>
+</g>
+<g><title>A1402T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.3%</title>
+<rect x="765" y="1142" width="96" height="34" fill="#fefcfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.4</text>
+</g>
+<g><title>A1402T · high / low · Original 41/128 · Edited 43/128 · Outside 69.3% to 67.1%</title>
+<rect x="865" y="1142" width="96" height="34" fill="#f8f1ed" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.2</text>
+</g>
+<g><title>A1402T · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 66.8%</title>
+<rect x="965" y="1142" width="96" height="34" fill="#fbf7f5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1165" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.3</text>
+</g>
+</g>
+<g><title>G1403A</title>
+<text x="36" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1403A</text>
+<g><title>G1403A · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="1180" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1403A · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="1180" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1403A · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1180" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>G1403A · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="1180" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>G1403A · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 51.7%</title>
+<rect x="665" y="1180" width="96" height="34" fill="#f3f8f8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.4</text>
+</g>
+<g><title>G1403A · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 67.1%</title>
+<rect x="765" y="1180" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>G1403A · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 67.5%</title>
+<rect x="865" y="1180" width="96" height="34" fill="#f9f4f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.8</text>
+</g>
+<g><title>G1403A · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 66.2%</title>
+<rect x="965" y="1180" width="96" height="34" fill="#f9f3f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1203" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.9</text>
+</g>
+</g>
+<g><title>G1403T</title>
+<text x="36" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1403T</text>
+<g><title>G1403T · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="1218" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1403T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1218" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1241" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1403T · high / low · Original 41/128 · Edited 43/128</title>
+<rect x="410" y="1218" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1403T · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="1218" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>G1403T · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 49.8%</title>
+<rect x="665" y="1218" width="96" height="34" fill="#fdfcfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.5</text>
+</g>
+<g><title>G1403T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="1218" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>G1403T · high / low · Original 41/128 · Edited 43/128 · Outside 69.3% to 69.1%</title>
+<rect x="865" y="1218" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>G1403T · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 66.3%</title>
+<rect x="965" y="1218" width="96" height="34" fill="#f9f4f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1241" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.8</text>
+</g>
+</g>
+<g><title>G1404A</title>
+<text x="36" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1404A</text>
+<g><title>G1404A · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="1256" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1404A · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="1256" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1404A · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1256" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>G1404A · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="1256" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>G1404A · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 51.3%</title>
+<rect x="665" y="1256" width="96" height="34" fill="#f6fafa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.1</text>
+</g>
+<g><title>G1404A · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 65.5%</title>
+<rect x="765" y="1256" width="96" height="34" fill="#f4ebe4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.3</text>
+</g>
+<g><title>G1404A · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 67.5%</title>
+<rect x="865" y="1256" width="96" height="34" fill="#f9f4f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.8</text>
+</g>
+<g><title>G1404A · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 66.6%</title>
+<rect x="965" y="1256" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1279" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.5</text>
+</g>
+</g>
+<g><title>G1404T</title>
+<text x="36" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1404T</text>
+<g><title>G1404T · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="1294" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1404T · low / high · Original 15/128 · Edited 14/128</title>
+<rect x="310" y="1294" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1404T · high / low · Original 41/128 · Edited 45/128</title>
+<rect x="410" y="1294" width="96" height="34" fill="#e4f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.1</text>
+</g>
+<g><title>G1404T · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="1294" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>G1404T · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 50.0%</title>
+<rect x="665" y="1294" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>G1404T · low / high · Original 15/128 · Edited 14/128 · Outside 68.8% to 65.5%</title>
+<rect x="765" y="1294" width="96" height="34" fill="#f4ebe4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.3</text>
+</g>
+<g><title>G1404T · high / low · Original 41/128 · Edited 45/128 · Outside 69.3% to 67.1%</title>
+<rect x="865" y="1294" width="96" height="34" fill="#f8f1ed" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.2</text>
+</g>
+<g><title>G1404T · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 67.4%</title>
+<rect x="965" y="1294" width="96" height="34" fill="#fdfbf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1317" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.7</text>
+</g>
+</g>
+<g><title>A1407C</title>
+<text x="36" y="1355" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1407C</text>
+<g><title>A1407C · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="1332" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1355" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1407C · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1332" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1355" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1407C · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1332" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1355" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>A1407C · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="1332" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1355" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1407C · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 48.8%</title>
+<rect x="665" y="1332" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1355" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.4</text>
+</g>
+<g><title>A1407C · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="1332" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1355" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>A1407C · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 70.0%</title>
+<rect x="865" y="1332" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1355" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+<g><title>A1407C · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 67.1%</title>
+<rect x="965" y="1332" width="96" height="34" fill="#fcf9f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1355" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.0</text>
+</g>
+</g>
+<g><title>A1407G</title>
+<text x="36" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1407G</text>
+<g><title>A1407G · low / low · Original 14/128 · Edited 10/128</title>
+<rect x="210" y="1370" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>A1407G · low / high · Original 15/128 · Edited 17/128</title>
+<rect x="310" y="1370" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1407G · high / low · Original 41/128 · Edited 38/128</title>
+<rect x="410" y="1370" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1407G · high / high · Original 58/128 · Edited 63/128</title>
+<rect x="510" y="1370" width="96" height="34" fill="#deedec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.9</text>
+</g>
+<g><title>A1407G · low / low · Original 14/128 · Edited 10/128 · Outside 50.2% to 46.8%</title>
+<rect x="665" y="1370" width="96" height="34" fill="#f4eae3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.4</text>
+</g>
+<g><title>A1407G · low / high · Original 15/128 · Edited 17/128 · Outside 68.8% to 67.9%</title>
+<rect x="765" y="1370" width="96" height="34" fill="#fcfaf8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1407G · high / low · Original 41/128 · Edited 38/128 · Outside 69.3% to 68.3%</title>
+<rect x="865" y="1370" width="96" height="34" fill="#fbf8f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+<g><title>A1407G · high / high · Original 58/128 · Edited 63/128 · Outside 68.1% to 68.7%</title>
+<rect x="965" y="1370" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1393" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+</g>
+<g><title>A1407T</title>
+<text x="36" y="1431" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1407T</text>
+<g><title>A1407T · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="1408" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1431" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1407T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1408" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1431" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1407T · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1408" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1431" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>A1407T · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="1408" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1431" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1407T · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 48.5%</title>
+<rect x="665" y="1408" width="96" height="34" fill="#f9f4f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1431" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.8</text>
+</g>
+<g><title>A1407T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="1408" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1431" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>A1407T · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 69.7%</title>
+<rect x="865" y="1408" width="96" height="34" fill="#fcfefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1431" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.3</text>
+</g>
+<g><title>A1407T · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 67.0%</title>
+<rect x="965" y="1408" width="96" height="34" fill="#fbf8f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1431" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+</g>
+<g><title>T1408A</title>
+<text x="36" y="1469" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1408A</text>
+<g><title>T1408A · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="1446" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1469" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1408A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1446" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1469" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1408A · high / low · Original 41/128 · Edited 42/128</title>
+<rect x="410" y="1446" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1469" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>T1408A · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="1446" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1469" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>T1408A · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 50.8%</title>
+<rect x="665" y="1446" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1469" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+<g><title>T1408A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="1446" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1469" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>T1408A · high / low · Original 41/128 · Edited 42/128 · Outside 69.3% to 69.2%</title>
+<rect x="865" y="1446" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1469" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>T1408A · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 68.2%</title>
+<rect x="965" y="1446" width="96" height="34" fill="#feffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1469" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+</g>
+<g><title>T1408C</title>
+<text x="36" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1408C</text>
+<g><title>T1408C · low / low · Original 14/128 · Edited 11/128</title>
+<rect x="210" y="1484" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>T1408C · low / high · Original 15/128 · Edited 13/128</title>
+<rect x="310" y="1484" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>T1408C · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1484" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>T1408C · high / high · Original 58/128 · Edited 60/128</title>
+<rect x="510" y="1484" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>T1408C · low / low · Original 14/128 · Edited 11/128 · Outside 50.2% to 51.7%</title>
+<rect x="665" y="1484" width="96" height="34" fill="#f3f8f8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.4</text>
+</g>
+<g><title>T1408C · low / high · Original 15/128 · Edited 13/128 · Outside 68.8% to 68.3%</title>
+<rect x="765" y="1484" width="96" height="34" fill="#fefcfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.4</text>
+</g>
+<g><title>T1408C · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 67.9%</title>
+<rect x="865" y="1484" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1507" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.4</text>
+</g>
+<g><title>T1408C · high / high · Original 58/128 · Edited 60/128 · Outside 68.1% to 68.1%</title>
+<rect x="965" y="1484" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1507" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+</g>
+<g><title>C1409A</title>
+<text x="36" y="1545" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1409A</text>
+<g><title>C1409A · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="1522" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1545" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1522" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1545" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409A · high / low · Original 41/128 · Edited 43/128</title>
+<rect x="410" y="1522" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1545" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>C1409A · high / high · Original 58/128 · Edited 56/128</title>
+<rect x="510" y="1522" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1545" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>C1409A · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 48.6%</title>
+<rect x="665" y="1522" width="96" height="34" fill="#f9f5f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1545" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.7</text>
+</g>
+<g><title>C1409A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="1522" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1545" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409A · high / low · Original 41/128 · Edited 43/128 · Outside 69.3% to 69.7%</title>
+<rect x="865" y="1522" width="96" height="34" fill="#fcfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1545" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.3</text>
+</g>
+<g><title>C1409A · high / high · Original 58/128 · Edited 56/128 · Outside 68.1% to 67.4%</title>
+<rect x="965" y="1522" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1545" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+</g>
+<g><title>C1409G</title>
+<text x="36" y="1583" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1409G</text>
+<g><title>C1409G · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="1560" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1583" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1560" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1583" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409G · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1560" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1583" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>C1409G · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="1560" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1583" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>C1409G · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 48.2%</title>
+<rect x="665" y="1560" width="96" height="34" fill="#f8f3ef" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1583" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.0</text>
+</g>
+<g><title>C1409G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="1560" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1583" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409G · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 69.6%</title>
+<rect x="865" y="1560" width="96" height="34" fill="#fdfefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1583" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.2</text>
+</g>
+<g><title>C1409G · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 67.2%</title>
+<rect x="965" y="1560" width="96" height="34" fill="#fcf9f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1583" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.0</text>
+</g>
+</g>
+<g><title>C1409T</title>
+<text x="36" y="1621" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1409T</text>
+<g><title>C1409T · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="1598" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1621" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1409T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1598" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1621" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409T · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="1598" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1621" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1409T · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="1598" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1621" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>C1409T · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 50.4%</title>
+<rect x="665" y="1598" width="96" height="34" fill="#fdfefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1621" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.2</text>
+</g>
+<g><title>C1409T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.7%</title>
+<rect x="765" y="1598" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1621" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>C1409T · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 69.8%</title>
+<rect x="865" y="1598" width="96" height="34" fill="#fcfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1621" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.4</text>
+</g>
+<g><title>C1409T · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 67.3%</title>
+<rect x="965" y="1598" width="96" height="34" fill="#fcfaf8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1621" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+</g>
+<g><title>A1410T</title>
+<text x="36" y="1659" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1410T</text>
+<g><title>A1410T · low / low · Original 14/128 · Edited 13/128</title>
+<rect x="210" y="1636" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1659" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1410T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1636" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1659" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1410T · high / low · Original 41/128 · Edited 42/128</title>
+<rect x="410" y="1636" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1659" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>A1410T · high / high · Original 58/128 · Edited 58/128</title>
+<rect x="510" y="1636" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1659" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1410T · low / low · Original 14/128 · Edited 13/128 · Outside 50.2% to 48.3%</title>
+<rect x="665" y="1636" width="96" height="34" fill="#f9f3f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1659" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.9</text>
+</g>
+<g><title>A1410T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="1636" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1659" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1410T · high / low · Original 41/128 · Edited 42/128 · Outside 69.3% to 69.1%</title>
+<rect x="865" y="1636" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1659" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>A1410T · high / high · Original 58/128 · Edited 58/128 · Outside 68.1% to 68.0%</title>
+<rect x="965" y="1636" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1659" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+</g>
+<g><title>T1446A</title>
+<text x="36" y="1697" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1446A</text>
+<g><title>T1446A · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="1674" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1697" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>T1446A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1674" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1697" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1446A · high / low · Original 41/128 · Edited 36/128</title>
+<rect x="410" y="1674" width="96" height="34" fill="#f2e7df" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1697" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.9</text>
+</g>
+<g><title>T1446A · high / high · Original 58/128 · Edited 62/128</title>
+<rect x="510" y="1674" width="96" height="34" fill="#e4f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1697" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.1</text>
+</g>
+<g><title>T1446A · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 50.1%</title>
+<rect x="665" y="1674" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1697" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>T1446A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="1674" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1697" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1446A · high / low · Original 41/128 · Edited 36/128 · Outside 69.3% to 69.1%</title>
+<rect x="865" y="1674" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1697" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>T1446A · high / high · Original 58/128 · Edited 62/128 · Outside 68.1% to 68.7%</title>
+<rect x="965" y="1674" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1697" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+</g>
+<g><title>T1446G</title>
+<text x="36" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1446G</text>
+<g><title>T1446G · low / low · Original 14/128 · Edited 11/128</title>
+<rect x="210" y="1712" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>T1446G · low / high · Original 15/128 · Edited 17/128</title>
+<rect x="310" y="1712" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>T1446G · high / low · Original 41/128 · Edited 37/128</title>
+<rect x="410" y="1712" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>T1446G · high / high · Original 58/128 · Edited 63/128</title>
+<rect x="510" y="1712" width="96" height="34" fill="#deedec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.9</text>
+</g>
+<g><title>T1446G · low / low · Original 14/128 · Edited 11/128 · Outside 50.2% to 51.5%</title>
+<rect x="665" y="1712" width="96" height="34" fill="#f4f9f9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.3</text>
+</g>
+<g><title>T1446G · low / high · Original 15/128 · Edited 17/128 · Outside 68.8% to 64.0%</title>
+<rect x="765" y="1712" width="96" height="34" fill="#efe2d8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-4.8</text>
+</g>
+<g><title>T1446G · high / low · Original 41/128 · Edited 37/128 · Outside 69.3% to 67.8%</title>
+<rect x="865" y="1712" width="96" height="34" fill="#faf6f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.5</text>
+</g>
+<g><title>T1446G · high / high · Original 58/128 · Edited 63/128 · Outside 68.1% to 68.7%</title>
+<rect x="965" y="1712" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1735" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.5</text>
+</g>
+</g>
+<g><title>T1447A</title>
+<text x="36" y="1773" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1447A</text>
+<g><title>T1447A · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="1750" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1773" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1447A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1750" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1773" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1447A · high / low · Original 41/128 · Edited 39/128</title>
+<rect x="410" y="1750" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1773" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>T1447A · high / high · Original 58/128 · Edited 60/128</title>
+<rect x="510" y="1750" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1773" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>T1447A · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 49.9%</title>
+<rect x="665" y="1750" width="96" height="34" fill="#fefdfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1773" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.4</text>
+</g>
+<g><title>T1447A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="1750" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1773" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1447A · high / low · Original 41/128 · Edited 39/128 · Outside 69.3% to 68.9%</title>
+<rect x="865" y="1750" width="96" height="34" fill="#fdfcfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1773" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.5</text>
+</g>
+<g><title>T1447A · high / high · Original 58/128 · Edited 60/128 · Outside 68.1% to 68.6%</title>
+<rect x="965" y="1750" width="96" height="34" fill="#fbfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1773" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.5</text>
+</g>
+</g>
+<g><title>T1447G</title>
+<text x="36" y="1811" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1447G</text>
+<g><title>T1447G · low / low · Original 14/128 · Edited 15/128</title>
+<rect x="210" y="1788" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1811" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>T1447G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1788" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1811" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1447G · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="1788" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1811" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1447G · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="1788" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1811" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>T1447G · low / low · Original 14/128 · Edited 15/128 · Outside 50.2% to 50.0%</title>
+<rect x="665" y="1788" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1811" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>T1447G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.9%</title>
+<rect x="765" y="1788" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1811" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+<g><title>T1447G · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 69.7%</title>
+<rect x="865" y="1788" width="96" height="34" fill="#fcfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1811" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.4</text>
+</g>
+<g><title>T1447G · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 67.9%</title>
+<rect x="965" y="1788" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1811" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+</g>
+<g><title>T1450A</title>
+<text x="36" y="1849" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1450A</text>
+<g><title>T1450A · low / low · Original 14/128 · Edited 13/128</title>
+<rect x="210" y="1826" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1849" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>T1450A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1826" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1849" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1450A · high / low · Original 41/128 · Edited 43/128</title>
+<rect x="410" y="1826" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1849" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>T1450A · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="1826" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1849" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>T1450A · low / low · Original 14/128 · Edited 13/128 · Outside 50.2% to 50.3%</title>
+<rect x="665" y="1826" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1849" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1450A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.4%</title>
+<rect x="765" y="1826" width="96" height="34" fill="#fefdfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1849" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.3</text>
+</g>
+<g><title>T1450A · high / low · Original 41/128 · Edited 43/128 · Outside 69.3% to 68.4%</title>
+<rect x="865" y="1826" width="96" height="34" fill="#fcf9f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1849" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.0</text>
+</g>
+<g><title>T1450A · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 68.2%</title>
+<rect x="965" y="1826" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1849" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+</g>
+<g><title>T1450G</title>
+<text x="36" y="1887" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1450G</text>
+<g><title>T1450G · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="1864" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1887" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1450G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1864" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1887" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1450G · high / low · Original 41/128 · Edited 38/128</title>
+<rect x="410" y="1864" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1887" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>T1450G · high / high · Original 58/128 · Edited 61/128</title>
+<rect x="510" y="1864" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1887" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>T1450G · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 50.0%</title>
+<rect x="665" y="1864" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1887" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>T1450G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="1864" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1887" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>T1450G · high / low · Original 41/128 · Edited 38/128 · Outside 69.3% to 68.7%</title>
+<rect x="865" y="1864" width="96" height="34" fill="#fdfbfa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1887" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.6</text>
+</g>
+<g><title>T1450G · high / high · Original 58/128 · Edited 61/128 · Outside 68.1% to 68.7%</title>
+<rect x="965" y="1864" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1887" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+</g>
+<g><title>G1451A</title>
+<text x="36" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1451A</text>
+<g><title>G1451A · low / low · Original 14/128 · Edited 13/128</title>
+<rect x="210" y="1902" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1451A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1902" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1925" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1451A · high / low · Original 41/128 · Edited 38/128</title>
+<rect x="410" y="1902" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>G1451A · high / high · Original 58/128 · Edited 62/128</title>
+<rect x="510" y="1902" width="96" height="34" fill="#e4f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.1</text>
+</g>
+<g><title>G1451A · low / low · Original 14/128 · Edited 13/128 · Outside 50.2% to 49.7%</title>
+<rect x="665" y="1902" width="96" height="34" fill="#fdfcfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.5</text>
+</g>
+<g><title>G1451A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.4%</title>
+<rect x="765" y="1902" width="96" height="34" fill="#fefdfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.3</text>
+</g>
+<g><title>G1451A · high / low · Original 41/128 · Edited 38/128 · Outside 69.3% to 68.2%</title>
+<rect x="865" y="1902" width="96" height="34" fill="#fbf8f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+<g><title>G1451A · high / high · Original 58/128 · Edited 62/128 · Outside 68.1% to 68.6%</title>
+<rect x="965" y="1902" width="96" height="34" fill="#fbfdfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1925" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.5</text>
+</g>
+</g>
+<g><title>G1451T</title>
+<text x="36" y="1963" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1451T</text>
+<g><title>G1451T · low / low · Original 14/128 · Edited 12/128</title>
+<rect x="210" y="1940" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="1963" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>G1451T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1940" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="1963" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1451T · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="1940" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="1963" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1451T · high / high · Original 58/128 · Edited 60/128</title>
+<rect x="510" y="1940" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="1963" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1451T · low / low · Original 14/128 · Edited 12/128 · Outside 50.2% to 49.4%</title>
+<rect x="665" y="1940" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="1963" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1451T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.7%</title>
+<rect x="765" y="1940" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="1963" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>G1451T · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 68.4%</title>
+<rect x="865" y="1940" width="96" height="34" fill="#fcf9f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="1963" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.9</text>
+</g>
+<g><title>G1451T · high / high · Original 58/128 · Edited 60/128 · Outside 68.1% to 68.6%</title>
+<rect x="965" y="1940" width="96" height="34" fill="#fbfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="1963" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.5</text>
+</g>
+</g>
+<g><title>G1452A</title>
+<text x="36" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1452A</text>
+<g><title>G1452A · low / low · Original 14/128 · Edited 12/128</title>
+<rect x="210" y="1978" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>G1452A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="1978" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2001" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1452A · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="1978" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>G1452A · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="1978" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1452A · low / low · Original 14/128 · Edited 12/128 · Outside 50.2% to 49.4%</title>
+<rect x="665" y="1978" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1452A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.9%</title>
+<rect x="765" y="1978" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+<g><title>G1452A · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 68.2%</title>
+<rect x="865" y="1978" width="96" height="34" fill="#fbf8f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+<g><title>G1452A · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 68.3%</title>
+<rect x="965" y="1978" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2001" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.2</text>
+</g>
+</g>
+<g><title>G1452T</title>
+<text x="36" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1452T</text>
+<g><title>G1452T · low / low · Original 14/128 · Edited 12/128</title>
+<rect x="210" y="2016" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>G1452T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2016" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2039" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1452T · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="2016" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>G1452T · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="2016" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1452T · low / low · Original 14/128 · Edited 12/128 · Outside 50.2% to 49.4%</title>
+<rect x="665" y="2016" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1452T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="2016" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>G1452T · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 68.3%</title>
+<rect x="865" y="2016" width="96" height="34" fill="#fbf9f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+<g><title>G1452T · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 67.7%</title>
+<rect x="965" y="2016" width="96" height="34" fill="#fefcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2039" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.4</text>
+</g>
+</g>
+<g><title>G1453A</title>
+<text x="36" y="2077" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1453A</text>
+<g><title>G1453A · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="2054" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2077" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1453A · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2054" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2077" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1453A · high / low · Original 41/128 · Edited 40/128</title>
+<rect x="410" y="2054" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2077" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1453A · high / high · Original 58/128 · Edited 59/128</title>
+<rect x="510" y="2054" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2077" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1453A · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 50.2%</title>
+<rect x="665" y="2054" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2077" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1453A · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="2054" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2077" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>G1453A · high / low · Original 41/128 · Edited 40/128 · Outside 69.3% to 69.4%</title>
+<rect x="865" y="2054" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2077" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1453A · high / high · Original 58/128 · Edited 59/128 · Outside 68.1% to 68.2%</title>
+<rect x="965" y="2054" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2077" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+</g>
+<g><title>G1453T</title>
+<text x="36" y="2115" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1453T</text>
+<g><title>G1453T · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="2092" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2115" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1453T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2092" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2115" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1453T · high / low · Original 41/128 · Edited 42/128</title>
+<rect x="410" y="2092" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2115" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1453T · high / high · Original 58/128 · Edited 57/128</title>
+<rect x="510" y="2092" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2115" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>G1453T · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 50.1%</title>
+<rect x="665" y="2092" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2115" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>G1453T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.6%</title>
+<rect x="765" y="2092" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2115" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>G1453T · high / low · Original 41/128 · Edited 42/128 · Outside 69.3% to 69.2%</title>
+<rect x="865" y="2092" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2115" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>G1453T · high / high · Original 58/128 · Edited 57/128 · Outside 68.1% to 68.2%</title>
+<rect x="965" y="2092" width="96" height="34" fill="#feffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2115" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+</g>
+<g><title>A1454G</title>
+<text x="36" y="2153" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1454G</text>
+<g><title>A1454G · low / low · Original 14/128 · Edited 13/128</title>
+<rect x="210" y="2130" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2153" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1454G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2130" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2153" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1454G · high / low · Original 41/128 · Edited 45/128</title>
+<rect x="410" y="2130" width="96" height="34" fill="#e4f1f0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2153" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.1</text>
+</g>
+<g><title>A1454G · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="2130" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2153" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>A1454G · low / low · Original 14/128 · Edited 13/128 · Outside 50.2% to 49.5%</title>
+<rect x="665" y="2130" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2153" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1454G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.7%</title>
+<rect x="765" y="2130" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2153" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>A1454G · high / low · Original 41/128 · Edited 45/128 · Outside 69.3% to 69.4%</title>
+<rect x="865" y="2130" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2153" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1454G · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 67.9%</title>
+<rect x="965" y="2130" width="96" height="34" fill="#fefefd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2153" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+</g>
+<g><title>A1454T</title>
+<text x="36" y="2191" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1454T</text>
+<g><title>A1454T · low / low · Original 14/128 · Edited 13/128</title>
+<rect x="210" y="2168" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2191" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1454T · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2168" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2191" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1454T · high / low · Original 41/128 · Edited 42/128</title>
+<rect x="410" y="2168" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2191" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>A1454T · high / high · Original 58/128 · Edited 58/128</title>
+<rect x="510" y="2168" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2191" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1454T · low / low · Original 14/128 · Edited 13/128 · Outside 50.2% to 50.1%</title>
+<rect x="665" y="2168" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2191" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>A1454T · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.8%</title>
+<rect x="765" y="2168" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2191" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1454T · high / low · Original 41/128 · Edited 42/128 · Outside 69.3% to 68.8%</title>
+<rect x="865" y="2168" width="96" height="34" fill="#fdfbfa" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2191" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.6</text>
+</g>
+<g><title>A1454T · high / high · Original 58/128 · Edited 58/128 · Outside 68.1% to 68.0%</title>
+<rect x="965" y="2168" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2191" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+</g>
+<g><title>A1455C</title>
+<text x="36" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1455C</text>
+<g><title>A1455C · low / low · Original 14/128 · Edited 10/128</title>
+<rect x="210" y="2206" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>A1455C · low / high · Original 15/128 · Edited 17/128</title>
+<rect x="310" y="2206" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>A1455C · high / low · Original 41/128 · Edited 37/128</title>
+<rect x="410" y="2206" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>A1455C · high / high · Original 58/128 · Edited 64/128</title>
+<rect x="510" y="2206" width="96" height="34" fill="#d7e9e8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+4.7</text>
+</g>
+<g><title>A1455C · low / low · Original 14/128 · Edited 10/128 · Outside 50.2% to 50.8%</title>
+<rect x="665" y="2206" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+<g><title>A1455C · low / high · Original 15/128 · Edited 17/128 · Outside 68.8% to 63.7%</title>
+<rect x="765" y="2206" width="96" height="34" fill="#eee0d6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.1</text>
+</g>
+<g><title>A1455C · high / low · Original 41/128 · Edited 37/128 · Outside 69.3% to 67.6%</title>
+<rect x="865" y="2206" width="96" height="34" fill="#f9f4f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.7</text>
+</g>
+<g><title>A1455C · high / high · Original 58/128 · Edited 64/128 · Outside 68.1% to 68.7%</title>
+<rect x="965" y="2206" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2229" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+</g>
+<g><title>A1455G</title>
+<text x="36" y="2267" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1455G</text>
+<g><title>A1455G · low / low · Original 14/128 · Edited 13/128</title>
+<rect x="210" y="2244" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2267" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1455G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2244" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2267" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1455G · high / low · Original 41/128 · Edited 42/128</title>
+<rect x="410" y="2244" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2267" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>A1455G · high / high · Original 58/128 · Edited 58/128</title>
+<rect x="510" y="2244" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2267" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>A1455G · low / low · Original 14/128 · Edited 13/128 · Outside 50.2% to 50.1%</title>
+<rect x="665" y="2244" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2267" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>A1455G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.7%</title>
+<rect x="765" y="2244" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2267" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>A1455G · high / low · Original 41/128 · Edited 42/128 · Outside 69.3% to 68.6%</title>
+<rect x="865" y="2244" width="96" height="34" fill="#fcfaf9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2267" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.8</text>
+</g>
+<g><title>A1455G · high / high · Original 58/128 · Edited 58/128 · Outside 68.1% to 68.5%</title>
+<rect x="965" y="2244" width="96" height="34" fill="#fcfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2267" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.4</text>
+</g>
+</g>
+<g><title>A1455T</title>
+<text x="36" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">A1455T</text>
+<g><title>A1455T · low / low · Original 14/128 · Edited 10/128</title>
+<rect x="210" y="2282" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>A1455T · low / high · Original 15/128 · Edited 18/128</title>
+<rect x="310" y="2282" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>A1455T · high / low · Original 41/128 · Edited 34/128</title>
+<rect x="410" y="2282" width="96" height="34" fill="#edddd3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.5</text>
+</g>
+<g><title>A1455T · high / high · Original 58/128 · Edited 66/128</title>
+<rect x="510" y="2282" width="96" height="34" fill="#cae2e0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+6.2</text>
+</g>
+<g><title>A1455T · low / low · Original 14/128 · Edited 10/128 · Outside 50.2% to 51.0%</title>
+<rect x="665" y="2282" width="96" height="34" fill="#f9fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>A1455T · low / high · Original 15/128 · Edited 18/128 · Outside 68.8% to 63.6%</title>
+<rect x="765" y="2282" width="96" height="34" fill="#eedfd5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.2</text>
+</g>
+<g><title>A1455T · high / low · Original 41/128 · Edited 34/128 · Outside 69.3% to 68.2%</title>
+<rect x="865" y="2282" width="96" height="34" fill="#fbf8f6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.1</text>
+</g>
+<g><title>A1455T · high / high · Original 58/128 · Edited 66/128 · Outside 68.1% to 67.8%</title>
+<rect x="965" y="2282" width="96" height="34" fill="#fefdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2305" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.3</text>
+</g>
+</g>
+<g><title>T1456A</title>
+<text x="36" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1456A</text>
+<g><title>T1456A · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="2320" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2343" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456A · low / high · Original 15/128 · Edited 13/128</title>
+<rect x="310" y="2320" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>T1456A · high / low · Original 41/128 · Edited 47/128</title>
+<rect x="410" y="2320" width="96" height="34" fill="#d7e9e8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+4.7</text>
+</g>
+<g><title>T1456A · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="2320" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>T1456A · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 52.5%</title>
+<rect x="665" y="2320" width="96" height="34" fill="#ecf5f4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>T1456A · low / high · Original 15/128 · Edited 13/128 · Outside 68.8% to 65.6%</title>
+<rect x="765" y="2320" width="96" height="34" fill="#f5ece5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>T1456A · high / low · Original 41/128 · Edited 47/128 · Outside 69.3% to 69.2%</title>
+<rect x="865" y="2320" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>T1456A · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 68.5%</title>
+<rect x="965" y="2320" width="96" height="34" fill="#fbfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2343" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.4</text>
+</g>
+</g>
+<g><title>T1456C</title>
+<text x="36" y="2381" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1456C</text>
+<g><title>T1456C · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="2358" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2381" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456C · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2358" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2381" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456C · high / low · Original 41/128 · Edited 41/128</title>
+<rect x="410" y="2358" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2381" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456C · high / high · Original 58/128 · Edited 58/128</title>
+<rect x="510" y="2358" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2381" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456C · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 50.2%</title>
+<rect x="665" y="2358" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2381" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456C · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.7%</title>
+<rect x="765" y="2358" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2381" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>T1456C · high / low · Original 41/128 · Edited 41/128 · Outside 69.3% to 68.9%</title>
+<rect x="865" y="2358" width="96" height="34" fill="#fefcfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2381" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.4</text>
+</g>
+<g><title>T1456C · high / high · Original 58/128 · Edited 58/128 · Outside 68.1% to 68.5%</title>
+<rect x="965" y="2358" width="96" height="34" fill="#fcfdfd" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2381" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.4</text>
+</g>
+</g>
+<g><title>T1456G</title>
+<text x="36" y="2419" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">T1456G</text>
+<g><title>T1456G · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="2396" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2419" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2396" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2419" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>T1456G · high / low · Original 41/128 · Edited 43/128</title>
+<rect x="410" y="2396" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2419" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>T1456G · high / high · Original 58/128 · Edited 56/128</title>
+<rect x="510" y="2396" width="96" height="34" fill="#faf5f2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2419" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.6</text>
+</g>
+<g><title>T1456G · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 50.8%</title>
+<rect x="665" y="2396" width="96" height="34" fill="#fafcfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2419" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.6</text>
+</g>
+<g><title>T1456G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 68.7%</title>
+<rect x="765" y="2396" width="96" height="34" fill="#fffefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2419" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.1</text>
+</g>
+<g><title>T1456G · high / low · Original 41/128 · Edited 43/128 · Outside 69.3% to 69.2%</title>
+<rect x="865" y="2396" width="96" height="34" fill="#fefefe" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2419" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.2</text>
+</g>
+<g><title>T1456G · high / high · Original 58/128 · Edited 56/128 · Outside 68.1% to 68.2%</title>
+<rect x="965" y="2396" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2419" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.1</text>
+</g>
+</g>
+<g><title>C1396T+A1454G</title>
+<text x="36" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1396T+A1454G</text>
+<g><title>C1396T+A1454G · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="2434" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>C1396T+A1454G · low / high · Original 15/128 · Edited 16/128</title>
+<rect x="310" y="2434" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1396T+A1454G · high / low · Original 41/128 · Edited 47/128</title>
+<rect x="410" y="2434" width="96" height="34" fill="#d7e9e8" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+4.7</text>
+</g>
+<g><title>C1396T+A1454G · high / high · Original 58/128 · Edited 49/128</title>
+<rect x="510" y="2434" width="96" height="34" fill="#e8d4c6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-7.0</text>
+</g>
+<g><title>C1396T+A1454G · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 53.5%</title>
+<rect x="665" y="2434" width="96" height="34" fill="#e3f0ef" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.3</text>
+</g>
+<g><title>C1396T+A1454G · low / high · Original 15/128 · Edited 16/128 · Outside 68.8% to 63.0%</title>
+<rect x="765" y="2434" width="96" height="34" fill="#ecdcd0" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.8</text>
+</g>
+<g><title>C1396T+A1454G · high / low · Original 41/128 · Edited 47/128 · Outside 69.3% to 67.2%</title>
+<rect x="865" y="2434" width="96" height="34" fill="#f8f2ee" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.1</text>
+</g>
+<g><title>C1396T+A1454G · high / high · Original 58/128 · Edited 49/128 · Outside 68.1% to 66.7%</title>
+<rect x="965" y="2434" width="96" height="34" fill="#faf6f4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2457" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.4</text>
+</g>
+</g>
+<g><title>C1396T+A1455C</title>
+<text x="36" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">C1396T+A1455C</text>
+<g><title>C1396T+A1455C · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="2472" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2495" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>C1396T+A1455C · low / high · Original 15/128 · Edited 16/128</title>
+<rect x="310" y="2472" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>C1396T+A1455C · high / low · Original 41/128 · Edited 44/128</title>
+<rect x="410" y="2472" width="96" height="34" fill="#ebf4f3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+2.3</text>
+</g>
+<g><title>C1396T+A1455C · high / high · Original 58/128 · Edited 54/128</title>
+<rect x="510" y="2472" width="96" height="34" fill="#f5ece6" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-3.1</text>
+</g>
+<g><title>C1396T+A1455C · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 54.5%</title>
+<rect x="665" y="2472" width="96" height="34" fill="#dbebea" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+4.3</text>
+</g>
+<g><title>C1396T+A1455C · low / high · Original 15/128 · Edited 16/128 · Outside 68.8% to 58.4%</title>
+<rect x="765" y="2472" width="96" height="34" fill="#ddc0ab" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-10.3</text>
+</g>
+<g><title>C1396T+A1455C · high / low · Original 41/128 · Edited 44/128 · Outside 69.3% to 67.0%</title>
+<rect x="865" y="2472" width="96" height="34" fill="#f7f0ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.4</text>
+</g>
+<g><title>C1396T+A1455C · high / high · Original 58/128 · Edited 54/128 · Outside 68.1% to 66.8%</title>
+<rect x="965" y="2472" width="96" height="34" fill="#fbf7f5" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2495" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.3</text>
+</g>
+</g>
+<g><title>G1401C+A1454G</title>
+<text x="36" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1401C+A1454G</text>
+<g><title>G1401C+A1454G · low / low · Original 14/128 · Edited 16/128</title>
+<rect x="210" y="2510" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1401C+A1454G · low / high · Original 15/128 · Edited 15/128</title>
+<rect x="310" y="2510" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2533" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1401C+A1454G · high / low · Original 41/128 · Edited 46/128</title>
+<rect x="410" y="2510" width="96" height="34" fill="#deedec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.9</text>
+</g>
+<g><title>G1401C+A1454G · high / high · Original 58/128 · Edited 51/128</title>
+<rect x="510" y="2510" width="96" height="34" fill="#edddd3" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-5.5</text>
+</g>
+<g><title>G1401C+A1454G · low / low · Original 14/128 · Edited 16/128 · Outside 50.2% to 53.9%</title>
+<rect x="665" y="2510" width="96" height="34" fill="#e0eeed" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+3.6</text>
+</g>
+<g><title>G1401C+A1454G · low / high · Original 15/128 · Edited 15/128 · Outside 68.8% to 62.1%</title>
+<rect x="765" y="2510" width="96" height="34" fill="#e9d6c9" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-6.7</text>
+</g>
+<g><title>G1401C+A1454G · high / low · Original 41/128 · Edited 46/128 · Outside 69.3% to 67.7%</title>
+<rect x="865" y="2510" width="96" height="34" fill="#f9f5f1" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.7</text>
+</g>
+<g><title>G1401C+A1454G · high / high · Original 58/128 · Edited 51/128 · Outside 68.1% to 67.7%</title>
+<rect x="965" y="2510" width="96" height="34" fill="#fefdfc" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2533" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-0.4</text>
+</g>
+</g>
+<g><title>G1401C+A1455C</title>
+<text x="36" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="start">G1401C+A1455C</text>
+<g><title>G1401C+A1455C · low / low · Original 14/128 · Edited 14/128</title>
+<rect x="210" y="2548" width="96" height="34" fill="#ffffff" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="258" y="2571" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0.0</text>
+</g>
+<g><title>G1401C+A1455C · low / high · Original 15/128 · Edited 16/128</title>
+<rect x="310" y="2548" width="96" height="34" fill="#f8fbfb" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="358" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+0.8</text>
+</g>
+<g><title>G1401C+A1455C · high / low · Original 41/128 · Edited 43/128</title>
+<rect x="410" y="2548" width="96" height="34" fill="#f2f8f7" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="458" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+1.6</text>
+</g>
+<g><title>G1401C+A1455C · high / high · Original 58/128 · Edited 55/128</title>
+<rect x="510" y="2548" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="558" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+<g><title>G1401C+A1455C · low / low · Original 14/128 · Edited 14/128 · Outside 50.2% to 54.5%</title>
+<rect x="665" y="2548" width="96" height="34" fill="#dbebea" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="713" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">+4.3</text>
+</g>
+<g><title>G1401C+A1455C · low / high · Original 15/128 · Edited 16/128 · Outside 68.8% to 59.3%</title>
+<rect x="765" y="2548" width="96" height="34" fill="#dfc5b2" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="813" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-9.5</text>
+</g>
+<g><title>G1401C+A1455C · high / low · Original 41/128 · Edited 43/128 · Outside 69.3% to 67.9%</title>
+<rect x="865" y="2548" width="96" height="34" fill="#faf6f4" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="913" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-1.4</text>
+</g>
+<g><title>G1401C+A1455C · high / high · Original 58/128 · Edited 55/128 · Outside 68.1% to 65.8%</title>
+<rect x="965" y="2548" width="96" height="34" fill="#f7f1ec" rx="5" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="1013" y="2571" font-size="17" fill="#102d45" font-weight="700" text-anchor="middle">-2.3</text>
+</g>
+</g>
+<path d="M36 2622 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="2655" font-size="19" fill="#102d45" font-weight="700" text-anchor="start">Left and right labels define the groups. Outside means positions beyond both flanks.</text>
+<text x="36" y="2685" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Each comparison uses 128 draws per version. A dash means fewer than five in a group on either version.</text>
+<text x="36" y="2712" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Green indicates an increase and brown a decrease. Color saturates at 30 points. Small changes can be noise.</text>
+</g>
+</svg>

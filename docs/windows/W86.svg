@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="351" viewBox="0 0 1120 351" role="img" aria-labelledby="title desc">
+<title id="title">W86    ·    3 unresolved edits</title>
+<desc id="desc">Each flank and the combined outer region need five retained positions.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="349" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="53" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">W86    ·    3 unresolved edits</text>
+<text x="36" y="91" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">SMFNet simulation    ·    Center 779   |   192 bases per flank   |   High at 50%   |   Buffer 5 bases</text>
+<path d="M36 115 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="48" y="137" width="312" height="107" fill="#ffebce" rx="12" stroke="none" stroke-width="1.5"/>
+<text x="204" y="173" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">Left flank</text>
+<text x="204" y="218" font-size="24" fill="#9b470b" font-weight="700" text-anchor="middle">4 of 4 retained</text>
+<rect x="404" y="137" width="312" height="107" fill="#e6f4f1" rx="12" stroke="none" stroke-width="1.5"/>
+<text x="560" y="173" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">Right flank</text>
+<text x="560" y="218" font-size="24" fill="#00746b" font-weight="700" text-anchor="middle">14 of 14 retained</text>
+<rect x="760" y="137" width="312" height="107" fill="#e6f4f1" rx="12" stroke="none" stroke-width="1.5"/>
+<text x="916" y="173" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">Outside</text>
+<text x="916" y="218" font-size="24" fill="#00746b" font-weight="700" text-anchor="middle">54 of 54 retained</text>
+<text x="36" y="289" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">Each of the three areas needs at least five positions after filtering.</text>
+<text x="36" y="324" font-size="19" fill="#445f74" font-weight="400" text-anchor="start">This window cannot support the grouping. The graph keeps each edit without assigning any pattern.</text>
+</g>
+</svg>

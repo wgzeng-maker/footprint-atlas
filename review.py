@@ -12,6 +12,29 @@ def read(name, folder="fiber"):
         return list(csv.DictReader(f))
 
 
+def targets():
+    print("MEASURED    Could the assay label the exact base that differs?")
+    print("Both means that each DNA version has a potential target on one strand.")
+    print("The outcome uses only other positions more than 32 bases away.\n")
+    print("Opportunity    Regions   Direction agreement across read orientations")
+    results = read("targets")
+    for row in results:
+        if row["opportunity"] == "neither_minus_any":
+            continue
+        decision = {
+            "insufficient": "Too few regions",
+            "agreement": "Evidence in aggregate",
+            "unclear": "Unclear",
+        }[row["decision"]]
+        print(f"  {row['opportunity']:<11} {row['used']:>6}   {decision}")
+    print("\nOnly four regions lacked a target on both versions. No direct comparison")
+    print("of that group with the other 79 was made. Keep those candidates in scope.")
+    print(
+        "In the first mouse screen all 66 substitutions of a readable C were excluded."
+    )
+    print("The mouse assay has different labeling chemistry.")
+
+
 def human():
     return [r for r in read("coverage") if r["split"] == "test"]
 
@@ -493,6 +516,7 @@ if __name__ == "__main__":
     choices = {
         "summary": summary,
         "screening": screening,
+        "targets": targets,
         "sites": sites,
         "scores": performance,
         "scales": resolution,
@@ -504,18 +528,20 @@ if __name__ == "__main__":
     ap.add_argument(
         "view",
         nargs="?",
-        choices=[*choices, "region", "pattern", "edit", "shortlist"],
+        choices=[*choices, "region", "pattern", "edit", "shortlist", "window"],
         default="summary",
     )
     ap.add_argument("--radius", type=int, choices=(64, 128, 192))
     ap.add_argument("--threshold", type=int, choices=(35, 50, 65))
     ap.add_argument("key", nargs="?", help="A region, edit or window code")
     ap.add_argument(
-        "--results", type=Path, help="Review an edit from a new scan directory"
+        "--results",
+        type=Path,
+        help="Review an edit or window from a new scan directory",
     )
     args = ap.parse_args()
-    if args.results and args.view != "edit":
-        ap.error("Use --results with the edit view")
+    if args.results and args.view not in {"edit", "window"}:
+        ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
     if args.view == "pattern":
@@ -534,6 +560,18 @@ if __name__ == "__main__":
             edit(args.key, ap)
     elif args.view == "shortlist":
         shortlist(args.key, ap)
+    elif args.view == "window":
+        from variants import overview
+
+        try:
+            panels = overview.load(
+                args.results or BASE / "variants" / "results" / "default"
+            )
+            if args.key not in panels:
+                ap.error("Select a window in edits.csv")
+            overview.text(panels[args.key])
+        except (KeyError, ValueError, OSError) as exc:
+            ap.error(str(exc))
     elif args.key:
         ap.error("This view does not take a code")
     else:

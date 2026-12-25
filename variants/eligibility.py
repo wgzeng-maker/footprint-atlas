@@ -65,7 +65,10 @@ def supplied(path):
         doc = demo()
         source = "Synthetic example"
     names = set()
+    windows = set()
     for r in from_json(doc):
+        check(r.name.lower() not in windows, "Window names differ only by case")
+        windows.add(r.name.lower())
         changes = {}
         for v in r.samples:
             if v == "WT":

@@ -1,0 +1,1299 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="source" for="graph" attr.name="source" attr.type="string" />
+  <key id="window" for="graph" attr.name="window" attr.type="string" />
+  <key id="center" for="graph" attr.name="center" attr.type="int" />
+  <key id="guard" for="graph" attr.name="guard" attr.type="int" />
+  <key id="threshold" for="graph" attr.name="threshold" attr.type="int" />
+  <key id="radius" for="graph" attr.name="radius" attr.type="int" />
+  <key id="left" for="graph" attr.name="left" attr.type="int" />
+  <key id="right" for="graph" attr.name="right" attr.type="int" />
+  <key id="outer_left" for="graph" attr.name="outer_left" attr.type="int" />
+  <key id="outer_right" for="graph" attr.name="outer_right" attr.type="int" />
+  <key id="label" for="node" attr.name="label" attr.type="string" />
+  <key id="kind" for="node" attr.name="kind" attr.type="string" />
+  <key id="status" for="node" attr.name="status" attr.type="string" />
+  <key id="reason" for="node" attr.name="reason" attr.type="string" />
+  <key id="substitutions" for="node" attr.name="substitutions" attr.type="string" />
+  <key id="draws" for="node" attr.name="draws" attr.type="int" />
+  <key id="count" for="edge" attr.name="count" attr.type="int" />
+  <key id="fraction" for="edge" attr.name="fraction" attr.type="double" />
+  <key id="outside_mean" for="edge" attr.name="outside_mean" attr.type="double" />
+  <key id="outside_sd" for="edge" attr.name="outside_sd" attr.type="double" />
+  <graph id="overview" edgedefault="undirected">
+    <data key="source">SMFNet simulation</data>
+    <data key="window">R00</data>
+    <data key="center">703</data>
+    <data key="guard">5</data>
+    <data key="threshold">50</data>
+    <data key="radius">192</data>
+    <data key="left">12</data>
+    <data key="right">9</data>
+    <data key="outer_left">0</data>
+    <data key="outer_right">23</data>
+    <node id="LL">
+      <data key="label">low / low</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="LH">
+      <data key="label">low / high</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="HL">
+      <data key="label">high / low</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="HH">
+      <data key="label">high / high</data>
+      <data key="kind">predicted pattern</data>
+    </node>
+    <node id="wt">
+      <data key="kind">DNA version</data>
+      <data key="label">WT</data>
+      <data key="status">usable</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit1">
+      <data key="kind">DNA version</data>
+      <data key="label">C677A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">677</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit2">
+      <data key="kind">DNA version</data>
+      <data key="label">C677T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">677</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit3">
+      <data key="kind">DNA version</data>
+      <data key="label">C678A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">678</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit4">
+      <data key="kind">DNA version</data>
+      <data key="label">C678T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">678</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit5">
+      <data key="kind">DNA version</data>
+      <data key="label">C679A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">679</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit6">
+      <data key="kind">DNA version</data>
+      <data key="label">C679T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">679</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit7">
+      <data key="kind">DNA version</data>
+      <data key="label">C680A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">680</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit8">
+      <data key="kind">DNA version</data>
+      <data key="label">C680T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">680</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit9">
+      <data key="kind">DNA version</data>
+      <data key="label">T681A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">681</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit10">
+      <data key="kind">DNA version</data>
+      <data key="label">T681C</data>
+      <data key="status">usable</data>
+      <data key="substitutions">681</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit11">
+      <data key="kind">DNA version</data>
+      <data key="label">C682A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">682</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit12">
+      <data key="kind">DNA version</data>
+      <data key="label">C682T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">682</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit13">
+      <data key="kind">DNA version</data>
+      <data key="label">C683A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">683</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit14">
+      <data key="kind">DNA version</data>
+      <data key="label">C683T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">683</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit15">
+      <data key="kind">DNA version</data>
+      <data key="label">C684A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">684</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit16">
+      <data key="kind">DNA version</data>
+      <data key="label">C684T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">684</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit17">
+      <data key="kind">DNA version</data>
+      <data key="label">C685A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">685</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit18">
+      <data key="kind">DNA version</data>
+      <data key="label">C685T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">685</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit19">
+      <data key="kind">DNA version</data>
+      <data key="label">T719A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">719</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit20">
+      <data key="kind">DNA version</data>
+      <data key="label">T719G</data>
+      <data key="status">usable</data>
+      <data key="substitutions">719</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit21">
+      <data key="kind">DNA version</data>
+      <data key="label">C722A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">722</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit22">
+      <data key="kind">DNA version</data>
+      <data key="label">C722T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">722</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit23">
+      <data key="kind">DNA version</data>
+      <data key="label">C723A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">723</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit24">
+      <data key="kind">DNA version</data>
+      <data key="label">C723T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">723</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit25">
+      <data key="kind">DNA version</data>
+      <data key="label">C724A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">724</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit26">
+      <data key="kind">DNA version</data>
+      <data key="label">C724T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">724</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit27">
+      <data key="kind">DNA version</data>
+      <data key="label">A725C</data>
+      <data key="status">usable</data>
+      <data key="substitutions">725</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit28">
+      <data key="kind">DNA version</data>
+      <data key="label">A725T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">725</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit29">
+      <data key="kind">DNA version</data>
+      <data key="label">C726A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">726</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit30">
+      <data key="kind">DNA version</data>
+      <data key="label">C726T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">726</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit31">
+      <data key="kind">DNA version</data>
+      <data key="label">C727A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">727</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit32">
+      <data key="kind">DNA version</data>
+      <data key="label">C727T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">727</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit33">
+      <data key="kind">DNA version</data>
+      <data key="label">C728A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">728</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit34">
+      <data key="kind">DNA version</data>
+      <data key="label">C728T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">728</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit35">
+      <data key="kind">DNA version</data>
+      <data key="label">T729A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">729</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit36">
+      <data key="kind">DNA version</data>
+      <data key="label">T729C</data>
+      <data key="status">usable</data>
+      <data key="substitutions">729</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit37">
+      <data key="kind">DNA version</data>
+      <data key="label">C730A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">730</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit38">
+      <data key="kind">DNA version</data>
+      <data key="label">C730T</data>
+      <data key="status">usable</data>
+      <data key="substitutions">730</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit39">
+      <data key="kind">DNA version</data>
+      <data key="label">C680A+A725C</data>
+      <data key="status">usable</data>
+      <data key="substitutions">680|725</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit40">
+      <data key="kind">DNA version</data>
+      <data key="label">C680A+C726A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">680|726</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit41">
+      <data key="kind">DNA version</data>
+      <data key="label">C682A+A725C</data>
+      <data key="status">usable</data>
+      <data key="substitutions">682|725</data>
+      <data key="draws">128</data>
+    </node>
+    <node id="edit42">
+      <data key="kind">DNA version</data>
+      <data key="label">C682A+C726A</data>
+      <data key="status">usable</data>
+      <data key="substitutions">682|726</data>
+      <data key="draws">128</data>
+    </node>
+    <edge source="wt" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.642292490119</data>
+      <data key="outside_sd">0.134800518533</data>
+    </edge>
+    <edge source="wt" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="wt" target="HL">
+      <data key="count">59</data>
+      <data key="fraction">0.4609375</data>
+      <data key="outside_mean">0.644804716286</data>
+      <data key="outside_sd">0.158859877314</data>
+    </edge>
+    <edge source="wt" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.76185770751</data>
+      <data key="outside_sd">0.155634107205</data>
+    </edge>
+    <edge source="edit1" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.658385093168</data>
+      <data key="outside_sd">0.14241086111</data>
+    </edge>
+    <edge source="edit1" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit1" target="HL">
+      <data key="count">59</data>
+      <data key="fraction">0.4609375</data>
+      <data key="outside_mean">0.64406779661</data>
+      <data key="outside_sd">0.158515244495</data>
+    </edge>
+    <edge source="edit1" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.753623188406</data>
+      <data key="outside_sd">0.16347111245</data>
+    </edge>
+    <edge source="edit2" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.647826086957</data>
+      <data key="outside_sd">0.140284118372</data>
+    </edge>
+    <edge source="edit2" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit2" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.64005702067</data>
+      <data key="outside_sd">0.157391133706</data>
+    </edge>
+    <edge source="edit2" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.760869565217</data>
+      <data key="outside_sd">0.157043283427</data>
+    </edge>
+    <edge source="edit3" target="LL">
+      <data key="count">23</data>
+      <data key="fraction">0.1796875</data>
+      <data key="outside_mean">0.650283553875</data>
+      <data key="outside_sd">0.137163881463</data>
+    </edge>
+    <edge source="edit3" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit3" target="HL">
+      <data key="count">57</data>
+      <data key="fraction">0.4453125</data>
+      <data key="outside_mean">0.643783371472</data>
+      <data key="outside_sd">0.15469050327</data>
+    </edge>
+    <edge source="edit3" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.751690821256</data>
+      <data key="outside_sd">0.162316487843</data>
+    </edge>
+    <edge source="edit4" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.645962732919</data>
+      <data key="outside_sd">0.13699841615</data>
+    </edge>
+    <edge source="edit4" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit4" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.645652173913</data>
+      <data key="outside_sd">0.162054233036</data>
+    </edge>
+    <edge source="edit4" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.760869565217</data>
+      <data key="outside_sd">0.157043283427</data>
+    </edge>
+    <edge source="edit5" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.654347826087</data>
+      <data key="outside_sd">0.132684638944</data>
+    </edge>
+    <edge source="edit5" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit5" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.640769779045</data>
+      <data key="outside_sd">0.163241742129</data>
+    </edge>
+    <edge source="edit5" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.759881422925</data>
+      <data key="outside_sd">0.157319793475</data>
+    </edge>
+    <edge source="edit6" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.65652173913</data>
+      <data key="outside_sd">0.131498333678</data>
+    </edge>
+    <edge source="edit6" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit6" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.642195295795</data>
+      <data key="outside_sd">0.162950397125</data>
+    </edge>
+    <edge source="edit6" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.760869565217</data>
+      <data key="outside_sd">0.155919524564</data>
+    </edge>
+    <edge source="edit7" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.636956521739</data>
+      <data key="outside_sd">0.134027559583</data>
+    </edge>
+    <edge source="edit7" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit7" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.647101449275</data>
+      <data key="outside_sd">0.162501761163</data>
+    </edge>
+    <edge source="edit7" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.763285024155</data>
+      <data key="outside_sd">0.154153012823</data>
+    </edge>
+    <edge source="edit8" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.636956521739</data>
+      <data key="outside_sd">0.134027559583</data>
+    </edge>
+    <edge source="edit8" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit8" target="HL">
+      <data key="count">59</data>
+      <data key="fraction">0.4609375</data>
+      <data key="outside_mean">0.647752394989</data>
+      <data key="outside_sd">0.15565621833</data>
+    </edge>
+    <edge source="edit8" target="HH">
+      <data key="count">46</data>
+      <data key="fraction">0.359375</data>
+      <data key="outside_mean">0.755198487713</data>
+      <data key="outside_sd">0.161997273517</data>
+    </edge>
+    <edge source="edit9" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.650197628458</data>
+      <data key="outside_sd">0.126921116427</data>
+    </edge>
+    <edge source="edit9" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit9" target="HL">
+      <data key="count">55</data>
+      <data key="fraction">0.4296875</data>
+      <data key="outside_mean">0.64347826087</data>
+      <data key="outside_sd">0.167431557157</data>
+    </edge>
+    <edge source="edit9" target="HH">
+      <data key="count">47</data>
+      <data key="fraction">0.3671875</data>
+      <data key="outside_mean">0.756706753006</data>
+      <data key="outside_sd">0.160560059507</data>
+    </edge>
+    <edge source="edit10" target="LL">
+      <data key="count">27</data>
+      <data key="fraction">0.2109375</data>
+      <data key="outside_mean">0.631239935588</data>
+      <data key="outside_sd">0.1272580663</data>
+    </edge>
+    <edge source="edit10" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit10" target="HL">
+      <data key="count">48</data>
+      <data key="fraction">0.375</data>
+      <data key="outside_mean">0.647644927536</data>
+      <data key="outside_sd">0.177855314334</data>
+    </edge>
+    <edge source="edit10" target="HH">
+      <data key="count">49</data>
+      <data key="fraction">0.3828125</data>
+      <data key="outside_mean">0.756876663709</data>
+      <data key="outside_sd">0.148484883079</data>
+    </edge>
+    <edge source="edit11" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.658695652174</data>
+      <data key="outside_sd">0.131781755949</data>
+    </edge>
+    <edge source="edit11" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit11" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.63768115942</data>
+      <data key="outside_sd">0.164378794591</data>
+    </edge>
+    <edge source="edit11" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.760869565217</data>
+      <data key="outside_sd">0.155919524564</data>
+    </edge>
+    <edge source="edit12" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.639130434783</data>
+      <data key="outside_sd">0.134638588442</data>
+    </edge>
+    <edge source="edit12" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit12" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.639130434783</data>
+      <data key="outside_sd">0.157944081952</data>
+    </edge>
+    <edge source="edit12" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.763285024155</data>
+      <data key="outside_sd">0.154153012823</data>
+    </edge>
+    <edge source="edit13" target="LL">
+      <data key="count">19</data>
+      <data key="fraction">0.1484375</data>
+      <data key="outside_mean">0.661327231121</data>
+      <data key="outside_sd">0.134851896923</data>
+    </edge>
+    <edge source="edit13" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit13" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.640769779045</data>
+      <data key="outside_sd">0.162467899858</data>
+    </edge>
+    <edge source="edit13" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.760869565217</data>
+      <data key="outside_sd">0.155919524564</data>
+    </edge>
+    <edge source="edit14" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.658695652174</data>
+      <data key="outside_sd">0.131781755949</data>
+    </edge>
+    <edge source="edit14" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit14" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.63863150392</data>
+      <data key="outside_sd">0.163172119996</data>
+    </edge>
+    <edge source="edit14" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.760869565217</data>
+      <data key="outside_sd">0.155919524564</data>
+    </edge>
+    <edge source="edit15" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.648033126294</data>
+      <data key="outside_sd">0.137424845868</data>
+    </edge>
+    <edge source="edit15" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit15" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.645652173913</data>
+      <data key="outside_sd">0.162054233036</data>
+    </edge>
+    <edge source="edit15" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.760869565217</data>
+      <data key="outside_sd">0.155919524564</data>
+    </edge>
+    <edge source="edit16" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.652173913043</data>
+      <data key="outside_sd">0.129708120784</data>
+    </edge>
+    <edge source="edit16" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit16" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.64347826087</data>
+      <data key="outside_sd">0.164014548634</data>
+    </edge>
+    <edge source="edit16" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.759881422925</data>
+      <data key="outside_sd">0.157319793475</data>
+    </edge>
+    <edge source="edit17" target="LL">
+      <data key="count">23</data>
+      <data key="fraction">0.1796875</data>
+      <data key="outside_mean">0.642722117202</data>
+      <data key="outside_sd">0.132368097513</data>
+    </edge>
+    <edge source="edit17" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit17" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.637931034483</data>
+      <data key="outside_sd">0.159466312829</data>
+    </edge>
+    <edge source="edit17" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.76185770751</data>
+      <data key="outside_sd">0.155634107205</data>
+    </edge>
+    <edge source="edit18" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.644268774704</data>
+      <data key="outside_sd">0.13527018178</data>
+    </edge>
+    <edge source="edit18" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit18" target="HL">
+      <data key="count">59</data>
+      <data key="fraction">0.4609375</data>
+      <data key="outside_mean">0.646278555637</data>
+      <data key="outside_sd">0.162772413778</data>
+    </edge>
+    <edge source="edit18" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.76185770751</data>
+      <data key="outside_sd">0.155634107205</data>
+    </edge>
+    <edge source="edit19" target="LL">
+      <data key="count">19</data>
+      <data key="fraction">0.1484375</data>
+      <data key="outside_mean">0.647597254005</data>
+      <data key="outside_sd">0.130350002111</data>
+    </edge>
+    <edge source="edit19" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit19" target="HL">
+      <data key="count">59</data>
+      <data key="fraction">0.4609375</data>
+      <data key="outside_mean">0.642593957259</data>
+      <data key="outside_sd">0.159252334622</data>
+    </edge>
+    <edge source="edit19" target="HH">
+      <data key="count">47</data>
+      <data key="fraction">0.3671875</data>
+      <data key="outside_mean">0.755781683626</data>
+      <data key="outside_sd">0.161807715475</data>
+    </edge>
+    <edge source="edit20" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.64347826087</data>
+      <data key="outside_sd">0.126642035493</data>
+    </edge>
+    <edge source="edit20" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit20" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.646176911544</data>
+      <data key="outside_sd">0.162772116078</data>
+    </edge>
+    <edge source="edit20" target="HH">
+      <data key="count">47</data>
+      <data key="fraction">0.3671875</data>
+      <data key="outside_mean">0.751156336725</data>
+      <data key="outside_sd">0.161591423819</data>
+    </edge>
+    <edge source="edit21" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.634782608696</data>
+      <data key="outside_sd">0.134860094358</data>
+    </edge>
+    <edge source="edit21" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit21" target="HL">
+      <data key="count">56</data>
+      <data key="fraction">0.4375</data>
+      <data key="outside_mean">0.640527950311</data>
+      <data key="outside_sd">0.165506522842</data>
+    </edge>
+    <edge source="edit21" target="HH">
+      <data key="count">49</data>
+      <data key="fraction">0.3828125</data>
+      <data key="outside_mean">0.747116237799</data>
+      <data key="outside_sd">0.153635186174</data>
+    </edge>
+    <edge source="edit22" target="LL">
+      <data key="count">19</data>
+      <data key="fraction">0.1484375</data>
+      <data key="outside_mean">0.638443935927</data>
+      <data key="outside_sd">0.137530529027</data>
+    </edge>
+    <edge source="edit22" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit22" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.64347826087</data>
+      <data key="outside_sd">0.155799529266</data>
+    </edge>
+    <edge source="edit22" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.753623188406</data>
+      <data key="outside_sd">0.156488797588</data>
+    </edge>
+    <edge source="edit23" target="LL">
+      <data key="count">23</data>
+      <data key="fraction">0.1796875</data>
+      <data key="outside_mean">0.640831758034</data>
+      <data key="outside_sd">0.131887425701</data>
+    </edge>
+    <edge source="edit23" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit23" target="HL">
+      <data key="count">57</data>
+      <data key="fraction">0.4453125</data>
+      <data key="outside_mean">0.642257818459</data>
+      <data key="outside_sd">0.164746293025</data>
+    </edge>
+    <edge source="edit23" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.753623188406</data>
+      <data key="outside_sd">0.16347111245</data>
+    </edge>
+    <edge source="edit24" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.652173913043</data>
+      <data key="outside_sd">0.133077724014</data>
+    </edge>
+    <edge source="edit24" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit24" target="HL">
+      <data key="count">53</data>
+      <data key="fraction">0.4140625</data>
+      <data key="outside_mean">0.641509433962</data>
+      <data key="outside_sd">0.162436027917</data>
+    </edge>
+    <edge source="edit24" target="HH">
+      <data key="count">51</data>
+      <data key="fraction">0.3984375</data>
+      <data key="outside_mean">0.751065643649</data>
+      <data key="outside_sd">0.158699447572</data>
+    </edge>
+    <edge source="edit25" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.644268774704</data>
+      <data key="outside_sd">0.13527018178</data>
+    </edge>
+    <edge source="edit25" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit25" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.640179910045</data>
+      <data key="outside_sd">0.158716936066</data>
+    </edge>
+    <edge source="edit25" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.757487922705</data>
+      <data key="outside_sd">0.156622960488</data>
+    </edge>
+    <edge source="edit26" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.647826086957</data>
+      <data key="outside_sd">0.140284118372</data>
+    </edge>
+    <edge source="edit26" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit26" target="HL">
+      <data key="count">60</data>
+      <data key="fraction">0.46875</data>
+      <data key="outside_mean">0.642753623188</data>
+      <data key="outside_sd">0.154621161167</data>
+    </edge>
+    <edge source="edit26" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.753623188406</data>
+      <data key="outside_sd">0.16347111245</data>
+    </edge>
+    <edge source="edit27" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.629399585921</data>
+      <data key="outside_sd">0.124213250086</data>
+    </edge>
+    <edge source="edit27" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit27" target="HL">
+      <data key="count">52</data>
+      <data key="fraction">0.40625</data>
+      <data key="outside_mean">0.655518394649</data>
+      <data key="outside_sd">0.165805511738</data>
+    </edge>
+    <edge source="edit27" target="HH">
+      <data key="count">52</data>
+      <data key="fraction">0.40625</data>
+      <data key="outside_mean">0.753344481605</data>
+      <data key="outside_sd">0.153952859408</data>
+    </edge>
+    <edge source="edit28" target="LL">
+      <data key="count">18</data>
+      <data key="fraction">0.140625</data>
+      <data key="outside_mean">0.652173913043</data>
+      <data key="outside_sd">0.132548936264</data>
+    </edge>
+    <edge source="edit28" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit28" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.646471846044</data>
+      <data key="outside_sd">0.156254887225</data>
+    </edge>
+    <edge source="edit28" target="HH">
+      <data key="count">46</data>
+      <data key="fraction">0.359375</data>
+      <data key="outside_mean">0.754253308129</data>
+      <data key="outside_sd">0.163252334198</data>
+    </edge>
+    <edge source="edit29" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.642292490119</data>
+      <data key="outside_sd">0.134800518533</data>
+    </edge>
+    <edge source="edit29" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit29" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.636431784108</data>
+      <data key="outside_sd">0.166249591074</data>
+    </edge>
+    <edge source="edit29" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.759420289855</data>
+      <data key="outside_sd">0.154721753814</data>
+    </edge>
+    <edge source="edit30" target="LL">
+      <data key="count">19</data>
+      <data key="fraction">0.1484375</data>
+      <data key="outside_mean">0.638443935927</data>
+      <data key="outside_sd">0.137530529027</data>
+    </edge>
+    <edge source="edit30" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit30" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.64290805417</data>
+      <data key="outside_sd">0.156585082613</data>
+    </edge>
+    <edge source="edit30" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.76038647343</data>
+      <data key="outside_sd">0.154450008547</data>
+    </edge>
+    <edge source="edit31" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.635610766046</data>
+      <data key="outside_sd">0.132216948426</data>
+    </edge>
+    <edge source="edit31" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit31" target="HL">
+      <data key="count">57</data>
+      <data key="fraction">0.4453125</data>
+      <data key="outside_mean">0.651411136537</data>
+      <data key="outside_sd">0.156868841339</data>
+    </edge>
+    <edge source="edit31" target="HH">
+      <data key="count">47</data>
+      <data key="fraction">0.3671875</data>
+      <data key="outside_mean">0.751156336725</data>
+      <data key="outside_sd">0.159801318982</data>
+    </edge>
+    <edge source="edit32" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.642292490119</data>
+      <data key="outside_sd">0.134800518533</data>
+    </edge>
+    <edge source="edit32" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit32" target="HL">
+      <data key="count">57</data>
+      <data key="fraction">0.4453125</data>
+      <data key="outside_mean">0.645308924485</data>
+      <data key="outside_sd">0.15843155803</data>
+    </edge>
+    <edge source="edit32" target="HH">
+      <data key="count">46</data>
+      <data key="fraction">0.359375</data>
+      <data key="outside_mean">0.750472589792</data>
+      <data key="outside_sd">0.162534738047</data>
+    </edge>
+    <edge source="edit33" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.644268774704</data>
+      <data key="outside_sd">0.13527018178</data>
+    </edge>
+    <edge source="edit33" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit33" target="HL">
+      <data key="count">55</data>
+      <data key="fraction">0.4296875</data>
+      <data key="outside_mean">0.637944664032</data>
+      <data key="outside_sd">0.159870805121</data>
+    </edge>
+    <edge source="edit33" target="HH">
+      <data key="count">48</data>
+      <data key="fraction">0.375</data>
+      <data key="outside_mean">0.76268115942</data>
+      <data key="outside_sd">0.150868814319</data>
+    </edge>
+    <edge source="edit34" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.65</data>
+      <data key="outside_sd">0.140691330022</data>
+    </edge>
+    <edge source="edit34" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit34" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.637918745545</data>
+      <data key="outside_sd">0.156304461002</data>
+    </edge>
+    <edge source="edit34" target="HH">
+      <data key="count">44</data>
+      <data key="fraction">0.34375</data>
+      <data key="outside_mean">0.76185770751</data>
+      <data key="outside_sd">0.155634107205</data>
+    </edge>
+    <edge source="edit35" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.642292490119</data>
+      <data key="outside_sd">0.134800518533</data>
+    </edge>
+    <edge source="edit35" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit35" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.637931034483</data>
+      <data key="outside_sd">0.158003816992</data>
+    </edge>
+    <edge source="edit35" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.763285024155</data>
+      <data key="outside_sd">0.154153012823</data>
+    </edge>
+    <edge source="edit36" target="LL">
+      <data key="count">19</data>
+      <data key="fraction">0.1484375</data>
+      <data key="outside_mean">0.640732265446</data>
+      <data key="outside_sd">0.138132065047</data>
+    </edge>
+    <edge source="edit36" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit36" target="HL">
+      <data key="count">61</data>
+      <data key="fraction">0.4765625</data>
+      <data key="outside_mean">0.650035637919</data>
+      <data key="outside_sd">0.159636131126</data>
+    </edge>
+    <edge source="edit36" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.763285024155</data>
+      <data key="outside_sd">0.154153012823</data>
+    </edge>
+    <edge source="edit37" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.643892339545</data>
+      <data key="outside_sd">0.124213250086</data>
+    </edge>
+    <edge source="edit37" target="LH">
+      <data key="count">5</data>
+      <data key="fraction">0.0390625</data>
+      <data key="outside_mean">0.75652173913</data>
+      <data key="outside_sd">0.113377433134</data>
+    </edge>
+    <edge source="edit37" target="HL">
+      <data key="count">56</data>
+      <data key="fraction">0.4375</data>
+      <data key="outside_mean">0.628105590062</data>
+      <data key="outside_sd">0.171107738713</data>
+    </edge>
+    <edge source="edit37" target="HH">
+      <data key="count">46</data>
+      <data key="fraction">0.359375</data>
+      <data key="outside_mean">0.759924385633</data>
+      <data key="outside_sd">0.153031161789</data>
+    </edge>
+    <edge source="edit38" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.652173913043</data>
+      <data key="outside_sd">0.127291313863</data>
+    </edge>
+    <edge source="edit38" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit38" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.634932533733</data>
+      <data key="outside_sd">0.168870382033</data>
+    </edge>
+    <edge source="edit38" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.759420289855</data>
+      <data key="outside_sd">0.154721753814</data>
+    </edge>
+    <edge source="edit39" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.629399585921</data>
+      <data key="outside_sd">0.124213250086</data>
+    </edge>
+    <edge source="edit39" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit39" target="HL">
+      <data key="count">51</data>
+      <data key="fraction">0.3984375</data>
+      <data key="outside_mean">0.649616368286</data>
+      <data key="outside_sd">0.1691548579</data>
+    </edge>
+    <edge source="edit39" target="HH">
+      <data key="count">53</data>
+      <data key="fraction">0.4140625</data>
+      <data key="outside_mean">0.758818703856</data>
+      <data key="outside_sd">0.156662431597</data>
+    </edge>
+    <edge source="edit40" target="LL">
+      <data key="count">20</data>
+      <data key="fraction">0.15625</data>
+      <data key="outside_mean">0.647826086957</data>
+      <data key="outside_sd">0.140284118372</data>
+    </edge>
+    <edge source="edit40" target="LH">
+      <data key="count">3</data>
+      <data key="fraction">0.0234375</data>
+    </edge>
+    <edge source="edit40" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.646176911544</data>
+      <data key="outside_sd">0.156540442111</data>
+    </edge>
+    <edge source="edit40" target="HH">
+      <data key="count">47</data>
+      <data key="fraction">0.3671875</data>
+      <data key="outside_mean">0.749306197965</data>
+      <data key="outside_sd">0.160445659735</data>
+    </edge>
+    <edge source="edit41" target="LL">
+      <data key="count">22</data>
+      <data key="fraction">0.171875</data>
+      <data key="outside_mean">0.626482213439</data>
+      <data key="outside_sd">0.121989605466</data>
+    </edge>
+    <edge source="edit41" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit41" target="HL">
+      <data key="count">54</data>
+      <data key="fraction">0.421875</data>
+      <data key="outside_mean">0.65539452496</data>
+      <data key="outside_sd">0.163086262224</data>
+    </edge>
+    <edge source="edit41" target="HH">
+      <data key="count">48</data>
+      <data key="fraction">0.375</data>
+      <data key="outside_mean">0.757246376812</data>
+      <data key="outside_sd">0.160147473899</data>
+    </edge>
+    <edge source="edit42" target="LL">
+      <data key="count">21</data>
+      <data key="fraction">0.1640625</data>
+      <data key="outside_mean">0.648033126294</data>
+      <data key="outside_sd">0.137424845868</data>
+    </edge>
+    <edge source="edit42" target="LH">
+      <data key="count">4</data>
+      <data key="fraction">0.03125</data>
+    </edge>
+    <edge source="edit42" target="HL">
+      <data key="count">58</data>
+      <data key="fraction">0.453125</data>
+      <data key="outside_mean">0.632683658171</data>
+      <data key="outside_sd">0.160458256174</data>
+    </edge>
+    <edge source="edit42" target="HH">
+      <data key="count">45</data>
+      <data key="fraction">0.3515625</data>
+      <data key="outside_mean">0.757487922705</data>
+      <data key="outside_sd">0.153575949184</data>
+    </edge>
+  </graph>
+</graphml>

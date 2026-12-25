@@ -1,0 +1,453 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="source" for="graph" attr.name="source" attr.type="string" />
+  <key id="window" for="graph" attr.name="window" attr.type="string" />
+  <key id="center" for="graph" attr.name="center" attr.type="int" />
+  <key id="guard" for="graph" attr.name="guard" attr.type="int" />
+  <key id="threshold" for="graph" attr.name="threshold" attr.type="int" />
+  <key id="radius" for="graph" attr.name="radius" attr.type="int" />
+  <key id="left" for="graph" attr.name="left" attr.type="int" />
+  <key id="right" for="graph" attr.name="right" attr.type="int" />
+  <key id="outer_left" for="graph" attr.name="outer_left" attr.type="int" />
+  <key id="outer_right" for="graph" attr.name="outer_right" attr.type="int" />
+  <key id="label" for="node" attr.name="label" attr.type="string" />
+  <key id="kind" for="node" attr.name="kind" attr.type="string" />
+  <key id="status" for="node" attr.name="status" attr.type="string" />
+  <key id="reason" for="node" attr.name="reason" attr.type="string" />
+  <key id="substitutions" for="node" attr.name="substitutions" attr.type="string" />
+  <key id="draws" for="node" attr.name="draws" attr.type="int" />
+  <key id="count" for="edge" attr.name="count" attr.type="int" />
+  <key id="fraction" for="edge" attr.name="fraction" attr.type="double" />
+  <key id="outside_mean" for="edge" attr.name="outside_mean" attr.type="double" />
+  <key id="outside_sd" for="edge" attr.name="outside_sd" attr.type="double" />
+  <graph id="overview" edgedefault="undirected">
+    <data key="source">SMFNet simulation</data>
+    <data key="window">R08</data>
+    <data key="center">831</data>
+    <data key="guard">5</data>
+    <data key="threshold">50</data>
+    <data key="radius">192</data>
+    <data key="left">4</data>
+    <data key="right">13</data>
+    <data key="outer_left">7</data>
+    <data key="outer_right">20</data>
+    <node id="wt">
+      <data key="kind">DNA version</data>
+      <data key="label">WT</data>
+      <data key="status">unresolved</data>
+    </node>
+    <node id="edit1">
+      <data key="kind">DNA version</data>
+      <data key="label">C809A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">809</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit2">
+      <data key="kind">DNA version</data>
+      <data key="label">C809G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">809</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit3">
+      <data key="kind">DNA version</data>
+      <data key="label">C809T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">809</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit4">
+      <data key="kind">DNA version</data>
+      <data key="label">T810A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">810</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit5">
+      <data key="kind">DNA version</data>
+      <data key="label">T810C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">810</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit6">
+      <data key="kind">DNA version</data>
+      <data key="label">T811A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">811</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit7">
+      <data key="kind">DNA version</data>
+      <data key="label">T811C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">811</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit8">
+      <data key="kind">DNA version</data>
+      <data key="label">T811G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">811</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit9">
+      <data key="kind">DNA version</data>
+      <data key="label">T812A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">812</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit10">
+      <data key="kind">DNA version</data>
+      <data key="label">T812G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">812</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit11">
+      <data key="kind">DNA version</data>
+      <data key="label">A815C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">815</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit12">
+      <data key="kind">DNA version</data>
+      <data key="label">A815G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">815</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit13">
+      <data key="kind">DNA version</data>
+      <data key="label">A815T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">815</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit14">
+      <data key="kind">DNA version</data>
+      <data key="label">T816A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">816</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit15">
+      <data key="kind">DNA version</data>
+      <data key="label">T816C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">816</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit16">
+      <data key="kind">DNA version</data>
+      <data key="label">T816G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">816</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit17">
+      <data key="kind">DNA version</data>
+      <data key="label">A817C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">817</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit18">
+      <data key="kind">DNA version</data>
+      <data key="label">A817G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">817</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit19">
+      <data key="kind">DNA version</data>
+      <data key="label">A817T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">817</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit20">
+      <data key="kind">DNA version</data>
+      <data key="label">A818C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">818</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit21">
+      <data key="kind">DNA version</data>
+      <data key="label">A818T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">818</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit22">
+      <data key="kind">DNA version</data>
+      <data key="label">C819A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">819</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit23">
+      <data key="kind">DNA version</data>
+      <data key="label">C819T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">819</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit24">
+      <data key="kind">DNA version</data>
+      <data key="label">C820A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">820</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit25">
+      <data key="kind">DNA version</data>
+      <data key="label">C820T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">820</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit26">
+      <data key="kind">DNA version</data>
+      <data key="label">A821C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">821</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit27">
+      <data key="kind">DNA version</data>
+      <data key="label">A821T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">821</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit28">
+      <data key="kind">DNA version</data>
+      <data key="label">A822G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">822</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit29">
+      <data key="kind">DNA version</data>
+      <data key="label">A822T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">822</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit30">
+      <data key="kind">DNA version</data>
+      <data key="label">G823A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">823</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit31">
+      <data key="kind">DNA version</data>
+      <data key="label">G823C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">823</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit32">
+      <data key="kind">DNA version</data>
+      <data key="label">G823T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">823</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit33">
+      <data key="kind">DNA version</data>
+      <data key="label">A843C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">843</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit34">
+      <data key="kind">DNA version</data>
+      <data key="label">A843G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">843</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit35">
+      <data key="kind">DNA version</data>
+      <data key="label">A843T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">843</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit36">
+      <data key="kind">DNA version</data>
+      <data key="label">T844A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">844</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit37">
+      <data key="kind">DNA version</data>
+      <data key="label">T844G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">844</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit38">
+      <data key="kind">DNA version</data>
+      <data key="label">A847C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">847</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit39">
+      <data key="kind">DNA version</data>
+      <data key="label">A847G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">847</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit40">
+      <data key="kind">DNA version</data>
+      <data key="label">A847T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">847</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit41">
+      <data key="kind">DNA version</data>
+      <data key="label">T848A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">848</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit42">
+      <data key="kind">DNA version</data>
+      <data key="label">T848C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">848</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit43">
+      <data key="kind">DNA version</data>
+      <data key="label">T848G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">848</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit44">
+      <data key="kind">DNA version</data>
+      <data key="label">T849A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">849</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit45">
+      <data key="kind">DNA version</data>
+      <data key="label">T849G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">849</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit46">
+      <data key="kind">DNA version</data>
+      <data key="label">G850A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">850</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit47">
+      <data key="kind">DNA version</data>
+      <data key="label">G850C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">850</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit48">
+      <data key="kind">DNA version</data>
+      <data key="label">G850T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">850</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit49">
+      <data key="kind">DNA version</data>
+      <data key="label">T851A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">851</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit50">
+      <data key="kind">DNA version</data>
+      <data key="label">T851G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">851</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit51">
+      <data key="kind">DNA version</data>
+      <data key="label">T852A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">852</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit52">
+      <data key="kind">DNA version</data>
+      <data key="label">T852C</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">852</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit53">
+      <data key="kind">DNA version</data>
+      <data key="label">C853A</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">853</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit54">
+      <data key="kind">DNA version</data>
+      <data key="label">C853G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">853</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit55">
+      <data key="kind">DNA version</data>
+      <data key="label">C853T</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">853</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit56">
+      <data key="kind">DNA version</data>
+      <data key="label">A815G+A847G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">815|847</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit57">
+      <data key="kind">DNA version</data>
+      <data key="label">A815G+T851G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">815|851</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit58">
+      <data key="kind">DNA version</data>
+      <data key="label">A821T+A847G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">821|847</data>
+      <data key="reason">few_sites</data>
+    </node>
+    <node id="edit59">
+      <data key="kind">DNA version</data>
+      <data key="label">A821T+T851G</data>
+      <data key="status">unresolved</data>
+      <data key="substitutions">821|851</data>
+      <data key="reason">few_sites</data>
+    </node>
+  </graph>
+</graphml>
