@@ -159,10 +159,15 @@ def stage(d, dev, refresh=False, holdout=False):
         for key, *_ in names:
             seen.update(readback(d, key)["keys"])
         names = json.loads((d / "holdout.json").read_text())
+    selected = [row for row in names if (row[1] == "chr20") == dev]
+    stage_selected(d, selected, audit=dev, refresh=refresh, seen=seen)
+
+
+def stage_selected(d, names, *, audit=False, refresh=False, seen=None):
+    """Extract only the selected regions, checking molecule identity across the set."""
+    seen = set() if seen is None else seen
     ref, idx = None, None
     for key, c, x, a, b in names:
-        if (c == "chr20") != dev:
-            continue
         loc = d / (key + ".npz")
         if loc.is_file() and not refresh:
             data = readback(d, key)
@@ -176,14 +181,14 @@ def stage(d, dev, refresh=False, holdout=False):
             seq = ref.window(c, x)
             require(seq[1024] == a, "Reference disagreement")
             reads, size = ranges.records(*idx, c, x - 1024, x + 1024)
-            if dev:
+            if audit:
                 early, extra = ranges.records(*idx, c, x - 1024, x + 1024, earlier=True)
                 require(
                     [r.to_string() for r in reads] == [r.to_string() for r in early],
                     "Different window after moving tile",
                 )
                 size += extra
-            data = extract(reads, x, seq, b, audit=dev)
+            data = extract(reads, x, seq, b, audit=audit)
             data.update(
                 site_sha=np.array(digest(f"{c}:{x}:{a}:{b}")), transfer=np.array(size)
             )

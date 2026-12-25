@@ -76,27 +76,32 @@ def choose(eligible, chrom, limit):
     return chosen
 
 
-def prepare(d, extend=False):
+def select_candidates(d, limits, extend=False):
+    """Partition a coordinate-only selection. None means no limit on that chromosome."""
     import pysam
 
     fetch(d, ["peaks.bed.gz", "hg001.bed", "hg001.vcf.gz", "hg001.vcf.gz.tbi"])
-    peaks = {c: [] for c in CHROM}
+    peaks = {c: [] for c in limits}
     with gzip.open(d / "peaks.bed.gz", "rt") as f:
         for row in f:
             c, a, b, *_ = row.split("\t", 3)
-            if c in CHROM:
+            if c in limits:
                 peaks[c].append((int(a) + int(b)) // 2)
-    beds = {c: [] for c in CHROM}
+    beds = {c: [] for c in limits}
     with (d / "hg001.bed").open() as f:
         for row in f:
             c, a, b = row.split()[:3]
-            if c in CHROM:
+            if c in limits:
                 beds[c].append((int(a), int(b)))
     cohort, remaining = [], []
     with pysam.TabixFile(str(d / "hg001.vcf.gz")) as vcf:
-        for c, n in CHROM.items():
+        for c, n in limits.items():
             options = list(isolate(variants(vcf, c), sorted(peaks[c]), beds[c]))
-            keep = choose(options, c, len(options) if extend and c != "chr20" else n)
+            keep = choose(
+                options,
+                c,
+                len(options) if n is None or (extend and c != "chr20") else n,
+            )
             print(
                 c,
                 len(peaks[c]),
@@ -108,8 +113,13 @@ def prepare(d, extend=False):
                 flush=True,
             )
             for i, (x, ref, alt) in enumerate(keep, 1):
-                output = cohort if i <= n else remaining
+                output = cohort if n is None or i <= n else remaining
                 output.append([f"{c[3:]}-{i:02d}", c, x, ref, alt])
+    return cohort, remaining
+
+
+def prepare(d, extend=False):
+    cohort, remaining = select_candidates(d, CHROM, extend)
     if extend:
         require(
             cohort == json.loads((d / "cohort.json").read_text()),
