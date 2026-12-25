@@ -23,9 +23,11 @@ The [second study](expression/README.md) used one DNA reporter sorted into On an
 | Keep three counts covering the 14 edges, 13 intervening sites and 26 outer sites | **62.6%** |
 | Use all 53 sites, count terms and 1,378 pairs | 64.3% |
 
-The difference between the expression groups depends on dose. Even after matching the number of marks at motif edges and on the whole molecule, On samples had more marks between motifs at each dose. Compare low-dose On with higher-dose Off and the direction reversed in both replicates. This limits what we can conclude from a footprint alone.
+The difference between the expression groups depends on dose. Even after matching the number of marks at motif edges and on the whole molecule, On samples had more marks between motifs at each dose. Compare low-dose On with higher-dose Off and the direction reversed in both replicates.
 
-![Marks between motifs in the two biological replicates, after giving all groups the same distribution of total and motif-edge counts.](expression/dose.svg)
+**The same model can look good or nearly useless depending on which samples we compare.** On the left, look at the shaded cells. The model ranked On higher 52.3% of the time when On got less drug and 75.4% when On got more. A model using only the first 11 positions was less sensitive to dose. [The neighboring DNA carried a weak signal](expression/README.md#does-reading-all-53-positions-solve-the-dose-problem) even when we compared equal numbers of positions.
+
+![Changing which group received more drug changed the same model's ranking. The four comparisons reuse held samples from one reporter.](expression/transfer.svg)
 
 An independent reporter with both expression groups measured at multiple matched doses could change the decision. [Prior work and decision](activation/PRIOR.md) · [Source checks](expression/METHODS.md#which-symbol-means-accessible) · [Reproduce](docs/reproduce.md#reporter-studies)
 

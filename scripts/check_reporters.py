@@ -256,10 +256,73 @@ def pairs():
     check(not edges, "Missing graph edge")
 
 
+def location():
+    # The same read set must underlie all sizes of this subregion. Its
+    # completeness differs slightly from the complete 53-position read set.
+    sizes = {}
+    positions = defaultdict(list)
+    for x in read(EXP / "positions.csv.gz"):
+        if x["assay"] == "reporter" and x["region"] == "promoter":
+            k = x["mode"], x["rep"], x["dose"], x["sort"]
+            check(x["called"] == x["rows"], "Promoter-side coverage")
+            n = int(x["rows"])
+            check(sizes.setdefault(k, n) == n, "Promoter-side row totals")
+            positions[k].append(int(x["position"]))
+    check(len(positions) == 32, "Missing region")
+    grid = list(positions.values())[0]
+    check(all(i == grid for i in positions.values()), "Coordinate grid")
+    regions = {
+        "all11": grid,
+        "mapped": [p for p in grid if 136 <= p + 7 <= 195],
+        "outside": [p for p in grid if p + 7 < 136 or p + 7 > 195],
+        "with191": [p for p in grid if p + 7 >= 136],
+        "below": [p for p in grid if p + 7 < 136],
+    }
+    check(regions["mapped"] == [152, 157, 183], "Mapped promoter")
+    targets = set(
+        product(("dedup", "full"), "12", ("22", "33", "44", "55", "24", "25"))
+    )
+    unseen = set(product(targets, regions))
+    mapped = {}
+    for r in read(EXP / "results/location.csv"):
+        m, rep, a, b, name = (r[k] for k in ("mode", "rep", "on", "off", "region"))
+        tag = m, rep, a + b
+        unseen.remove((tag, name))
+        cols = list(map(int, r["positions"].split("|")))
+        check(
+            cols == regions[name] and len(cols) == int(r["n"]), "Unexpected positions"
+        )
+        check(
+            int(r["n_on"]) == sizes[m, rep, a, "ON"]
+            and int(r["n_off"]) == sizes[m, rep, b, "OFF"],
+            "Region rows",
+        )
+        if name == "mapped":
+            mapped[tag] = r
+    check(not unseen, "Missing region scores")
+    n = len(list(combinations(regions["outside"], len(regions["mapped"]))))
+    for r in read(EXP / "results/location_triples.csv"):
+        tag = r["mode"], r["rep"], r["on"] + r["off"]
+        targets.remove(tag)
+        check(
+            n == int(r["triples"]) == 56 and 0 <= int(r["better_both"]) <= n,
+            "Trio counts",
+        )
+        for k in ("auc", "bits"):
+            near(r["mapped_" + k], mapped[tag]["baseline_" + k], "Mapped predictor")
+        check(
+            float(r["mapped_auc"]) < float(r["outside_mean_auc"])
+            and float(r["mapped_bits"]) > float(r["outside_mean_bits"]),
+            "Direction in published comparison",
+        )
+    check(not targets, "Missing trio comparison")
+
+
 if __name__ == "__main__":
     forecasts()
     tables()
     pairs()
+    location()
     print(
-        "Verified 84 forecasts, held libraries, conditional dose comparisons and 91 pair edges."
+        "Verified 84 forecasts, held libraries, dose comparisons, 91 edges and the promoter reference groups."
     )

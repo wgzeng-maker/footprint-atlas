@@ -37,6 +37,7 @@ check: field reference reporter-check
 reporter-check:
 	$(PYTHON) -S scripts/check_reporters.py
 	$(PYTHON) -S -m expression.bounds
+	$(PYTHON) -S -m expression.check_transfer
 	$(PYTHON) -S scripts/reporter_figures.py
 	$(PYTHON) -S review.py reporters
 
@@ -52,6 +53,7 @@ reporters: reporter-check
 	$(PYTHON) -m expression.geometry
 	$(PYTHON) -m expression.regions
 	$(PYTHON) -m expression.information
+	$(PYTHON) -m expression.location
 
 audit:
 	$(PYTHON) visibility/run.py --crosscheck --replay

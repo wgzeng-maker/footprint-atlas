@@ -41,6 +41,16 @@ Could incomplete rows explain the reversal? Only 142 deduplicated rows lacked a 
 
 This comparison cannot tell us whether accessibility caused expression. The dose affects binding and which cells enter the sorted groups. We also conditioned on two features that could themselves change with expression. The clearest lesson is to **keep dose in the interpretation** and to include accessible DNA between annotated sites when comparing footprints.
 
+## Does reading all 53 positions solve the dose problem?
+
+**No.** We kept each model fixed and changed which groups we compared. Look at the two shaded boxes on the left. If On got less drug, the model ranked it higher **52.3%** of the time. If On got more drug, that rose to **75.4%**. Counting repeated reads gave the same pattern. The first 11 positions, on the promoter side of the reporter, were less sensitive to the swap.
+
+![The same model gives different rankings when we switch which group got more drug. The smaller region shows a weaker shift.](transfer.svg)
+
+Ranking and probability are different tests. When On got less drug, the predictions using all 53 positions scored worse on average than assigning a 50% probability to every read. In the first 11 positions, a simpler model using the count and individual positions did slightly better than chance on both measures across every comparison. Adding pairs gave no consistent benefit here. [How we tested this](METHODS.md#scoring-the-same-predictions-four-ways) · [Results by comparison](results/transfer_summary.csv)
+
+**Which of the 11 positions mattered?** Only three lie in the [mapped promoter window](METHODS.md#locating-the-11-positions). We compared those three with every way to pick three of the other eight, using the simpler model. With On at the lower dose, the promoter positions ranked On higher 52.0% of the time. The neighboring trios averaged 54.2%. With repeated reads included, those numbers were 49.9% and 54.3%. This suggests keeping nearby DNA in the analysis. It gives us little basis for attributing the difference to a particular protein or even to the promoter itself.
+
 ## What did the pairs detect?
 
 Even among molecules with seven of 14 motif-edge positions protected, the call changed between protected and accessible an average of 4.49 times along an On row and 3.76 times along an Off row. These changes are **across positions** on one molecule. The strongest short-distance difference was between neighboring motifs. [Every protection count](results/conditional.csv) · [Distances](results/distance.csv)
@@ -58,6 +68,7 @@ The preprint already connects binding distributions to expression. Our additiona
 ```sh
 python3 -S review.py expression
 python3 -S review.py dose
+python3 -S review.py challenge
 ```
 
 [Reproduce the analyses](../docs/reproduce.md#reporter-studies)

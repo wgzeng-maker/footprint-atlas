@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="604" viewBox="0 0 1120 604" role="img">
+<title>The same footprint model gives very different rankings when the dose changes</title><desc>On ranks higher 52.3 percent of the time if it gets less drug and 75.4 percent when it gets more. All scores use held groups.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="604.0" fill="#FFFFFF" rx="0"/>
+<text x="46.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">05   /   CHECKING THE EFFECT OF DRUG DOSE</text>
+<text x="46.0" y="92.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">Which group got more drug?</text>
+<text x="46.0" y="130.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Each box shows how often an On read ranks above an Off read. Chance is 50%.</text>
+<rect x="46.0" y="160.0" width="502.0" height="306.0" fill="#F4F7F8" rx="10"/>
+<text x="70.0" y="200.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">All 53 positions</text>
+<text x="264.0" y="244.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="middle">Off low</text>
+<text x="70.0" y="310.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">On low</text>
+<text x="436.0" y="244.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="middle">Off high</text>
+<text x="70.0" y="397.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">On high</text>
+<rect x="184.0" y="263.0" width="160.0" height="76.0" fill="#FFFFFF" rx="8"/>
+<text x="264.0" y="312.0" fill="#152D42" font-size="29" font-weight="700" text-anchor="middle">62.1%</text>
+<rect x="356.0" y="263.0" width="160.0" height="76.0" fill="#FBE7DF" rx="8"/>
+<text x="436.0" y="312.0" fill="#BB472E" font-size="29" font-weight="700" text-anchor="middle">52.3%</text>
+<rect x="184.0" y="350.0" width="160.0" height="76.0" fill="#E6F4F0" rx="8"/>
+<text x="264.0" y="399.0" fill="#00766C" font-size="29" font-weight="700" text-anchor="middle">75.4%</text>
+<rect x="356.0" y="350.0" width="160.0" height="76.0" fill="#FFFFFF" rx="8"/>
+<text x="436.0" y="399.0" fill="#152D42" font-size="29" font-weight="700" text-anchor="middle">66.8%</text>
+<rect x="573.0" y="160.0" width="502.0" height="306.0" fill="#F4F7F8" rx="10"/>
+<text x="597.0" y="200.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">First 11 positions only</text>
+<text x="791.0" y="244.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="middle">Off low</text>
+<text x="597.0" y="310.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">On low</text>
+<text x="963.0" y="244.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="middle">Off high</text>
+<text x="597.0" y="397.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">On high</text>
+<rect x="711.0" y="263.0" width="160.0" height="76.0" fill="#FFFFFF" rx="8"/>
+<text x="791.0" y="312.0" fill="#152D42" font-size="29" font-weight="700" text-anchor="middle">56.1%</text>
+<rect x="883.0" y="263.0" width="160.0" height="76.0" fill="#FBE7DF" rx="8"/>
+<text x="963.0" y="312.0" fill="#BB472E" font-size="29" font-weight="700" text-anchor="middle">54.4%</text>
+<rect x="711.0" y="350.0" width="160.0" height="76.0" fill="#E6F4F0" rx="8"/>
+<text x="791.0" y="399.0" fill="#00766C" font-size="29" font-weight="700" text-anchor="middle">59.1%</text>
+<rect x="883.0" y="350.0" width="160.0" height="76.0" fill="#FFFFFF" rx="8"/>
+<text x="963.0" y="399.0" fill="#152D42" font-size="29" font-weight="700" text-anchor="middle">57.3%</text>
+<text x="46.0" y="506.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Low is 2 ng/mL. High is 4 or 5 ng/mL. Each model uses positions, counts and all pairs.</text>
+<text x="46.0" y="539.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Training stays fixed within each comparison. The shaded cells swap which group got more drug.</text>
+<text x="46.0" y="577.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">Costa et al. (preprint)   /   Deduplicated reads   /   Four overlapping comparisons per box</text>
+</g>
+</svg>

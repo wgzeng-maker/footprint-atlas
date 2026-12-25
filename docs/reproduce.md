@@ -50,7 +50,7 @@ The tests include small problems where every possible assignment of missing read
 
 ## Reporter studies
 
-These are independent research analyses in the source checkout. The installed Footprint Atlas application has no additional requirements. `python3 -S review.py reporters` gives a plain-text overview. Use `activation`, `expression` or `dose` in place of `reporters` to focus on one question.
+These are independent research analyses in the source checkout. The installed Footprint Atlas application has no additional requirements. `python3 -S review.py reporters` gives a plain-text overview. Use `activation`, `expression`, `dose` or `challenge` in place of `reporters` to focus on one question.
 
 **Offline.** The [standard-library checker](../scripts/check_reporters.py) recomputes errors from frozen predictions, checks molecule counts, reweights the dose groups from their histograms and checks the network. The optional fit command uses the [Doughty ledger](../activation/panel.csv) and Costa [pattern](../expression/counts.csv.gz), [regional](../expression/regions.csv.gz) and [methylation](../expression/methylation.csv.gz) summaries. Allow roughly 20–40 seconds of CPU time for the optional fits on a small Linux machine.
 
@@ -86,7 +86,22 @@ python3 -m expression.reproduce --directory data/costa --mode dedup
 python3 -m expression.reproduce --directory data/costa --mode full
 ```
 
-Each refit checks the intervening count, wider baselines, all pairs on the reporter and all pairs on control DNA. Numeric checks allow small solver rounding differences. The commands above preserve released tables. `python3 -S scripts/reporter_figures.py` verifies the four SVGs and GraphML offline. Add `--write` to regenerate the figures from tables.
+Each refit checks the intervening count, wider baselines, all pairs on the reporter and all pairs on control DNA. For the final cross-dose test with fixed training, budget about another 4 minutes for deduplicated rows and 10 minutes for full rows.
+
+```sh
+python3 -m expression.transfer --directory data/costa --mode dedup
+python3 -m expression.transfer --directory data/costa --mode full
+python3 -S -m expression.check_transfer
+```
+
+To check the promoter coordinates against the source references, use the GEO file above and the pinned [Greenleaf Lab example](https://github.com/GreenleafLab/amplicon-smf/blob/3f31d39bb1395fb7f9acf047680017836a005a2c/example_files/opJS45.amplicon.fa). The script verifies both hashes and the strand and offset. `make reporters` repeats the [region and size comparisons](../expression/METHODS.md#locating-the-11-positions) offline from the aggregate counts.
+
+```sh
+curl -fL -o data/opJS45.amplicon.fa 'https://raw.githubusercontent.com/GreenleafLab/amplicon-smf/3f31d39bb1395fb7f9acf047680017836a005a2c/example_files/opJS45.amplicon.fa'
+python3 -m expression.location --references data/costa/GSE345733_pJS082.amplicon.fa.gz data/opJS45.amplicon.fa
+```
+
+Numeric checks allow small solver rounding differences. The commands above preserve released tables. `python3 -S scripts/reporter_figures.py` verifies the five SVGs and GraphML offline. Add `--write` to regenerate the figures from tables.
 
 ## Rebuild the application report
 

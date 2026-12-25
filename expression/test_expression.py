@@ -302,3 +302,123 @@ class MissingRows(TestCase):
                 z[i, 0, t // 2, t % 2] += 1
             _, new = calc(z)
             self.assertLessEqual(abs(original - new), r)
+
+
+class Transfer(TestCase):
+    def test_reporter_coordinates(self):
+        from .location import blocks, grid, LO, HI
+
+        positions = grid()
+        self.assertEqual((LO, HI), (129, 188))
+        groups = blocks(positions)
+        self.assertEqual([positions[j] for j in groups["mapped"]], [152, 157, 183])
+        self.assertEqual(set(groups["outside"]) - set(groups["below"]), {10})
+        for a, b in [("outside", "mapped"), ("below", "with191")]:
+            self.assertEqual(sorted(groups[a] + groups[b]), groups["all11"])
+
+    def test_pattern_projection(self):
+        from .location import project
+
+        bits, _ = basis(4)
+        w = np.arange(1, 17, dtype=float)
+        dist = np.array([w, w[::-1]]) / w.sum()
+        expected = dist.reshape(2, 2, 2, 2, 2).sum(axis=(2, 3)).reshape(2, 4)
+        np.testing.assert_allclose(project(dist, bits, [0, 3]), expected)
+        for bad in ([], [-1], [0, 0], [1, 0], [4]):
+            with self.assertRaises(ValueError):
+                project(dist, bits, bad)
+
+    def test_no_privileged_pairs_in_subsets(self):
+        from .location import designs
+
+        bits, _ = basis(4)
+        x = designs(4)["full"]
+        self.assertEqual(x.shape, (16, 5 + 4 + 6))
+        rng = np.random.default_rng(43)
+        q = rng.random((2, 16))
+        q /= q.sum(axis=1, keepdims=True)
+        z = logistic(x, q)
+        perm = bits[:, [0, 2, 1, 3]] @ [8, 4, 2, 1]
+        np.testing.assert_allclose(logistic(x[perm], q), z, atol=1e-9)
+
+    def test_holdouts_and_direction(self):
+        from .transfer import fold, assess, doses
+
+        # Only the four permitted training and four permitted held samples
+        # exist. Forbid reading any unselected dose/replicate combination.
+        arrays = {}
+        for dose, rep in [(2, 1), (4, 1), (3, 2), (5, 2)]:
+            for label in ["ON", "OFF"]:
+                x = np.zeros((dose, 11), dtype=np.uint8)
+                x[:, 0] = int(label == "OFF")
+                arrays[dose, rep, label] = x
+        n, t = fold(arrays, [], 1, 4)
+        self.assertEqual(n, 16)
+        for tag, (on, off) in doses(4).items():
+            y = assess(t, on, off)
+            self.assertEqual((y["n_on"], y["n_off"]), (on, off))
+            self.assertEqual(y["paired_auc"], 1)
+            self.assertEqual(y["baseline_auc"], 1)
+        rev = {k: -v for k, v in t.items()}
+        self.assertEqual(assess(rev, 2, 4)["paired_auc"], 0)
+
+    def test_quadratic_against_direct_fit(self):
+        from .transfer import apply
+
+        bits, _ = basis(5)
+        n = bits.shape[0]
+        idx = [0, 3]
+        counts = np.array([np.arange(n) + 1, np.arange(n)[::-1] + np.arange(n) % 7 + 1])
+        observed = counts / counts.sum(axis=1, keepdims=True)
+        weights = np.r_[-observed[0], observed[1]] / 2
+        pred = apply(np.vstack([bits, bits]), weights, {"grid": bits}, idx)["grid"]
+        x = 2.0 * bits - 1
+        i, j = np.triu_indices(bits.shape[1], 1)
+
+        def centered(u):
+            return (u - u.mean(axis=1, keepdims=True)) / np.sqrt(u.shape[1])
+
+        design0 = np.column_stack(
+            [np.eye(6)[bits.sum(1)], np.eye(3)[bits[:, idx].sum(1)], centered(x)]
+        )
+        design1 = np.column_stack([design0, centered(x[:, i] * x[:, j])])
+        for ys, features in zip(pred, [design0, design1], strict=True):
+            np.testing.assert_allclose(
+                ys, logistic(features, observed), atol=5e-5, rtol=0
+            )
+
+    def test_decision_requires_both_modes(self):
+        from .check_transfer import decision, MODES, WIDTH
+
+        clean = [
+            dict(
+                area=a,
+                mode=m,
+                contrast="low_on",
+                paired_wins=4,
+                baseline_wins=4,
+                baseline_bits=0.99 if a == "spike" else 0.95,
+                baseline_auc=0.5 if a == "spike" else 0.57,
+                paired_bits=1.02 if a == "spike" else 0.94,
+                paired_auc=0.49 if a == "spike" else 0.59,
+                gain_bits=0.01,
+                gain_auc=0.02,
+            )
+            for m in MODES
+            for a in WIDTH
+        ]
+
+        def call():
+            return next(
+                x
+                for x in decision(clean)
+                if x["area"] == "whole" and x["model"] == "paired"
+            )
+
+        self.assertEqual(call()["pair_rescue"], 1)
+        one = next(x for x in clean if x["area"] == "whole" and x["mode"] == "full")
+        one["gain_bits"] = 0.0049
+        self.assertEqual(call()["rescue"], 1)
+        self.assertEqual(call()["pair_rescue"], 0)
+        one["paired_wins"] = 3
+        self.assertEqual(call()["rescue"], 0)

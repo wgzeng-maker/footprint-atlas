@@ -639,15 +639,63 @@ def dose():
     print("   Read across. On at 2 is lower than Off at 4 or 5 in both repeats.")
 
 
+def challenge():
+    print("4  Can the same model rank On above Off when doses differ?")
+    print("   Low is 2 ng/mL. High is 4 or 5. Each model saw neither test")
+    print("   dose nor the test replicate. The same scores enter all four columns.\n")
+    data = {
+        (r["area"], r["contrast"]): float(r["paired_auc"])
+        for r in read("transfer_summary", "expression")
+        if r["mode"] == "dedup"
+    }
+    print("                      On low     On high    On low     On high")
+    print("                      Off low    Off high   Off high   Off low")
+    for area, title in (
+        ("whole", "All 53 sites"),
+        ("without_promoter", "Omit first 11"),
+        ("promoter", "First 11 only"),
+        ("spike", "Control DNA"),
+    ):
+        vals = "".join(
+            f"{data[area, c]:<11.1%}"
+            for c in ("both_low", "both_high", "low_on", "low_off")
+        )
+        print(f"   {title:<19}{vals}".rstrip())
+    print("\n   These rankings use all pairs in each region. Chance is 50%.")
+    print("   Each column averages four comparisons sharing the same samples.")
+    print("   When On got less drug, the 53-site model's probabilities scored")
+    print("   worse than giving each read an even chance of coming from On.")
+    print()
+    print("   Which of the first 11 positions carried a signal?")
+    print("   The mapped promoter covers only three. Compare their ranking")
+    print("   to the average over every trio drawn from the other eight.")
+    print("   Here On got less drug. The model uses counts and positions.")
+    print()
+    print("                             Mapped three    Neighbor trios")
+    scores = read("location_triples", "expression")
+    for mode, title in (("dedup", "Deduplicated"), ("full", "All rows")):
+        selected = [x for x in scores if x["mode"] == mode and x["on"] != x["off"]]
+        ranks = [
+            mean(float(x[k]) for x in selected)
+            for k in ("mapped_auc", "outside_mean_auc")
+        ]
+        print(f"   {title:<25} {ranks[0]:>8.1%}        {ranks[1]:>8.1%}")
+    print("\n   These weak differences belong to one reporter. A footprint")
+    print("   alone cannot tell us why a cell expressed the gene.")
+
+
 def reporters():
     activation()
     print()
     expression()
+    print()
+    challenge()
 
 
 if __name__ == "__main__":
     choices = {
         "reporters": reporters,
+        "challenge": challenge,
         "dose": dose,
         "activation": activation,
         "expression": expression,

@@ -429,6 +429,66 @@ def dose_plot():
     return p.save()
 
 
+def transfer_plot():
+    scores = {
+        (x["area"], x["contrast"]): float(x["paired_auc"])
+        for x in read("transfer_summary")
+        if x["mode"] == "dedup"
+    }
+    p = Plot(
+        "The same footprint model gives very different rankings when the dose changes",
+        "On ranks higher 52.3 percent of the time if it gets less drug and 75.4 percent when it gets more. All scores use held groups.",
+        604,
+    )
+    p.section(46, 44, "05   /   CHECKING THE EFFECT OF DRUG DOSE")
+    p.text(46, 92, "Which group got more drug?", 36, INK, True)
+    p.text(
+        46,
+        130,
+        "Each box shows how often an On read ranks above an Off read. Chance is 50%.",
+        20,
+        MUTED,
+    )
+    for x, area, label in (
+        (46, "whole", "All 53 positions"),
+        (573, "promoter", "First 11 positions only"),
+    ):
+        p.rect(x, 160, 502, 306, BG, 10)
+        p.text(x + 24, 200, label, 23, INK, True)
+        for i, level in enumerate(("low", "high")):
+            p.text(x + 218 + i * 172, 244, "Off " + level, 18, MUTED, True, "middle")
+            p.text(x + 24, 310 + i * 87, "On " + level, 18, MUTED, True)
+        for j, k in enumerate(("both_low", "low_on", "low_off", "both_high")):
+            cx = x + 138 + (j % 2) * 172
+            cy = 263 + (j // 2) * 87
+            color = WHITE if j in (0, 3) else ("#FBE7DF" if j == 1 else LIGHT)
+            ink = INK if j in (0, 3) else (RED if j == 1 else TEAL)
+            p.rect(cx, cy, 160, 76, color, 8)
+            p.text(cx + 80, cy + 49, f"{scores[area, k]:.1%}", 29, ink, True, "middle")
+    p.text(
+        46,
+        506,
+        "Low is 2 ng/mL. High is 4 or 5 ng/mL. Each model uses positions, counts and all pairs.",
+        19,
+        INK,
+    )
+    p.text(
+        46,
+        539,
+        "Training stays fixed within each comparison. The shaded cells swap which group got more drug.",
+        18,
+        MUTED,
+    )
+    p.text(
+        46,
+        577,
+        "Costa et al. (preprint)   /   Deduplicated reads   /   Four overlapping comparisons per box",
+        16,
+        MUTED,
+    )
+    return p.save()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
@@ -438,6 +498,7 @@ def main():
         ("expression/marks.svg", marks()),
         ("expression/pairs.svg", pair_map()),
         ("expression/dose.svg", dose_plot()),
+        ("expression/transfer.svg", transfer_plot()),
         ("expression/pairs.graphml", graph()),
     ):
         path = ROOT / file
@@ -445,7 +506,7 @@ def main():
             path.write_text(result, encoding="utf-8")
         if path.read_text(encoding="utf-8") != result:
             raise ValueError(f"Rebuild {file}")
-    print("Verified four figures and the complete undirected graph.")
+    print("Verified five figures and the complete undirected graph.")
 
 
 if __name__ == "__main__":

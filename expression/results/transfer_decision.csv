@@ -1,0 +1,7 @@
+area,model,all_above_chance,above_control,rescue,gain_threshold,pair_rescue
+whole,baseline,0,0,0,,
+whole,paired,0,0,0,0,0
+without_promoter,baseline,0,0,0,,
+without_promoter,paired,0,0,0,0,0
+promoter,baseline,1,1,1,,
+promoter,paired,0,1,0,0,0
