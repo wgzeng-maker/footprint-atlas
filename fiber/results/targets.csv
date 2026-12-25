@@ -1,0 +1,5 @@
+opportunity,regions,used,decision,positive,mean,shuffle_mean,draws,extreme,p,adjusted,omit_low,omit_high,left,right
+neither,4,4,insufficient,,,,,,,,,,,
+one,74,74,agreement,45,0.000408929336639,-2.22871168499e-06,19999,46,0.00235,0.00705,0.000289248735181,0.000484647890257,,
+both,5,5,unclear,2,0.000316025608687,-1.2361530261e-06,19999,4871,0.2436,0.7308,4.43481374645e-05,0.000585068710408,,
+neither_minus_any,,,insufficient,,,,,,,,,,4,79

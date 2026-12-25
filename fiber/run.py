@@ -231,6 +231,31 @@ def check_patterns(regions):
 def verify():
     sys.path.append(str(HERE.parent / "replication"))
     check(LEDGER.read_text() == inventory(), "Changed or missing aggregate")
+    target_rows = read("targets")
+    groups = {r["opportunity"]: r for r in target_rows}
+    for label, n in (("neither", 4), ("one", 74), ("both", 5)):
+        r = groups[label]
+        check(int(r["regions"]) == int(r["used"]) == n, "Opportunity accounting")
+        if n < 5:
+            check(
+                r["decision"] == "insufficient" and not r["mean"] and not r["p"],
+                "Small group policy",
+            )
+            continue
+        p = (1 + int(r["extreme"])) / (1 + int(r["draws"]))
+        close(p, r["p"], "Opportunity shuffle")
+        close(min(1, 3 * p), r["adjusted"], "Opportunity correction")
+        agrees = p < 0.05 / 3 and float(r["omit_low"]) > 0
+        check(
+            r["decision"] == ("agreement" if agrees else "unclear"),
+            "Opportunity threshold",
+        )
+    difference = groups["neither_minus_any"]
+    check(
+        (difference["left"], difference["right"], difference["decision"])
+        == ("4", "79", "insufficient"),
+        "Unsupported comparison",
+    )
     coverage = read("coverage")
     test = [r for r in coverage if r["split"] == "test"]
     extension = read("holdout_coverage")

@@ -85,6 +85,7 @@ def main():
         import compression
         import pool
         import matched
+        import targets
 
         benchmark.run(d, dest)
         observed.run(d, dest)
@@ -100,6 +101,7 @@ def main():
         compression.run(d, dest)
         pool.run(d, dest)
         matched.run(d, dest)
+        targets.run(d, dest)
         print("Aggregate tables are in the cache under aggregate.")
 
 
