@@ -1,0 +1,9 @@
+train,held_chromosome,family,length,protected,flip,bonus,fraction
+CII,1,bonus,40,,,3,0.5
+CII,3,bonus,80,,,3,0.5
+CII,6,bonus,40,,,3,0.5
+CII,all,bonus,40,,,3,0.5
+CI,1,bonus,80,,,3,0.5
+CI,3,bonus,80,,,3,0.5
+CI,6,bonus,80,,,3,0.5
+CI,all,bonus,80,,,3,0.5

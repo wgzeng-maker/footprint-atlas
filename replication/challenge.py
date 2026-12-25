@@ -14,7 +14,29 @@ BITS = np.array(WORDS, dtype=int)
 HAMMING = (BITS[:, None] != BITS).sum(axis=2)
 OBSERVE = np.array([e**HAMMING * (1 - e) ** (4 - HAMMING) for e in ERROR])
 CODE = np.stack([2 * BITS[:, i] + BITS[:, j] for i, j in PAIRS])
-TESTS = ("spatial", "other_chromosomes", "adjacent", "pairwise")
+BONUS = tuple(product(LENGTHS, (0.25, 0.5, 1, 1.5, 2, 3, 4, 6), (0, 0.25, 0.5, 1)))
+TESTS = (
+    "spatial",
+    "other_chromosomes",
+    "adjacent",
+    "pairwise",
+    "expanded",
+    "expanded_other_chromosomes",
+    "pairwise_vs_expanded",
+)
+
+
+def six_distances(pos):
+    """Matching calls get a bonus at every pair, including non-neighbors."""
+    lengths, strength, fraction = np.array(BONUS).T
+    gaps = np.array([pos[j] - pos[i] for i, j in PAIRS])
+    near = np.array([j == i + 1 for i, j in PAIRS])
+    factor = np.where(near[None, :], 1, fraction[:, None])
+    decay = np.exp(-gaps / np.maximum(1, lengths[:, None]))
+    matches = (CODE == 0) | (CODE == 3)
+    value = ((strength * (lengths > 0))[:, None] * factor * decay) @ matches
+    out = np.exp(value - value.max(axis=1, keepdims=True))
+    return out / out.sum(axis=1, keepdims=True)
 
 
 def distance_grid(pos):
@@ -70,7 +92,7 @@ def reduced(p):
 
 def score_all(data):
     # Per-region table dimension: library x quality filter x candidate.
-    scores = np.zeros((len(data), 2, 2, len(GRID) + 3))
+    scores = np.zeros((len(data), 2, 2, len(GRID) + len(BONUS) + 3))
     for j, (locus, forecasts) in enumerate(zip(data, predictions(data), strict=True)):
         core = [i for i, s in enumerate(locus.sites) if s.core]
         pos = [locus.sites[i].pos for i in core]
@@ -82,6 +104,7 @@ def score_all(data):
                 ),
                 "The simple chain must be a member of the larger family",
             )
+        baseline = np.vstack((baseline, six_distances(pos)))
         for v, p in enumerate(forecasts):
             weights = np.vstack([baseline, p, *reduced(p)])
             for lib, strict in product(range(2), repeat=2):
@@ -95,9 +118,9 @@ def score_all(data):
     return scores
 
 
-def select(training):
+def select(training, expanded=False):
     # Roundoff at tied independence models must not affect selection order.
-    sums = training[:, : len(GRID)].sum(axis=0)
+    sums = training[:, : len(GRID) + (len(BONUS) if expanded else 0)].sum(axis=0)
     return int(np.flatnonzero(sums >= sums.max() - 1e-10)[0])
 
 
@@ -108,11 +131,23 @@ def val(x):
 def report(data, scores, dest):
     chromosomes = np.array([w.chrom for w in data])
     draws = np.random.default_rng(4021).integers(len(data), size=(10000, len(data)))
-    results, chosen, regions = [], [], []
+    results, chosen, regions, extended = [], [], [], []
     for train in (0, 1):
         source = scores[:, train, 0]
         global_index = select(source)
         local_index = np.array([select(source[chromosomes != c]) for c in chromosomes])
+        all_index = select(source, True)
+        all_local = np.array(
+            [select(source[chromosomes != c], True) for c in chromosomes]
+        )
+        for c in [*sorted(set(chromosomes)), "all"]:
+            idx = all_index if c == "all" else select(source[chromosomes != c], True)
+            if idx < len(GRID):
+                row = ["hidden", *GRID[idx], "", ""]
+            else:
+                length, bonus, fraction = BONUS[idx - len(GRID)]
+                row = ["bonus", length, "", "", bonus, fraction]
+            extended.append((LIBS[train], c, *row))
         for c in sorted(set(chromosomes)):
             chosen.append([LIBS[train], c, *GRID[select(source[chromosomes != c])]])
         chosen.append([LIBS[train], "all", *GRID[global_index]])
@@ -123,9 +158,14 @@ def report(data, scores, dest):
                     validation[:, global_index],
                     validation[np.arange(len(data)), local_index],
                     validation[:, -2:],
+                    validation[:, all_index],
+                    validation[np.arange(len(data)), all_local],
                 ]
             )
             contrasts = validation[:, [-3]] - candidates
+            contrasts = np.column_stack(
+                [contrasts, validation[:, -1] - validation[:, all_index]]
+            )
             lo, hi = np.quantile(contrasts[draws].mean(axis=1), [0.025, 0.975], axis=0)
             settings = [LIBS[train], LIBS[1 - train], "tight" if strict else "primary"]
             for j, c in enumerate(TESTS):
@@ -172,6 +212,11 @@ def report(data, scores, dest):
     )
     write_csv(
         dest / "distance_fit.csv", "train held_chromosome length protected flip", chosen
+    )
+    write_csv(
+        dest / "expanded_fit.csv",
+        "train held_chromosome family length protected flip bonus fraction",
+        extended,
     )
 
 
