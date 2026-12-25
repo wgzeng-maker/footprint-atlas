@@ -100,10 +100,14 @@ def replay(obs):
         ("notebook", 1440, 1440, True, False),
         ("mixed", 2880, 1440, True, False),
         ("caption", 2880, 2880, False, True),
+        ("caption24", 1440, 1440, True, True),
     ):
         t = time_grid(literal)
         tt = np.tile(np.repeat(t, 2), 8)
-        (half, amplitude), se = fitting_shape(obs, (0,), REPS, shape_end, literal)
+        if fixed:
+            half, amplitude = 2.1, 0.52
+        else:
+            (half, amplitude), se = fitting_shape(obs, (0,), REPS, shape_end, literal)
         m = np.array(
             [
                 np.mean([obs["main", 0, n, rep, prom_end].x["mean"] for rep in REPS])
@@ -115,7 +119,6 @@ def replay(obs):
             return active(t[0], z, 0.02, m, half, amplitude, on, off)
 
         if fixed:
-            half, amplitude = 2.1, 0.52
             on, off = 0.11, 0.16
             errors = [None] * 4
         else:

@@ -93,12 +93,19 @@ def ridge(train, y, test, full=True):
     return predictions, {"cluster_from_baseline": known[m:, 0]}
 
 
-def two_rates(train, y, test, end, shape=None):
+def two_rates(train, y, test, end, shape=None, drive="mean"):
     """Estimate two effective rates within a training fold, for this interval."""
     rows = train + test
     start = train[0].minute / 60
     stop = end / 60
-    initial, mean = inputs(rows, ("initial", "mean")).T
+    initial, mean = inputs(rows, ("initial", drive)).T
+    if drive in ("ind2", "pair2"):
+        # Convert the mean probability per pair to the expected number of
+        # occupied pairs. Only the exploratory constant-drive checks use this.
+        mean = mean * np.array([row.n * (row.n - 1) / 2 for row in rows])
+    require(
+        shape is None or drive == "mean", "Shape is defined only for mean occupancy"
+    )
 
     def propagate(pair, where):
         on, off = pair

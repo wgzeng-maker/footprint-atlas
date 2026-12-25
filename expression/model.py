@@ -28,7 +28,7 @@ def basis(n):
     average = products.mean(axis=1, keepdims=True)
     base = np.column_stack((count, main))
     out = dict(count=count, baseline=base)
-    if n % 2 == 0:
+    if n > 2 and n % 2 == 0:
         local = (i % 2 == 0) & (j == i + 1)
         within = (products[:, local] - average) / np.sqrt(local.sum())
         other = products[:, ~local]

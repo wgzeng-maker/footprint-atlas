@@ -95,6 +95,7 @@ def chunks(stream, width, tag):
         # Discard every row identifier. Convert the missing token to a distinct
         # value before unpacking the three-state alphabet into a byte array.
         raw = b"".join(row.partition(b"\t")[2] for row in lines)
+        require(b"2" not in raw, "Unexpected raw call")
         raw = raw.replace(b"-1", b"2").translate(None, b"\t\r")
         matrix = np.frombuffer(raw, dtype=np.uint8).reshape(len(lines), width + 1)
         require(np.all(matrix[:, -1] == 10), "Matrix width")

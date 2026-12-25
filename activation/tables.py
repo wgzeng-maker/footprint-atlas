@@ -27,12 +27,12 @@ def encode(rows):
     return dst.getvalue()
 
 
-def table(stem, rows, write=False):
+def table(stem, rows, write=False, directory=RESULTS):
     """Exact match for labels and integer counts, tolerance for solver outputs."""
-    path = RESULTS / f"{stem}.csv"
+    path = directory / f"{stem}.csv"
     text = encode(rows)
     if write:
-        RESULTS.mkdir(exist_ok=True)
+        directory.mkdir(exist_ok=True)
         path.write_text(text, encoding="ascii", newline="")
         return
     with path.open(encoding="ascii", newline="") as stream:

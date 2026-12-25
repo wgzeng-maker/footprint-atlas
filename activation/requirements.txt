@@ -1,0 +1,5 @@
+# Optional reporter analyses, tested with Python 3.12.
+numpy==2.3.5
+scipy==1.17.0
+# Only needed for the original supplementary workbook inventory.
+openpyxl==3.1.5

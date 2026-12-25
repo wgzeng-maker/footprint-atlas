@@ -29,7 +29,12 @@ def bits(n):
 def vector(freq, n):
     """Contrasts between native molecules and the product of their site means."""
     x = bits(n)
-    hist = np.asarray(freq, dtype=np.int64)
+    source = np.asarray(freq)
+    require(
+        source.ndim == 1 and np.issubdtype(source.dtype, np.integer),
+        "Integer histogram expected",
+    )
+    hist = source.astype(np.int64, copy=False)
     require(len(hist) == len(x) and np.all(hist >= 0) and hist.sum() > 1, "Bad counts")
     M = int(hist.sum())
     rates = (hist @ x) / M
@@ -74,6 +79,15 @@ def vector(freq, n):
             "Pair identity",
         )
         result["adjacent"] = float(np.diag(cov, k=1).mean())
+        # Delete one molecule at a time algebraically. This precision scale
+        # is conditional on a library and on the upstream calls.
+        if M > 2:
+            d = x - rates
+            between = (d.sum(axis=1) ** 2 - (d * d).sum(axis=1)) / (n * (n - 1))
+            leave = ((M - 1) * result["excess"] - M / (M - 1) * between) / (M - 2)
+            result["pair_jack"] = float(
+                np.sqrt((M - 1) / M * (hist @ (leave - result["excess"]) ** 2))
+            )
     else:
         result["adjacent"] = 0.0
     return result
