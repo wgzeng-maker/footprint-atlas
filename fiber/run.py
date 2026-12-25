@@ -363,6 +363,46 @@ def compare(got, want, rel=2e-8, absolute=2e-10):
 
 def recalc():
     check_precision()
+    import radius
+
+    radius_rows = read("radius")
+    ids = {r["region"] for r in read("regional")}
+    check(
+        len(radius_rows) == 166
+        and {(r["region"], r["method"]) for r in radius_rows}
+        == {(k, t) for k in ids for t in ("local", "asymmetry")},
+        "Distance control count",
+    )
+    for r in radius_rows:
+        if r["precision"] == "unresolved":
+            continue
+        k, n = int(r["extreme"]), int(r["draws"])
+        check(n == radius.N, "Wrong draw count")
+        a, b = radius.bound(k, n, tests=166)
+        close(a, r["low"], "Distance lower bound")
+        close(b, r["high"], "Distance upper bound")
+        close((k + 1) / (n + 1), r["p"], "Distance estimate")
+        close(
+            min(1, radius.FAMILY * (k + 1) / (n + 1)),
+            r["adjusted"],
+            "Distance family correction",
+        )
+        close(
+            abs(float(r["observed"])) / float(r["sd"]),
+            r["stat"],
+            "Distance test statistic",
+        )
+        check(
+            r["precision"]
+            == (
+                "below"
+                if b < radius.CUT
+                else "above"
+                if a > radius.CUT
+                else "uncertain"
+            ),
+            "Distance numerical assessment",
+        )
     import benchmark
     import scales
     import triage

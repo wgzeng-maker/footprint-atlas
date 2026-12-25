@@ -75,6 +75,7 @@ def main():
         import holdout
         import regional
         import precision
+        import radius
 
         benchmark.run(d, dest)
         observed.run(d, dest)
@@ -85,6 +86,7 @@ def main():
         holdout.run(d, dest)
         regional.run(d, dest)
         precision.run(d, dest)
+        radius.run(d, dest)
         print("Aggregate tables are in the cache under aggregate.")
 
 

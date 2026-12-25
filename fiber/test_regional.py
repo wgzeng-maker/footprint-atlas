@@ -7,10 +7,55 @@ import numpy as np
 
 import regional as rg
 import precision
+import radius
 from triage import contrast
 
 
 class RegionalTests(unittest.TestCase):
+    def test_distance_is_blind_to_which_side(self):
+        pos = np.r_[np.arange(312, 479), np.arange(546, 713)]
+        x = np.random.default_rng(43).integers(0, 2, (11, len(pos))).astype(float)
+        a, b = radius.local(x, pos)
+        self.assertEqual(list(b), [64, 128, 192])
+        for i, r in enumerate(b):
+            inner = np.abs(pos - 512) <= r
+            np.testing.assert_allclose(
+                a[:, i], x[:, inner].mean(1) - x[:, ~inner].mean(1), atol=1e-10
+            )
+        odd, pairs = radius.opposite(x, pos, pos - 512)
+        self.assertEqual(pairs, len(pos) // 2)
+        reflected, _ = radius.opposite(x[:, ::-1], pos, pos - 512)
+        np.testing.assert_allclose(odd, -reflected, atol=1e-10)
+        symmetric_effect = np.abs(pos - 512) ** 2 / 10000
+        self.assertTrue(np.any(np.abs(odd) > 1e-5))
+        np.testing.assert_allclose(
+            radius.opposite(x + symmetric_effect, pos, pos - 512)[0], odd, atol=1e-10
+        )
+        np.testing.assert_allclose(radius.opposite(x, pos, symmetric_effect)[0], 0)
+
+    def test_nested_cutoffs_and_meaning_of_maximum(self):
+        v = np.array([0, 0, 1, 1, 1, 0, 0, 0, 1])
+        g = rg.groups(np.array([0] * 5 + [1] * 4))
+        rng = np.random.default_rng(233)
+        x = rng.normal(size=(9, 5))
+        x[:, 3] = 1.0
+        answers = []
+        for left, right in product(combinations(g[0], 2), combinations(g[1], 3)):
+            labels = np.ones(9, dtype=int)
+            labels[list(left + right)] = 0
+            answers.append(rg.weights(labels, g) @ x)
+        scale = radius.standard_deviation(x, v, g)
+        np.testing.assert_allclose(np.std(answers, axis=0), scale, atol=1e-12)
+        observed, _, stat, counts = radius.simulate(x, v, g, rng, 19999)
+        a = np.array(answers)
+        z = np.abs(np.divide(a, scale, out=np.zeros_like(a), where=scale > 0))
+        maximum = z[:, :-1].max(axis=1)
+        np.testing.assert_allclose(answers[0], observed)
+        np.testing.assert_allclose(stat, [maximum[0], z[0, -1]])
+        self.assertLess(
+            abs(counts[0] / 19999 - (maximum >= maximum[0] - 1e-10).mean()), 0.02
+        )
+
     def test_simultaneous_precision_bounds(self):
         n = 10000
         lo, hi = precision.bound(0, n)
