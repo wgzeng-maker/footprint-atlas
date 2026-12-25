@@ -1,12 +1,45 @@
 # Research log
 
-[Project home](README.md) · [Measurement audit](visibility/README.md) · [Simulated edit networks](docs/networks.md) · [Reproduce the analysis](docs/reproduce.md)
-
-**Goal** · Screen DNA edits for predicted changes in protection on the same molecule. Trace each result to its supporting evidence.
+[Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](variants/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
 ## Current review · 25 December 2026
 
-**Decision** · Continue improving the measurement checks. Hold larger simulation runs. The warning system found real losses of information. We still lack evidence that the model's joint predictions improve biological forecasts.
+**Continue the software. Hold larger simulation runs.** We can now screen a set of predictions, flag gaps and display how each pattern changes. Fine detail can be useful when describing measured molecules. Using it to rank untested mutations still needs stronger evidence.
+
+### What to look at first
+
+1. **[One simulated edit](variants/README.md#one-edit-two-questions)** shows a pattern becoming much more common while its outside protection barely moves. [Changing which sites enter the labels](docs/buffer.svg) shifts the estimate from 51 to 19 percentage points.
+2. **[One measured region](fiber/README.md#read-a-measured-map)** shows a pattern on 14 of 65 molecules from one natural DNA version and 0 of 67 from the other. The size depends on the annotation. This is a different species, assay and comparison from the edit.
+3. **[What the labels miss](transfer/README.md)** tests two molecules with the same labels and the same total number of protected sites. Which side carries more can still help predict what lies farther away.
+
+```sh
+python3 -S review.py
+python3 -S review.py window W13
+python3 -S review.py edit R01-G922T
+python3 -S review.py pattern 1-30
+python3 -S review.py detail
+```
+
+### Decisions from this milestone
+
+| Decision | Evidence | Check |
+| --- | --- | --- |
+| Screen cheaply, inspect deeply | The [790 simulated edits](variants/README.md) gave 719 supported maps and 71 unresolved. In 96 windows with few choices, ranking by site averages picked the later group-frequency winner 56 times. | `python3 -S review.py screening` |
+| Keep group detail exploratory | Across 94 windows, using the early estimates of group-specific spatial changes at full size lost against predicting zero in every window. [Reducing their size](variants/results/shrink.csv) helped by just 0.35% on average, with an interval spanning zero. | `make variants` |
+| Retain percentages alongside labels | In [measured human DNA](fiber/README.md#what-the-labels-discard), the placement error fell by 0.75% in the initial regions and 0.70% in the additional ones. [Mouse transfer](transfer/README.md) helped in background regions. The result in active regions was inconclusive. | `python3 -S review.py detail` |
+| Keep candidates at unreadable positions | Only **4 of 83** human regions had [no target at the changed letter on either version](fiber/README.md#can-we-skip-dna-changes-at-unreadable-bases). That was too few to test whether such sites tend to matter less. | `python3 -S review.py targets` |
+| Keep DNA-only predictions separate | On the first 5,274 human molecules, SMFNet predicted hidden calls well versus spacing alone. The benefit of giving it the correct DNA version over a shared forecast was unclear. A [separate test](fiber/HOLDOUT_PLAN.md) on 4,818 additional molecules also gave no clear improvement in predicting where the versions differed. Both sets came from the same study. | `python3 -S review.py scores` and `python3 -S review.py sites` |
+| Avoid overinterpreting short fragments | In the [four-position mouse analysis](replication/README.md), the six pair counts fixed the entire pattern histogram in **245 of 264** small groups. Too few alternatives were left to test richer models there. Changes in association agreed across libraries in only 17 of 36 informative regions. | `make replication` |
+
+### What would change the decision?
+
+The bottleneck is a fair experimental test. We need predictions and independent measured molecules for **the same DNA changes** in a compatible assay and cell system. Use an untouched set of regions. Require comparable coverage, independent libraries and sufficient power before testing. Compare a pattern-based forecast against one that updates individual site frequencies while preserving reference associations. Keep all reads from a region together when estimating uncertainty.
+
+The [human benchmark](fiber/README.md) is a step toward this question. It tests naturally occurring DNA differences, with possible linked effects. It cannot validate the mouse edits. Until then, use the [software](variants/USAGE.md) for prioritization and measurement checks. Keep causal claims and transition rates outside the current scope.
+
+---
+
+## Earlier measurement audit
 
 | What to review | What we learned |
 | --- | --- |
@@ -15,7 +48,7 @@
 | [Whether joint predictions helped](visibility/PILOT.md) | In a four-site test on 66 mouse regions, predicting changes in relationships between sites gave no clear advantage over updating site frequencies. |
 | [A prediction to treat cautiously](docs/networks.md#r06) | For one selected edit, the predicted direction depends on how much we trust one position. |
 
-## Evidence behind the decision
+### Evidence behind the audit
 
 * **Measured mouse DNA.** We first illustrated the problem by [hiding position 755 in a copy](docs/walkthrough.md#one-measurement-can-support-many-links). We then tested the filter on two natural DNA versions. Of 2,645 fragments, 417 had a version-specific site between two shared protected marks. Filtering would hide a recorded accessible mark in **29 of 417** across 18 regions. A stricter alignment check found 24 of 349.
 * **What remains unresolved.** Only seven of the 29 fragments had enough flanking information to estimate both stretch lengths. None showed two stretches meeting our 70-base cutoff. We cannot estimate how often filtering merges long footprints in these cells.
@@ -26,7 +59,7 @@
 
 **A correction worth keeping.** Our [first analysis](visibility/PLAN.md) used a subset of GpC targets. It found 14 cases among 179 eligible fragments. The source experiment used **two enzymes**. [Rechecking the same fragments with both](visibility/BOTH_PLAN.md) changed which observations were available and which fragments qualified. Ten cases overlap. The 29 above replace the narrower result for the main review.
 
-## Review this milestone in a terminal
+### Review the earlier audit in a terminal
 
 Run these from the repository root. The first prints the summary. The rest show which changes were simulated, the prediction test, the two fragments in the figure and the flagged network.
 
@@ -51,10 +84,4 @@ python3 -S visibility/review.py network R06
 | Does a predicted change depend on which molecules we count? | At [R01](docs/walkthrough.md#why-the-denominator-matters) the joined fraction rose overall and fell among molecules protected at both positions. | Report both denominators. |
 | Do the simulated edits have independent support? | None of the 32 selected links passed the earlier correction for multiple testing. No matched edited measurements are included. | Keep the predictions exploratory. |
 
-## What would justify another round of simulations?
-
-Find independent, sufficiently long reads for both DNA versions in a compatible cell system. Check coverage and whether enough distinct regions can resolve the proposed difference before looking at the effects. Compare full-window predictions on held-out regions against a control that updates individual site frequencies while preserving reference associations. Require a reproducible improvement across libraries. Keep entire regions together when estimating uncertainty because one molecule can support many links.
-
-If no suitable measurements exist, keep the current networks as hypotheses. Natural strain differences can include many linked changes. They cannot isolate the effect of one edit here.
-
-This page records reviewed milestones. A new result belongs here with its data source, the decision it changes and a command for checking it. Detailed calculations live in the linked reports.
+This page tracks reviewed milestones. Each result should link to its evidence, explain which decision it changes and include a way to check it.

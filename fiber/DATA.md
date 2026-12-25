@@ -17,7 +17,7 @@ python3 -S fiber/run.py
 python3 fiber/run.py --reaggregate
 ```
 
-This checks counts and selected exact probabilities, then recalculates whole-region summaries from the small CSVs. It cannot decode or rescore molecules that are absent from the repository. A full reproduction uses the public sources below.
+This checks counts and selected exact probabilities, then recalculates whole-region summaries from the small CSVs. It also checks the saved group maps, numerical uncertainty near the screening threshold, compression folds and matched-pair summaries. Recomputing the 43 output tables from individual molecules requires the public sources below.
 
 ## Full reproduction from source
 
@@ -63,6 +63,14 @@ The [additional panel](results/holdout_coverage.csv) continues the same ordering
 | `specificity.csv`, `specificity_regions.csv`, `specificity_null.csv` | [Follow-up](PROFILE_PLAN.md) measuring forced-choice accuracy and the contribution beyond distance, base identity and average model profile |
 | `holdout_coverage.csv`, `holdout.csv`, `holdout_regions.csv` | Coverage and results of the [separate test](HOLDOUT_PLAN.md) on new regions. The one decision row uses `far_log_vs_constant` over all regions |
 | `holdout_scales*.csv`, `holdout_ranking*.csv` | Descriptive resolution and prioritization checks on the new regions |
+| `regional.csv`, `blocks.csv` | Four [whole-region tests](SCREEN_PLAN.md) per region with strand and omission checks, plus 64-base summaries for display |
+| `precision.csv`, `radius.csv` | [Numerical audit](NUMERICS.md) of twelve tests on three regions and [distance controls](RADIUS_PLAN.md) on all regions. Use `precision` to resolve close calls in the original screen |
+| `remove_first.csv` | Recheck of the top quarter with and without the highest DNA-only prediction |
+| `patterns.csv`, `states.csv` | [Coverage and group counts](PATTERN_PLAN.md) by radius and threshold. Blank conditional summaries mean insufficient support |
+| `compression_folds.csv`, `compression.csv` | The [original local models](COMPRESSION_PLAN.md) evaluated in 332 technical folds and summarized by panel |
+| `pool_coefficients.csv`, `pool_folds.csv`, `pool.csv` | [Shared spatial corrections](POOL_PLAN.md), held-out errors beyond 128 and 256 bases and aggregate comparisons |
+| `matched_regions.csv`, `matched_bands.csv`, `matched.csv`, `matched_shuffle.csv` | [Matched measurements](MATCH_PLAN.md), transferred slopes, error comparisons and shuffle results |
+| `targets.csv` | [Labeling opportunities](TARGET_PLAN.md) at the focal substitution and spatial agreement beyond 32 bases. Contains class totals only |
 
 For `local_examples.csv` a site has the four counts accessible and protected on the reference, then accessible and protected on the alternative. A pair has `oo,oP,Po,PP` for each version in that order. Offsets are in bases relative to the benchmark substitution. The p-value is unadjusted. Use `passed` for a local decision. For profile results the unit is squared difference in protection frequency. For allocation forecasts it is natural log probability per paired set of reads. Site predictions use log probability per discordant comparison. These units are not interchangeable.
 

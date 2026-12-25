@@ -1,19 +1,27 @@
 # Reproduce the analysis
 
-Use Python 3.12 from the project root. The default workflow uses saved mouse measurement grids, selected hybrid mouse fragments, a list of 790 edits, 32 saved SMFNet contrasts and five additional sets of model draws. Everything runs locally on the CPU. No training data, GPU or inference service is required.
+Use Python 3.12 from the project root. The default workflow uses saved mouse measurements, archived probabilities, model draws for 790 edits, five additional sets of draws and regional summaries from the GM12878 evaluation. It works offline on the CPU. The optional [full human benchmark](../fiber/DATA.md) fetches source files and model weights and scores individual molecules.
 
 ## Choose the level of verification
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Export the [mutation gallery](windows.md) as 110 SVG and GraphML pairs | `python3 -S variants/overview.py --out my_analysis/overviews` | Python standard library |
+| Export all 83 measured maps in a new directory | `python3 -S fiber/networks.py --out my_analysis/regions` | Python standard library |
+| Recreate both settings of the edit screen, cost estimates, spatial contrasts and chromosome check | `make variants` | NumPy |
+| Export all 790 simulated maps with per-site tables | `python3 variants/scan.py --out my_analysis/archive --maps all` | NumPy |
+| Rebuild the [human-to-mouse comparison](../transfer/README.md) and the coverage checks | `make transfer` | NumPy |
+| Independently count mouse pair tables and compatible configurations | `python3 -S replication/run.py --crosscheck` | Python standard library |
+| Rebuild all two-library and arrangement comparisons | `make replication` | NumPy |
+| Verify aggregate human results and recompute the intervals from regional scores | `make human` | NumPy |
 | Check the measurement audit and independently recount the main examples | `python3 -S visibility/run.py --crosscheck` | Python standard library |
 | Rebuild 31 tables including the mutation inventory and four-site pilot | `make audit` | NumPy |
 | Check the frozen protocol, dependencies and study files | `python3 reliability/run.py` | Python standard library |
 | Check tests, figures, counts and links | `make check` | NumPy, h5py for the HDF5 tests |
 | Rebuild the three network exports | `python3 reliability/run.py --networks` | NumPy |
-| Rebuild the audit, 63 study files and three network exports | `make reproduce` | NumPy |
-| Regenerate the diagrams and network gallery | `make figures` | NumPy |
+| Run the offline replays together, including 63 earlier study files and three network exports | `make reproduce` | NumPy |
+| Regenerate the diagrams, window graphs and both network galleries | `make figures` | NumPy |
 
 The [Makefile](../Makefile) lists the Python commands for systems without Make. The examples are terminal friendly. The figure generator writes plain SVG and has no plotting dependencies.
 
@@ -30,9 +38,9 @@ The tests include small problems where every possible assignment of missing read
 
 ## Rebuild the evidence
 
-For the latest [measurement audit](../visibility/README.md), run `make audit`. Allow about a minute. The audit starts from the bundled tables and existing model draws. Its [data notes](../visibility/DATA.md) describe additional checks using the published reference and locally staged alignments. The default workflow never downloads raw reads.
+For the [mouse measurement audit](../visibility/README.md), run `make audit`. Allow one to three minutes. The audit starts from the bundled tables and existing model draws. Its [data notes](../visibility/DATA.md) describe additional checks using the published reference and locally staged alignments. The default workflow never downloads raw reads.
 
-Run `make reproduce` for the audit and the earlier study together. For the earlier study alone, run the following command.
+Run `make reproduce` for all the offline studies together. Allow about 15–20 minutes on a small CPU instance, depending on the machine. For the earlier study alone, run the following command.
 
 ```sh
 python3 reliability/run.py --replay --networks
@@ -49,8 +57,12 @@ The replay compares file contents exactly and checks decompressed bytes separate
 
 ## Where the replay starts
 
-**Measured molecules.** The archive includes derived calls from public mouse embryonic stem cell data. To check the conversion against your own copies of the four [specified source files](../reliability/DATA.md), run `python3 reliability/run.py --source /path/to/demo`. Optionally, `python3 reliability/run.py --fetch` downloads the public demonstration files for the comparison. This is the only replay option that requires network access. Both checks need h5py.
+**Human data.** The offline check starts at the [per-region scores](../fiber/results/) and covers forecast comparisons, ranking, spatial resolution, group counts and compression. It checks the aggregate measurement ledgers, extreme examples and randomization precision. To re-create all 43 tables including extraction, permutations and model inference, use the [pinned upstream code and public inputs](../fiber/DATA.md). The public repository contains no individual human molecules. The [mouse transfer check](../transfer/README.md) starts at the learned human coefficients and reads the included mouse grids.
 
-**Simulated edits.** The included data contain the saved draws used in the reported analyses. The initial variant search and the original model inference are outside the replay. The historical records in [support](../support/) document selection, software versions and data provenance. Some refer to the earlier working archive. The current commands use the compact inputs under [reliability/inputs](../reliability/inputs/).
+**Two mouse libraries.** The [pair comparison](../replication/README.md) starts at the two-enzyme grids and four-site predictions already verified in the measurement audit. Two different counting algorithms cross-check the pair statistics and full-pattern enumeration. The [external network exporter](../replication/USAGE.md) accepts new observed libraries.
 
-**New data.** See [the scanner instructions](../reliability/USAGE.md) for external HDF5 samples and [the alignment example](../whole/INPUT.md) for edits that change which sites can be measured.
+**Measured molecules.** The archive includes derived calls from public mouse embryonic stem cell data. To check the conversion against your own copies of the four [specified source files](../reliability/DATA.md), run `python3 reliability/run.py --source /path/to/demo`. Optionally, `python3 reliability/run.py --fetch` downloads the public demonstration files for the comparison. This is the only mouse replay option that requires network access. Both checks need h5py.
+
+**Simulated edits.** The [batch replay](../variants/USAGE.md#provenance-and-replay) starts at the saved binary draws. It compares two site selection rules, scores the earlier and later draws and rechecks the group-specific spatial contrasts using a second calculation. The initial variant search and original model inference are outside the replay. The historical records in [support](../support/) document selection, software versions and data provenance. Some refer to the earlier working archive. The current commands use [the 900 sequence versions](../variants/draws.csv.gz) and compact inputs under [reliability/inputs](../reliability/inputs/).
+
+**New data.** See [the prediction scanner](../variants/USAGE.md) for new model draws, [the measurement scanner](../reliability/USAGE.md) for external HDF5 samples and [the alignment example](../whole/INPUT.md) for edits that change which sites can be measured.
