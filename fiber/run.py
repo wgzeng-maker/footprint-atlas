@@ -58,6 +58,109 @@ def exact_p(row):
     return min(Fraction(1), Fraction(2 * min(low, high), sum(counts.values())))
 
 
+def check_regional(expected):
+    names = ("smfnet", "distance", "amount", "shape")
+    masks = {
+        r["region"]: int(r["sites"])
+        for r in read("specificity_regions") + read("holdout_regions")
+    }
+    seen = set()
+    regions = read("regional")
+    blocks = read("blocks")
+    check(len(blocks) == 16 * len(expected), "Extra or missing blocks")
+    for r in regions:
+        key, test = r["region"], r["method"]
+        check((key, test) not in seen, "Duplicate region statistic")
+        seen.add((key, test))
+        if test == "smfnet":
+            group = [x for x in blocks if x["region"] == key]
+            check(
+                [int(x["start"]) for x in group] == list(range(-512, 512, 64)),
+                "Interval coverage",
+            )
+            for x in group:
+                check(
+                    int(x["stop"]) - int(x["start"]) == 64
+                    and 0
+                    <= int(x["complete"])
+                    <= int(x["targets"])
+                    <= int(x["shared"])
+                    <= 64,
+                    "Position counts",
+                )
+            for k in ("targets", "complete"):
+                check(int(r[k]) == sum(int(x[k]) for x in group), "Block total")
+            check(int(r["complete"]) == masks[key], "Measurement mask differs")
+            if r["status"] != "unresolved":
+                close(
+                    sum(float(x["contribution"] or 0) for x in group),
+                    r["observed"],
+                    "Spatial contrast",
+                )
+        if r["status"] == "unresolved":
+            check(not r["p"], "Unavailable test assigned probability")
+            continue
+        check(
+            int(r["draws"]) == 199999 and int(r["min_stratum"]) >= 5,
+            "Randomization scope",
+        )
+        q = (int(r["extreme"]) + 1) / (int(r["draws"]) + 1)
+        close(r["p"], q, "Randomization probability")
+        close(r["adjusted"], min(1, q * len(regions)), "Family correction")
+        check(
+            r["status"] == ("flag" if q * len(regions) <= 0.05 else "inconclusive"),
+            "Regional decision changed",
+        )
+        if test == "shape":
+            check(
+                abs(float(r["expected"]) - float(r["sampled"]))
+                <= 7 * float(r["mc_se"]) + 1e-12,
+                "Null expectation changed",
+            )
+        else:
+            close(
+                (float(r["forward"]) + float(r["reverse"])) / 2,
+                r["observed"],
+                "Strand mean",
+            )
+    check(seen == {(k, t) for k in expected for t in names}, "Incomplete region tests")
+
+
+def check_precision():
+    from precision import bound, CUT, REPEATS, FAMILY
+
+    first = {(r["region"], r["method"]): r for r in read("regional")}
+    selected = {
+        key for (key, _), r in first.items() if r["p"] and float(r["p"]) <= 2 * CUT
+    }
+    checks = read("precision")
+    check(
+        len(checks) == 12
+        and {(r["region"], r["method"]) for r in checks}
+        == {(k, test) for k, test in first if k in selected},
+        "Changed numerical audit",
+    )
+    for r in checks:
+        k = int(r["extreme"])
+        check(int(r["draws"]) == REPEATS, "Wrong precision")
+        close(
+            r["initial_p"],
+            first[r["region"], r["method"]]["p"],
+            "Original regional estimate",
+        )
+        p = (k + 1) / (REPEATS + 1)
+        close(r["p"], p, "Fresh Monte Carlo estimate")
+        close(r["adjusted"], min(1.0, FAMILY * p), "Adjusted estimate")
+        a, b = bound(k, REPEATS)
+        close(r["low"], a, "Numerical lower bound")
+        close(r["high"], b, "Numerical upper bound")
+        check(
+            r["precision"]
+            == ("below" if b < CUT else "above" if a > CUT else "uncertain"),
+            "Cutoff assessment",
+        )
+
+
 def verify():
     sys.path.append(str(HERE.parent / "replication"))
     check(LEDGER.read_text() == inventory(), "Changed or missing aggregate")
@@ -238,6 +341,7 @@ def verify():
         ),
         "Holdout decision",
     )
+    check_regional(set(kept) | extra)
     print(
         "Verified the human panel, published tables, extreme examples and mean contrasts."
     )
@@ -258,6 +362,7 @@ def compare(got, want, rel=2e-8, absolute=2e-10):
 
 
 def recalc():
+    check_precision()
     import benchmark
     import scales
     import triage
@@ -271,7 +376,7 @@ def recalc():
                 if r[k]:
                     r[k] = float(r[k])
         compare(benchmark.aggregate(data), read(prefix))
-    for stage in ("", "holdout_"):
+    for title, stage in [("initial", ""), ("new", "holdout_")]:
         group = {}
         for r in read(stage + "scales_regions"):
             for k in scales.METRICS:
@@ -282,7 +387,20 @@ def recalc():
         for r in data:
             for k in ("predicted", "corrected"):
                 r[k] = float(r[k])
-        compare([triage.rank(data)[0]], read(stage + "ranking"))
+        full, ranked = triage.rank(data)
+        compare([full], read(stage + "ranking"))
+        compare(
+            [
+                dict(
+                    panel=title,
+                    omit_rank_one=i,
+                    first=ranked[0]["region"],
+                    **triage.contrast(ranked[i:]),
+                )
+                for i in (0, 1)
+            ],
+            [r for r in read("remove_first") if r["panel"] == title],
+        )
     data = read("holdout_regions")
     for r in data:
         for k in holdout.METRICS:

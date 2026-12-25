@@ -56,9 +56,15 @@ def rank(rows):
     ordered = sorted(rows, key=lambda r: (-r["predicted"], r["region"]))
     quota = (len(rows) + 3) // 4
     records = [dict(r, rank=i + 1, top=int(i < quota)) for i, r in enumerate(ordered)]
+    return contrast(records), records
+
+
+def contrast(records):
+    """Bootstrap with the supplied groups fixed, including after removing rank one."""
     top, rest = [
         np.array([r["corrected"] for r in records if r["top"] == v]) for v in (1, 0)
     ]
+    require(min(len(top), len(rest)) >= 2, "Both ranking groups need multiple regions")
     rng = np.random.default_rng(6813)
 
     def draw(a):
@@ -80,7 +86,7 @@ def rank(rows):
         omit_low=leave.min(),
         omit_high=leave.max(),
     )
-    return summary, records
+    return summary
 
 
 def run(d, dest):

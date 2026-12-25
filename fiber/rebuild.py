@@ -73,6 +73,8 @@ def main():
         import triage
         import location
         import holdout
+        import regional
+        import precision
 
         benchmark.run(d, dest)
         observed.run(d, dest)
@@ -81,6 +83,8 @@ def main():
         triage.run(d, dest)
         location.run(d, dest)
         holdout.run(d, dest)
+        regional.run(d, dest)
+        precision.run(d, dest)
         print("Aggregate tables are in the cache under aggregate.")
 
 
