@@ -6,11 +6,34 @@ import unittest
 import numpy as np
 
 import observed
+import scales
 from stability import null_mean, scores, shuffled
 from triage import endpoints, rank
 
 
 class EmpiricalTests(unittest.TestCase):
+    def test_orthogonal_bands_with_large_gaps(self):
+        rng = np.random.default_rng(3)
+        pos = np.array([1, 3, 46, 47, 48, 250, 712, 890, 895, 900])
+        x = rng.normal(size=(7, len(pos)))
+        pieces = np.stack([v for w, v in scales.bands(x, pos)])
+        np.testing.assert_allclose(pieces.sum(axis=0), x, atol=1e-13)
+        for a, b in itertools.combinations(pieces, 2):
+            np.testing.assert_allclose((a * b).sum(axis=1), 0, atol=1e-13)
+        np.testing.assert_allclose((pieces**2).sum(), (x**2).sum())
+
+    def test_scale_gain_has_correct_sign(self):
+        c = np.tile(np.arange(1024) % 2, (20, 1))
+        version = np.repeat([0, 1], 10)
+        c[10:] = 1 - c[10:]
+        p = np.array([c[0], c[-1]]) * 10 - 5
+        item = dict(calls=c, version=version, rev=np.arange(20) % 2)
+        a = scales.decompose("toy", item, p)
+        self.assertEqual(a[-1]["measured"], 1)
+        self.assertGreater(a[-1]["gain"], 0.99)
+        self.assertEqual(sum(r["gain"] for r in a[:-1]), 0)
+        self.assertLess(scales.decompose("toy", item, -p)[-1]["gain"], 0)
+
     def test_every_small_table(self):
         for width, fn in ((4, observed.site_tests), (8, observed.pair_tests)):
             cells = np.array(list(itertools.product(range(3), repeat=width)))
