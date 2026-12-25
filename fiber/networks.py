@@ -19,6 +19,12 @@ STATES = {
     "HH": "high / high",
 }
 VERSIONS = {"ref": "Reference", "alt": "Alternative"}
+REASONS = {
+    "few_draws": "Need at least 192 model draws on each DNA version.",
+    "grid_changed": "The two DNA versions have different sets of readable positions.",
+    "missing_calls": "Some predictions are missing in the first 192 draws.",
+    "few_sites": "Each flank and the combined outer region need five retained positions.",
+}
 
 
 def data():
@@ -100,24 +106,31 @@ def graphic(m, states):
     """Frequency-weighted branches. Zero counts have labels and no edge."""
     key = m["region"]
     model = "version" in m
+    source = m.get("source", "SMFNet simulation" if model else "Measured GM12878")
     versions = {"ref": "Original", "alt": "Edited"} if model else VERSIONS
     header = (
         f"{m['window']}  ·  {m['version']}    |    Simulated protection patterns"
         if model
         else f"Region {key}    ·    How often does each pattern occur?"
     )
+    if model and len(key) > 19:
+        header = key if len(key) <= 32 else key[:31] + "…"
+        header += "    |    Predicted patterns"
     fig = Figure(
         770,
         header,
         "Two DNA versions connect to the same four groups. Edge width increases with the fraction of molecules. Percentages outside the flanks use the same molecules in each row.",
     )
-    fig.text(36, 53, header, 30, INK, 700)
+    fig.text(36, 53, header, 24 if len(key) > 19 else 30, INK, 700)
     fig.text(
         36,
         90,
-        "SMFNet model draws in mouse cells. The edited sequence has no experimental measurement here."
-        if model
-        else "Natural DNA versions in GM12878. Each molecule contributes to one row.",
+        {
+            "SMFNet simulation": "SMFNet model draws in mouse cells. The edited sequence has no experimental measurement here.",
+            "Measured GM12878": "Natural DNA versions in GM12878. Each molecule contributes to one row.",
+            "Synthetic example": "Artificial software example. No experimental data or model inference.",
+            "Supplied predictions": "User-supplied predictions. Only the first 192 draws per DNA version enter the analysis.",
+        }[source],
         20,
         MUTED,
     )
@@ -136,7 +149,7 @@ def graphic(m, states):
         fig.text(
             560,
             410,
-            "Each flank and the combined outer region need five retained positions."
+            REASONS[m.get("reason") or "few_sites"]
             if model
             else "Each flank and each outer side needs five complete positions.",
             22,
@@ -147,7 +160,10 @@ def graphic(m, states):
         fig.text(
             560,
             450,
-            f"Left flank   {m['left']} of {m['left_targets']}      Right flank   {m['right']} of {m['right_targets']}",
+            f"Original   {m['sites']} sites, {m['original_rows']} draws      Edited   {m['edited_sites']} sites, {m['edited_rows']} draws"
+            if model
+            and m.get("reason") in {"few_draws", "grid_changed", "missing_calls"}
+            else f"Left flank   {m['left']} of {m['left_targets']}      Right flank   {m['right']} of {m['right_targets']}",
             20,
             INK,
             700,
@@ -236,6 +252,7 @@ def graphml(m, states):
         "threshold": ("graph", "int"),
         "status": ("graph", "string"),
         "source": ("graph", "string"),
+        "reason": ("graph", "string"),
         "center": ("graph", "int"),
         "guard": ("graph", "int"),
         "outer_left": ("graph", "int"),
@@ -260,7 +277,13 @@ def graphml(m, states):
         ET.SubElement(elem, "data", key=k).text = str(x)
 
     g = ET.SubElement(root, "graph", edgedefault="undirected", id="patterns")
-    prop(g, "source", "SMFNet simulation" if model else "Measured GM12878")
+    prop(
+        g,
+        "source",
+        m.get("source", "SMFNet simulation" if model else "Measured GM12878"),
+    )
+    if m.get("reason"):
+        prop(g, "reason", m["reason"])
     prop(g, "center", m.get("center", 0))
     prop(g, "guard", m.get("guard", 32))
     for k in (
