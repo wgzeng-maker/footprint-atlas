@@ -1,12 +1,17 @@
 # Reproduce the analysis
 
-Use Python 3.12 from the project root. The default workflow uses saved mouse measurements, archived probabilities, model draws for 790 edits, additional draws for 102 of them and regional summaries from the GM12878 evaluation. It works offline on the CPU. The optional [full human benchmark](../fiber/DATA.md) fetches source files and model weights and scores individual molecules.
+Use Python 3.12 from the project root. The default workflow uses saved mouse measurements, archived probabilities, model draws for 790 edits, additional draws for 102 of them and regional summaries from the GM12878 evaluations. It works offline on the CPU. The [user guide](../footprint_atlas/USAGE.md) covers installation, input formats and outputs. The optional [original human forecast benchmark](../fiber/DATA.md) fetches source files and model weights and scores individual molecules. The separate [shortlist evaluation](../field/DATA.md) uses measured molecules throughout and requires no model.
 
 ## Choose the level of verification
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Inspect a group or the effect of missing calls | `python3 -S review.py edit R01-G922T --group HH --site 534` or `python3 -S review.py masks` | Python standard library |
+| Review the human measurement results | `python3 -S review.py validation` or `python3 -S field/recount.py` | Python standard library |
+| Recompute all [reference coverage and group bounds](../reference/README.md) from the saved draws and original measurements | `make reference` | NumPy |
+| Recompute the [human ranking and local tests](../field/README.md) and [DNase comparisons](../orthogonal/README.md) from the released ledgers | `make field` | NumPy |
+| Rebuild the package's complete report and independently check positions, pairs, coverage, group profiles, graphs and the ten-edit excerpt | `make workflow` | NumPy |
 | Review an [individual pair](../hidden/USAGE.md) | `python3 -S review.py hidden W17-C924G --pair 1068 1115` | Python standard library |
 | Recompute the [all-site screen](../hidden/README.md), controls and bounds | `make hidden` | NumPy |
 | Independently recount all 2,766,818 primary comparisons and the 102 deeper checks | `python3 -S hidden/audit.py` | Python standard library |
@@ -21,12 +26,12 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Check the measurement audit and independently recount the main examples | `python3 -S visibility/run.py --crosscheck` | Python standard library |
 | Rebuild 31 tables including the mutation inventory and four-site pilot | `make audit` | NumPy |
 | Check the frozen protocol, dependencies and study files | `python3 reliability/run.py` | Python standard library |
-| Check tests, figures, counts and links | `make check` | NumPy, h5py for the HDF5 tests |
+| Check tests, figures, counts and links | `make check` | NumPy, h5py for HDF5 and a C++17 compiler for the optional mapping check |
 | Rebuild the three network exports | `python3 reliability/run.py --networks` | NumPy |
 | Run the offline replays together, including 63 earlier study files and three network exports | `make reproduce` | NumPy |
 | Regenerate the diagrams, window graphs and both network galleries | `make figures` | NumPy |
 
-The [Makefile](../Makefile) lists the Python commands for systems without Make. The examples are terminal friendly. The figure generator writes plain SVG and has no plotting dependencies.
+The [Makefile](../Makefile) lists the Python commands for systems without Make. The examples are terminal friendly. The SVG generator has no plotting dependencies.
 
 ## Install the pinned packages
 
@@ -34,10 +39,33 @@ The [Makefile](../Makefile) lists the Python commands for systems without Make. 
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r reliability/requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Rebuild the application report
+
+```sh
+python3 -m pip install --no-deps .
+footprint-atlas pilot --archive --out my_analysis/pilot
+footprint-atlas run --archive --sensitivity --resume my_analysis/pilot --out my_analysis/full
+footprint-atlas verify my_analysis/full
+python3 scripts/check_workflow.py my_analysis/full --full
+```
+
+The default report needs about 170 MB on disk. Leave at least 250 MB available. The report and independent checks together take roughly a minute on a small CPU machine. `make workflow` uses a temporary folder instead. Expect 719 supported group maps, 228,288 group-by-position comparisons, 2,766,818 tested edit–pair combinations and 416,587 original measurement pair tables across the 110 windows.
+
+The portable [example](example.html) carries the same selected records and full-panel rankings, without the download links for local exports. Check it with `python3 scripts/example.py --check`. The optional browser test needs Node, Playwright and Chromium. With Playwright installed for Node, run the following from the repository root.
+
+```sh
+node scripts/check_browser.cjs docs/example.html my_analysis/full/report.html
+```
+
+Use `ATLAS_CHROMIUM` to point to a local Chromium executable if needed. The test checks keyboard navigation, group switching, every tab, filters, export links, small-screen layouts and unexpected network requests. To capture the two README screenshots, set `ATLAS_SCREENSHOT` and `ATLAS_MASK_SCREENSHOT` to new PNG paths. The screenshots can differ with fonts and browser versions. Programmatic checks compare the underlying data and interface behavior.
+
+To test distribution packaging, build a source archive with Hatchling, build a wheel from that archive, install it into a fresh Python 3.12 environment and run the `footprint-atlas` commands from outside the source checkout. The wheel includes the offline mouse inputs, the relevant analysis routines and the report assets. Whole-study replay scripts and human study summaries live in the repository.
 
 ## Rebuild the evidence
 
@@ -59,6 +87,10 @@ python3 reliability/branch_check.py --verify-scan --out my_networks/checks.csv
 The replay compares file contents exactly and checks decompressed bytes separately if a gzip encoder differs. The [file guide](../reliability/FILES.md) describes each table. The [protocol](../reliability/PLAN.md) and [secondary checks](../reliability/FOLLOWUP.md) are preserved with their original hash inventory. The repository packages a curated study snapshot. The frozen hashes identify those files and do not independently certify the date of the protocol.
 
 ## Where the replay starts
+
+**Original mouse labels.** [Reference checks](../reference/METHODS.md#reproduction) verify the compact table against the original grids, count coverage both by gap lengths and by scanning starts, check the minimum group discrepancy by direct flow matching and recalculate the comparison with additional draws.
+
+**Additional human regions.** The [shortlist check](../field/DATA.md) starts at regional scores, pilot nominations, strand-specific counts and histograms. `make field` also starts the [separate DNase check](../orthogonal/README.md#reproduce) at per-file counts. Rebuilding the upstream tables needs public data, private local storage and additional dependencies. These optional source checks never enter the default replay.
 
 **Human data.** The offline check starts at the [per-region scores](../fiber/results/) and covers forecast comparisons, ranking, spatial resolution, group counts and compression. It checks the aggregate measurement ledgers, extreme examples and randomization precision. To re-create all 43 tables including extraction, permutations and model inference, use the [pinned upstream code and public inputs](../fiber/DATA.md). The public repository contains no individual human molecules. The [mouse transfer check](../transfer/README.md) starts at the learned human coefficients and reads the included mouse grids.
 

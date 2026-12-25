@@ -518,6 +518,10 @@ def documents():
     for base in [
         ROOT,
         ROOT / "docs",
+        ROOT / "field",
+        ROOT / "orthogonal",
+        ROOT / "reference",
+        ROOT / "footprint_atlas",
         STUDY,
         ROOT / "support",
         ROOT / "whole",

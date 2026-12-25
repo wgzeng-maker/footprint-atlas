@@ -1,26 +1,69 @@
 # Footprint Atlas
 
-**When one DNA letter changes, which protection patterns become more common on individual molecules? What changes inside those patterns?**
+**When a DNA letter changes, which patterns become more common on single molecules? Which parts of that prediction could the experiment actually see?**
 
-Footprint Atlas screens simulated DNA edits and draws networks connecting each DNA version to the patterns found on it. It also checks what the experiment could actually measure. Use it to review candidates, inspect the underlying counts and see when a conclusion depends on how you grouped the molecules.
+Footprint Atlas compares saved single-molecule footprint predictions or measured reads. It scans every eligible site and pair, groups molecules by protection on the two sides of a region, and shows which positions change within each group. The maps keep missing measurements visible.
 
-**Research prototype** · [Current results and decisions](PROGRESS.md) · [Browse 110 windows](docs/windows.md) · [Screen your predictions](variants/USAGE.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
+**Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
-**[Latest result · What can averages hide?](hidden/README.md)** In one simulated edit the average over 60 sites barely moved, yet protection at one site rose by 58.6 percentage points. We searched all 790 edits for a harder case, where every site stayed nearly unchanged but a pair behaved differently. [See what repeated and what we could have missed](hidden/RESULTS.md).
+![The interactive report for R01-G922T shows how the fractions in four protection groups change. Most alternative draws fall in the high/high group.](docs/example.png)
 
-## Read one prediction
+**[Download the interactive example](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/docs/example.html)** and open the saved HTML file locally. It contains ten edits and works offline. GitHub's code view displays the source. The entire project can also be reviewed in a terminal.
 
-![A simulated edit increases the high/high group from 27 to 92 of 128 draws while outside protection in that group stays near 73 percent.](docs/edit-R01-G922T.svg)
+## Read one map
 
-Read the bottom row. The model predicts high protection on **both** sides in 27 of 128 original draws and 92 of 128 edited draws. In that group, average protection farther away stays near 73%. A group can become much more common while changing little inside.
+For `R01-G922T`, the model predicts high protection on **both sides** in 27 of 128 original draws and 92 of 128 edited draws. That is a jump from 21% to 72%. Among just those high/high molecules, protection farther away averages about 73% before and after the edit. A group can become more common while changing little inside.
 
-The branches describe group frequencies. The diagram cannot tell us how one molecule moved between groups, which protein protected it or what would happen in an experiment. [See how the size of this prediction changes with the site filter](variants/README.md#does-the-choice-of-positions-matter).
+Select **Within High / High** under **Protection by position** to look behind that average. At position 534, 23 of 27 original draws and 73 of 92 alternative draws are protected. The small sample makes a single position noisy. The branches show frequencies among different draws. They cannot identify a protein or trace one molecule over time.
 
-**[Compare all 50 edits in this window](docs/windows/R01.svg)** · [Start with a smaller example](docs/windows.md) · [Download the R01 network](docs/windows/R01.graphml)
+[Compare all 50 edits here](docs/windows/R01.svg) · [Inspect the annotation choices](variants/README.md#does-the-choice-of-positions-matter) · [Download the group network](docs/windows/R01.graphml)
+
+## What survived the coverage check?
+
+The simulated edits have no matching experimental measurements. We do have measured molecules from the **original mouse DNA**. With the default labels, only 10,856 of 19,421 measured molecules in 105 supported windows could be assigned to one group with certainty given their recorded calls.
+
+![The model's 50.8-point difference could range from 5.2 to 66.7 with the original gaps. Retaining only rows with calls beyond both flanks narrows that range to 31.1 to 58.0.](docs/measurement-range.png)
+
+We hid predicted calls wherever an original read lacked a measurement. The range shows how much the four group shares could differ if we filled those gaps in every allowable way. Using reads with measurements on both sides gives a narrower range here, but it also changes which reads contribute. [What we assumed and how we checked it](reference/README.md)
+
+**Use the ranking to order a review. Keep the other candidates available.** In a separate test using 28,445 measured human molecules, both ways of ranking regions missed one of three local differences that passed on separate reads. A second assay lacked sufficient coverage at all three positions. [Measured results](field/README.md) · [Second assay](orthogonal/README.md)
 
 ## Try it in a terminal
 
-Run from the project root. These views work offline with Python 3.12 alone.
+From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
+
+```sh
+python3 -S review.py masks R01-G922T
+python3 -S review.py edit R01-G922T --group HH --site 534
+python3 -S review.py validation
+```
+
+To scan the full archive and create new reports, install the package from this checkout. A CPU is sufficient.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install .
+footprint-atlas run --archive --sensitivity --out my_analysis/mouse
+footprint-atlas show my_analysis/mouse --window W13
+footprint-atlas verify my_analysis/mouse
+```
+
+Open `my_analysis/mouse/report.html` for the interactive maps. The same directory contains tables and GraphML networks. For your own data, use the [aligned JSON or SMFNet HDF5 instructions](footprint_atlas/USAGE.md). Run `footprint-atlas run --demo --out my_analysis/demo` to see a constructed example where group-specific changes cancel in every single-site average.
+
+## Where the evidence stands
+
+| Question | Result |
+| --- | --- |
+| [Can we prioritize with fewer draws?](hidden/README.md#what-to-do-with-the-software) | The first 64 draws let us keep 287 of 790 edits. Ranking by mean absolute site change retained all 118 later pair flags. Using the largest site change kept 117 of 118. Of the flagged edits with extra draws, only 22 of 44 repeated at the chosen pair. |
+| [What can averages hide?](hidden/RESULTS.md) | At W13-G913T the predicted average over 60 sites shifted by +0.03 percentage points while one site rose by 58.6 points. We checked 2,766,818 edit–pair comparisons. |
+| [How much can the maps resolve?](reference/README.md) | Of 790 simulated mouse edits, 719 had enough sites for the default map and 71 were unresolved. Under the stricter coverage selection, 28 of 510 had a group difference of at least ten points even allowing for missing labels. Ten had additional draws. All ten repeated one left-flank contrast at the same locus. |
+| [How much detail should we keep?](fiber/README.md#what-the-labels-discard) | In 5,274 human molecules and then 4,818 more from the same study, preserving actual percentages alongside high/low labels slightly improved predictions farther along the molecule. [Transfer to mouse DNA](transfer/README.md) was mixed. |
+| [Does the exact DNA version help?](fiber/README.md#what-smfnet-contributed) | For natural human variants, we found no clear improvement from version-specific SMFNet forecasts versus a shared forecast in a masked-read test. |
+| [Can a filter hide real evidence?](visibility/README.md) | Keeping only shared positions would hide an accessible mark on **29 of 417** eligible fragments from a separate hybrid mouse study. |
+
+<details>
+<summary>Earlier terminal views and specialized tools</summary>
 
 ```sh
 python3 -S review.py
@@ -30,30 +73,9 @@ python3 -S review.py edit R01-G922T
 python3 -S review.py pattern 1-30
 ```
 
-These commands print the project summary, the W13 pair counts, a four-edit comparison, the simulated edit above and [an example measured in human cells](fiber/README.md#read-a-measured-map).
+[Compare pair screens](hidden/USAGE.md) · [Export SVG maps](variants/USAGE.md) · [Analyze measured reads](reliability/USAGE.md) · [Compare two libraries](replication/USAGE.md)
 
-## Where the evidence stands
-
-| Question | Result |
-| --- | --- |
-| [Can we prioritize with fewer draws?](hidden/README.md#what-to-do-with-the-software) | The first 64 draws let us keep 287 of 790 edits and capture 117 of 118 later pair flags using the largest site change. Ranking by mean absolute change kept all 118. Only 22 of 44 checked further repeated the same shift at extra depth. |
-| [Can we screen many edits?](variants/README.md) | Of 790 simulated mouse edits, 719 had enough positions for the default map. We marked 71 unresolved. Ranking by changes in site averages was a useful first pass. |
-| [How much detail should we keep?](fiber/README.md#what-the-labels-discard) | In 5,274 human molecules and then 4,818 more from the same study, preserving the actual percentages alongside high/low labels slightly improved predictions farther along the molecule. [Transfer to mouse DNA](transfer/README.md) was mixed. |
-| [Does the model predict differences between DNA versions?](fiber/README.md#what-smfnet-contributed) | For natural human variants, we found no clear improvement from giving SMFNet the exact DNA version versus a shared forecast in a masked-read test. The simulated mouse edits still have no matched experimental validation. |
-| [Can a filter hide real evidence?](visibility/README.md) | Keeping only shared positions would hide an accessible mark on **29 of 417** eligible fragments from a separate hybrid mouse study. |
-
-## Use the software
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r reliability/requirements.txt
-python3 variants/scan.py --demo --maps all --out my_analysis/test
-python3 -S review.py edit test-reverse --results my_analysis/test
-make check
-```
-
-The demo has a known answer. Every site average stays the same while the pattern inside each group reverses. Try the [64-draw first pass and pair network exporter](hidden/USAGE.md) or the [batch scanner](variants/USAGE.md) on your own predictions. The [measured-read scanner](reliability/USAGE.md) and [two-library comparison](replication/USAGE.md) accept experimental calls. No GPU is needed for these workflows.
+</details>
 
 ## How can a DNA change hide a measurement?
 
@@ -65,7 +87,7 @@ We chose 755 because it was the only accessible mark separating two long protect
 
 ![Only the first row is the recorded mouse molecule. Removing position 755 makes the software join two stretches. Retaining its position with an unknown value allows either answer.](docs/one-reading.svg)
 
-The first row is the measurement. The other two are tests. The software joins the stretches if we delete the position entirely. Keeping the position with a question mark preserves the uncertainty. **We keep the original reading in the analysis.** The batch scanner marks mismatched grids unresolved. Only the older [pair scanner](whole/INPUT.md) offers an explicit `--project` option. [How we chose 755](docs/walkthrough.md#one-measurement-can-support-many-links)
+The first row is the measurement. The other two are tests. The software joins the stretches if we delete the position entirely. Keeping the position with a question mark preserves the uncertainty. **We keep the original reading in the analysis.** The default analysis marks a comparison unresolved if the eligible positions change. The optional `--shared` view compares common positions while keeping a record of any lost or gained positions. [How we chose 755](docs/walkthrough.md#one-measurement-can-support-many-links)
 
 <details>
 <summary>Earlier studies of measurement limits and pair networks</summary>
@@ -78,7 +100,7 @@ The [original network gallery](docs/networks.md) displays 32 selected simulated 
 
 ## What this project adds
 
-The [SMFNet team](https://github.com/kundajelab/SMFNet) developed the model, sequence perturbation analyses and [footprint classification functions](support/vendor/call_states.py). Footprint Atlas adds a way to trace a network back to individual observations, track the effect of measurement gaps, compare alternative group definitions and test how much predictive information those summaries preserve. The results are exploratory.
+The [SMFNet team](https://github.com/kundajelab/SMFNet) developed the model, sequence perturbation analyses and [footprint classification functions](support/vendor/call_states.py). Footprint Atlas adds a way to trace a network back to individual observations, track the effect of measurement gaps, compare alternative group definitions and test how much predictive information those summaries preserve. The [comparison with the upstream workflow](reference/README.md#how-this-relates-to-smfnet) explains which parts we reuse. The results are exploratory.
 
 [Prior work](reliability/PRIOR.md) · [Measurement audit](visibility/README.md) · [Study report](reliability/REPORT.md) · [Data and attribution](NOTICE.md)
 

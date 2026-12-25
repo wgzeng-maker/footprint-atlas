@@ -33,6 +33,17 @@ def targets():
         "In the first mouse screen all 66 substitutions of a readable C were excluded."
     )
     print("The mouse assay has different labeling chemistry.")
+    c = read("opportunity", "field")[-1]
+    print(
+        f"\nAdditional human set   {c['left']} without a target, {c['right']} with a target."
+    )
+    print(
+        f"Difference in spatial agreement   {10000 * float(c['mean']):+.2f} squared points"
+    )
+    print(
+        f"95% interval                      {10000 * float(c['lower']):+.2f} to {10000 * float(c['upper']):+.2f}"
+    )
+    print("These data give no clear reason to skip an unreadable position.")
 
 
 def human():
@@ -78,6 +89,37 @@ def outcome(r):
     return "Unclear"
 
 
+def validation():
+    from field.figure import three
+
+    regions = [r for r in read("regions", "field") if r["status"] == "scored"]
+    cuts = read("cuts", "field")[0]
+    n = sum(int(x["matched"]) for x in regions)
+    print("MEASURED HUMAN DNA    Would a shortlist miss a local change?")
+    print(f"{len(regions)} regions, {n:,} molecules, one GM12878 study.")
+    print(
+        f"Two ranking rules chose {cuts['slots']} each and agreed on {cuts['common_with_pairs']}."
+    )
+    print("Neither rule clearly beat random selection on the regional check.")
+    print("\nSingle sites that passed on separate molecules")
+    print("Counts are protected / called. A lower rank comes first.\n")
+    print("Region    Original   Alternative     Site rank   Pair rank    Kept by")
+    for key, a, b, site, pair in three():
+        left, right = (f"{h}/{m}" for h, m in (a, b))
+        which = ("neither", "one", "both")[
+            sum(k <= int(cuts["slots"]) for k in (site, pair))
+        ]
+        print(
+            f"{key:<9} {left:>8}      {right:>8}          {site:>3}         {pair:>3}    {which}"
+        )
+    print("\nThe two lists would both have missed the local difference in 7-14.")
+    print("No nominated pair passed the correction. Most association tests")
+    print("could not reach the threshold with the available counts.")
+    print("\nA second assay had too few usable fragments in all three regions.")
+    print("These natural differences cannot validate edited mouse predictions.")
+    print("Use ranking to order the review. Keep the other candidates available.")
+
+
 def summary():
     print("FOOTPRINT ATLAS    Single-molecule protection patterns\n")
     trials = read("default/edits", "variants")
@@ -89,7 +131,7 @@ def summary():
     )
     print("  Try python3 -S review.py hidden to see which changes a screen can miss.")
     print("  No edited molecules in this study were experimentally measured.")
-    print("\nMeasured human DNA")
+    print("\nHuman forecast benchmark")
     groups = list(profiles())
     n = sum(
         int(r["matched"])
@@ -109,8 +151,14 @@ def summary():
     print("  Keep the actual protection percentages alongside the high/low labels.")
     print("  A spatial rule learned from human reads helped in mouse background")
     print("  regions. Its benefit in active mouse regions remains unclear.")
+    print("\nMeasured shortlist check on 236 additional human regions")
+    print("  Three single-site differences passed. Both lists would miss one.")
+    print("  Use the ranks to organize review. Keep lower-ranked edits available.")
     print("\nTry one view")
+    print("  python3 -S review.py masks              Check what the assay can see")
+    print("  python3 -S review.py validation         Check the shortlist")
     print("  python3 -S review.py edit R01-G922T     Simulated change")
+    print("  python3 -S review.py edit R01-G922T --group HH --site 534")
     print("  python3 -S review.py pattern 1-30       Measured patterns")
     print("  python3 -S review.py detail             What the labels lose")
 
@@ -515,6 +563,7 @@ def region(key, parser):
 if __name__ == "__main__":
     choices = {
         "summary": summary,
+        "validation": validation,
         "screening": screening,
         "targets": targets,
         "sites": sites,
@@ -531,6 +580,7 @@ if __name__ == "__main__":
         choices=[
             *choices,
             "hidden",
+            "masks",
             "region",
             "pattern",
             "edit",
@@ -542,6 +592,13 @@ if __name__ == "__main__":
     ap.add_argument("--radius", type=int, choices=(64, 128, 192))
     ap.add_argument("--threshold", type=int, choices=(35, 50, 65))
     ap.add_argument("key", nargs="?", help="A region, edit or window code")
+    ap.add_argument(
+        "--group",
+        type=str.upper,
+        choices=("LL", "LH", "HL", "HH"),
+        help="Default flank group for a saved edit",
+    )
+    ap.add_argument("--site", type=int, help="Inspect one position within --group")
     ap.add_argument(
         "--results",
         type=Path,
@@ -555,13 +612,24 @@ if __name__ == "__main__":
         help="Inspect any retained pair for an archived edit",
     )
     args = ap.parse_args()
+    if args.site is not None and not args.group:
+        ap.error("Use --site with --group")
+    if args.group and (args.view != "edit" or not args.key or args.results):
+        ap.error("Use --group with an archived edit")
     if args.pair and (args.view != "hidden" or not args.key):
         ap.error("Use --pair with hidden and an edit ID")
     if args.results and args.view not in {"edit", "window"}:
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "hidden":
+    if args.view == "masks":
+        from reference.terminal import display
+
+        try:
+            display(args.key)
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+    elif args.view == "hidden":
         from hidden import terminal
 
         try:
@@ -581,7 +649,17 @@ if __name__ == "__main__":
     elif args.view == "region":
         region(args.key, ap)
     elif args.view == "edit":
-        if args.results:
+        if args.group:
+            from scripts.profile_counts import one, unpack
+            from footprint_atlas.review import group_profile
+
+            try:
+                record = one(unpack(), args.key)
+                print(f"SMFNET PREDICTION    {args.key}    Default map, later draws")
+                group_profile(record, args.group, args.site)
+            except (ValueError, OSError) as exc:
+                ap.error(str(exc))
+        elif args.results:
             own_edit(args.key, args.results, ap)
         else:
             edit(args.key, ap)

@@ -9,8 +9,12 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0, str(ROOT))
-from whole.panel import check as require  # noqa: E402
+if __package__ and __package__.startswith("footprint_atlas."):
+    from ..whole.panel import check as require
+else:
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from whole.panel import check as require
 
 SHA = "be7d24753045418d5dfa927ea7f02f3e392e819e962e2ae50f042e06d95126fe"
 

@@ -1,0 +1,6 @@
+method,regions,slots,cutoff,tied,tied_kept,common_with_sites,common_with_pairs
+sites,236,86,0.08235432330827068,1,1,86,78
+pairs,236,86,0.1102854052850474,1,1,78,86
+window,236,86,0.02318218954248366,1,1,47,49
+peak_site,236,86,0.4375,73,20,44,46
+peak_pair,236,86,0.6875,73,46,45,47

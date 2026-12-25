@@ -8,8 +8,12 @@ from dataclasses import dataclass
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from whole.panel import WIDTHS, check, from_json  # noqa: E402
+if __package__ and __package__.startswith("footprint_atlas."):
+    from ..whole.panel import WIDTHS, check, from_json
+else:
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from whole.panel import WIDTHS, check, from_json
 
 
 @dataclass
@@ -140,7 +144,8 @@ def covered(sites, start, stop, width):
 
 def distance(where, edits):
     """Distance from each site to the nearest edit anywhere in the window's list."""
-    all_changes = np.array(edits)
+    # A multi-substitution label can list the rightmost edit first.
+    all_changes = np.sort(np.asarray(edits))
     nearest = np.searchsorted(all_changes, where)
     return np.minimum(
         abs(where - all_changes[np.maximum(nearest - 1, 0)]),

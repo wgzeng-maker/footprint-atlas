@@ -1,0 +1,158 @@
+# Footprint Atlas 0.1.0
+
+Compare saved single-molecule calls on aligned DNA versions. One run produces a standalone interactive report, text views, complete count tables and networks for inspection. The program runs offline on the CPU after installation. It consumes existing predictions or measurements. It never requests model draws.
+
+[Project and examples](https://github.com/wgzeng-maker/footprint-atlas) · [Research decisions](https://github.com/wgzeng-maker/footprint-atlas/blob/main/PROGRESS.md) · [Methods and checks](https://github.com/wgzeng-maker/footprint-atlas/blob/main/docs/reproduce.md) · [Credits](https://github.com/wgzeng-maker/footprint-atlas/blob/main/NOTICE.md)
+
+## Start with one result
+
+Use Python 3.12. From the repository root, create a local environment.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install '.[hdf5]'
+footprint-atlas run --archive --sensitivity --out my_analysis/mouse
+footprint-atlas show my_analysis/mouse R01-G922T
+footprint-atlas show my_analysis/mouse R01-G922T --group HH --site 534
+footprint-atlas show my_analysis/mouse W17-C924G --pair 1068 1115
+footprint-atlas show my_analysis/mouse R01-G922T --span 913 928
+footprint-atlas show my_analysis/mouse --window W13
+footprint-atlas verify my_analysis/mouse
+```
+
+Use `python3 -m pip install .` if you do not need HDF5. From a checkout with dependencies installed, `python3 -m footprint_atlas` also works. Reading saved results with `python3 -S -m footprint_atlas show` or `verify` needs only the Python standard library. Choose a new output directory each time. The default archive run takes roughly a minute or less on a small CPU instance. Allow about 250 MB of free space. The larger the number of positions, the more pairs and network edges there are.
+
+Open `report.html` locally. The report has no external scripts or network dependencies. Keep the folder together for export links. To skip HTML, add `--no-html`. Use `--help` on any subcommand.
+
+1. **Group map** compares the fractions of separate molecules in four groups. Below the map, choose a group under **Protection by position**. Select a position with the pointer or arrow keys. Changing the group keeps the position fixed.
+2. **Site pairs** shows the joint calls on the same molecules. Agreement includes both accessible and both protected. A change in agreement can result from changing the individual frequencies. Use the exported table or `show --pair` to inspect any tested pair.
+3. **Coverage** inventories all positions, including excluded ones. Move a 15, 30, 50 or 147 base interval along the sequence and compare no calls, one call and multiple calls. Having an eligible position cannot establish TF binding or nucleosome occupancy.
+4. **Window** compares all supplied alternatives at this locus. Click an edit to open it. One original sample serves as the reference throughout the window.
+
+The archive includes measured **original mouse DNA only**. Measured counts appear separately. Predictions of edited DNA have no matched experimental measurements. Links describe frequencies or agreement. They have no time direction.
+
+## Use your own data
+
+Use descriptive nonidentifying window, version and interval labels. They appear in the report. Use a letter or digit first, followed by letters, digits or `_ . + -` without spaces. Names are case insensitive for uniqueness. The identifier becomes `window-version`. Sequences must be aligned, ungapped and of equal length, with one or more substitutions relative to `WT`. Windows can have multiple versions. Insertions, deletions, unaligned reads and ambiguous bases are unsupported.
+
+### Aligned JSON
+
+```sh
+footprint-atlas example --out my_panel.json
+footprint-atlas run --input my_panel.json --out my_analysis/check
+footprint-atlas run --demo --shared --out my_analysis/common
+```
+
+The example uses synthetic predictions. The `test-reverse` edit changes the protection pattern within groups while all site averages stay fixed. Other examples include unchanged predictions, loss of a measurement position and missing calls.
+
+A small, deliberately underpowered example of the measured input format follows. It illustrates how to represent a missing call. A two-site window cannot support a four-group map.
+
+```json
+{"windows":[{"name":"sample","interval":[0,8],"samples":{
+  "WT":{"dna":"GCAAGCAA","positions":[1,5],"observed":["00","1?","11"]},
+  "v1":{"dna":"GCTAGCAA","positions":[1,5],"observed":["10","11","?0"]}
+}}]}
+```
+
+```sh
+footprint-atlas run --input measured.json --source measured --guard -1 --out my_analysis/measured
+```
+
+* All coordinates are zero-based offsets in the supplied DNA. An interval includes the start and excludes the stop. By default the entire supplied sequence is scored. If flanks are supplied, eligibility uses the available sequence on either side of the interval.
+* This adapter uses C in GC or CG, counting a shared C once. Each row string has one character per listed position in increasing order. Use `0` for accessible, `1` for protected and `?` for unknown. Omit `positions` for the full eligible grid. Omitted eligible columns are restored as unknown.
+* Supply `model` for predicted rows and `observed` for measured molecules. `--source predicted` is the default. `--source measured` uses all observed rows. `--source both` produces separate comparisons. An absent measurement set remains unavailable. Assign each row to its actual DNA version. Never copy the original observations to simulate an edited sample.
+
+### Native SMFNet files
+
+Use a `.h5` or `.hdf5` file containing [smfnet.samples version 2](https://github.com/kundajelab/SMFNet/blob/c53dcf2ddd42cc224476fe781f8d957d0a24ffc1/src/smf_net/evaluation/sample_io.py) and a tab-separated mapping. Each file ID must appear exactly once, in one window and version. The mapping is explicit because file order cannot establish which version is the original.
+
+```text
+window	version	region_id
+demo	WT	record01
+demo	v1	record02
+```
+
+```sh
+footprint-atlas run --input samples.h5 --map labels.tsv --source both --out my_analysis/native
+```
+
+The reader checks the index, sequence codes, origin and dimensions. It uses `predicted/smf` or `observed/smf` and the matching `positions`. Stored per-molecule values must be −1, 0 or 1. A mean profile alone is insufficient. An observed-only file with the same layout can be read in measured mode. The reader supports `cg_gc_accessibility` (assumed for an absent assay field), `gch_accessibility` with the upstream two-strand CpG exclusion, and `fiberseq_m6a` at A/T positions. Confirm the assay before using a legacy file.
+
+Native positions are relative to the stored output DNA. Atlas adds `model_output_offset` to report offsets within the model input. For the mouse archive, the 1,024 output bases occupy `[512,1536)`. These offsets are local to the input sequence. A native file with only output DNA cannot establish substitutions outside that crop. Use aligned JSON with full flanks for such comparisons in the dual-enzyme assay. Border calls that require unavailable sequence context are flagged and withheld from comparisons.
+
+### Name a region to inspect
+
+Add `--targets intervals.tsv` to `run` with a tab-separated file. For the archived R01 window, for example, the interval below covers offsets 913 through 931.
+
+```text
+window	label	start	stop
+R01	CTCF_candidate	913	932
+```
+
+A label is a hypothesis from the user. It adds coverage and count summaries to `targets.csv`. It does not train a classifier, override group definitions or certify a protein's identity. For upstream state callers see the [prior work comparison](https://github.com/wgzeng-maker/footprint-atlas/blob/main/reliability/PRIOR.md).
+
+## Screen first and check later
+
+```sh
+footprint-atlas pilot --archive --out my_analysis/pilot
+footprint-atlas show my_analysis/pilot
+footprint-atlas run --archive --resume my_analysis/pilot --out my_analysis/replay
+```
+
+For a new panel, use `--input` instead of `--archive`. Provide the same windows, versions, grids, settings and initial 64 rows in the same row order when resuming. New draws follow the old rows. A predicted pilot can add `--source both`. The saved plan contains hashes of the pilot prefixes. The check rejects changed prefixes or settings. It cannot tell if an investigator inspected later rows before designing a panel.
+
+* **Pilot** uses the first 64 complete predictions at retained positions per sequence. The default score is the average absolute change in site protection probability. `--rank pairs` averages absolute agreement changes. `window` takes the absolute change in the window mean. `peak_site` and `peak_pair` use the largest change. Tied scores sort by edit identifier. The software records all scores regardless of the chosen rank.
+* **Budget** defaults to rounding up 287/790 of eligible edits. Set `--budget N` for a fixed number. `--audit 0.10 --seed 8129` samples 10% of the remainder without replacement, rounded up. The proposed cost reuses original predictions across selected edits in the same window. It counts model rows, without estimating wall time. The pilot computes all pairs, including when ranking by sites.
+* **Later checks** use rows 65–192, numbered from one. Later rows beyond 192 are ignored in the standard run. In a full run, less than 192 on either version leaves the later comparison unscored. Missing calls on a tested prediction grid prevent a complete pair screen. Position counts, coverage and bounded group summaries remain available where supported. Every edit with sufficient draws is checked, including deferred edits.
+* **Audit** reports an exact 95% range for the number of later flags in the whole nonpriority pool, including audited edits. It inverts both tails of sampling without replacement. Missing audit outcomes widen the range. This requires a genuine uniform random audit and fixed potential outcomes. It cannot bound biological discoveries, outcomes in ineligible edits, or future panels.
+
+The retrospective mouse plan kept all 118 later pair flags in 287 priority slots and reserved 51 additional edits for audit. An audit of 51 with zero flags by itself allows 0–33 flags among the 503 nonpriority edits. The archive happens to contain later draws for all 503, so we can verify the true count here is zero. The budget projects 111,488 draws versus 172,800 for completing everything. Different ranking and audit rules in the [earlier study](https://github.com/wgzeng-maker/footprint-atlas/blob/main/hidden/RESULTS.md) give different costs. The original model runs shared random seeds between versions. Check seed pairing before transferring these descriptive thresholds.
+
+## Set the assumptions
+
+| Option | Default | Interpretation |
+| --- | ---: | --- |
+| `--guard` | 5 | Exclude sites up to and including this many bases from substitutions. Set −1 to remove the buffer. Other exclusions still apply. |
+| `--radius` | 192 | Width of each flank. The left side ends just before the center. The right side includes the center. |
+| `--threshold` | 50 | Percentage of protected positions required to call a flank high. |
+| `--min-sites` | 5 | Minimum sites in each flank and outside in total. With insufficient outside support the map can still show flank labels. |
+| `--pair-points` | 10 | Size threshold for a change in the frequency of agreement, in percentage points. |
+| `--site-points` | 5 | Largest change for a quiet endpoint, in percentage points. |
+| `--shared` | off | Explore a changed grid by comparing shared positions. Version-specific measurements stay in the ledgers. |
+| `--sensitivity` | off | Vary one group setting at a time. Guards −1, 5, 10. Radii 64, 128, 192. High cutoffs 35%, 50%, 65%. |
+
+The pair comparison uses this edit's changes. A group map uses the union of changes in the **whole window**, with center halfway between the first and last changes rounded down. Adding an edit can therefore change all group definitions in that window. In shared mode, group labels require positions common to every version. By default a changed grid blocks comparison with that version. Raw counts are retained.
+
+**Pair flags.** A large predicted shift repeats at the same pair, in the same direction and at or above the threshold in the two later blocks of 64. The separate quiet-endpoint flag compares the first 64 with the pooled later 128 and also requires both individual sites to stay quiet in each sample. A measured pair needs at least five co-read rows per version and must clear the threshold in one direction under all completions of missing calls. A flag is descriptive. Many comparisons can yield large shifts by chance.
+
+**Group uncertainty.** LL, LH, HL and HH describe the left and right sides. For example, LH is low on the left and high on the right. Missing positions can allow several labels. The bounds for a group share or position consider all completions. Proportions inside a group need five definite members per version. The per-group spread is the sample standard deviation across molecules of their outside protection fractions, shown only for fixed membership and known values. A change within a group can result from different molecules entering that group.
+
+**Measurement sensitivity.** The reference check uses measured original patterns of missing calls where available. It never affects pilot ranks. The group distance is total variation across four shares. The all-mask and bracketed ranges let missing labels vary freely after each predicted draw is paired with each available original mask. The subset needs at least 20 original masks with a call beyond each flank. Both filters use a fixed ten-point distance threshold, independent of the pair rule. The ranges address missingness only. [Proof, assumptions and examples](https://github.com/wgzeng-maker/footprint-atlas/blob/main/reference/README.md)
+
+## Check a prediction on measurements
+
+`--source both --confirm` is optional. Use it only for independently measured molecules from the corresponding versions in **one exchangeable stratum** with independent rows, trustworthy allele assignments and an appropriate missingness process. The code catches some obvious duplicates. It cannot establish independence, training separation or freedom from technical artifacts. Repeated cultures, orientation differences, lineage structure, paired observations or outcome-dependent missingness require a study-specific analysis.
+
+The pilot fixes three directional questions per edit. One tests a site's protection rate. Another tests agreement at a pair. The third tests whether the odds ratio changes after allowing individual rates to vary. The last pair is chosen by the largest excess of the absolute agreement shift over the sum of absolute endpoint shifts. Ties prefer greater absolute agreement change, then ascending coordinates. Exact conditional tails use only jointly known measured rows and are multiplied by three times the number of attempted edits. Missing tests remain in the family. The smallest attainable p-value helps distinguish a weak result from an uninformative design. The [human benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/field/METHODS.md) stratifies by orientation and uses measured pilot rows. It is a separate analysis.
+
+## Find the evidence
+
+Values in CSV files are generally fractions or integer counts. Multiply a difference of fractions by 100 for percentage points. Signs in this package consistently use alternative minus original. The historical studies retain their original conventions. Optional tables appear when applicable.
+
+| Output | Contents |
+| --- | --- |
+| `plan.json`, `decisions.csv`, `audit.csv` | Settings, pilot signatures, ranks, audit membership, missing outcomes and range |
+| `scores.csv` | One row per comparison and source, support status, pair totals, group distances, within-group decomposition and file links |
+| `sites.csv.gz` | All eligible positions on either version, known counts and an explanation of inclusion or exclusion for each map |
+| `pairs/*.csv.gz` | Every tested pair. Counts in order 00, 01, 10, 11. The first bit refers to the left coordinate. The three prediction delta fields are differences in **counts** per 64 draws. Divide by 64 for proportions. |
+| `groups.csv`, `profiles.csv.gz`, `outside.csv.gz` | Group totals, conditional ranges and site counts among definite members. `can_zero` and `can_one` count additional possible members compatible with each value at that position. |
+| `coverage.csv`, `placements.csv.gz`, `targets.csv` | Sequence opportunities, observed counts for runs of starts `[first_start,stop_start)`, and any named spans |
+| `original.csv`, `original/*.csv.gz` | Experimental original group support, and every original pair table once per window. Only for the archive or `both` with original measurements. |
+| `context.csv`, `sensitivity.csv`, `confirmation.csv` | Changes at a pilot-selected position and neighboring bands, alternative group rules and optional measured tests |
+| `networks/*.graphml`, `groups.graphml` | Per-edit group frequencies, every supported within-group outside position and flagged agreement edges. The combined map shares one original per window and source. The networks are undirected. |
+| `report.html`, `report.json.gz`, `manifest.json` | Portable viewer, numeric summaries and SHA-256 integrity checks. `verify` checks the files against this manifest. It does not authenticate an untrusted sender. |
+
+The overall outside change on complete maps is split into a within-group component and a remainder. Each supported group contributes its change in mean outside protection times the smaller of its two shares. The remainder includes excess shares and groups with insufficient support. It cannot be interpreted as a pure causal change in composition.
+
+**Privacy.** Store sensitive inputs and results outside version control. The report omits raw sequences, read identifiers and native file IDs but retains supplied labels, offsets, count summaries and pilot fingerprints. Counts in small groups may be sensitive. Review all outputs before sharing.

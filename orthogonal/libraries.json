@@ -1,0 +1,65 @@
+[
+  {
+    "lab": "Duke",
+    "replicate": 1,
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeOpenChromDnase/wgEncodeOpenChromDnaseGm12878AlnRep1.bam",
+    "total": 1615993569,
+    "etag": "60521ae1-48910a6841a40",
+    "index_size": 6138688,
+    "index_sha": "fb2d5c311a7ba836c91472f2a5bfc4cb43de6f1f587e467e7fda2fed0fb01433"
+  },
+  {
+    "lab": "Duke",
+    "replicate": 2,
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeOpenChromDnase/wgEncodeOpenChromDnaseGm12878AlnRep2.bam",
+    "total": 320605514,
+    "etag": "131c0d4a-48784d2264980",
+    "index_size": 5852144,
+    "index_sha": "b39b8b8224d1986d7a2372068ee2d089ab2f11ec22e8d58c16db6983b629e13a"
+  },
+  {
+    "lab": "Duke",
+    "replicate": 3,
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeOpenChromDnase/wgEncodeOpenChromDnaseGm12878AlnRep3.bam",
+    "total": 1726821311,
+    "etag": "66ed33bf-48786978fe540",
+    "index_size": 6298952,
+    "index_sha": "3d058960ddd676c6de54ddba1bf919100b73ccf88cc184d3c972cdc87361a96b"
+  },
+  {
+    "lab": "Duke",
+    "replicate": 4,
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeOpenChromDnase/wgEncodeOpenChromDnaseGm12878AlnRep4.bam",
+    "total": 2035968241,
+    "etag": "795a68f1-48787bdd48980",
+    "index_size": 6179152,
+    "index_sha": "67d4f88ff93099a207b402a1ed43e846db076686bf13adca09d234d57235fa91"
+  },
+  {
+    "lab": "Duke",
+    "replicate": 5,
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeOpenChromDnase/wgEncodeOpenChromDnaseGm12878AlnRep5.bam",
+    "total": 2241244597,
+    "etag": "8596adb5-48789360e0380",
+    "index_size": 6259200,
+    "index_sha": "75b8ee485f07b5bd39a52e627fc1a067134e369a988a5a2b9eb53bddd6ced6b0"
+  },
+  {
+    "lab": "UW",
+    "replicate": 1,
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseGm12878AlnRep1.bam",
+    "total": 1163079336,
+    "etag": "45532ea8-48c2791a58680",
+    "index_size": 6169008,
+    "index_sha": "1017a3ae2fd100848348ade86bf27ec995fff367d55be7de7c7157937fff8ca6"
+  },
+  {
+    "lab": "UW",
+    "replicate": 2,
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeUwDnase/wgEncodeUwDnaseGm12878AlnRep2.bam",
+    "total": 1005843876,
+    "etag": "3bf3f5a4-48c278f432c80",
+    "index_size": 6145744,
+    "index_sha": "3f926ac4ab00365a966b64893f334b0185527e25e0cc7d2d61eee2f856803b8b"
+  }
+]

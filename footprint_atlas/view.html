@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Footprint Atlas · Single-molecule comparison</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="unit">
+    <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true">
+      <path d="M2 9H36M2 24H36" stroke="currentColor" stroke-width="2"/>
+      <g stroke="currentColor" stroke-width="2"><circle fill="#152f43" cx="11" cy="9" r="5"/><circle fill="#152f43" cx="27" cy="24" r="5"/></g>
+      <g fill="#6ad6c4"><circle cx="27" cy="9" r="6"/><circle cx="11" cy="24" r="6"/></g>
+    </svg>
+    <strong>Footprint Atlas</strong><span class="subhead">Single-molecule comparisons</span>
+    <button id="guide" aria-expanded="false" aria-controls="explain">Reading guide</button>
+  </div>
+</header>
+<main class="unit">
+  <noscript>Enable local JavaScript to explore this file or use the terminal command in the guide.</noscript>
+  <section id="explain" hidden>
+    <h2>How to read these maps</h2>
+    <p>Each row is a group of molecules with similar protection on the two flanks. A thicker link means a larger share of molecules in that group. The outer sites describe what varies within a group. The two DNA versions contain separate molecules.</p>
+    <p>At one position, a mark is labeled accessible (0) or protected (1). A missing call is unknown. A protected position cannot identify a particular protein. A link between two sites describes a change in how often their calls agree, without specifying a binding mechanism or a sequence of events.</p>
+    <p>For predictions, the first 64 draws rank edits. Two more batches of 64 check for repetition. Thresholds flag candidates for review. Many tested pairs and correlated draws can produce false leads. Measurements have their own view when supplied. Coordinates count from zero in the input. The Window tab lets you compare all the edits from the same stretch of DNA.</p>
+    <p>Where original experimental reads are available, the map shows what is still guaranteed if their missing calls also affected the predictions. The two mask filters use a 10 percentage point floor for the change across all four groups. The second uses only reads with calls beyond both sides of the flanks. Neither filter is a significance test.</p>
+    <p id="parameters"></p>
+  </section>
+  <div id="topline"></div>
+  <div class="layout">
+    <aside aria-label="Select a comparison">
+      <div class="rail">
+        <label for="search">Find an edit</label>
+        <input id="search" type="search" placeholder="Window or version" autocomplete="off">
+        <div class="selectors"><select id="scope" aria-label="Filter results"></select><select id="source" aria-label="Evidence"></select></div>
+        <div class="listmeta"><span id="total" aria-live="polite"></span><span id="order"></span></div>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <article id="view" aria-label="Current comparison">
+      <div id="title"></div>
+      <nav id="tabs" aria-label="Views">
+        <button data-tab="groups" aria-pressed="true">Group map</button>
+        <button data-tab="agreements" aria-pressed="false">Site pairs</button>
+        <button data-tab="coverage" aria-pressed="false">Coverage</button>
+        <button data-tab="window" aria-pressed="false">Window</button>
+      </nav>
+      <div id="body"></div>
+      <footer id="files"></footer>
+    </article>
+  </div>
+  <section id="note"></section>
+  <div class="bottom">Footprint Atlas · Offline research report <span id="version"></span><span id="credit"></span></div>
+</main>
+<script type="application/json" id="data">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

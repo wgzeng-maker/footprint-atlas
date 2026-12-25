@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="438" viewBox="0 0 1000 438" role="img" aria-labelledby="title desc">
+<title id="title">Three measured differences in protection in human GM12878 cells</title>
+<desc id="desc">Each dot shows the protected fraction among held molecules of one DNA version. Site and pair rankings put 14-11 and 14-08 inside the top 86 regions. They place 7-14 at ranks 154 and 138, outside both lists.</desc>
+<rect width="1000" height="438" rx="16" fill="#f5f8f8"/>
+<g font-family="system-ui,Arial,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="30" y="35" font-size="14" fill="#006a61" font-weight="700" text-anchor="start">HUMAN FIBER-SEQ    /    GM12878</text>
+<text x="30" y="73" font-size="29" fill="#142e42" font-weight="700" text-anchor="start">One local difference fell outside both shortlists</text>
+<text x="30" y="104" font-size="17" fill="#476272" font-weight="500" text-anchor="start">The pilot chose one position per region. The dots show its protection rate in separate molecules.</text>
+<text x="32" y="151" font-size="15" fill="#476272" font-weight="650" text-anchor="start">Region</text>
+<text x="457" y="151" font-size="15" fill="#335a87" font-weight="650" text-anchor="middle">Reference</text>
+<text x="570" y="151" font-size="15" fill="#006a61" font-weight="650" text-anchor="middle">Alternative</text>
+<text x="699" y="151" font-size="15" fill="#476272" font-weight="650" text-anchor="middle">Site rank</text>
+<text x="801" y="151" font-size="15" fill="#476272" font-weight="650" text-anchor="middle">Pair rank</text>
+<text x="916" y="151" font-size="15" fill="#476272" font-weight="650" text-anchor="middle">Top 86</text>
+<text x="141" y="151" font-size="13" fill="#476272" font-weight="500" text-anchor="middle">0%</text>
+<text x="260" y="151" font-size="13" fill="#476272" font-weight="500" text-anchor="middle">50%</text>
+<text x="379" y="151" font-size="13" fill="#476272" font-weight="500" text-anchor="middle">100%</text>
+<path d="M30 163L970 163" stroke="#c9d8dd" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="206" font-size="20" fill="#142e42" font-weight="700" text-anchor="start">14-11</text>
+<path d="M141 199L379 199" stroke="#c2d2d8" stroke-width="3" stroke-linecap="round"/>
+<path d="M260 193L260 205" stroke="#a8bdc6" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M210.097 199L363.645 199" stroke="#72919e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="210.097" cy="199" r="8" fill="#335a87" stroke="#fff" stroke-width="2"/>
+<circle cx="363.645" cy="199" r="8" fill="#006a61" stroke="#fff" stroke-width="2"/>
+<text x="457" y="206" font-size="19" fill="#335a87" font-weight="670" text-anchor="middle">9/31</text>
+<text x="570" y="206" font-size="19" fill="#006a61" font-weight="670" text-anchor="middle">29/31</text>
+<text x="699" y="206" font-size="19" fill="#142e42" font-weight="650" text-anchor="middle">4</text>
+<text x="801" y="206" font-size="19" fill="#142e42" font-weight="650" text-anchor="middle">2</text>
+<text x="916" y="206" font-size="17" fill="#006a61" font-weight="700" text-anchor="middle">Both</text>
+<path d="M30 231L970 231" stroke="#dbe4e6" stroke-width="1" stroke-linecap="round"/>
+<text x="32" y="271" font-size="20" fill="#142e42" font-weight="700" text-anchor="start">14-08</text>
+<path d="M141 264L379 264" stroke="#c2d2d8" stroke-width="3" stroke-linecap="round"/>
+<path d="M260 258L260 270" stroke="#a8bdc6" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M176.259 264L324.909 264" stroke="#72919e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="176.259" cy="264" r="8" fill="#335a87" stroke="#fff" stroke-width="2"/>
+<circle cx="324.909" cy="264" r="8" fill="#006a61" stroke="#fff" stroke-width="2"/>
+<text x="457" y="271" font-size="19" fill="#335a87" font-weight="670" text-anchor="middle">4/27</text>
+<text x="570" y="271" font-size="19" fill="#006a61" font-weight="670" text-anchor="middle">17/22</text>
+<text x="699" y="271" font-size="19" fill="#142e42" font-weight="650" text-anchor="middle">1</text>
+<text x="801" y="271" font-size="19" fill="#142e42" font-weight="650" text-anchor="middle">1</text>
+<text x="916" y="271" font-size="17" fill="#006a61" font-weight="700" text-anchor="middle">Both</text>
+<rect x="18" y="299" width="964" height="60" rx="10" fill="#feeddc"/>
+<text x="32" y="336" font-size="20" fill="#142e42" font-weight="700" text-anchor="start">7-14</text>
+<path d="M141 329L379 329" stroke="#c2d2d8" stroke-width="3" stroke-linecap="round"/>
+<path d="M260 323L260 335" stroke="#a8bdc6" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M341.667 329L245.125 329" stroke="#72919e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="341.667" cy="329" r="8" fill="#335a87" stroke="#fff" stroke-width="2"/>
+<circle cx="245.125" cy="329" r="8" fill="#006a61" stroke="#fff" stroke-width="2"/>
+<text x="457" y="336" font-size="19" fill="#335a87" font-weight="670" text-anchor="middle">43/51</text>
+<text x="570" y="336" font-size="19" fill="#006a61" font-weight="670" text-anchor="middle">21/48</text>
+<text x="699" y="336" font-size="19" fill="#8d431c" font-weight="650" text-anchor="middle">154</text>
+<text x="801" y="336" font-size="19" fill="#8d431c" font-weight="650" text-anchor="middle">138</text>
+<text x="916" y="336" font-size="17" fill="#8d431c" font-weight="700" text-anchor="middle">Neither</text>
+<text x="30" y="389" font-size="15" fill="#476272" font-weight="500" text-anchor="start">Lower ranks come first. Each shortlist kept 86 of 236 regions. Counts pool the two read orientations.</text>
+<text x="30" y="414" font-size="15" fill="#476272" font-weight="500" text-anchor="start">Natural DNA variants from one study. Three sites passed correction across 708 local tests.</text>
+</g></svg>

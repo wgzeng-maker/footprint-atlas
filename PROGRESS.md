@@ -1,8 +1,36 @@
 # Research log
 
-[Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](variants/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
+[Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 25 December 2026
+## Current review · 25 December 2026 · Version 0.1.0
+
+**Use the software for screening. Keep every candidate available for review. Hold further simulations.**
+
+The [offline package](footprint_atlas/USAGE.md) takes saved calls through ranking, audit selection, all-site and pair comparisons, adjustable group maps and inspection of individual positions within a group. You can compare windows, inspect excluded positions and download numerical tables and GraphML. Run `python3 -S review.py masks R01-G922T` for the example below. The browser [example file](docs/example.html) works locally after download.
+
+### What we learned
+
+1. **The map can look more certain than the assay.** Of 19,421 original mouse molecules in supported windows, 10,856 had one possible label. The rest fit more than one group. On original DNA, [checking the four shares jointly](reference/README.md) revealed five discrepancies that checking the groups separately missed. Sampling error remains.
+2. **Which reads enter the analysis matters.** In the predictions, 62 of 719 supported edits shifted the four group shares by at least ten percentage points in total variation. Applying all the original missing-call patterns left zero guaranteed to clear that size. Limiting the check to reads with calls beyond both flanks gave 28 out of 510. This second question concerns selected molecules and selected windows. [Results and assumptions](reference/README.md#what-if-the-reads-cover-both-sides)
+3. **The ten repeat cases point to one flank in one window.** All ten with more predictions showed a repeating increase in high left-side protection at R01. Each used the same group contrast chosen earlier. The observation does not require a new relationship between left and right. All the edited DNA results remain model predictions.
+4. **Regional scores can bury local evidence.** In [236 further human regions](field/README.md), neither site nor pair ranking clearly beat random selection on the regional outcome. A local comparison on separate molecules found three single-site differences after correction. Both 86-region lists would have missed 7-14. [Two DNase datasets](orthogonal/README.md) were too shallow at these locations to confirm or refute the result.
+5. **The changed base itself can be unreadable.** Among 258 human regions passing the earlier quality check, 24 had no target at the changed base on either DNA version. [Differences farther away](field/README.md#can-a-variant-be-ignored-if-the-assay-cannot-read-its-own-base) did not clearly differ from the other 234. Keep these positions eligible for sequence perturbations. A missing readout on the changed base says little about the rest of the molecule.
+
+![The third of three human single-site findings was outside both lists.](docs/held-sites.svg)
+
+### Review before spending more compute
+
+The operational question is whether a new batch would answer something the current panel cannot. More variants near R01 would still share one sequence context. Evidence across unrelated loci or a public study measuring both sequence versions under comparable conditions would change what we could claim. The strongest immediate application is comparing the robustness of candidate effects to the assay and the grouping rule.
+
+```sh
+python3 -S review.py masks
+python3 -S review.py edit R01-G922T --group HH --site 534
+python3 -S review.py validation
+```
+
+[Mouse coverage](reference/README.md) · [Measured human shortlist](field/README.md) · [External measurement limits](orthogonal/README.md) · [Installation and complete outputs](footprint_atlas/USAGE.md) · [Study verification](docs/reproduce.md)
+
+## Previous review · Which predicted differences can a shortlist miss?
 
 **Continue the screen and audit the edits it sets aside. Hold larger simulation runs.** We can spot large predicted changes without giving every sequence the same sampling budget. We still need an independent test of how that works on real DNA.
 

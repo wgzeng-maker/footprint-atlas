@@ -1,0 +1,5 @@
+# Extract or verify the public measurement data without running the model.
+numpy==2.3.5
+h5py==3.16.0
+pysam==0.23.3
+pyfaidx==0.9.4

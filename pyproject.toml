@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "footprint-atlas"
+version = "0.1.0"
+description = "Screen and inspect existing single-molecule footprint predictions and measurements offline"
+readme = "footprint_atlas/USAGE.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.1,<3"]
+
+[project.urls]
+Repository = "https://github.com/wgzeng-maker/footprint-atlas"
+Documentation = "https://github.com/wgzeng-maker/footprint-atlas/blob/main/footprint_atlas/USAGE.md"
+Evidence = "https://github.com/wgzeng-maker/footprint-atlas/blob/main/PROGRESS.md"
+
+[project.optional-dependencies]
+hdf5 = ["h5py>=3.12,<4"]
+
+[project.scripts]
+footprint-atlas = "footprint_atlas.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["footprint_atlas"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"whole/panel.py" = "footprint_atlas/_engine/whole/panel.py"
+"variants/eligibility.py" = "footprint_atlas/_engine/variants/eligibility.py"
+"variants/predictions.py" = "footprint_atlas/_engine/variants/predictions.py"
+"variants/draws.csv.gz" = "footprint_atlas/_engine/variants/draws.csv.gz"
+"visibility/results/screen.csv.gz" = "footprint_atlas/_engine/visibility/results/screen.csv.gz"
+"reliability/inputs/candidates.csv.gz" = "footprint_atlas/_engine/reliability/inputs/candidates.csv.gz"
+"replication/conditional.py" = "footprint_atlas/_engine/replication/conditional.py"
+"hidden/pairs.py" = "footprint_atlas/_engine/hidden/pairs.py"
+"fiber/group_stats.py" = "footprint_atlas/_engine/fiber/group_stats.py"
+"NOTICE.md" = "footprint_atlas/NOTICE.md"
+"support/vendor/LICENSE-SMFNet" = "footprint_atlas/LICENSE-SMFNet"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/footprint_atlas", "/whole/panel.py", "/variants/eligibility.py", "/variants/predictions.py",
+  "/variants/draws.csv.gz", "/visibility/results/screen.csv.gz", "/reliability/inputs/candidates.csv.gz",
+  "/hidden/pairs.py", "/replication/conditional.py", "/fiber/group_stats.py",
+  "/NOTICE.md", "/support/vendor/LICENSE-SMFNet", "/README.md", "/pyproject.toml"
+]

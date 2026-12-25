@@ -1,0 +1,232 @@
+"""Compare saved molecule calls in an offline research report."""
+
+import argparse
+import json
+from pathlib import Path
+
+from . import __version__
+
+
+def parser():
+    root = argparse.ArgumentParser(
+        prog="footprint-atlas", description=__doc__, allow_abbrev=False
+    )
+    root.add_argument(
+        "--version", action="version", version="Footprint Atlas " + __version__
+    )
+    commands = root.add_subparsers(dest="action", required=True)
+    for action, helptext in (
+        ("pilot", "Rank from the first 64 model draws and reserve an audit."),
+        ("run", "Build a network report from supplied calls."),
+    ):
+        p = commands.add_parser(
+            action, help=helptext, description=helptext, allow_abbrev=False
+        )
+        source = p.add_mutually_exclusive_group(required=True)
+        source.add_argument(
+            "--demo", action="store_true", help="Built-in synthetic cases"
+        )
+        source.add_argument(
+            "--archive", action="store_true", help="Bundled mouse SMFNet predictions"
+        )
+        source.add_argument(
+            "--input", type=Path, help="Aligned JSON or smfnet.samples v2 HDF5"
+        )
+        p.add_argument("--map", type=Path, help="HDF5 region mapping TSV")
+        p.add_argument("--out", type=Path, required=True, help="New output directory")
+        if action == "run":
+            p.add_argument(
+                "--resume",
+                type=Path,
+                help="Verify agreement with a saved pilot directory",
+            )
+            p.add_argument(
+                "--targets", type=Path, help="Tab-separated window, label, start, stop"
+            )
+            p.add_argument(
+                "--confirm",
+                action="store_true",
+                help="Test pilot nominations on independent, exchangeable measured rows. Requires --source both.",
+            )
+            p.add_argument(
+                "--sensitivity",
+                action="store_true",
+                help="Repeat maps with alternative guards, thresholds and flank widths.",
+            )
+            p.add_argument(
+                "--no-html", action="store_true", help="Skip the interactive viewer"
+            )
+        p.add_argument(
+            "--source",
+            dest="mode",
+            choices=["predicted", "measured", "both"],
+            help="Default predicted. Measured inputs must match their own DNA version.",
+        )
+        p.add_argument(
+            "--rank",
+            choices=["sites", "pairs", "window", "peak_site", "peak_pair"],
+            help="Ranking rule, default sites",
+        )
+        p.add_argument(
+            "--budget",
+            type=int,
+            help="Priority slots before audit, default ceil(287/790 of eligible)",
+        )
+        p.add_argument(
+            "--audit",
+            type=float,
+            help="Random fraction of deferred edits to check, default 0.1",
+        )
+        p.add_argument("--seed", type=int, help="Audit sampling seed, default 8129")
+        p.add_argument(
+            "--guard",
+            type=int,
+            help="Exclude within this distance of an edit, default 5. Use -1 to keep all.",
+        )
+        p.add_argument(
+            "--shared",
+            action="store_true",
+            default=None,
+            help="Explore only overlapping sites when the measurement grid changes",
+        )
+        p.add_argument(
+            "--radius",
+            type=int,
+            help="Width of each grouping flank in bases, default 192",
+        )
+        p.add_argument(
+            "--threshold",
+            type=int,
+            help="High group minimum protection percent, default 50",
+        )
+        p.add_argument(
+            "--min-sites",
+            type=int,
+            help="Site support per flank and outside, default 5",
+        )
+        p.add_argument(
+            "--site-points",
+            type=float,
+            help="Quiet-site maximum change in percentage points, default 5",
+        )
+        p.add_argument(
+            "--pair-points",
+            type=float,
+            help="Pair threshold in percentage points, default 10",
+        )
+    p = commands.add_parser(
+        "show", help="Read a report or a specific pair in a terminal."
+    )
+    p.add_argument("directory", type=Path)
+    p.add_argument("edit", nargs="?")
+    p.add_argument("--source", choices=["predicted", "measured"])
+    p.add_argument("--pair", type=int, nargs=2, metavar=("A", "B"))
+    p.add_argument("--site", type=int, help="Inspect one zero-based coordinate")
+    p.add_argument(
+        "--group",
+        choices=("LL", "LH", "HL", "HH"),
+        type=str.upper,
+        help="Inspect positions within a group. Can be used with --site.",
+    )
+    p.add_argument(
+        "--span",
+        type=int,
+        nargs=2,
+        metavar=("START", "STOP"),
+        help="Inspect a footprint placement [start, stop)",
+    )
+    p.add_argument("--window", help="List every edit in a window")
+    p = commands.add_parser(
+        "verify", help="Check for changed, missing or extra result files."
+    )
+    p.add_argument("directory", type=Path)
+    p = commands.add_parser(
+        "example", help="Write a small aligned input for local testing."
+    )
+    p.add_argument("--out", type=Path, required=True)
+    return root
+
+
+def build(args):
+    from . import data, design, workflow, review, store
+
+    resume = getattr(args, "resume", None)
+    if args.map and not args.input:
+        raise ValueError("--map requires a native HDF5 input")
+    settings = {}
+    if resume:
+        store.verify(resume)
+        settings = json.loads((resume / "plan.json").read_text(encoding="utf-8"))[
+            "settings"
+        ]
+    for key in design.Settings.__dataclass_fields__:
+        value = getattr(args, key)
+        if value is not None:
+            settings[key] = value
+    cfg = design.Settings(**settings)
+    source = (
+        "archive"
+        if args.archive
+        else "demo"
+        if args.demo
+        else "native"
+        if args.input.suffix.lower() in (".h5", ".hdf5")
+        else "json"
+    )
+    if args.map and source != "native":
+        raise ValueError("--map is only for .h5 or .hdf5 input")
+    windows = data.checked(data.files(source, args.input, args.map, cfg.mode), cfg.mode)
+    if getattr(args, "targets", None):
+        data.read_targets(args.targets, windows)
+    report = workflow.run(
+        windows,
+        cfg,
+        args.out,
+        pilot_only=args.action == "pilot",
+        resume=resume,
+        html=not getattr(args, "no_html", False),
+        confirm=getattr(args, "confirm", False),
+        sensitivity=getattr(args, "sensitivity", False),
+    )
+    review.overview(report)
+    print("Results  " + str(args.out))
+    if report.get("records"):
+        first = min(
+            (r for r in report["decisions"] if r.get("rank")),
+            key=lambda r: r["rank"],
+            default=report["records"][0],
+        )
+        print("Inspect  " + first["edit"] + "   or choose any edit in scores.csv")
+
+
+def main(argv=None):
+    cli = parser()
+    args = cli.parse_args(argv)
+    try:
+        if args.action == "show":
+            from .review import show
+
+            show(
+                args.directory,
+                args.edit,
+                args.pair,
+                args.source,
+                site=args.site,
+                group=args.group,
+                span=args.span,
+                window=args.window,
+            )
+        elif args.action == "verify":
+            from .store import verify
+
+            print(f"{len(verify(args.directory)['files'])} files match the manifest.")
+        elif args.action == "example":
+            from .core import demo
+
+            with args.out.open("x", encoding="utf-8") as f:
+                json.dump(demo(), f, indent=2)
+                f.write("\n")
+        else:
+            build(args)
+    except (ValueError, TypeError, KeyError, OSError, ImportError, OverflowError) as e:
+        cli.error(str(e))
