@@ -169,9 +169,31 @@ def measurement_audit():
         if r["mode"] == "eligibility" and r["within_sign"] == "unresolved"
     }
     check(alerts, {("R06", "G1299T", "1300")}, "site warning")
+    design = list(rows("design.csv", results))
+    check(
+        (len(design), sum(r["included"] == "0" for r in design)),
+        (735, 296),
+        "selection",
+    )
+    scores = {}
+    for row in rows("pilot_libraries.csv", results):
+        scores.setdefault(row["locus"], {})[row["library"]] = float(
+            row["match_site_means"]
+        )
+    check(len(scores), 66, "four-site pilot")
+    for group in scores.values():
+        check(set(group), {"CI", "CII"}, "paired libraries")
+    better = sum(sum(group.values()) > 0 for group in scores.values())
+    check(better, 36, "positive pilot regions")
     key = f"{len(lost)} of {len(fragments)}"
     log = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
-    for item in (key, f"{len(lost & strict)} of {len(strict)}", "R06"):
+    for item in (
+        key,
+        f"{len(lost & strict)} of {len(strict)}",
+        "R06",
+        "296 of 735",
+        f"{better} of {len(scores)}",
+    ):
         if item not in log:
             raise ValueError(f"Missing evidence in research log: {item}")
     return key

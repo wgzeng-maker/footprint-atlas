@@ -56,9 +56,13 @@ The two cases illustrate different outcomes. On fragment 1815 the narrower filte
 
 [Filter comparison](results/eligibility.csv) · [Follow the first 14 fragments](results/follow.csv) · [Lost marks](results/lost_contexts.csv) · [All-pair check](METHODS.md#all-comparable-pairs)
 
+**Did the model help on these fragments?** A separate [four-site prediction test](PILOT.md) found no clear advantage from modeling changes in site relationships beyond updating the frequencies of the individual sites. It used these same fragments and cannot validate any of the simulated edits below.
+
 ### 3. Did the earlier SMFNet screen have this problem?
 
-**All 790 existing simulated edits preserved the set of readable positions.** An edit can still change whether a retained C has a G before it, after it or both. We found 65 such edits, including 6 of the 32 featured in the network gallery.
+**All 790 existing simulated edits preserved the set of readable positions by design.** In the first ten regions, 296 of 735 candidate single changes were excluded before prediction. The [selection review](SELECTION.md) shows exactly which changes were left out. The other 100 regions used a different selection procedure.
+
+An edit can still change whether a retained C has a G before it, after it or both. We found 65 such edits, including 6 of the 32 featured in the network gallery.
 
 For each of those six we kept the position and treated its value as unknown on both versions. Five selected directions held. At [R06](../docs/networks.md#r06), the edit `G1299T` changes the context at 1300 from `GCG` to `TCG`. The C remains eligible. The predicted decrease in joining depends on which readings we trust.
 
@@ -83,6 +87,8 @@ Use Python alone to review results in the terminal.
 ```sh
 python3 -S visibility/review.py
 python3 -S visibility/review.py example
+python3 -S visibility/review.py design
+python3 -S visibility/review.py pilot
 python3 -S visibility/review.py hybrid
 python3 -S visibility/review.py fragment 1815
 python3 -S visibility/review.py fragment 2445

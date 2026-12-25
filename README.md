@@ -10,7 +10,7 @@ Footprint Atlas screens the effects of DNA edits using [SMFNet](https://github.c
 
 * **Measured DNA.** We compared two natural DNA versions from the same mouse cell line. Keeping only positions readable on both would hide an accessible mark on **29 of 417** fragments that could answer this question. [See two real examples](visibility/README.md#2-what-happens-when-we-use-real-genetic-differences).
 * **Model predictions.** [Explore 14 networks](docs/networks.md) built from 32 selected simulated edits. A link shows a predicted change in how often two positions fall in one long protected stretch. At [R06](docs/networks.md#r06), even the direction becomes uncertain if we withhold one position on both DNA versions.
-* **Next decision.** Can we verify predictions with measurements of the same edits? The mouse fragments establish that filtering can hide a reading. They do not test those edits. [Review the evidence and next step](PROGRESS.md).
+* **Biological validation.** A [four-site test on 66 mouse regions](visibility/PILOT.md) found no clear benefit from predicting changes in site relationships beyond changes in each site's frequency. That test used natural DNA differences. The simulated edits still lack matched experimental measurements. [Review the next step](PROGRESS.md).
 
 ## How can a DNA change hide a measurement?
 
@@ -40,7 +40,7 @@ The commands print the current findings, the example above and the prediction th
 
 **Measured DNA.** Across 1,799 regions and 258,523 distinct read IDs from two mouse embryonic stem cell panels, **13,501 of 51,496 fully observed breaks (26.2%)** between neighboring long protected stretches rested on a single accessible mark. A lone reading can be correct. This percentage measures dependence on one observation. It does not estimate error or identify the protein.
 
-**Predicted edits.** The software checked all **80,968 site-pair comparisons** across 32 previously selected SMFNet edit contrasts. For some pairs, a joined stretch became more common overall while becoming less common among molecules with long protection at both positions. [The worked example](docs/walkthrough.md#why-the-denominator-matters) shows how both answers can be true.
+**Predicted edits.** The software checked all **80,968 site-pair comparisons** across 32 previously selected SMFNet edit contrasts. The earlier screen [excluded mutations that changed the readable positions](visibility/SELECTION.md). For some pairs, a joined stretch became more common overall while becoming less common among molecules with long protection at both positions. [The worked example](docs/walkthrough.md#why-the-denominator-matters) shows how both answers can be true.
 
 ![Three simulated sequence edits at W13 connect to two readout pairs and to positions where missing calls could change the result.](docs/networks/W13.svg)
 

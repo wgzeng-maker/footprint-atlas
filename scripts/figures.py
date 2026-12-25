@@ -76,6 +76,149 @@ def letters(fig, x, y, seq, focus, changed, step=52):
         fig.text(left + (step - 6) / 2, y + 32, base, 26, color, 700, "middle")
 
 
+def selection():
+    """Show every substitution in one original motif interval, including exclusions."""
+    with (ROOT / "visibility/results/design.csv").open(encoding="utf-8") as f:
+        cells = {
+            (int(r["version"][1:-1]), r["version"][-1]): r
+            for r in csv.DictReader(f)
+            if r["window"] == "R00" and 719 <= int(r["version"][1:-1]) <= 730
+        }
+    sequence = sequence_from_cache("chr16:42769484-42771598", 719, 731)
+    if len(cells) != 36 or sequence[1:3] != "GC":
+        raise ValueError("R00 design changed")
+    count = sum(int(r["included"]) for r in cells.values())
+    fig = Figure(
+        546,
+        "Which edits reached SMFNet?",
+        "R00 positions 719 to 730. All edits to 720 or 721 remove the same target. "
+        "The grid shows which edits leave all target coordinates intact.",
+    )
+    fig.text(36, 44, "Which edits reached SMFNet?", 30, INK, 700)
+    fig.text(
+        36,
+        79,
+        f"R00   /   One motif interval   /   {count} of {len(cells)} single changes kept the same readable positions.",
+        20,
+        MUTED,
+    )
+    fig.line(36, 100, 1084)
+    fig.text(36, 136, "Position", 18, MUTED, 700)
+    fig.text(36, 177, "Original", 20, INK, 700)
+    for j, alt in enumerate("ACGT"):
+        fig.text(36, 235 + 51 * j, f"Change to {alt}", 19, INK, 700)
+    for i, base in enumerate(sequence):
+        p, x = i + 719, 205 + 76 * i
+        highlight = p in (720, 721)
+        if highlight:
+            fig.rect(x - 35, 111, 70, 78, "#ffebce", 8)
+        fig.text(x, 136, p, 18, OCHRE if highlight else MUTED, 700, "middle")
+        fig.text(x, 178, base, 27, INK, 700, "middle")
+        for j, alt in enumerate("ACGT"):
+            y = 207 + 51 * j
+            if alt == base:
+                fig.text(x, y + 28, "·", 31, MUTED, 700, "middle")
+                continue
+            r = cells[p, alt]
+            if r["version"][0] != base:
+                raise ValueError("Inconsistent reference")
+            if r["included"] == "1":
+                label, bg, fg = "Yes", "#d4eee9", TEAL
+            elif r["lost"]:
+                label, bg, fg = ("Both" if r["gained"] else "Loss"), "#ffebce", OCHRE
+            else:
+                label, bg, fg = "Gain", "#e4ebf4", INK
+            fig.rect(x - 35, y, 70, 41, bg, 6)
+            fig.text(x, y + 27, label, 18, fg, 700, "middle")
+    fig.line(36, 421, 1084)
+    fig.text(
+        36,
+        454,
+        "Yes = simulated.   Gain, Loss or Both = excluded because the readable sites changed.   · = original.",
+        19,
+        MUTED,
+    )
+    fig.text(
+        36,
+        500,
+        "All six replacements at 720 or 721 remove the same target at 721.",
+        22,
+        INK,
+        700,
+    )
+    fig.text(
+        36,
+        530,
+        "This is a selection rule. An excluded edit could still affect the biology.",
+        19,
+        MUTED,
+    )
+    return fig.render()
+
+
+def pilot():
+    with (ROOT / "visibility/results/pilot.csv").open(encoding="utf-8") as f:
+        results = {r["against"]: r for r in csv.DictReader(f)}
+    fig = Figure(
+        478,
+        "Did a joint prediction help?",
+        "The 95% region bootstrap intervals cross zero for all three controls. "
+        "The difference is particularly small when controls match all four site frequencies.",
+    )
+    fig.text(36, 43, "Did a joint prediction help?", 30, INK, 700)
+    fig.text(
+        36,
+        79,
+        "Four positions on natural B6 and CAST fragments   /   66 regions   /   Two libraries",
+        20,
+        MUTED,
+    )
+    fig.line(36, 103, 1084)
+    x0, scale = 560, 72000
+    fig.text(36, 143, "Comparison", 19, INK, 700)
+    fig.text(345, 143, "Control better", 18, OCHRE, 700)
+    fig.text(1064, 143, "Joint prediction better", 18, TEAL, 700, "end")
+    fig.rect(36, 288, 1048, 57, "#e5f1f0", 8)
+    for ticks in [-3, 0, 3, 6]:
+        x = x0 + ticks * 72
+        stroke = MUTED if not ticks else PALE
+        fig.svg.append(f'<path d="M{x} 162 V355" stroke="{stroke}" stroke-width="2"/>')
+        fig.text(
+            x, 380, f"{ticks / 1000:+.3f}" if ticks else "0", 17, MUTED, 700, "middle"
+        )
+    labels = [
+        ("chance", "Random assignment"),
+        ("independent", "Independent sites"),
+        ("match_site_means", "Update frequencies only"),
+    ]
+    for i, (key, label) in enumerate(labels):
+        r, y = results[key], 190 + 63 * i
+        lo, mid, hi = [
+            round(x0 + float(r[k]) * scale, 2) for k in ("lower", "gain", "upper")
+        ]
+        if not 330 <= lo <= mid <= hi <= 1084:
+            raise ValueError("Pilot scores outside plot")
+        fig.text(49, y + 7, label, 20, INK, 700 if i == 2 else 400)
+        fig.line(lo, y, hi, color=INK, weight=4)
+        fig.dot(mid, y, True)
+    fig.text(
+        36,
+        416,
+        "Dots show the gain in average log score per pair (nats). Lines show 95% region bootstrap intervals.",
+        19,
+        MUTED,
+    )
+    fig.text(
+        36,
+        454,
+        "All three intervals cross zero. The data leave the advantage uncertain.",
+        21,
+        INK,
+        700,
+    )
+    return fig.render()
+
+
 def two_readings():
     region = "chr8:92488000-92490114"
     seq = sequence_from_cache(region, 795, 800)
@@ -509,6 +652,8 @@ def main():
     args = parser.parse_args()
     files = {
         "one-reading.svg": molecule(),
+        "selection.svg": selection(),
+        "pilot.svg": pilot(),
         "two-readings.svg": two_readings(),
         "fragment-filters.svg": fragment_filters(),
         **dict(gallery()),

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="478" viewBox="0 0 1120 478" role="img" aria-labelledby="title desc">
+<title id="title">Did a joint prediction help?</title>
+<desc id="desc">The 95% region bootstrap intervals cross zero for all three controls. The difference is particularly small when controls match all four site frequencies.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="476" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="43" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">Did a joint prediction help?</text>
+<text x="36" y="79" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">Four positions on natural B6 and CAST fragments   /   66 regions   /   Two libraries</text>
+<path d="M36 103 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="143" font-size="19" fill="#102d45" font-weight="700" text-anchor="start">Comparison</text>
+<text x="345" y="143" font-size="18" fill="#9b470b" font-weight="700" text-anchor="start">Control better</text>
+<text x="1064" y="143" font-size="18" fill="#00746b" font-weight="700" text-anchor="end">Joint prediction better</text>
+<rect x="36" y="288" width="1048" height="57" fill="#e5f1f0" rx="8" stroke="none" stroke-width="1.5"/>
+<path d="M344 162 V355" stroke="#d7e0e6" stroke-width="2"/>
+<text x="344" y="380" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">-0.003</text>
+<path d="M560 162 V355" stroke="#445f74" stroke-width="2"/>
+<text x="560" y="380" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">0</text>
+<path d="M776 162 V355" stroke="#d7e0e6" stroke-width="2"/>
+<text x="776" y="380" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">+0.003</text>
+<path d="M992 162 V355" stroke="#d7e0e6" stroke-width="2"/>
+<text x="992" y="380" font-size="17" fill="#445f74" font-weight="700" text-anchor="middle">+0.006</text>
+<text x="49" y="197" font-size="20" fill="#102d45" font-weight="400" text-anchor="start">Random assignment</text>
+<path d="M357.85 190 H853.35" stroke="#102d45" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="608.74" cy="190" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="49" y="260" font-size="20" fill="#102d45" font-weight="400" text-anchor="start">Independent sites</text>
+<path d="M454.39 253 H1028.83" stroke="#102d45" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="734.99" cy="253" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="49" y="323" font-size="20" fill="#102d45" font-weight="700" text-anchor="start">Update frequencies only</text>
+<path d="M471.97 316 H665.31" stroke="#102d45" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="570.61" cy="316" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="36" y="416" font-size="19" fill="#445f74" font-weight="400" text-anchor="start">Dots show the gain in average log score per pair (nats). Lines show 95% region bootstrap intervals.</text>
+<text x="36" y="454" font-size="21" fill="#102d45" font-weight="700" text-anchor="start">All three intervals cross zero. The data leave the advantage uncertain.</text>
+</g>
+</svg>

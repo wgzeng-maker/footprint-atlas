@@ -36,7 +36,11 @@ def status():
         f"  {hybrid['erased']} of {hybrid['protected']} eligible fragments. These are raw marks."
     )
     print("  The short fragments rarely resolve the full footprint.\n")
+    print("Four-site test on those same fragments")
+    print("  We found no clear gain from predicting changes in how sites")
+    print("  occur together, beyond changes in individual frequencies.\n")
     print("SMFNet predictions")
+    print("  The original screen chose edits that preserve the readable positions.")
     print(
         f"  {narrow['affected']} of 32 selected edits changed how an existing site is readable."
     )
@@ -49,6 +53,8 @@ def status():
     print("  No edited DNA was measured. None passed the original correction.\n")
     print("Decision   Keep the warnings. Seek matched data before scaling up.")
     print("Try        python3 -S visibility/review.py example")
+    print("           python3 -S visibility/review.py design")
+    print("           python3 -S visibility/review.py pilot")
     print("           python3 -S visibility/review.py hybrid")
     print("           python3 -S visibility/review.py fragment 1815")
     print("           python3 -S visibility/review.py network R06")
@@ -120,6 +126,54 @@ def hybrid():
     print("We cannot isolate a biological effect of a particular mutation here.")
 
 
+def selection():
+    rows = list(read_csv(OUTPUT / "design.csv"))
+    included = [r for r in rows if r["included"] == "1"]
+    gains = [r for r in rows if r["gained"] and not r["lost"]]
+    lost = [r for r in rows if r["lost"]]
+    interrupted = [r for r in lost if int(r["interrupted_rows"])]
+    long = [r for r in lost if int(r["joined_breaks"])]
+    positions = {(r["window"], r["version"][1:-1]) for r in interrupted}
+    print("WHICH SINGLE CHANGES DID WE SIMULATE?   |   First ten regions only\n")
+    print(f"  {len(rows):>3}   single changes considered")
+    print(f"  {len(included):>3}   kept because all readable positions stayed the same")
+    print(f"  {len(rows) - len(included):>3}   excluded before prediction\n")
+    print("Among those excluded")
+    print(f"  {len(gains):>3}   would add positions without losing any")
+    print(f"  {len(lost):>3}   would lose a position, sometimes gaining one too\n")
+    print("If we applied the shared-position filter to the original reads,")
+    print(
+        f"{len(interrupted)} substitutions at {len(positions)} bases could hide an accessible mark"
+    )
+    print("between two protected neighbors on at least one molecule.")
+    print(f"Only {len(long)} would hide a break between two long stretches.")
+    print("All six depend on the same mark at 721 on R00 read 83.\n")
+    print("We have no edited molecules for the excluded changes.")
+    print("The calculation holds the original measurements fixed.")
+
+
+def pilot():
+    result = one("pilot.csv", against="match_site_means")
+    chance = one("pilot.csv", against="chance")
+    print("DO JOINT PREDICTIONS HELP?   |   Four sites on real mouse fragments\n")
+    print("Take one B6 and one CAST fragment from the same region and library.")
+    print("Can their four-site patterns tell us which fragment came from which")
+    print("DNA version? Compare SMFNet against a prediction that changes each")
+    print("site's frequency while preserving the original associations.\n")
+    print(f"  Higher score on {result['positive']} of {result['regions']} regions")
+    print(f"  Mean score gain     {float(result['gain']):+.6f} nats per pair")
+    print(
+        f"  95% bootstrap range {float(result['lower']):+.6f} to {float(result['upper']):+.6f}\n"
+    )
+    print("Zero is inside that range. The added value is uncertain.")
+    print("Even the comparison against random assignment differs by library.")
+    print(
+        f"  CII {float(chance['CII']):+.6f}    CI {float(chance['CI']):+.6f} nats per pair\n"
+    )
+    print("This uses saved four-site predictions on natural DNA versions.")
+    print("The simulated single edits and long footprints remain untested here.")
+
+
 def change(r):
     a, b = float(r["within_min"]), float(r["within_max"])
     return f"{a:+.1%}" if a == b else f"{a:+.1%} to {b:+.1%}"
@@ -164,7 +218,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "view",
-        choices=("status", "example", "hybrid", "network", "fragment"),
+        choices=(
+            "status",
+            "example",
+            "design",
+            "pilot",
+            "hybrid",
+            "network",
+            "fragment",
+        ),
         nargs="?",
         default="status",
     )
@@ -183,6 +245,12 @@ if __name__ == "__main__":
         elif args.view == "fragment":
             show(int(args.item), tuple(args.span) if args.span else None)
         else:
-            {"status": status, "example": example, "hybrid": hybrid}[args.view]()
+            {
+                "status": status,
+                "example": example,
+                "design": selection,
+                "pilot": pilot,
+                "hybrid": hybrid,
+            }[args.view]()
     except ValueError as e:
         ap.error(str(e))

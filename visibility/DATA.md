@@ -13,13 +13,23 @@ python3 -m unittest discover -s visibility -q
 python3 visibility/run.py --replay
 ```
 
-The first two commands use the Python standard library. The second independently decodes the archived ONT matrices and counts interruptions on the hybrid fragments. The tests and replay also use NumPy. We used Python 3.12 and NumPy 2.3.5. [Install the project dependencies](../docs/reproduce.md). The replay regenerates 28 result tables in a temporary directory and compares every table to its release fingerprint. Allow about a minute on a CPU. Existing files stay intact.
+The first two commands use the Python standard library. The second independently decodes the archived ONT matrices, counts interruptions on the hybrid fragments and reconstructs which edits were eligible for the first ten windows. The tests and replay also use NumPy. We used Python 3.12 and NumPy 2.3.5. [Install the project dependencies](../docs/reproduce.md). The replay regenerates 31 result tables in a temporary directory and compares every table to its release fingerprint. Allow about a minute on a CPU. Existing files stay intact.
 
 ## SMFNet mouse demonstration panel
 
 Kundaje Lab, [mouse embryonic stem cell ONT data](https://huggingface.co/datasets/kundajelab/smfnet-data-ont-mesc/tree/a96ada63892c4834156d5942abca198527293516/demo), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We reused the project's [deduplicated measured calls](../reliability/DATA.md). The [context file](inputs/contexts.csv.gz) contains the 1,024 central DNA bases plus two bases on each side. We cropped the reference, relabeled intervals using the existing data mapping, and retained no original read names. Coordinates of readout positions are zero-based within the 2,048-base model input. To check the contexts against the published reference, download the pinned `demo.fa` from that dataset and run `python3 visibility/run.py --fasta demo.fa`.
 
 [Screen inventory](inputs/screen.csv.gz) lists the earlier 742 single and 48 double substitutions, with their 110 window identifiers and original mouse intervals. It records the chosen substitutions, without redoing the process that chose them. Four edits are outside even the short sequence cache. By position alone they cannot affect a central eligible site or fall within five bases of one. All 790 comparisons preserve the eligible positions. The 32 selected comparisons use the [actual archived draws](../reliability/inputs/candidates.csv.gz) and earlier pair choices. Replaying this audit does not regenerate model draws. The [checkpoint, input convention and selection limits](../reliability/DATA.md) are documented separately.
+
+[Original design](inputs/design.csv.gz) is a projection of the earlier ten-window edit manifest. We retained the region code, single substitution and inclusion flag for every non-reference single edit. We excluded double edits, removed scores and internal identifiers, and sorted the records by window and edit text. This input preserves the earlier choices of two motif intervals per region. [Rechecking the selection](SELECTION.md) takes these intervals as given. [Code](design.py) verifies all three alternatives per base, checks the 439 included singles against the 790-edit inventory, and computes positions lost or gained directly from reference DNA. Excluded substitutions have no saved predictions.
+
+## The four-position pilot
+
+[Saved probabilities](inputs/pilot.csv.gz) come from an earlier restricted query of the [mouse ONT checkpoint](https://huggingface.co/kundajelab/smfnet-ont-mesc/tree/939917ca46b4cc75b8bd1ce4b13771156fca1219) on the reconstructed B6 and CAST sequences described below. The [training data card](https://huggingface.co/datasets/kundajelab/smfnet-data-ont-mesc/tree/a96ada63892c4834156d5942abca198527293516) identifies chromosomes 1, 3 and 6 as test chromosomes. We did not audit training logs. Of the 71 initially queried loci the 66 that passed the earlier coverage and alignment filters are included here. We use the original locus indices. Their numbering has gaps.
+
+The earlier query used the reverse strand, the strain marker at input position 1,024, and four shared positions given by their offsets from that marker. It summed over the possible orders of revealing those four positions and their possible binary outcomes. Other measurements remained masked. The columns `p0000` through `p1111` follow increasing position order, with 1 protected and 0 accessible. This restricted query differs from full-window sampling. Reproduction begins with the 132 saved probability tables and the measured calls. It does not repeat model inference.
+
+We checked each row against the corresponding coordinates, assay sites and strain. Counts rebuilt from the expanded grid matched the previous four-position counts exactly. The new [scoring implementation](pilot.py) uses iterative proportional fitting in place of the earlier numerical optimizer. All 132 region-by-library gains agree with the earlier scores to within 0.000000006 nats per pair. The replay uses NumPy with seed 819 and a shared region resample for the three controls. Its interval endpoints differ slightly from the earlier implementation, which used separate random draws per comparison. [Results and limitations](PILOT.md)
 
 ## Hybrid mouse data
 
@@ -49,6 +59,7 @@ The narrow and expanded representations are stored in `inputs/sites.csv.gz` and 
 | --- | --- |
 | `ont_summary.csv` and `ont_windows.csv.gz` | Panel and window counts of hypothetical single substitutions |
 | `ont_events.csv.gz` | Affected reference break by edited position and read. All three alternatives give the same deleted positions. |
+| `design.csv` | Kept and excluded single changes in the first ten regions. Lost and gained sites are zero-based coordinates. The final columns count affected rows or breaks in fixed reference measurements. |
 | `fragments.csv`, `intervals.csv`, `local.csv` | GCH counts by analysis, observed interval and library. `dual_` files use both targets. The interval export also retains rows that fail the primary comparison. |
 | `eligibility.csv` and `follow.csv` | Comparison of filters and the 14 original affected fragments followed at fixed endpoints |
 | `contexts_by_target.csv`, `protected_targets.csv` and `lost_contexts.csv` | Target denominators and sequence context. The last file includes the shorter libraries. |
@@ -57,6 +68,7 @@ The narrow and expanded representations are stored in `inputs/sites.csv.gz` and 
 | `dual_tight_reversals.csv` | Paired counts for the stricter alignment check |
 | `screen.csv.gz`, `selected.csv`, `sides.csv` and `prediction_summary.csv` | Context changes, selected prediction bounds, one-sided tests and sensitivity counts |
 | `baseline.csv` | Measured, unedited reference bounds for the 21 distinct featured pairs |
+| `pilot.csv` and `pilot_libraries.csv` | Four-site pilot score gains by control and by region and library. CII and CI use the same 66 regions. |
 
 ## Optional hybrid reconstruction from public inputs
 

@@ -8,7 +8,7 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
 | Check the measurement audit and independently recount the main examples | `python3 -S visibility/run.py --crosscheck` | Python standard library |
-| Rebuild the 28 measurement audit tables and cross-check them | `make audit` | NumPy |
+| Rebuild 31 tables including the mutation inventory and four-site pilot | `make audit` | NumPy |
 | Check the frozen protocol, dependencies and study files | `python3 reliability/run.py` | Python standard library |
 | Check tests, figures, counts and links | `make check` | NumPy, h5py for the HDF5 tests |
 | Rebuild the three network exports | `python3 reliability/run.py --networks` | NumPy |

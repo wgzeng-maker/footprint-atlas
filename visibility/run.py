@@ -87,6 +87,19 @@ def claims():
         and alerts == {("R06", "G1299T", "1300")},
         "Wrong prediction warnings",
     )
+    design = list(read_csv(OUTPUT / "design.csv"))
+    check(
+        (
+            len(design),
+            sum(int(r["included"]) for r in design),
+            sum(bool(r["gained"]) and not r["lost"] for r in design),
+            sum(bool(r["lost"]) for r in design),
+            sum(int(r["interrupted_rows"]) > 0 for r in design),
+            sum(int(r["joined_breaks"]) > 0 for r in design),
+        )
+        == (735, 439, 170, 126, 75, 6),
+        "Wrong ten-window design totals",
+    )
     dual = one("dual_fragments.csv", subset="primary")
     check(
         [
@@ -112,6 +125,14 @@ def claims():
         "Wrong dual contrasts",
     )
     g = one("fragments.csv", subset="primary")
+    pilot = one("pilot.csv", against="match_site_means")
+    check(
+        int(pilot["regions"]) == 66
+        and int(pilot["positive"]) == 36
+        and abs(float(pilot["gain"]) - 0.000147363) < 1e-9
+        and float(pilot["lower"]) < 0 < float(pilot["upper"]),
+        "Wrong natural allele results",
+    )
     check(
         [
             int(g[k])
@@ -140,10 +161,12 @@ def claims():
 def replay(target):
     import baseline
     import comparisons
+    import design
     import expanded
     import context_counts
     import intervals
     import long_reads
+    import pilot
     import predictions
     from records_io import load
 
@@ -152,12 +175,14 @@ def replay(target):
     narrow = intervals.analyze(data, target)
     comparisons.analyze(data, target)
     dual = load(rule="dual")
+    pilot.analyze(dual, target)
     full = intervals.analyze(dual, target, expanded=True)
     expanded.analyze(data, dual, target, narrow, full)
     context_counts.describe(dual, full, target)
     comparisons.analyze(dual, target, expanded=True)
     print("Mouse reference windows and possible single substitutions ...", flush=True)
     long_reads.analyze(target)
+    design.analyze(target)
     print(
         "Sequence contexts, archived predictions and measured baselines ...", flush=True
     )
@@ -198,9 +223,11 @@ def main():
     )
     if args.crosscheck:
         from crosscheck import hybrid, long_reference, combined
+        from design import recount
 
         hybrid()
         combined()
+        recount()
         sizes = long_reference()
         check(sizes[2] == 9940, "Unexpected two-mark total")
         print("Independent counts agree on both panels.", flush=True)

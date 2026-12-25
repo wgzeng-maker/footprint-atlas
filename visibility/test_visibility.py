@@ -230,6 +230,53 @@ class SequenceTests(unittest.TestCase):
             self.assertEqual(result["reference"]["intervals"][0]["erased"], [1])
             self.assertEqual(result["reference"]["intervals"][0]["unresolved"], [2])
 
+    def test_original_design_selection(self):
+        from design import panel, recount
+
+        regions, changes = panel()
+        self.assertEqual(len(regions), 10)
+        self.assertEqual(len(changes), 735)
+        recount()
+        rows = list(read_csv(OUTPUT / "design.csv"))
+        self.assertEqual(sum(int(r["edited_target"]) for r in rows), 66)
+        self.assertTrue(
+            all(r["included"] == "0" for r in rows if int(r["edited_target"]))
+        )
+        self.assertEqual(sum(int(r["included"]) for r in rows), 439)
+        self.assertEqual(
+            Counter((bool(r["lost"]), bool(r["gained"])) for r in rows),
+            {
+                (False, False): 439,
+                (False, True): 170,
+                (True, False): 112,
+                (True, True): 14,
+            },
+        )
+        self.assertTrue(
+            all(int(r["interrupted_rows"]) == 0 for r in rows if not r["lost"])
+        )
+        locations = {
+            (r["window"], r["version"][1:-1])
+            for r in rows
+            if int(r["interrupted_rows"])
+        }
+        self.assertEqual(len(locations), 25)
+
+    def test_six_edits_reuse_one_recorded_mark(self):
+        rows = [r for r in read_csv(OUTPUT / "design.csv") if int(r["joined_breaks"])]
+        self.assertEqual(len(rows), 6)
+        self.assertEqual({r["window"] for r in rows}, {"R00"})
+        self.assertEqual({r["version"][1:-1] for r in rows}, {"720", "721"})
+        events = set()
+        for row in rows:
+            result = reference("chr16:42769484-42771598", row["version"])
+            events.update(
+                (item["row"], tuple(item["separator"]))
+                for item in result["reference"]["breaks"]
+                if item["joined"]
+            )
+        self.assertEqual(events, {(83, (721,))})
+
     def test_all_risk_categories(self):
         p = np.array([0, 70, 140, 210, 280])
         x = np.array(
@@ -252,6 +299,64 @@ class SequenceTests(unittest.TestCase):
         self.assertEqual(len(index), 790)
         self.assertEqual(sum(bool(m["eligibility"]) for _, m in index.values()), 65)
         self.assertEqual(index["R06", "G1299T"][1]["eligibility"], [1300])
+
+
+class PilotTests(unittest.TestCase):
+    def test_matching_preserves_log_interactions(self):
+        from pilot import BITS, matched
+
+        a = np.arange(1, 17, dtype=float) / 136
+        b = a[::-1]
+        q = matched(a, b)
+        np.testing.assert_allclose(q @ BITS, b @ BITS, atol=1e-12, rtol=0)
+        # A constant and four main effects must explain the entire log ratio.
+        columns = np.column_stack([np.ones(16), BITS])
+        lr = np.log(q / a)
+        beta, *_ = np.linalg.lstsq(columns, lr, rcond=None)
+        np.testing.assert_allclose(columns @ beta, lr, atol=1e-12, rtol=0)
+
+    def test_pair_score_matches_normalized_likelihood(self):
+        from pilot import log_score
+
+        a = np.arange(1, 17, dtype=float) / 136
+        b = a[::-1]
+        unnormalized = a[:, None] * b[None, :]
+        posterior = unnormalized / (unnormalized + unnormalized.T)
+        np.testing.assert_allclose(np.exp(log_score(a, b)) / 2, posterior)
+        np.testing.assert_allclose(np.diag(log_score(a, b)), 0, atol=1e-15)
+        with self.assertRaises(ValueError):
+            log_score(a, np.zeros(16))
+
+    def test_dependence_only_control(self):
+        from pilot import BITS, contrasts
+
+        even = BITS.sum(axis=1) % 2 == 0
+        a = np.where(even, 0.9, 0.1) / 8
+        b = np.where(even, 0.1, 0.9) / 8
+        # Identical site means with opposite parity. A distribution that fits
+        # the true joint pattern should beat both baselines and chance.
+        means = a @ contrasts(a, b) @ b
+        self.assertTrue(np.all(means > 0))
+        np.testing.assert_allclose(means, means[0])
+        np.testing.assert_allclose(contrasts(a, a), 0, atol=1e-14)
+
+    def test_pilot_uses_same_four_sites_in_either_grid(self):
+        from pilot import measured, predictions
+
+        narrow, expanded = load(), load(rule="dual")
+        self.assertEqual(len(predictions(expanded)), 66)
+        for a, b in zip(narrow, expanded, strict=True):
+            self.assertEqual(a.k, b.k)
+            np.testing.assert_array_equal(measured(a), measured(b))
+
+    def test_equal_region_weight_and_both_libraries(self):
+        from pilot import summarize
+
+        scores = np.zeros((3, 2, 3))
+        scores[:, 0, :] = 1
+        scores[:, 1, :] = -1
+        for control in summarize(scores):
+            self.assertEqual(tuple(map(float, control[3:])), (0, 0, 0, 1, -1))
 
 
 class StudyTests(unittest.TestCase):
