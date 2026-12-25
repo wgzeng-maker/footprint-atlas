@@ -1,0 +1,7 @@
+# Do the masked differences survive at additional depth?
+
+The [spanning subset](SPANNING.md) gave 28 candidates in seven windows, of which 16 were in R01. The other six windows are in the W series, which had no additional predictions saved. Some other analyses have already used these additional draws. This is a retrospective stability check, with reuse of the original masks, a common original DNA sequence per window and previously selected edits.
+
+* Include the entire [extra archive](../hidden/DATA.md) of 102 edits. Report the number of overlapping eligible comparisons and the number of the 28 checked. Use every paired additional draw for that edit, without the first 192. Never fill gaps by generating more predictions.
+* Apply the same original group definition and both mask rules. Carry forward the exact subset of labels giving the ten-point lower bound from each qualifying edit. Test whether the same signed difference still reaches ten points after masking at additional depth, without changing the group set. Report the result also allowing any subset as a descriptive alternative. Use integer products for the threshold decisions. Count a tie as reaching the cutoff. Keep the subset calculation separate from the all-mask primary analysis.
+* Retain unresolved entries, denominators, unmasked distances, and a check against independent flow matching. Do not interpret this selected overlap as performance on a random edit, a statistical test or independent experimental replication.
