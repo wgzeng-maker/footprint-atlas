@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="770" viewBox="0 0 1120 770" role="img" aria-labelledby="title desc">
+<title id="title">Region 3-20    ·    How often does each pattern occur?</title>
+<desc id="desc">Two DNA versions connect to the same four groups. Edge width increases with the fraction of molecules. Percentages outside the flanks use the same molecules in each row.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="768" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="53" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">Region 3-20    ·    How often does each pattern occur?</text>
+<text x="36" y="90" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">Natural DNA versions in GM12878. Each molecule contributes to one row.</text>
+<text x="36" y="127" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Each flank spans 33 to 128 bases from the variant. High means at least 50% of its calls show protection.</text>
+<path d="M36 151 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="486" y="191" font-size="19" fill="#102d45" font-weight="700" text-anchor="middle">Left flank</text>
+<text x="634" y="191" font-size="19" fill="#102d45" font-weight="700" text-anchor="middle">Right flank</text>
+<text x="315" y="191" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">Reference</text>
+<text x="805" y="191" font-size="19" fill="#9b470b" font-weight="700" text-anchor="middle">Alternative</text>
+<rect x="239" y="215" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="315" y="243" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">0  ·  0.0%</text>
+<text x="315" y="267" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside --</text>
+<path d="M945 402 C887 402 912 247 857 247 H700" stroke="#9b470b" stroke-width="2.590" stroke-opacity="0.75" fill="none"/>
+<rect x="729" y="215" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="805" y="243" font-size="19" fill="#9b470b" font-weight="700" text-anchor="middle">2  ·  2.6%</text>
+<text x="805" y="267" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside --</text>
+<rect x="419" y="210" width="282" height="74" fill="#ffffff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<rect x="431" y="226" width="110" height="42" fill="#e5ebf0" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="486" y="254" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">Low</text>
+<rect x="579" y="226" width="110" height="42" fill="#e5ebf0" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="634" y="254" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">Low</text>
+<path d="M175 402 C233 402 208 350 263 350 H420" stroke="#00746b" stroke-width="2.288" stroke-opacity="0.75" fill="none"/>
+<rect x="239" y="318" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="315" y="346" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">1  ·  1.2%</text>
+<text x="315" y="370" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside --</text>
+<path d="M945 402 C887 402 912 350 857 350 H700" stroke="#9b470b" stroke-width="2.295" stroke-opacity="0.75" fill="none"/>
+<rect x="729" y="318" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="805" y="346" font-size="19" fill="#9b470b" font-weight="700" text-anchor="middle">1  ·  1.3%</text>
+<text x="805" y="370" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside --</text>
+<rect x="419" y="313" width="282" height="74" fill="#ffffff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<rect x="431" y="329" width="110" height="42" fill="#e5ebf0" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="486" y="357" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">Low</text>
+<rect x="579" y="329" width="110" height="42" fill="#102d45" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="634" y="357" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">High</text>
+<path d="M175 402 C233 402 208 453 263 453 H420" stroke="#00746b" stroke-width="3.438" stroke-opacity="0.75" fill="none"/>
+<rect x="239" y="421" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="315" y="449" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">5  ·  6.2%</text>
+<text x="315" y="473" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside 87.2%</text>
+<path d="M945 402 C887 402 912 453 857 453 H700" stroke="#9b470b" stroke-width="6.718" stroke-opacity="0.75" fill="none"/>
+<rect x="729" y="421" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="805" y="449" font-size="19" fill="#9b470b" font-weight="700" text-anchor="middle">16  ·  20.5%</text>
+<text x="805" y="473" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside 89.8%</text>
+<rect x="419" y="416" width="282" height="74" fill="#ffffff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<rect x="431" y="432" width="110" height="42" fill="#102d45" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="486" y="460" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">High</text>
+<rect x="579" y="432" width="110" height="42" fill="#e5ebf0" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="634" y="460" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">Low</text>
+<path d="M175 402 C233 402 208 556 263 556 H420" stroke="#00746b" stroke-width="23.275" stroke-opacity="0.75" fill="none"/>
+<rect x="239" y="524" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="315" y="552" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">74  ·  92.5%</text>
+<text x="315" y="576" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside 92.8%</text>
+<path d="M945 402 C887 402 912 556 857 556 H700" stroke="#9b470b" stroke-width="19.397" stroke-opacity="0.75" fill="none"/>
+<rect x="729" y="524" width="152" height="64" fill="#ffffff" rx="9" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="805" y="552" font-size="19" fill="#9b470b" font-weight="700" text-anchor="middle">59  ·  75.6%</text>
+<text x="805" y="576" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Outside 91.3%</text>
+<rect x="419" y="519" width="282" height="74" fill="#ffffff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<rect x="431" y="535" width="110" height="42" fill="#102d45" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="486" y="563" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">High</text>
+<rect x="579" y="535" width="110" height="42" fill="#102d45" rx="8" stroke="none" stroke-width="1.5"/>
+<text x="634" y="563" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">High</text>
+<rect x="32" y="341" width="144" height="122" fill="#00746b" rx="15" stroke="none" stroke-width="1.5"/>
+<text x="104" y="376" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Reference</text>
+<text x="104" y="418" font-size="33" fill="#ffffff" font-weight="700" text-anchor="middle">80</text>
+<text x="104" y="444" font-size="17" fill="#ffffff" font-weight="400" text-anchor="middle">molecules</text>
+<rect x="944" y="341" width="144" height="122" fill="#9b470b" rx="15" stroke="none" stroke-width="1.5"/>
+<text x="1016" y="376" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">Alternative</text>
+<text x="1016" y="418" font-size="33" fill="#ffffff" font-weight="700" text-anchor="middle">78</text>
+<text x="1016" y="444" font-size="17" fill="#ffffff" font-weight="400" text-anchor="middle">molecules</text>
+<path d="M36 623 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="661" font-size="19" fill="#102d45" font-weight="700" text-anchor="start">Read each branch as a count and a share of that DNA version. Empty groups have no branch.</text>
+<text x="36" y="696" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Outside is the average protection beyond the flanks for that row. A dash means fewer than five observations.</text>
+<text x="36" y="734" font-size="18" fill="#102d45" font-weight="700" text-anchor="start">Retained sites     Left  43 of 51      Right  51 of 56      Outside  444 of 502</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="625" viewBox="0 0 1120 625" role="img" aria-labelledby="title desc">
+<title id="title">How a measurement mask changes a predicted effect</title>
+<desc id="desc">Original and simulated edit, proportion of draws with high protection on both sides. Two filters applied to identical draws lead to different effect sizes.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="623" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="38" y="52" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">The same simulated edit, two ways to group the molecules</text>
+<text x="38" y="88" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">R01  ·  G922T     Share of SMFNet draws with high protection on both sides of the window center</text>
+<rect x="40" y="118" width="22" height="16" fill="#00746b" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="71" y="133" font-size="19" fill="#00746b" font-weight="700" text-anchor="start">Original</text>
+<rect x="196" y="118" width="22" height="16" fill="#9b470b" rx="3" stroke="none" stroke-width="1.5"/>
+<text x="227" y="133" font-size="19" fill="#9b470b" font-weight="700" text-anchor="start">Edited</text>
+<text x="310" y="133" font-size="18" fill="#102d45" font-weight="400" text-anchor="start">High means at least half the retained positions on that side are protected.</text>
+<path d="M38 158 H1080" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="38" y="202" font-size="24" fill="#102d45" font-weight="700" text-anchor="start">Five-base buffer</text>
+<text x="38" y="231" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">5 sites on the left   ·   5 on the right</text>
+<text x="38" y="271" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Evaluation   ·   128 draws per version</text>
+<text x="521" y="271" font-size="20" fill="#102d45" font-weight="700" text-anchor="end">+50.8 pts</text>
+<rect x="38" y="287" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="38" y="287" width="83.953" height="25" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="519" y="307" font-size="20" fill="#00746b" font-weight="700" text-anchor="end">21.1%</text>
+<rect x="38" y="325" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="38" y="325" width="286.062" height="25" fill="#9b470b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="519" y="345" font-size="20" fill="#9b470b" font-weight="700" text-anchor="end">71.9%</text>
+<text x="38" y="404" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Later   ·   320 draws per version</text>
+<text x="521" y="404" font-size="20" fill="#102d45" font-weight="700" text-anchor="end">+44.1 pts</text>
+<rect x="38" y="420" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="38" y="420" width="121.888" height="25" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="519" y="440" font-size="20" fill="#00746b" font-weight="700" text-anchor="end">30.6%</text>
+<rect x="38" y="458" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="38" y="458" width="297.256" height="25" fill="#9b470b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="519" y="478" font-size="20" fill="#9b470b" font-weight="700" text-anchor="end">74.7%</text>
+<text x="578" y="202" font-size="24" fill="#102d45" font-weight="700" text-anchor="start">All prediction sites</text>
+<text x="578" y="231" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">9 sites on the left   ·   6 on the right</text>
+<text x="578" y="271" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Evaluation   ·   128 draws per version</text>
+<text x="1061" y="271" font-size="20" fill="#102d45" font-weight="700" text-anchor="end">+18.8 pts</text>
+<rect x="578" y="287" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="578" y="287" width="230.094" height="25" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="1059" y="307" font-size="20" fill="#00746b" font-weight="700" text-anchor="end">57.8%</text>
+<rect x="578" y="325" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="578" y="325" width="304.719" height="25" fill="#9b470b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="1059" y="345" font-size="20" fill="#9b470b" font-weight="700" text-anchor="end">76.6%</text>
+<text x="578" y="404" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Later   ·   320 draws per version</text>
+<text x="1061" y="404" font-size="20" fill="#102d45" font-weight="700" text-anchor="end">+12.5 pts</text>
+<rect x="578" y="420" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="578" y="420" width="251.237" height="25" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="1059" y="440" font-size="20" fill="#00746b" font-weight="700" text-anchor="end">63.1%</text>
+<rect x="578" y="458" width="398" height="25" fill="#e3eaf0" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="578" y="458" width="300.988" height="25" fill="#9b470b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="1059" y="478" font-size="20" fill="#9b470b" font-weight="700" text-anchor="end">75.6%</text>
+<path d="M38 514 H1080" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="38" y="553" font-size="20" fill="#102d45" font-weight="700" text-anchor="start">The predicted increase survives both filters. The size depends on which positions define the groups.</text>
+<text x="38" y="589" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">The buffer excludes positions near edits in the window. The two filters use the same draws in each row.</text>
+</g>
+</svg>

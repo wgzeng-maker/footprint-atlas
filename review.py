@@ -1,0 +1,428 @@
+"""Short terminal review of Footprint Atlas. Only the standard library is needed."""
+
+import argparse
+import csv
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+
+
+def read(name, folder="fiber"):
+    with (BASE / folder / "results" / (name + ".csv")).open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def human():
+    return [r for r in read("coverage") if r["split"] == "test"]
+
+
+def primary():
+    return {r["contrast"]: r for r in read("test") if r["setting"] == "primary"}
+
+
+def profiles():
+    for title, name, field in [
+        ("Initial", "specificity", "metric"),
+        ("New", "holdout", "contrast"),
+    ]:
+        values = {r[field]: r for r in read(name) if r["setting"] == "all"}
+        yield title, values
+
+
+def sites():
+    print("HUMAN    Which version carries the protected call when two reads differ?")
+    print("Only shared targets more than 32 bases from the DNA difference.")
+    print("The control predicts one shift for the whole region. SMFNet varies by site.")
+    print("                          Correct guesses         Gain in log probability")
+    print("Panel          Regions   SMFNet   Control       Mean         95% interval")
+    for title, v in profiles():
+        z = v["far_log_vs_constant"]
+        print(
+            f"  {title:<13} {z['regions']:>4}      {float(v['far_accuracy']['mean']):.1%}"
+            f"    {float(v['far_constant_accuracy']['mean']):.1%}     "
+            f"{float(z['mean']):+.6f}  [{float(z['lower']):+.6f}, {float(z['upper']):+.6f}]"
+        )
+    print("Each region counts equally. The score also considers confidence.")
+    print("Only the new panel used this comparison as its primary test.")
+    print("Both panels come from the same GM12878 experiment.")
+
+
+def outcome(r):
+    if float(r["lower"]) > 0:
+        return "Improved"
+    if float(r["upper"]) < 0:
+        return "Worse"
+    return "Unclear"
+
+
+def summary():
+    print("FOOTPRINT ATLAS    Single-molecule protection patterns\n")
+    trials = read("default/edits", "variants")
+    considered = sum(r["status"] == "usable" for r in trials)
+    print("Simulated mouse edits")
+    print(
+        f"  {len(trials)} screened. {considered} with enough sites for the default map, "
+        f"{len(trials) - considered} unresolved."
+    )
+    print("  Start with average site changes. Inspect the individual patterns next.")
+    print("  No edited molecules in this study were experimentally measured.")
+    print("\nMeasured human DNA")
+    groups = list(profiles())
+    n = sum(
+        int(r["matched"])
+        for r in human() + read("holdout_coverage")
+        if r["pass"] == "1"
+    )
+    print(f"  {n:,} molecules from two sets of regions in one cell line.")
+    v = groups[1][1]
+    print(
+        "  New regions    Correct guesses when the two versions disagree at one site"
+    )
+    print(
+        f"    SMFNet {float(v['far_accuracy']['mean']):.1%}    One prediction per region {float(v['far_constant_accuracy']['mean']):.1%}"
+    )
+    print(
+        f"  Added value for hidden marks on one molecule    {outcome(primary()['matched_shared'])}"
+    )
+    print("\nWhat to keep in a map")
+    print("  Keep the actual protection percentages alongside the high/low labels.")
+    print("  A spatial rule learned from human reads helped in mouse background")
+    print("  regions. Its benefit in active mouse regions remains unclear.")
+    print("\nTry one view")
+    print("  python3 -S review.py edit R01-G922T     Simulated change")
+    print("  python3 -S review.py pattern 1-30       Measured patterns")
+    print("  python3 -S review.py detail             What the labels lose")
+
+
+def detail():
+    print("MEASURED    Does keeping percentages alongside high/low labels help?")
+    print(
+        "The rule learns from a separate set of regions. No SMFNet prediction enters."
+    )
+    print("Error in placement after removing each molecule's average error.\n")
+    print("Set        Distance    Labels    Both     Reduction   Regions improved")
+    stats = read("pool")
+    for dist in ("128", "256"):
+        for panel in ("initial", "new"):
+            group = {
+                r["metric"]: r
+                for r in stats
+                if r["panel"] == panel and r["beyond"] == dist
+            }
+            a, b = [float(group[t + "_shape"]["mean"]) for t in ("labels", "both")]
+            z = group["detail_gain_shape"]
+            print(
+                f"  {panel:<9} >{dist}     {a:.5f}  {b:.5f}     {1 - b / a:.2%}          {z['positive']}/{z['regions']}"
+            )
+    print("\nStricter check    Same labels and exactly the same total in the flanks.")
+    print(
+        "The rule predicts a difference between these molecules, using left vs right."
+    )
+    for r in read("matched"):
+        if r["subset"] == "all":
+            print(
+                f"  {r['panel']:<10}  {r['pairs']} pairs   Error reduction {float(r['mean']) / float(r['baseline']):+.2%}   {outcome(r)}"
+            )
+    print("\nTransfer of that rule to mouse DNA. Intervals are in squared error units.")
+    for r in read("summary", "transfer"):
+        if r["mode"] == "complete":
+            print(
+                f"  {r['group']:<11}  {int(r['scored']):,} pairs  {float(r['gain']) / float(r['baseline']):+.2%}   "
+                f"[{float(r['lower']):+.4f}, {float(r['upper']):+.4f}]"
+            )
+    print("Different assays and filters. No inference about binding order or protein.")
+
+
+def edit(key, parser):
+    from fiber.networks import STATES, inner
+
+    print("SIMULATION    Two versions of the same mouse sequence under SMFNet")
+    for folder, label in [
+        ("default", "Five-base buffer"),
+        ("full", "All prediction sites"),
+    ]:
+        rows = [r for r in read(folder + "/edits", "variants") if r["region"] == key]
+        if not rows:
+            parser.error("Choose a code from 'python3 -S review.py shortlist R01'.")
+        m = rows[0]
+        print(f"\n{key}    {label}    {m['retained']} of {m['sites']} sites retained")
+        print(
+            f"  Center {m['center']}    Radius {m['radius']}    High = at least {m['threshold']}% protected"
+        )
+        print(
+            f"  Positions     left {m['left']}    right {m['right']}    outer left {m['outer_left']}    outer right {m['outer_right']}"
+        )
+        if m["status"] != "usable":
+            print(
+                "  Unresolved. Each flank and the combined outer region need five sites."
+            )
+            continue
+        print(
+            "  Left / right    Original   Edited    Change     Outside in the same group"
+        )
+        group = [
+            r for r in read(folder + "/patterns", "variants") if r["region"] == key
+        ]
+        for r in group:
+            print(
+                f"  {STATES[r['state']]:<14}   {float(r['p_ref']):>6.1%}   {float(r['p_alt']):>6.1%}"
+                f"   {-100 * float(r['delta']):+5.1f} pp       {inner(r['outer_ref']):>5} to {inner(r['outer_alt']):>5}"
+            )
+        for x in read("additional", "variants"):
+            if (
+                x["region"] == key
+                and x["guard"] == m["guard"]
+                and x["radius"] == "192"
+                and x["threshold"] == "50"
+                and x["batch"] == "additional"
+            ):
+                print(
+                    f"  High/high in {x['n']} later draws per version    {int(x['ref_hh']) / int(x['n']):.1%} to {int(x['alt_hh']) / int(x['n']):.1%}"
+                )
+    print(
+        "\n128 draws per version in each table. pp = percentage points, edited minus original."
+    )
+    print(
+        "Outside = mean protection beyond both flanks. -- means fewer than five draws."
+    )
+    print("These are model samples. Changing the buffer changes the grouping.")
+
+
+def shortlist(key, parser):
+    rows = [r for r in read("default/edits", "variants") if r["window"] == key]
+    if not rows:
+        parser.error("Use one window from R00 to R09 or W00 to W99.")
+    print(f"SMFNet    {key}     Rows ranked by site averages in the first 64 draws")
+    if rows[0]["status"] != "usable":
+        print(
+            "Default window unresolved. Use the edit view for a guard sensitivity check."
+        )
+    print("Edit code                  Site score     Later pattern     Later within")
+    rows.sort(
+        key=lambda r: (
+            int(r["changes"]),
+            -float(r["screen_profile"] or 0),
+            r["version"],
+        )
+    )
+    for r in rows:
+        numbers = (
+            "".join(
+                f"{float(r[k]):>17.7f}"
+                for k in ("screen_profile", "check_pattern", "check_within")
+            )
+            if r["status"] == "usable"
+            else "   unresolved"
+        )
+        print(f"  {r['region']:<21} {numbers}")
+    print("Double edits are shown last. Only single edits enter the comparison.")
+    print("Later = 128 other draws. Scores have different scales. Negative values")
+    print("can arise when the two halves disagree. They do not give effect direction.")
+
+
+def performance():
+    print("HUMAN    Predicting hidden calls on paired molecules")
+    print("Positive favors matching the DNA. Units are log probability per read pair.")
+    print("Control                              Mean gain          95% interval")
+    for name, k in [
+        ("Uniform over assignments", "matched_uniform"),
+        ("Spacing only", "matched_distance"),
+        ("Shared forecast", "matched_shared"),
+        ("Wrong DNA version", "matched_swap"),
+    ]:
+        r = primary()[k]
+        print(
+            f"  {name:<32}{float(r['mean']):+10.5f}   [{float(r['lower']):+.5f}, {float(r['upper']):+.5f}]"
+        )
+    print("Each region carries equal weight. All intervals resample whole regions.")
+    print("\nDNA-only ranking    Do the top quarter show larger measured changes?")
+    print("Corrected squared difference minus the rest, with whole-region intervals.")
+    for r in read("remove_first"):
+        print(
+            f"  {r['panel']:<8} {'Without first' if int(r['omit_rank_one']) else 'All':<16}"
+            f"{float(r['difference']):+.7f}    [{float(r['lower']):+.7f}, {float(r['upper']):+.7f}]"
+        )
+
+
+def resolution():
+    print("HUMAN    Does finer resolution improve the prediction of site frequencies?")
+    print("Gain over the coarser level, in millionths of squared frequency error.")
+    print("A positive gain means that keeping the extra detail reduced error.\n")
+    print("Detail added                        Initial (99%)              New (99%)")
+    labels = {
+        "1024": "Overall protection",
+        "256": "256-base bins",
+        "64": "64-base bins",
+        "16": "16-base bins",
+        "1": "Individual measured positions",
+        "total": "All levels combined",
+    }
+
+    def cell(r):
+        a, b, c = [float(r[k]) * 1e6 for k in ("mean", "lower99", "upper99")]
+        return f"{a:+5.1f} [{b:+6.1f}, {c:+7.1f}]"
+
+    for r, t in zip(read("scales"), read("holdout_scales"), strict=True):
+        if r["metric"] == "gain":
+            print(f"  {labels[r['width']]:<30} {cell(r)}   {cell(t)}")
+    print("\nThis view describes site frequencies. It cannot identify a protein.")
+
+
+def coverage():
+    print("GM12878    Which regions could be interpreted?")
+    print(
+        "Panel    Region  Matched   Smaller    Min tag   Sites   Median calls   Included"
+    )
+    for r in human() + read("holdout_coverage"):
+        print(
+            f"{'Initial' if 'split' in r else 'New':<8} {r['region']:<7} {r['matched']:>5}     {r['smaller_group']:>4}   {float(r['min_agreement']):>7.1%}"
+            f"  {r['targets']:>6}        {r['median_calls']:>6}          {'yes' if int(r['pass']) else 'no'}"
+        )
+    print("\nSmaller = reads on the less sampled DNA version.")
+    print("Min tag = lower agreement rate between DNA base and label.")
+    print("Sites and calls exclude the focal base and ten neighbors per side.")
+
+
+def region_results():
+    second = {(r["region"], r["method"]): r for r in read("precision")}
+    expanded = {}
+    for r in read("regional") + read("radius"):
+        k = r["region"]
+        test = r["method"]
+        item = second.get((k, test), r)
+        if "precision" in item:
+            label = {
+                "below": "yes",
+                "above": "-",
+                "uncertain": "?",
+                "unresolved": "NA",
+            }[item["precision"]]
+        else:
+            label = {"flag": "yes", "inconclusive": "-", "unresolved": "NA"}[
+                item["status"]
+            ]
+        expanded.setdefault(k, {})[test] = (label, r)
+    return expanded
+
+
+def regions():
+    print("GM12878    Exploratory leads from whole molecules")
+    print("yes = flagged    - = inconclusive    ? = numerical limit    NA = unresolved")
+    print(
+        "Panel   Region   Reads  Sites   SMFNet  Linear  Amount   Shape   Local   Sides"
+    )
+    for k, group in region_results().items():
+        r = group["smfnet"][1]
+        cells = "".join(
+            f"{group[t][0]:>8}"
+            for t in ("smfnet", "distance", "amount", "shape", "local", "asymmetry")
+        )
+        print(f"{r['panel']:<8}{k:<8} {r['reads']:>4}  {r['complete']:>5} {cells}")
+    print("Sites have calls on every retained molecule beyond 32 bases.")
+    print("Linear and Local use distance alone. Sides compares equal distances.")
+    print("See fiber/README.md for cutoffs and numerical rechecks.")
+
+
+def region(key, parser):
+    results = region_results()
+    if key not in results:
+        parser.error("Choose a scored region from 'python3 -S review.py regions'.")
+    group = results[key]
+    r = group["smfnet"][1]
+    print(f"GM12878    {key}    {r['panel']} panel    {r['reads']} molecules")
+    print(f"Used {r['complete']} of {r['targets']} shared targets beyond 32 bases.")
+    print("Positive = more protection on reference. Negative = more on alternative.")
+    print("Each line covers 64 bases. Each # represents about four percentage points.")
+    print("                                 Protection difference      Measured")
+    print("Offsets (bases)    Sites used    SMFNet   Measured   -40       0       +40")
+    for b in read("blocks"):
+        if b["region"] != key:
+            continue
+        start, end = int(b["start"]), int(b["stop"]) - 1
+        label = f"{start:+4d} to {end:+4d}"
+        support = f"{b['complete']}/{b['targets']}"
+        if not b["observed"]:
+            print(f"  {label:<15}   {support:>6}     unresolved")
+            continue
+        value = float(b["observed"]) * 100
+        width = min(10, int(abs(value) / 4 + 0.5))
+        bar = (
+            ("#" * width if value < 0 else "").rjust(10)
+            + "|"
+            + ("#" * width if value > 0 else "")
+        )
+        print(
+            f"  {label:<15}   {support:>6}     {100 * float(b['predicted']):+6.1f}     {value:+6.1f}     {bar}"
+        )
+        if end == -1:
+            print(
+                "  ... DNA difference at 0. The interval from -32 through +32 is excluded."
+            )
+    print("\nExploratory screen across whole regions. No separate test per line.")
+    labels = [
+        "SMFNet",
+        "Linear distance",
+        "Amount",
+        "Shape",
+        "Flexible distance",
+        "Left vs right",
+    ]
+    for i, method in enumerate(
+        ("smfnet", "distance", "amount", "shape", "local", "asymmetry")
+    ):
+        code, info = group[method]
+        state = {
+            "yes": "flag",
+            "-": "unclear",
+            "?": "precision limit",
+            "NA": "unresolved",
+        }[code]
+        if method == "local" and info.get("radius"):
+            state += f" ({info['radius']} bases)"
+        print(
+            f"  {labels[i]:<19} {state}",
+            end="\n" if i % 2 else " " * (max(1, 19 - len(state))),
+        )
+    print("Both DNA versions occur naturally. No experimental edit was made.")
+
+
+if __name__ == "__main__":
+    choices = {
+        "summary": summary,
+        "sites": sites,
+        "scores": performance,
+        "scales": resolution,
+        "coverage": coverage,
+        "regions": regions,
+        "detail": detail,
+    }
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument(
+        "view",
+        nargs="?",
+        choices=[*choices, "region", "pattern", "edit", "shortlist"],
+        default="summary",
+    )
+    ap.add_argument("--radius", type=int, choices=(64, 128, 192))
+    ap.add_argument("--threshold", type=int, choices=(35, 50, 65))
+    ap.add_argument("key", nargs="?", help="A region, edit or window code")
+    args = ap.parse_args()
+    if args.view != "pattern" and (args.threshold or args.radius):
+        ap.error("Use threshold and radius with the pattern view")
+    if args.view == "pattern":
+        from fiber.networks import data, table
+
+        try:
+            table(data(), args.key, args.radius or 128, args.threshold or 50)
+        except ValueError as exc:
+            ap.error(str(exc))
+    elif args.view == "region":
+        region(args.key, ap)
+    elif args.view == "edit":
+        edit(args.key, ap)
+    elif args.view == "shortlist":
+        shortlist(args.key, ap)
+    elif args.key:
+        ap.error("This view does not take a code")
+    else:
+        choices[args.view]()

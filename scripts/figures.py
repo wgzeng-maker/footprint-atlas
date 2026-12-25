@@ -5,7 +5,6 @@ import csv
 import gzip
 from itertools import combinations
 import sys
-from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,52 +13,9 @@ sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(ROOT / "visibility"))
 from records import read  # noqa: E402
 
-INK = "#102d45"
-MUTED = "#445f74"
-TEAL = "#00746b"
-OCHRE = "#9b470b"
-PALE = "#d7e0e6"
-WIDTH = 1120
-
-
-class Figure:
-    def __init__(self, height, title, description):
-        self.svg = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
-            f'viewBox="0 0 {WIDTH} {height}" role="img" aria-labelledby="title desc">',
-            f'<title id="title">{escape(title)}</title>',
-            f'<desc id="desc">{escape(description)}</desc>',
-            '<g font-family="Arial, Helvetica, sans-serif">',
-        ]
-        self.rect(1, 1, WIDTH - 2, height - 2, "#f7fafc", 16, PALE)
-
-    def rect(self, x, y, w, h, color, radius=0, border="none"):
-        self.svg.append(
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}" '
-            f'rx="{radius}" stroke="{border}" stroke-width="1.5"/>'
-        )
-
-    def text(self, x, y, value, size=19, color=INK, weight=400, align="start"):
-        self.svg.append(
-            f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" '
-            f'text-anchor="{align}">{escape(str(value))}</text>'
-        )
-
-    def line(self, x, y, end, color=PALE, weight=2, dash="none"):
-        self.svg.append(
-            f'<path d="M{x} {y} H{end}" stroke="{color}" stroke-width="{weight}" '
-            f'stroke-dasharray="{dash}" stroke-linecap="round"/>'
-        )
-
-    def dot(self, x, y, protected):
-        fill = TEAL if protected else "#ffffff"
-        stroke = TEAL if protected else INK
-        self.svg.append(
-            f'<circle cx="{x}" cy="{y}" r="9" stroke="{stroke}" stroke-width="3" fill="{fill}"/>'
-        )
-
-    def render(self):
-        return "\n".join(self.svg + ["</g>", "</svg>", ""])
+sys.path.insert(0, str(ROOT))
+from scripts.atlas_svg import Figure, INK, MUTED, TEAL, OCHRE, PALE, WIDTH  # noqa: E402
+from fiber.networks import data as human_panels, graphic  # noqa: E402
 
 
 def sequence_from_cache(region, start, end):
@@ -815,13 +771,298 @@ def masked_read():
     return fig.render()
 
 
+def results(folder, name):
+    with (ROOT / folder / "results" / (name + ".csv")).open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def example_edit():
+    key = "R01-G922T"
+    (meta,) = [r for r in results("variants", "default/edits") if r["region"] == key]
+    states = [r for r in results("variants", "default/patterns") if r["region"] == key]
+    return graphic(meta, states)
+
+
+def buffer():
+    rows = [
+        r
+        for r in results("variants", "additional")
+        if r["region"] == "R01-G922T"
+        and r["radius"] == "192"
+        and r["threshold"] == "50"
+    ]
+    fig = Figure(
+        625,
+        "How a measurement mask changes a predicted effect",
+        "Original and simulated edit, proportion of draws with high protection on both sides. Two filters applied to identical draws lead to different effect sizes.",
+    )
+    fig.text(
+        38, 52, "The same simulated edit, two ways to group the molecules", 30, INK, 700
+    )
+    fig.text(
+        38,
+        88,
+        "R01  ·  G922T     Share of SMFNet draws with high protection on both sides of the window center",
+        20,
+        MUTED,
+    )
+    for x, label, col in [(40, "Original", TEAL), (196, "Edited", OCHRE)]:
+        fig.rect(x, 118, 22, 16, col, 3)
+        fig.text(x + 31, 133, label, 19, col, 700)
+    fig.text(
+        310,
+        133,
+        "High means at least half the retained positions on that side are protected.",
+        18,
+        INK,
+    )
+    fig.line(38, 158, 1080)
+    for i, mask in enumerate(["5", "-1"]):
+        left = 38 + i * 540
+        records = [r for r in rows if r["guard"] == mask]
+        fig.text(
+            left,
+            202,
+            "Five-base buffer" if i == 0 else "All prediction sites",
+            24,
+            INK,
+            700,
+        )
+        fig.text(
+            left,
+            231,
+            f"{records[0]['left']} sites on the left   ·   {records[0]['right']} on the right",
+            18,
+            MUTED,
+        )
+        for j, r in enumerate(records):
+            y = 271 + j * 133
+            a, b = [int(r[k]) / int(r["n"]) for k in ("ref_hh", "alt_hh")]
+            tag = "Evaluation" if r["batch"] == "evaluation" else "Later"
+            fig.text(left, y, f"{tag}   ·   {r['n']} draws per version", 18, MUTED)
+            fig.text(left + 483, y, f"{100 * (b - a):+.1f} pts", 20, INK, 700, "end")
+            for k, (val, color) in enumerate([(a, TEAL), (b, OCHRE)]):
+                top = y + 16 + k * 38
+                fig.rect(left, top, 398, 25, "#e3eaf0", 4)
+                fig.rect(left, top, round(398 * val, 3), 25, color, 4)
+                fig.text(left + 481, top + 20, f"{val:.1%}", 20, color, 700, "end")
+    fig.line(38, 514, 1080)
+    fig.text(
+        38,
+        553,
+        "The predicted increase survives both filters. The size depends on which positions define the groups.",
+        20,
+        INK,
+        700,
+    )
+    fig.text(
+        38,
+        589,
+        "The buffer excludes positions near edits in the window. The two filters use the same draws in each row.",
+        18,
+        MUTED,
+    )
+    return fig.render()
+
+
+def location_plot():
+    fig = Figure(
+        605,
+        "Protection by position at two candidate regions",
+        "Two exploratory human regions with natural sequence differences. Measured and predicted reference minus alternative protection are averaged in 64-base blocks.",
+    )
+    fig.text(38, 51, "Where do the two DNA versions differ?", 32, INK, 700)
+    fig.text(
+        38,
+        87,
+        "Two selected GM12878 regions. Values above zero mean more protection on the reference version.",
+        20,
+        MUTED,
+    )
+    fig.rect(38, 113, 23, 19, TEAL, 3)
+    fig.text(71, 130, "Measured", 19, INK, 700)
+    fig.line(202, 122, 226, OCHRE, 5)
+    fig.text(239, 130, "SMFNet prediction", 19, INK, 700)
+    fig.rect(462, 113, 23, 19, "#d7dee7", 2)
+    fig.text(495, 130, "Central 65 bases excluded", 19, MUTED)
+    fig.text(1078, 130, "Percentage points", 18, MUTED, 400, "end")
+    for j, key in enumerate(["1-30", "3-20"]):
+        group = [r for r in results("fiber", "blocks") if r["region"] == key]
+        (support,) = [
+            r
+            for r in results("fiber", "regional")
+            if r["region"] == key and r["method"] == "smfnet"
+        ]
+        left = 89 + 530 * j
+        fig.text(left, 190, key, 25, INK, 700)
+        fig.text(
+            left + 82,
+            189,
+            f"{support['reads']} molecules   ·   {support['complete']} positions",
+            17,
+            MUTED,
+        )
+        fig.rect(left, 210, 448, 280, "#ffffff", 6, PALE)
+        fig.rect(left + 210, 210, 28, 280, "#e2e8ef")
+        for amount in (20, 10, 0, -10, -20, -30, -40):
+            y = 308 - 4.3 * amount
+            fig.line(
+                left,
+                y,
+                left + 448,
+                MUTED if not amount else PALE,
+                2 if not amount else 1,
+            )
+            fig.text(
+                left - 11,
+                y + 6,
+                f"{amount:+d}" if amount else "0",
+                16,
+                MUTED,
+                400,
+                "end",
+            )
+        for r in group:
+            if not r["observed"]:
+                continue
+            a = max(int(r["start"]), 33) if int(r["start"]) >= 0 else int(r["start"])
+            b = min(int(r["stop"]), -32) if int(r["stop"]) <= 0 else int(r["stop"])
+            x = left + (a + 512) * 448 / 1024 + 2
+            w = (b - a) * 448 / 1024 - 4
+            h = float(r["observed"]) * 430
+            y = 308 - float(r["predicted"]) * 430
+            fig.rect(x, min(308, 308 - h), w, abs(h), TEAL, 1)
+            fig.line(x, y, x + w, OCHRE, 4)
+        for x, tag in (
+            (0, "−512"),
+            (112, "−256"),
+            (224, "0"),
+            (336, "+256"),
+            (448, "+512"),
+        ):
+            fig.text(left + x, 518, tag, 16, MUTED, 400, "middle")
+    fig.text(
+        560, 554, "Distance from the natural variant in bases", 19, INK, 700, "middle"
+    )
+    fig.text(
+        560,
+        582,
+        "Each bar averages usable positions in a 64-base block. No individual block was tested.",
+        17,
+        MUTED,
+        400,
+        "middle",
+    )
+    return fig.render()
+
+
+def transfer_plot():
+    fig = Figure(
+        715,
+        "What happens if we compress each flank to a label?",
+        "Two illustrative molecules have seven protected positions. Their allocation differs. A matched-pair forecast from human molecules transferred clearly only to the mouse background panel.",
+    )
+    fig.text(
+        36, 50, "Two molecules can share both labels and still differ", 31, INK, 700
+    )
+    fig.text(
+        37,
+        89,
+        "Illustration    ·    Each flank is high when at least half of its positions are protected.",
+        20,
+        MUTED,
+    )
+    fig.dot(816, 122, True)
+    fig.text(836, 129, "Protected", 17, INK)
+    fig.dot(961, 122, False)
+    fig.text(981, 129, "Accessible", 17, INK)
+    fig.text(358, 140, "Left flank", 20, INK, 700, "middle")
+    fig.text(667, 140, "Right flank", 20, INK, 700, "middle")
+    for row, y in enumerate((181, 239)):
+        fig.text(37, y + 6, "Molecule " + str(row + 1), 20, INK, 700)
+        for j, x in enumerate((258, 567)):
+            fig.line(x, y, x + 200, PALE, 3)
+            count = 4 if row == j else 3
+            for i in range(5):
+                fig.dot(x + 50 * i, y, i < count)
+        fig.text(
+            856,
+            y + 7,
+            "4 left   +   3 right" if row == 0 else "3 left   +   4 right",
+            20,
+            TEAL if row == 0 else INK,
+            700,
+        )
+    fig.text(
+        37,
+        294,
+        "Does knowing which side has more protected calls help predict a difference farther away?",
+        21,
+        INK,
+        700,
+    )
+    fig.line(37, 321, 1082)
+    fig.text(
+        37, 365, "Testing the human rule on measured mouse molecules", 25, INK, 700
+    )
+    fig.text(
+        37,
+        397,
+        "Reduction in squared error relative to predicting no difference. Positive values favor the rule.",
+        18,
+        MUTED,
+    )
+
+    def x(v):
+        return 315 + 8950 * (v + 0.025)
+
+    for v in (-0.02, 0, 0.02, 0.04):
+        fig.rect(x(v) - 1, 420, 2, 147, INK if v == 0 else PALE)
+        fig.text(x(v), 592, "0" if not v else f"{v:+.2f}", 17, MUTED, 400, "middle")
+    for i, r in enumerate(
+        r for r in results("transfer", "summary") if r["mode"] == "complete"
+    ):
+        y = 455 + i * 79
+        label = r["group"].capitalize()
+        col = TEAL if float(r["lower"]) > 0 else MUTED
+        fig.text(38, y, label, 21, INK, 700)
+        fig.text(38, y + 24, f"{int(r['scored']):,} disjoint pairs", 17, MUTED)
+        fig.line(x(float(r["lower"])), y, x(float(r["upper"])), col, 5)
+        fig.rect(x(float(r["gain"])) - 10, y - 10, 20, 20, col, 10, "#ffffff")
+        fig.text(1070, y + 7, f"{float(r['gain']):+.4f}", 21, col, 700, "end")
+    fig.line(37, 620, 1082)
+    fig.text(
+        37,
+        655,
+        "The rule helped in background regions. Its benefit in active regions remains unclear.",
+        21,
+        INK,
+        700,
+    )
+    fig.text(
+        37,
+        687,
+        "Lines show 95% intervals from resampling regions. The two panels differ in coverage and sequence.",
+        18,
+        MUTED,
+    )
+    return fig.render()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check", action="store_true", help="Verify generated files without writing"
     )
     args = parser.parse_args()
+    panels = human_panels()
     files = {
+        "pattern-1-30.svg": graphic(*panels["1-30", 128, 50]),
+        "pattern-3-20.svg": graphic(*panels["3-20", 128, 50]),
+        "edit-R01-G922T.svg": example_edit(),
+        "buffer.svg": buffer(),
+        "profiles.svg": location_plot(),
+        "transfer.svg": transfer_plot(),
         "masked-read.svg": masked_read(),
         "same-pairs.svg": pair_example(),
         "one-reading.svg": molecule(),
