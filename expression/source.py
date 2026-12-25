@@ -108,7 +108,9 @@ def encode_rows(matrix, cols):
     a = matrix[:, cols]
     ok = (a != 2).all(axis=1)
     powers = 1 << np.arange(len(cols) - 1, -1, -1)
-    codes = (1 - a[ok]) @ powers
+    # The paired methylation counts and the upstream conversion code both
+    # map a matrix 1 to an unmethylated cytosine. See polarity.py.
+    codes = a[ok] @ powers
     return np.bincount(codes, minlength=1 << len(cols))
 
 
@@ -121,7 +123,7 @@ def pack_matrix(stream, assay, grid):
     for block in chunks(stream, width, REGIONS[assay]):
         rows += len(block)
         support += (block != 2).sum(axis=0)
-        protected += (block == 0).sum(axis=0)
+        protected += (block == 1).sum(axis=0)
         for k, cols in selected.items():
             counts[k] += encode_rows(block, cols)
     require(rows > 0 and all(v.sum() > 0 for v in counts.values()), "Empty matrix")

@@ -13,3 +13,9 @@ Test whether the pair benefit survives a more informative baseline. Use the same
 ## Can a simple description capture the difference?
 
 Use the original 14 positions. Report adjacent changes, within-motif and between-neighbor changes separately, and a model pooling products by physical distance. Evaluate these summaries in the existing held groups and both counting modes. Compare the observed labels to the maximum-entropy allocation at every distance. Inspect all protection counts, including the extreme ones, without selecting a "significant" position. Reusing the same reporters cannot establish generality or a preferred biological mechanism.
+
+## Broader alternatives after seeing the wider comparison
+
+The motif-pair gain diminished with all 53 sites. A mean profile suggested that sites between motifs might be especially useful. We therefore tried adding a single number to the motif model, the count of marks at the 13 intervening positions, then revisited the paper's cross-dose examples. All of these are exploratory. We also found a conflict between GEO's description of the call direction and the matrix-generating code. We will use companion methylation counts to determine the orientation and report both run conventions.
+
+The final extension asks whether pair terms **elsewhere** in the reporter add value. Use all complete rows. Fit balanced logistic regression on additive site effects with unrestricted total count and motif count effects. Compare with one block containing every centered two-site product, including the 91 motif pairs. Give the entire site block and the entire pair block unit scale before centering, sharing weight equally among positions and among pairs. Keep the penalty and held groups fixed. Score the spike DNA with its matching pseudo-sites and compare the gain to the original practical cutoffs. This tests a different family of classifiers. The coefficient of a pair does not establish a physical contact.
