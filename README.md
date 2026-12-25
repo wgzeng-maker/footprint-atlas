@@ -1,14 +1,26 @@
 # Footprint Atlas
 
-**How much of a chromatin footprint depends on a single measurement?**
+**When a DNA sequence changes, which patterns of protection change together on the same molecule?**
 
-Footprint Atlas checks the evidence behind patterns of protected DNA on individual molecules. It scans every pair of readable positions in a region, flags conclusions that depend on missing calls, and shows how predicted patterns change after a DNA edit.
+Footprint Atlas screens the effects of DNA edits using [SMFNet](https://github.com/kundajelab/SMFNet). It scans all pairs of readable positions, draws a network of the changes, and checks how much evidence supports each pattern. The goal is to help a researcher decide which predictions deserve an experiment.
 
-**Research prototype** · Python 3.12 · [Walkthrough](docs/walkthrough.md) · [Methods](reliability/METHODS.md) · [Data and attribution](reliability/DATA.md)
+**Research prototype** · [Project status and decisions](PROGRESS.md) · [Walkthrough](docs/walkthrough.md) · [Data and attribution](reliability/DATA.md)
 
-![Measured mouse DNA. Position 755 separates two protected stretches. Dropping that position makes them look joined. Keeping it as unknown allows both answers.](docs/one-reading.svg)
+## Where the project stands
 
-On this mouse DNA molecule, a single accessible mark at position 755 separates two long protected stretches. Omit its position and the software joins them. Keep the position and mark its reading as unknown, and **both interpretations fit**. The DNA stayed the same.
+* **Working now.** [Explore 14 networks](docs/networks.md) built from 32 selected simulated edits. A link shows a predicted change in how often two positions fall in one long protected stretch. The edited DNA has yet to be measured experimentally.
+* **What we learned.** On measured mouse DNA, about one in four fully observed breaks between long protected stretches depended on one accessible mark. Counting every pair that crosses a break can make one observation look like many independent discoveries.
+* **Current question.** A DNA change can also change where the experiment can measure accessibility. How often would comparing only positions readable on both versions hide a real observation? [Follow this test](PROGRESS.md).
+
+## Why would we hide a measurement?
+
+Single-molecule footprinting uses an enzyme to label accessible DNA at specific sequence patterns. A sequence change can remove one of those patterns. When comparing two versions, an analyst might keep only positions that both versions share. That can discard a useful reading from one version.
+
+We tested that risk on **one unchanged mouse DNA molecule**. The experiment recorded position 755 as accessible. We picked it because it was the only accessible mark between two long protected stretches on this read. Then we deliberately hid it in a copy to see what the software would conclude.
+
+![Only the first row is the recorded mouse molecule. Removing position 755 makes the software join two stretches. Retaining its position with an unknown value allows either answer.](docs/one-reading.svg)
+
+The first row is the measurement. The other two are tests. The software joins the stretches if we delete the position entirely. Keeping the position with a question mark preserves the uncertainty. **We keep the original reading in the analysis.** The edit comparison skips mismatched site lists unless the user explicitly chooses to keep shared positions with `--project`. [How we chose 755](docs/walkthrough.md#one-measurement-can-support-many-links)
 
 ## Try it in a terminal
 
@@ -30,7 +42,7 @@ The first command prints the measured example above. The second shows three simu
 
 ![Three simulated sequence edits at W13 connect to two readout pairs and to positions where missing calls could change the result.](docs/networks/W13.svg)
 
-**[Browse all 14 networks and their counts](docs/networks.md)**
+**[Browse all 14 networks and their counts](docs/networks.md)** · [How to read this diagram](docs/walkthrough.md#read-a-simulated-network)
 
 These are exploratory predictions. None of the 32 previously selected links passed the original multiple-testing correction. No edited molecules were experimentally measured here. The network describes associations in snapshots and cannot establish binding order or transition rates.
 
@@ -58,6 +70,6 @@ The [SMFNet team](https://github.com/kundajelab/SMFNet) provides the model, data
 * **Shared evidence.** How many distinct molecules support a pattern when many pairs depend on the same measurement?
 * **Edit comparisons.** Do both sequences have the same readable sites, and does the conclusion change when the group of molecules being counted changes?
 
-[Scientific report](reliability/REPORT.md) · [Use your own data](reliability/USAGE.md) · [Related work](reliability/PRIOR.md) · [Credits and reuse](NOTICE.md)
+[Scientific report](reliability/REPORT.md) · [Methods](reliability/METHODS.md) · [Use your own data](reliability/USAGE.md) · [Related work](reliability/PRIOR.md) · [Credits and reuse](NOTICE.md)
 
 An independent computational biology project by [@wgzeng-maker](https://github.com/wgzeng-maker). Development is ongoing. The next biological test requires independent measurements of matched reference and edited sequences.

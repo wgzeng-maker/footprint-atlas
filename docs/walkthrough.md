@@ -6,7 +6,11 @@
 
 Single-molecule footprinting records chemical marks at certain DNA positions. This assay uses cytosines in CpG or GpC contexts. The marks tell us where DNA was accessible to a labeling enzyme. Missing measurements, brief binding events and incomplete labeling all limit the interpretation.
 
-In the example below, a filled dot is a protected call. An open dot is an accessible call. The numbers are zero-based positions within the model input.
+**Why choose 755?** We looked for a position where several molecules depended on one mark. In each region, the scanner found the position that was most often the only accessible mark separating two long protected stretches. Position 755 in this region led both panels with 14 such reads. We show the first qualifying read. This deliberately sensitive example explains the mechanism. The [full count](../reliability/REPORT.md#how-common-was-this) tells us how common single-mark breaks were.
+
+**Why delete it in a copy?** A DNA difference can make a site readable on one sequence only. Keeping just the sites the two versions share could throw away a real measurement. We simulated that filtering decision on a single measured molecule. There was no DNA edit at 755. A failed reading at a known site is a separate situation, shown in the last row.
+
+A filled dot is a protected call. An open dot is an accessible call. The numbers are zero-based positions within the model input. The spacing in the diagram is schematic.
 
 ![The interpretation of two protected stretches on one mouse molecule depends on how position 755 is represented.](one-reading.svg)
 

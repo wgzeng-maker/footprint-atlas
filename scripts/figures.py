@@ -80,7 +80,7 @@ def molecule():
         "Recorded as accessible, position 755 separates two long stretches. "
         "Omitting the position joins them. Keeping the position as unknown permits either answer.",
     )
-    fig.text(36, 43, "How one reading changes a footprint", 30, INK, 700)
+    fig.text(36, 43, "What if we hide one measured mark?", 30, INK, 700)
     fig.text(36, 77, f"Mouse DNA   /   {region}   /   read {case['row']}", 18, MUTED)
     fig.dot(788, 42, True)
     fig.text(808, 49, "Protected", 19, INK)
@@ -99,8 +99,8 @@ def molecule():
     fig.text(840, 143, "Call at 702 and 808", 17, MUTED, 700)
     labels = [
         ("As recorded", "Two stretches"),
-        ("Site omitted", "One stretch"),
-        ("Call unknown", "Either is possible"),
+        ("Delete site", "One stretch"),
+        ("Hide value", "Either is possible"),
     ]
     for i, (setting, result) in enumerate(labels):
         y = 193 + 80 * i
@@ -122,7 +122,7 @@ def molecule():
     fig.text(
         36,
         441,
-        "Positions are local. Spacing is schematic. Lines group the calls under the footprint rule.",
+        "Only the top row was measured. Both tests use copies of this read. Spacing is schematic.",
         18,
         MUTED,
     )

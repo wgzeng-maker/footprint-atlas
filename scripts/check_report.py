@@ -53,6 +53,13 @@ def measured():
         if r["region"] == "chr17:33513079-33515193" and r["site"] == "755"
     )
     check((case["n"], case["pairs"]), ("14", "214"), "read and pair support at 755")
+    leaders = [
+        (r["region"], r["site"])
+        for group in ["active", "background"]
+        for r in rows(f"results/{group}_boundary_cases.csv.gz")
+        if int(r["n"]) >= int(case["n"])
+    ]
+    check(leaders, [(case["region"], "755")], "unique highest read count for one break site")
     return [f"{counts[k]:,}" for k in ("regions", "reads", "single", "breaks")] + [
         f"{counts['single'] / counts['breaks']:.1%}"
     ]
