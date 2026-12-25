@@ -25,6 +25,13 @@ build/
 *.ckpt
 *.pt
 *.npz
+*.vcf*
+*.bai
+*.tbi
+*.2bit
+*.sra
+/fiber/cohort.json
+/fiber/local/
 *.bundle
 *.zip
 /data/
