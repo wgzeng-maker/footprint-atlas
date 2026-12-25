@@ -58,6 +58,7 @@ Only the first three columns of the pooled FIRE peaks enter selection. There wer
 | `permutations.csv`, `stability.csv`, `stability_regions.csv` | Molecule-label shuffle, analytical expectation, decomposition and orientation checks |
 | `ranking.csv`, `ranking_regions.csv` | Frozen top-quarter prioritization and corrected endpoint |
 | `scales.csv`, `scales_regions.csv` | Nonoverlapping contributions from successively finer position summaries |
+| `specificity.csv`, `specificity_regions.csv`, `specificity_null.csv` | [Follow-up](PROFILE_PLAN.md) measuring forced-choice accuracy and the contribution beyond distance, base identity and average model profile |
 
 For `local_examples.csv` a site has the four counts accessible and protected on the reference, then accessible and protected on the alternative. A pair has `oo,oP,Po,PP` for each version in that order. Offsets are in bases relative to the benchmark substitution. The p-value is unadjusted. Use `passed` for a local decision. For profile results the unit is squared difference in protection frequency. For allocation forecasts it is natural log probability per paired set of reads. Site predictions use log probability per discordant comparison. These units are not interchangeable.
 

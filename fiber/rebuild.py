@@ -66,12 +66,14 @@ def main():
         import stability
         import scales
         import triage
+        import location
 
         benchmark.run(d, dest)
         observed.run(d, dest)
         stability.run(d, dest)
         scales.run(d, dest)
         triage.run(d, dest)
+        location.run(d, dest)
         print("Aggregate tables are in the cache under aggregate.")
 
 

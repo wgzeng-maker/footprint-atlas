@@ -177,6 +177,19 @@ def verify():
     a = mean(float(r["corrected"]) for r in chosen[:11])
     b = mean(float(r["corrected"]) for r in chosen[11:])
     close(read("ranking")[0]["difference"], a - b, "top-quarter check")
+    spec = {r["region"]: r for r in read("specificity_regions")}
+    check(set(spec) == set(kept), "Missing profile check")
+    for r in primary:
+        actual = spec[r["region"]]
+        close(actual["log_gain"], r["site_gain"], "explicit read-pair comparison")
+        close(actual["log_vs_constant"], r["site_vs_constant"], "constant shift check")
+    for r in read("specificity"):
+        if r["setting"] == "all":
+            close(
+                mean(float(x[r["metric"]]) for x in spec.values()),
+                r["mean"],
+                "profile comparison",
+            )
     print(
         "Verified the human panel, published tables, extreme examples and mean contrasts."
     )
@@ -200,6 +213,7 @@ def recalc():
     import benchmark
     import scales
     import triage
+    import location
 
     for prefix in ("test", "development"):
         data = read(prefix + "_regions")
@@ -219,6 +233,11 @@ def recalc():
         for k in ("predicted", "corrected"):
             r[k] = float(r[k])
     compare([triage.rank(data)[0]], read("ranking"))
+    data = read("specificity_regions")
+    for r in data:
+        for key in r.keys() - {"region"}:
+            r[key] = float(r[key])
+    compare(location.summarize(data), read("specificity"))
     print("Regenerated benchmark, ranking and scale summaries from per-region tables.")
 
 
