@@ -4,6 +4,34 @@
 
 ## Current review · 25 December 2026
 
+**Continue the screen and audit the edits it sets aside. Hold larger simulation runs.** We can spot large predicted changes without giving every sequence the same sampling budget. We still need an independent test of how that works on real DNA.
+
+### Can an edit hide in the averages?
+
+**In one window average, yes.** At [W13-G913T](docs/window-cancellation.svg) the predicted change averaged just +0.03 percentage points across 60 sites. Protection at one site rose by 58.6 points. Increases and decreases canceled.
+
+**Across every individual site, still unresolved.** We tested 2,766,818 edit–pair combinations. Five edits had a pair that changed by at least ten points in both samples while each endpoint moved by at most five. In [all five](hidden/networks/links.csv) a different site moved more. The [uncertainty analysis](hidden/METHODS.md) explains why zero qualifying edits leaves considerable room for missed effects.
+
+![The W17 pair screen shows two nearby sites with nearly identical calls. Both links point to the same third site and the largest site change lies elsewhere.](docs/quiet-pairs.svg)
+
+### What changed our decision
+
+| Evidence | Decision |
+| --- | --- |
+| [First 64 draws](hidden/results/budget.csv) · With 287 slots, ranking by mean absolute site change retained all 118 later flags. The best pair-based ranking tied it on these data. | Start with site changes. Preserve joint calls. Include a pair check and a random audit because [planted hidden changes](hidden/results/controls.csv) can escape a site-only rule. |
+| [Deeper predictions](hidden/RESULTS.md#4-how-reliable-are-the-flags) · Of 44 flagged edits with extra draws, 22 repeated at the chosen pair and ten cleared a stricter size check. All ten came from R01. [Wider masks](hidden/results/guards.csv) still gave strong predictions for three edits at different pairs. | Inspect R01 in detail. Treat neighboring substitutions at one locus as related evidence. |
+| [Nine windows](hidden/results/forecast_summary.csv) · A shared relationship fitted to the two versions predicted later agreement better than separate fitting in eight windows. | Use the shared relationship as a baseline. A large agreement change can follow from ordinary site changes. |
+
+```sh
+python3 -S review.py hidden
+python3 -S review.py hidden W17-C924G --pair 1068 1115
+python3 -S review.py hidden R01-G922A
+```
+
+[Read the short review](hidden/README.md) · [Run on your data](hidden/USAGE.md) · [Review the original plan](hidden/PLAN.md) · [Check the calculations](hidden/METHODS.md)
+
+## Previous review · Group maps and measured molecules
+
 **Continue the software. Hold larger simulation runs.** We can now screen a set of predictions, flag gaps and display how each pattern changes. Fine detail can be useful when describing measured molecules. Using it to rank untested mutations still needs stronger evidence.
 
 ### What to look at first

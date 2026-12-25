@@ -1,12 +1,15 @@
 # Reproduce the analysis
 
-Use Python 3.12 from the project root. The default workflow uses saved mouse measurements, archived probabilities, model draws for 790 edits, five additional sets of draws and regional summaries from the GM12878 evaluation. It works offline on the CPU. The optional [full human benchmark](../fiber/DATA.md) fetches source files and model weights and scores individual molecules.
+Use Python 3.12 from the project root. The default workflow uses saved mouse measurements, archived probabilities, model draws for 790 edits, additional draws for 102 of them and regional summaries from the GM12878 evaluation. It works offline on the CPU. The optional [full human benchmark](../fiber/DATA.md) fetches source files and model weights and scores individual molecules.
 
 ## Choose the level of verification
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Review an [individual pair](../hidden/USAGE.md) | `python3 -S review.py hidden W17-C924G --pair 1068 1115` | Python standard library |
+| Recompute the [all-site screen](../hidden/README.md), controls and bounds | `make hidden` | NumPy |
+| Independently recount all 2,766,818 primary comparisons and the 102 deeper checks | `python3 -S hidden/audit.py` | Python standard library |
 | Export the [mutation gallery](windows.md) as 110 SVG and GraphML pairs | `python3 -S variants/overview.py --out my_analysis/overviews` | Python standard library |
 | Export all 83 measured maps in a new directory | `python3 -S fiber/networks.py --out my_analysis/regions` | Python standard library |
 | Recreate both settings of the edit screen, cost estimates, spatial contrasts and chromosome check | `make variants` | NumPy |
@@ -65,4 +68,6 @@ The replay compares file contents exactly and checks decompressed bytes separate
 
 **Simulated edits.** The [batch replay](../variants/USAGE.md#provenance-and-replay) starts at the saved binary draws. It compares two site selection rules, scores the earlier and later draws and rechecks the group-specific spatial contrasts using a second calculation. The initial variant search and original model inference are outside the replay. The historical records in [support](../support/) document selection, software versions and data provenance. Some refer to the earlier working archive. The current commands use [the 900 sequence versions](../variants/draws.csv.gz) and compact inputs under [reliability/inputs](../reliability/inputs/).
 
-**New data.** See [the prediction scanner](../variants/USAGE.md) for new model draws, [the measurement scanner](../reliability/USAGE.md) for external HDF5 samples and [the alignment example](../whole/INPUT.md) for edits that change which sites can be measured.
+**All-site analysis.** The [pair screen](../hidden/USAGE.md) uses the same 900 sequence versions plus [a compact archive of extra predictions](../hidden/extra.csv.gz). It uses original mouse measurements for coverage and the JASPAR CTCF matrix as a baseline. [Provenance and independent checks](../hidden/DATA.md)
+
+**New data.** See [the pilot and pair exporter](../hidden/USAGE.md), [the group scanner](../variants/USAGE.md) for new model draws, [the measurement scanner](../reliability/USAGE.md) for external HDF5 samples and [the alignment example](../whole/INPUT.md) for edits that change which sites can be measured.

@@ -3,8 +3,6 @@
 import argparse
 from contextlib import nullcontext
 import csv
-import gzip
-import hashlib
 import re
 from pathlib import Path
 import sys
@@ -12,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import eligibility
+from predictions import load
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -22,46 +21,6 @@ from sources import require  # noqa: E402
 import contrast  # noqa: E402
 
 SIGNALS = ("profile", "pattern", "within")
-SHA = "be7d24753045418d5dfa927ea7f02f3e392e819e962e2ae50f042e06d95126fe"
-
-
-def load():
-    archive = HERE / "draws.csv.gz"
-    require(
-        hashlib.sha256(archive.read_bytes()).hexdigest() == SHA, "Unexpected archive"
-    )
-    windows = {}
-    with gzip.open(archive, "rt") as f:
-        for r in csv.DictReader(f):
-            key, t = r["window"], r["version"]
-            p = np.array(list(map(int, r["positions"].split("|"))))
-            require(
-                np.all(np.diff(p) > 0) and p[0] >= 512 and p[-1] < 1536,
-                "Bad position grid",
-            )
-            sites, records = windows.setdefault(key, (p, {}))
-            require(t not in records and np.array_equal(p, sites), "Changed grid")
-            records[t] = np.unpackbits(
-                np.frombuffer(bytes.fromhex(r["calls"]), dtype=np.uint8),
-                bitorder="little",
-            ).reshape((192, len(p)))
-    with gzip.open(ROOT / "visibility/results/screen.csv.gz", "rt") as f:
-        expected = {
-            (r["window"], r["version"]): int(r["sites"]) for r in csv.DictReader(f)
-        }
-    require(
-        expected
-        == {(k, t): len(p) for k, (p, z) in windows.items() for t in z if t != "WT"},
-        "Missing or added edit",
-    )
-    with gzip.open(ROOT / "reliability/inputs/candidates.csv.gz", "rt") as f:
-        for r in csv.DictReader(f):
-            p, z = windows[r["window"]]
-            require(r["positions"] == "|".join(map(str, p)), "Historical mask")
-            for sample, label in (("WT", "original"), (r["version"], "edited")):
-                got = np.packbits(z[sample][64:], bitorder="little").tobytes().hex()
-                require(got == r[label], "Different historical predictions")
-    return windows
 
 
 def grid(p, variants, radius, guard):

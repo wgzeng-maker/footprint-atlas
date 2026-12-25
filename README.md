@@ -6,6 +6,8 @@ Footprint Atlas screens simulated DNA edits and draws networks connecting each D
 
 **Research prototype** · [Current results and decisions](PROGRESS.md) · [Browse 110 windows](docs/windows.md) · [Screen your predictions](variants/USAGE.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+**[Latest result · What can averages hide?](hidden/README.md)** In one simulated edit the average over 60 sites barely moved, yet protection at one site rose by 58.6 percentage points. We searched all 790 edits for a harder case, where every site stayed nearly unchanged but a pair behaved differently. [See what repeated and what we could have missed](hidden/RESULTS.md).
+
 ## Read one prediction
 
 ![A simulated edit increases the high/high group from 27 to 92 of 128 draws while outside protection in that group stays near 73 percent.](docs/edit-R01-G922T.svg)
@@ -22,17 +24,19 @@ Run from the project root. These views work offline with Python 3.12 alone.
 
 ```sh
 python3 -S review.py
+python3 -S review.py hidden W13-G913T
 python3 -S review.py window W13
 python3 -S review.py edit R01-G922T
 python3 -S review.py pattern 1-30
 ```
 
-These commands print the project summary, a four-edit comparison, the simulated edit above and [an example measured in human cells](fiber/README.md#read-a-measured-map).
+These commands print the project summary, the W13 pair counts, a four-edit comparison, the simulated edit above and [an example measured in human cells](fiber/README.md#read-a-measured-map).
 
 ## Where the evidence stands
 
 | Question | Result |
 | --- | --- |
+| [Can we prioritize with fewer draws?](hidden/README.md#what-to-do-with-the-software) | The first 64 draws let us keep 287 of 790 edits and capture 117 of 118 later pair flags using the largest site change. Ranking by mean absolute change kept all 118. Only 22 of 44 checked further repeated the same shift at extra depth. |
 | [Can we screen many edits?](variants/README.md) | Of 790 simulated mouse edits, 719 had enough positions for the default map. We marked 71 unresolved. Ranking by changes in site averages was a useful first pass. |
 | [How much detail should we keep?](fiber/README.md#what-the-labels-discard) | In 5,274 human molecules and then 4,818 more from the same study, preserving the actual percentages alongside high/low labels slightly improved predictions farther along the molecule. [Transfer to mouse DNA](transfer/README.md) was mixed. |
 | [Does the model predict differences between DNA versions?](fiber/README.md#what-smfnet-contributed) | For natural human variants, we found no clear improvement from giving SMFNet the exact DNA version versus a shared forecast in a masked-read test. The simulated mouse edits still have no matched experimental validation. |
@@ -49,7 +53,7 @@ python3 -S review.py edit test-reverse --results my_analysis/test
 make check
 ```
 
-The demo has a known answer. Every site average stays the same while the pattern inside each group reverses. Try the [batch scanner](variants/USAGE.md) on your own predictions or export all 790 examples. The [measured-read scanner](reliability/USAGE.md) and [two-library comparison](replication/USAGE.md) accept experimental calls. No GPU is needed for these workflows.
+The demo has a known answer. Every site average stays the same while the pattern inside each group reverses. Try the [64-draw first pass and pair network exporter](hidden/USAGE.md) or the [batch scanner](variants/USAGE.md) on your own predictions. The [measured-read scanner](reliability/USAGE.md) and [two-library comparison](replication/USAGE.md) accept experimental calls. No GPU is needed for these workflows.
 
 ## How can a DNA change hide a measurement?
 

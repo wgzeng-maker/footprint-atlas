@@ -1,9 +1,10 @@
 PYTHON ?= python3
 
-.PHONY: demo check audit replication human variants transfer reproduce figures
+.PHONY: demo check audit replication human variants transfer hidden reproduce figures
 
 demo:
 	$(PYTHON) -S review.py
+	$(PYTHON) -S review.py hidden W13-G913T
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
@@ -18,6 +19,9 @@ check:
 	$(PYTHON) -m unittest discover -s fiber -q
 	$(PYTHON) -m unittest discover -s variants -q
 	$(PYTHON) -m unittest discover -s transfer -q
+	$(PYTHON) -m unittest discover -s hidden -q
+	$(PYTHON) -S review.py hidden
+	$(PYTHON) -S hidden/plots.py --check
 	$(PYTHON) -S review.py detail
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
@@ -43,8 +47,13 @@ transfer:
 	$(PYTHON) transfer/verify.py
 	$(PYTHON) transfer/balance.py
 
-reproduce: audit replication human variants transfer
+hidden:
+	$(PYTHON) hidden/run.py
+	$(PYTHON) -S hidden/audit.py
+
+reproduce: audit replication human variants transfer hidden
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
 	$(PYTHON) scripts/figures.py
+	$(PYTHON) -S hidden/plots.py

@@ -1,0 +1,6 @@
+guard,available,pairs,two,whole,flagged,same_pair,replacement,extra,extra_flagged,extra_repeat,supported,supported_regions,original_ten_same,original_ten_flagged,original_ten_repeat,original_ten_supported,other_supported
+5,790,2766818,5,0,118,118,0,102,44,22,10,1,10,10,10,10,0
+10,790,2709577,5,0,115,86,29,102,44,21,9,1,0,10,10,9,0
+15,790,2658356,5,0,111,76,35,102,42,20,5,1,0,10,10,5,0
+25,790,2571709,5,0,102,56,46,102,38,22,5,1,0,10,10,5,0
+50,790,2337885,5,0,81,13,68,102,29,11,3,1,0,10,6,3,0

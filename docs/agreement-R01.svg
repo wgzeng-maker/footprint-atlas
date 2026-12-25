@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="735" viewBox="0 0 1120 735" role="img" aria-labelledby="title desc">
+<title id="title">How a pair changed on additional draws</title>
+<desc id="desc">The fraction with matching calls at positions 882 and 916 increases from 236 to 609 out of 832 additional simulated molecules. The largest loss is the accessible and protected combination. Only the original DNA was measured.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="733" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="42" y="44" font-size="17" fill="#00746b" font-weight="700" text-anchor="start">MOUSE     /     R01-G922A     /     SMFNET PREDICTIONS</text>
+<text x="42" y="96" font-size="36" fill="#102d45" font-weight="700" text-anchor="start">How a pair changed on additional draws</text>
+<text x="42" y="139" font-size="21" fill="#445f74" font-weight="400" text-anchor="start">Each row shows the calls at 882 and 916 on the same molecule.</text>
+<circle cx="758" cy="132" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="776" y="139" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Accessible</text>
+<circle cx="929" cy="132" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="948" y="139" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Protected</text>
+<rect x="40" y="169" width="1040" height="355" fill="#fff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="97" y="213" font-size="19" fill="#445f74" font-weight="700" text-anchor="middle">882</text>
+<text x="176" y="213" font-size="19" fill="#445f74" font-weight="700" text-anchor="middle">916</text>
+<text x="237" y="213" font-size="20" fill="#345985" font-weight="700" text-anchor="start">Original    /    832 predictions</text>
+<rect x="237" y="251" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="237" y="251" width="13.18" height="20" fill="#345985" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="502" y="267" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">43 (5.2%)</text>
+<rect x="237" y="307" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="237" y="307" width="176.84" height="20" fill="#345985" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="502" y="323" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">577 (69.4%)</text>
+<rect x="237" y="363" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="237" y="363" width="5.82" height="20" fill="#345985" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="502" y="379" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">19 (2.3%)</text>
+<rect x="237" y="419" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="237" y="419" width="59.15" height="20" fill="#345985" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="502" y="435" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">193 (23.2%)</text>
+<text x="237" y="495" font-size="24" fill="#345985" font-weight="700" text-anchor="start">28.4% agree</text>
+<text x="668" y="213" font-size="20" fill="#00746b" font-weight="700" text-anchor="start">G922A    /    832 predictions</text>
+<rect x="668" y="251" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="668" y="251" width="31.88" height="20" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="933" y="267" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">104 (12.5%)</text>
+<rect x="668" y="307" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="668" y="307" width="35.55" height="20" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="933" y="323" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">116 (13.9%)</text>
+<rect x="668" y="363" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="668" y="363" width="32.79" height="20" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="933" y="379" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">107 (12.9%)</text>
+<rect x="668" y="419" width="255" height="20" fill="#eef2f5" rx="4" stroke="none" stroke-width="1.5"/>
+<rect x="668" y="419" width="154.78" height="20" fill="#00746b" rx="4" stroke="none" stroke-width="1.5"/>
+<text x="933" y="435" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">505 (60.7%)</text>
+<text x="668" y="495" font-size="24" fill="#00746b" font-weight="700" text-anchor="start">73.2% agree</text>
+<path d="M97 261 H176" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="97" cy="261" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="176" cy="261" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<path d="M97 317 H176" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="97" cy="317" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="176" cy="317" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<path d="M97 373 H176" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="97" cy="373" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="176" cy="373" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<path d="M97 429 H176" stroke="#d7e0e6" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="97" cy="429" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="176" cy="429" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="42" y="572" font-size="24" fill="#102d45" font-weight="700" text-anchor="start">The two positions also changed individually.</text>
+<text x="42" y="615" font-size="21" fill="#00746b" font-weight="700" text-anchor="start">Protection at 882    +48.1 points</text>
+<text x="554" y="615" font-size="21" fill="#9b470b" font-weight="700" text-anchor="start">Protection at 916    −17.9 points</text>
+<path d="M42 644 H1078" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="42" y="678" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Measured original DNA    30 of 110 molecules with both calls agreed. 36 of 146 had a missing call.</text>
+<text x="42" y="707" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">An independent measurement of the edited DNA is still missing.</text>
+</g>
+</svg>

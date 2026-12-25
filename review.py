@@ -87,7 +87,7 @@ def summary():
         f"  {len(trials)} screened. {considered} with enough sites for the default map, "
         f"{len(trials) - considered} unresolved."
     )
-    print("  Start with average site changes. Inspect the individual patterns next.")
+    print("  Try python3 -S review.py hidden to see which changes a screen can miss.")
     print("  No edited molecules in this study were experimentally measured.")
     print("\nMeasured human DNA")
     groups = list(profiles())
@@ -528,7 +528,15 @@ if __name__ == "__main__":
     ap.add_argument(
         "view",
         nargs="?",
-        choices=[*choices, "region", "pattern", "edit", "shortlist", "window"],
+        choices=[
+            *choices,
+            "hidden",
+            "region",
+            "pattern",
+            "edit",
+            "shortlist",
+            "window",
+        ],
         default="summary",
     )
     ap.add_argument("--radius", type=int, choices=(64, 128, 192))
@@ -539,12 +547,31 @@ if __name__ == "__main__":
         type=Path,
         help="Review an edit or window from a new scan directory",
     )
+    ap.add_argument(
+        "--pair",
+        type=int,
+        nargs=2,
+        metavar=("LEFT", "RIGHT"),
+        help="Inspect any retained pair for an archived edit",
+    )
     args = ap.parse_args()
+    if args.pair and (args.view != "hidden" or not args.key):
+        ap.error("Use --pair with hidden and an edit ID")
     if args.results and args.view not in {"edit", "window"}:
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "pattern":
+    if args.view == "hidden":
+        from hidden import terminal
+
+        try:
+            if args.key:
+                terminal.detail(args.key, args.pair)
+            else:
+                terminal.summary()
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
+    elif args.view == "pattern":
         from fiber.networks import data, table
 
         try:

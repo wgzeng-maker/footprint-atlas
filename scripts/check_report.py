@@ -469,6 +469,50 @@ def transfer():
         )
 
 
+def hidden_patterns():
+    """Read the edit-level tables independently of the report and plotting code."""
+    folder = ROOT / "hidden/results"
+    records = list(rows("primary.csv", folder))
+    log = (ROOT / "PROGRESS.md").read_text(encoding="utf-8")
+    total = sum(int(r["pairs"]) for r in records)
+    check((len(records), total), (790, 2766818), "all-site comparison count")
+    check(f"{total:,}" in log, True, "all-site count in the research log")
+    example = next(r for r in records if r["edit"] == "W13-G913T")
+    for name, places in (("check_mean", 2), ("check_peak", 1)):
+        check(
+            f"{100 * float(example[name]):.{places}f}" in log,
+            True,
+            "site summary in log",
+        )
+    gate = list(rows("gates.csv", folder))
+    flagged = {r["edit"] for r in gate if r["pair_10"] == "1"}
+    kept = {r["edit"] for r in gate if r["keep_sites"] == "1"}
+    check(
+        (len(kept), len(flagged), flagged - kept),
+        (287, 118, {"W78-G597T"}),
+        "pilot selection",
+    )
+    deep = [
+        r
+        for r in rows("diagnosis.csv", folder)
+        if r["part"] == "extra" and r["edit"] in flagged
+    ]
+    repeats = sum(int(r["reproduced"]) for r in deep)
+    check((repeats, len(deep)), (22, 44), "extra draw checks")
+    check(sum(int(r["hidden_pairs"]) for r in records), 0, "hidden repeats")
+    graph_rows = list(rows("links.csv", ROOT / "hidden/networks"))
+    check(
+        (len(graph_rows), len({r["edit"] for r in graph_rows})),
+        (6, 5),
+        "quiet pair graphs",
+    )
+    return [
+        f"{len(kept)}",
+        f"{len(kept & flagged)} of {len(flagged)}",
+        f"{repeats} of {len(deep)}",
+    ]
+
+
 def documents():
     linked = 0
     for base in [
@@ -481,6 +525,7 @@ def documents():
         ROOT / "fiber",
         ROOT / "transfer",
         ROOT / "variants",
+        ROOT / "hidden",
         ROOT / "visibility",
         ROOT / "visibility" / "staging",
     ]:
@@ -515,6 +560,7 @@ if __name__ == "__main__":
         + [predictions(), measurement_audit()]
         + matched_measurements()
         + full_screen()
+        + hidden_patterns()
     )
     transfer()
     readme = (ROOT / "README.md").read_text(encoding="utf-8")

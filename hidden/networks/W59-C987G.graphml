@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="edit" for="graph" attr.name="edit" attr.type="string" />
+  <key id="source" for="graph" attr.name="source" attr.type="string" />
+  <key id="guard" for="graph" attr.name="guard" attr.type="int" />
+  <key id="whole_quiet" for="graph" attr.name="whole_quiet" attr.type="int" />
+  <key id="site_points" for="graph" attr.name="site_points" attr.type="double" />
+  <key id="pair_points" for="graph" attr.name="pair_points" attr.type="double" />
+  <key id="pairs" for="graph" attr.name="pairs" attr.type="int" />
+  <key id="position" for="node" attr.name="position" attr.type="int" />
+  <key id="pilot_change" for="node" attr.name="pilot_change" attr.type="double" />
+  <key id="check_change" for="node" attr.name="check_change" attr.type="double" />
+  <key id="largest_check" for="node" attr.name="largest_check" attr.type="int" />
+  <key id="pilot_shift" for="edge" attr.name="pilot_shift" attr.type="double" />
+  <key id="check_shift" for="edge" attr.name="check_shift" attr.type="double" />
+  <key id="wt_00" for="edge" attr.name="wt_00" attr.type="int" />
+  <key id="wt_01" for="edge" attr.name="wt_01" attr.type="int" />
+  <key id="wt_10" for="edge" attr.name="wt_10" attr.type="int" />
+  <key id="wt_11" for="edge" attr.name="wt_11" attr.type="int" />
+  <key id="alt_00" for="edge" attr.name="alt_00" attr.type="int" />
+  <key id="alt_01" for="edge" attr.name="alt_01" attr.type="int" />
+  <key id="alt_10" for="edge" attr.name="alt_10" attr.type="int" />
+  <key id="alt_11" for="edge" attr.name="alt_11" attr.type="int" />
+  <graph edgedefault="undirected" id="calls">
+    <desc>Descriptive changes in agreement on individual model draws. Nodes show changes in protection. No binding or temporal mechanism is inferred.</desc>
+    <data key="edit">W59-C987G</data>
+    <data key="source">SMFNet simulation</data>
+    <data key="guard">5</data>
+    <data key="whole_quiet">0</data>
+    <data key="site_points">5</data>
+    <data key="pair_points">10</data>
+    <data key="pairs">4950</data>
+    <node id="p760">
+      <data key="position">760</data>
+      <data key="pilot_change">-0.03125</data>
+      <data key="check_change">0.0234375</data>
+      <data key="largest_check">0</data>
+    </node>
+    <node id="p1035">
+      <data key="position">1035</data>
+      <data key="pilot_change">0.25</data>
+      <data key="check_change">0.3125</data>
+      <data key="largest_check">1</data>
+    </node>
+    <node id="p1270">
+      <data key="position">1270</data>
+      <data key="pilot_change">0.046875</data>
+      <data key="check_change">0.015625</data>
+      <data key="largest_check">0</data>
+    </node>
+    <edge source="p760" target="p1270">
+      <data key="pilot_shift">-0.109375</data>
+      <data key="check_shift">-0.1171875</data>
+      <data key="wt_00">39</data>
+      <data key="wt_01">43</data>
+      <data key="wt_10">22</data>
+      <data key="wt_11">24</data>
+      <data key="alt_00">29</data>
+      <data key="alt_01">50</data>
+      <data key="alt_10">30</data>
+      <data key="alt_11">19</data>
+    </edge>
+  </graph>
+</graphml>

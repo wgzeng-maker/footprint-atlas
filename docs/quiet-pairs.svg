@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="712" viewBox="0 0 1120 712" role="img" aria-labelledby="title desc">
+<title id="title">Two links can carry the same information</title>
+<desc id="desc">Sites 1068 and 1071 connect to 1115. Each link loses about 11 points of agreement. The two neighboring sites agree on 127 of 128 draws of each version and on all 89 original molecules with both measurements. The largest site change is elsewhere at 858.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="710" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="42" y="44" font-size="17" fill="#00746b" font-weight="700" text-anchor="start">MOUSE     /     W17-C924G     /     SMFNET PREDICTIONS</text>
+<text x="42" y="96" font-size="36" fill="#102d45" font-weight="700" text-anchor="start">Two links can carry the same information</text>
+<text x="42" y="137" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">Boxes show the change at each site. Lines show the change in agreement between two sites.</text>
+<text x="42" y="168" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">All changes are in percentage points on the 128 checking draws per version.</text>
+<rect x="42" y="197" width="244" height="265" fill="#ffffff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="164" y="241" font-size="19" fill="#102d45" font-weight="700" text-anchor="middle">Largest site change</text>
+<text x="164" y="297" font-size="20" fill="#445f74" font-weight="600" text-anchor="middle">Site 858</text>
+<text x="164" y="348" font-size="40" fill="#9b470b" font-weight="700" text-anchor="middle">+12.5</text>
+<text x="164" y="425" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">Elsewhere in the window</text>
+<rect x="305" y="197" width="773" height="265" fill="#fff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<path d="M535 266 L865 330" fill="none" stroke="#9b470b" stroke-width="3"/>
+<rect x="341" y="226" width="195" height="80" fill="#e3f1ef" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="438" y="259" font-size="19" fill="#102d45" font-weight="600" text-anchor="middle">Site 1068</text>
+<text x="438" y="289" font-size="25" fill="#00746b" font-weight="700" text-anchor="middle">−0.8</text>
+<text x="698" y="269" font-size="18" fill="#9b470b" font-weight="700" text-anchor="middle">−10.9 agreement</text>
+<path d="M535 393 L865 330" fill="none" stroke="#9b470b" stroke-width="3"/>
+<rect x="341" y="353" width="195" height="80" fill="#e3f1ef" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="438" y="386" font-size="19" fill="#102d45" font-weight="600" text-anchor="middle">Site 1071</text>
+<text x="438" y="416" font-size="25" fill="#00746b" font-weight="700" text-anchor="middle">−0.8</text>
+<text x="698" y="404" font-size="18" fill="#9b470b" font-weight="700" text-anchor="middle">−10.9 agreement</text>
+<rect x="863" y="287" width="181" height="86" fill="#e3f1ef" rx="9" stroke="none" stroke-width="1.5"/>
+<text x="953" y="320" font-size="19" fill="#102d45" font-weight="600" text-anchor="middle">Site 1115</text>
+<text x="953" y="352" font-size="25" fill="#00746b" font-weight="700" text-anchor="middle">−2.3</text>
+<text x="42" y="516" font-size="24" fill="#102d45" font-weight="700" text-anchor="start">Only 3 bases separate 1068 and 1071. How often did their calls match?</text>
+<text x="42" y="560" font-size="18" fill="#445f74" font-weight="600" text-anchor="start">Predicted original</text>
+<text x="42" y="605" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">127 of 128</text>
+<text x="393" y="560" font-size="18" fill="#445f74" font-weight="600" text-anchor="start">Predicted edit</text>
+<text x="393" y="605" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">127 of 128</text>
+<text x="744" y="560" font-size="18" fill="#445f74" font-weight="600" text-anchor="start">Measured original</text>
+<text x="744" y="605" font-size="31" fill="#102d45" font-weight="700" text-anchor="start">89 of 89</text>
+<path d="M42 632 H1078" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="42" y="665" font-size="18" fill="#445f74" font-weight="400" text-anchor="start">Both calls were available on 89 of 122 original molecules. There are no measurements for the edit.</text>
+<text x="42" y="692" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">These two links describe nearly identical calls. Neither establishes a relationship between specific proteins.</text>
+</g>
+</svg>
