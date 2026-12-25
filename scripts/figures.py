@@ -3,6 +3,7 @@
 import argparse
 import csv
 import gzip
+from itertools import combinations
 import sys
 from html import escape
 from pathlib import Path
@@ -644,6 +645,95 @@ def gallery():
     yield "networks.md", "\n".join(doc)
 
 
+def pair_example():
+    """Show only the four rows that differ between measured and alternate tables."""
+    sys.path.insert(0, str(ROOT / "replication"))
+    from verify_patterns import example
+
+    pos, words = example()
+    fig = Figure(
+        632,
+        "Same six pair tables, different molecules",
+        "Mouse region 22. Four of ten measured fragments can be rearranged without changing "
+        "any pair counts or the total protected sites on each fragment.",
+    )
+    fig.text(36, 44, "Can a network of pairs tell us the full pattern?", 30, INK, 700)
+    fig.text(
+        36,
+        81,
+        "Mouse region 22   /   B6, library CI   /   Four rows differ. The other six match and are set aside.",
+        20,
+        MUTED,
+    )
+    fig.dot(51, 121, True)
+    fig.text(72, 128, "Protected call", 19)
+    fig.dot(247, 121, False)
+    fig.text(268, 128, "Accessible call", 19)
+    fig.text(
+        1082,
+        128,
+        "A to D are four measured positions, in DNA order.",
+        18,
+        MUTED,
+        400,
+        "end",
+    )
+    for j, (title, ids) in enumerate(
+        zip(["Measured molecules", "One possible rearrangement"], words, strict=True)
+    ):
+        x = 36 + 536 * j
+        fig.rect(x, 153, 512, 316, "#ffffff", 12, PALE)
+        fig.text(x + 23, 189, title, 22, TEAL if not j else OCHRE, 700)
+        fig.line(x + 23, 205, x + 489)
+        for i in range(4):
+            fig.text(x + 130 + 86 * i, 235, chr(65 + i), 20, INK, 700, "middle")
+            fig.text(x + 130 + 86 * i, 257, f"{pos[i]:+d}", 16, MUTED, 400, "middle")
+        fig.text(x + 464, 251, "Total", 17, MUTED, 600, "middle")
+        for i, code in enumerate(ids):
+            y = 286 + 48 * i
+            binary = f"{code:04b}"
+            fig.text(x + 21, y + 6, f"Row {i + 1}", 17, MUTED)
+            fig.line(x + 104, y, x + 414, PALE, 4)
+            for m, b in enumerate(binary):
+                fig.dot(x + 130 + 86 * m, y, b == "1")
+            fig.text(x + 464, y + 6, binary.count("1"), 20, INK, 700, "middle")
+    fig.text(36, 509, "Both protected in these four rows", 20, INK, 700)
+    for m, (i, j) in enumerate(combinations(range(4), 2)):
+        counts = [
+            sum(f"{w:04b}"[i] == f"{w:04b}"[j] == "1" for w in group) for group in words
+        ]
+        if counts[0] != counts[1]:
+            raise ValueError("Example pair changed")
+        x = 431 + 111 * m
+        fig.rect(x, 484, 97, 36, "#dcf0eb", 6)
+        fig.text(
+            x + 48,
+            509,
+            f"{chr(65 + i)}{chr(65 + j)}   {counts[0]}",
+            19,
+            TEAL,
+            700,
+            "middle",
+        )
+    fig.line(36, 544, 1084)
+    fig.text(
+        36,
+        579,
+        "Every pair gives the same counts on both sides. Each row keeps its total.",
+        22,
+        INK,
+        700,
+    )
+    fig.text(
+        36,
+        609,
+        "Only the left side was observed. Look at row 1 to see what changes when we keep the whole molecule.",
+        19,
+        MUTED,
+    )
+    return fig.render()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -651,6 +741,7 @@ def main():
     )
     args = parser.parse_args()
     files = {
+        "same-pairs.svg": pair_example(),
         "one-reading.svg": molecule(),
         "selection.svg": selection(),
         "pilot.svg": pilot(),

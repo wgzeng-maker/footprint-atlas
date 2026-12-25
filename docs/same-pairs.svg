@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="632" viewBox="0 0 1120 632" role="img" aria-labelledby="title desc">
+<title id="title">Same six pair tables, different molecules</title>
+<desc id="desc">Mouse region 22. Four of ten measured fragments can be rearranged without changing any pair counts or the total protected sites on each fragment.</desc>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="1118" height="630" fill="#f7fafc" rx="16" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="36" y="44" font-size="30" fill="#102d45" font-weight="700" text-anchor="start">Can a network of pairs tell us the full pattern?</text>
+<text x="36" y="81" font-size="20" fill="#445f74" font-weight="400" text-anchor="start">Mouse region 22   /   B6, library CI   /   Four rows differ. The other six match and are set aside.</text>
+<circle cx="51" cy="121" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="72" y="128" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Protected call</text>
+<circle cx="247" cy="121" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="268" y="128" font-size="19" fill="#102d45" font-weight="400" text-anchor="start">Accessible call</text>
+<text x="1082" y="128" font-size="18" fill="#445f74" font-weight="400" text-anchor="end">A to D are four measured positions, in DNA order.</text>
+<rect x="36" y="153" width="512" height="316" fill="#ffffff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="59" y="189" font-size="22" fill="#00746b" font-weight="700" text-anchor="start">Measured molecules</text>
+<path d="M59 205 H525" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="166" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">A</text>
+<text x="166" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">-55</text>
+<text x="252" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">B</text>
+<text x="252" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">-37</text>
+<text x="338" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">C</text>
+<text x="338" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">-7</text>
+<text x="424" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">D</text>
+<text x="424" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">+36</text>
+<text x="500" y="251" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">Total</text>
+<text x="57" y="292" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 1</text>
+<path d="M140 286 H450" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="166" cy="286" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="252" cy="286" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="338" cy="286" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="424" cy="286" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="500" y="292" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">1</text>
+<text x="57" y="340" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 2</text>
+<path d="M140 334 H450" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="166" cy="334" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="252" cy="334" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="338" cy="334" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="424" cy="334" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="500" y="340" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">2</text>
+<text x="57" y="388" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 3</text>
+<path d="M140 382 H450" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="166" cy="382" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="252" cy="382" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="338" cy="382" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="424" cy="382" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="500" y="388" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">2</text>
+<text x="57" y="436" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 4</text>
+<path d="M140 430 H450" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="166" cy="430" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="252" cy="430" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="338" cy="430" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="424" cy="430" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="500" y="436" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">3</text>
+<rect x="572" y="153" width="512" height="316" fill="#ffffff" rx="12" stroke="#d7e0e6" stroke-width="1.5"/>
+<text x="595" y="189" font-size="22" fill="#9b470b" font-weight="700" text-anchor="start">One possible rearrangement</text>
+<path d="M595 205 H1061" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="702" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">A</text>
+<text x="702" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">-55</text>
+<text x="788" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">B</text>
+<text x="788" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">-37</text>
+<text x="874" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">C</text>
+<text x="874" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">-7</text>
+<text x="960" y="235" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">D</text>
+<text x="960" y="257" font-size="16" fill="#445f74" font-weight="400" text-anchor="middle">+36</text>
+<text x="1036" y="251" font-size="17" fill="#445f74" font-weight="600" text-anchor="middle">Total</text>
+<text x="593" y="292" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 1</text>
+<path d="M676 286 H986" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="702" cy="286" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="788" cy="286" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="874" cy="286" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="960" cy="286" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="1036" y="292" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">1</text>
+<text x="593" y="340" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 2</text>
+<path d="M676 334 H986" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="702" cy="334" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="788" cy="334" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="874" cy="334" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="960" cy="334" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="1036" y="340" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">2</text>
+<text x="593" y="388" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 3</text>
+<path d="M676 382 H986" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="702" cy="382" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="788" cy="382" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="874" cy="382" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="960" cy="382" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<text x="1036" y="388" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">2</text>
+<text x="593" y="436" font-size="17" fill="#445f74" font-weight="400" text-anchor="start">Row 4</text>
+<path d="M676 430 H986" stroke="#d7e0e6" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="702" cy="430" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="788" cy="430" r="9" stroke="#102d45" stroke-width="3" fill="#ffffff"/>
+<circle cx="874" cy="430" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<circle cx="960" cy="430" r="9" stroke="#00746b" stroke-width="3" fill="#00746b"/>
+<text x="1036" y="436" font-size="20" fill="#102d45" font-weight="700" text-anchor="middle">3</text>
+<text x="36" y="509" font-size="20" fill="#102d45" font-weight="700" text-anchor="start">Both protected in these four rows</text>
+<rect x="431" y="484" width="97" height="36" fill="#dcf0eb" rx="6" stroke="none" stroke-width="1.5"/>
+<text x="479" y="509" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">AB   1</text>
+<rect x="542" y="484" width="97" height="36" fill="#dcf0eb" rx="6" stroke="none" stroke-width="1.5"/>
+<text x="590" y="509" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">AC   1</text>
+<rect x="653" y="484" width="97" height="36" fill="#dcf0eb" rx="6" stroke="none" stroke-width="1.5"/>
+<text x="701" y="509" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">AD   1</text>
+<rect x="764" y="484" width="97" height="36" fill="#dcf0eb" rx="6" stroke="none" stroke-width="1.5"/>
+<text x="812" y="509" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">BC   0</text>
+<rect x="875" y="484" width="97" height="36" fill="#dcf0eb" rx="6" stroke="none" stroke-width="1.5"/>
+<text x="923" y="509" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">BD   1</text>
+<rect x="986" y="484" width="97" height="36" fill="#dcf0eb" rx="6" stroke="none" stroke-width="1.5"/>
+<text x="1034" y="509" font-size="19" fill="#00746b" font-weight="700" text-anchor="middle">CD   1</text>
+<path d="M36 544 H1084" stroke="#d7e0e6" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="36" y="579" font-size="22" fill="#102d45" font-weight="700" text-anchor="start">Every pair gives the same counts on both sides. Each row keeps its total.</text>
+<text x="36" y="609" font-size="19" fill="#445f74" font-weight="400" text-anchor="start">Only the left side was observed. Look at row 1 to see what changes when we keep the whole molecule.</text>
+</g>
+</svg>
