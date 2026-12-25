@@ -1,0 +1,21 @@
+# Can the measurements themselves distinguish the two versions?
+
+This diagnostic was added while test forecasts were running. We knew which regions passed the read filters (44 of 48), the depths and haplotype concordance, the four development results and the mouse results. No test-region protection difference or test forecast score had been inspected. These are additional exploratory questions. Keep the original [matched prediction test](PLAN.md) primary and report it whatever happens here.
+
+## Three levels of resolution
+
+Use exactly the accepted reads with the same exclusion of the central 21 bases. On the same 44 test regions ask the following.
+
+1. **Across the panel**, do frequencies at the same positions differ between versions more than expected under exchangeability? Use only positions observed on every retained molecule of that region for this check. At each region average squared differences in protection frequencies across such positions. Average regions equally. Permute whole molecule labels 9,999 times independently within regions and within read orientation, retaining version counts in each stratum. Use NumPy seed 5803. Compare to the upper tail with the observed arrangement included. This omnibus diagnostic preserves the relationships on each molecule. It assumes exchangeable labels within the stated groups. It cannot localize an effect.
+2. **At a position**, compare protection frequencies between versions conditional on both sample sizes and pooled protection. Use all observed calls and require ≥20 per version. Use twice the smaller inclusive hypergeometric tail capped at one.
+3. **At a pair**, use all co-observed reads and ≥20 per version. Test equal odds ratios as in the [mouse screen](../replication/PLAN.md) conditional on the individual frequencies within each version and pooled double protections. Use twice the smaller inclusive tail capped at one. This dataset provides a single measurement panel, so there is no two-library requirement here. Count attainable rejections as well as observed ones, including fixed tables in the denominator.
+
+Allocate 0.05/3 to each level, with Bonferroni correction over all eligible tests within each of levels 2 and 3. Report what the best local evidence can support, including the number of regions represented. Audit extreme results using exact integer arithmetic. Do not treat nearby sites as independent or promote exploratory local minima that fail their threshold. The tests differ in sensitivity and assumptions, so a difference between their counts cannot establish that all biology acts at one level.
+
+## Does a cheap model score prioritize useful regions?
+
+A discovery workflow might inspect the largest predicted shifts first. Use one screen based only on DNA. For each region rank by the mean squared difference of fully masked SMFNet profile probabilities, over **all** shared A/T positions outside the 21-base exclusion. No measured protection levels, block logits or variability estimates enter ranking. Use region code to break ties. Compare the top 11 with the remaining 33. Do this once, without choosing a more favorable fraction.
+
+The measured endpoint is mean squared difference in observed protection frequencies across sites with at least 20 calls per version. Subtract `p(1−p)/(n−1)` separately for each version at each site to correct the expected finite-sample contribution. Use empirical `p` and observed `n`. Retain negative estimates. This expectation assumes independently sampled molecules within a version at that site. No independence across sites is assumed. Report the difference between groups with a descriptive percentile interval using 10,000 separate within-group resamples of whole regions, seed 6813, retaining top-group membership. Report sensitivity to removing one region. A contrast driven by one locus is a lead only. This is a single exploratory check of triage on a selected panel, without evidence of generalization. It is separate from the direction and calibration checks in the original plan.
+
+Natural differences can reflect other linked sequence, mapping, methylation chemistry, copy-specific expression or cell-line history. The blind region selection and the controls do not remove these possibilities. Do not call these data experimental validation of mutations.
