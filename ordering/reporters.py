@@ -51,11 +51,12 @@ def read_tf():
     return records
 
 
-def hist(x, w, n):
+def hist(x, w, n, view="both"):
     """Compress edge states in ascending motif order, including forced bits."""
-    code = matched.labels(x, "both")
-    require(code.shape == (len(w), n), "Expected one call per motif")
-    scale = 1 << np.arange(n - 1, -1, -1, dtype=np.int64)
+    code = matched.labels(x, view)
+    width = 2 * n if view == "individual" else n
+    require(code.shape == (len(w), width), "Unexpected number of probes")
+    scale = 1 << np.arange(width - 1, -1, -1, dtype=np.int64)
     lo = (code == 1) @ scale
     hi = (code != 0) @ scale
 
@@ -66,7 +67,7 @@ def hist(x, w, n):
     return aggregate(lo, w), aggregate(hi, w), aggregate(lo[keep], w[keep])
 
 
-def read_edges():
+def read_edges(view="both", backgrounds=(0, 1, 2)):
     original = {
         (r["run"], r["method"], r["background"], r["sites"]): r
         for r in time_reads.stored()
@@ -74,21 +75,21 @@ def read_edges():
     rows = {}
     for r in partial.stored():
         n, t = int(r["sites"]), int(r["minute"])
-        if t not in TIMES or n not in WIDTHS:
+        if t not in TIMES or n not in WIDTHS or int(r["background"]) not in backgrounds:
             continue
         k = (n, t, int(r["background"]), r["series"], int(r["rep"]), r["method"])
         require(k not in rows and r["method"] in METHODS, "Mismatch in edge tables")
         x, w = partial.decode(
             r, original[(r["run"], r["method"], r["background"], r["sites"])]
         )
-        rows[k] = hist(x, w, n)
+        rows[k] = hist(x, w, n, view)
         lo, hi, forced = rows[k]
         require(
             sum(lo.values()) == sum(hi.values()) == int(r["converted"])
             and 0 < sum(forced.values()) <= sum(lo.values()),
             "Lost converted reads",
         )
-    require(len(rows) == 192, "Missing edge tables")
+    require(len(rows) == 64 * len(backgrounds), "Missing edge tables")
     return rows
 
 
