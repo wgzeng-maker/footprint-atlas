@@ -44,14 +44,14 @@ def inputs(name, rep, other, main):
     return training, targets
 
 
-def fit_model(training, design, train):
+def fit_model(training, design, train, levels=DOSES):
     dose = by_count(training)
     weights, activity, error = field.fit(field.smooth(dose))
     row = dict(design=design, train=train, max_gradient=error)
     row.update(
         {f"w{i}": float(weights[i]) if i < len(weights) else None for i in range(9)}
     )
-    row.update({f"theta_{d}": float(v) for d, v in zip(DOSES, activity, strict=True)})
+    row.update({f"theta_{d}": float(v) for d, v in zip(levels, activity, strict=True)})
     return dose, weights, row
 
 
