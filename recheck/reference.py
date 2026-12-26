@@ -103,9 +103,12 @@ def fit(x, k, base):
     raise ValueError("Fit did not converge")
 
 
-def held_out(cases, draws, count):
+def held_out(cases, draws, count, folds=None):
     x, k, base = arrays(cases, draws, count)
-    windows = np.array([r["window"] for r in cases])
+    windows = np.array(
+        [r["window"] if folds is None else folds[r["window"]] for r in cases]
+    )
+    require(len(set(windows)) >= 2, "Need separate test and training windows")
     done = np.zeros(len(x), dtype=int)
     theta = dict(independent=np.zeros(len(x)), raw=2 * x[:, -1])
     for model, d in COUNTS.items():

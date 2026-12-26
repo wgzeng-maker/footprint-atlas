@@ -27,7 +27,8 @@ def rows():
                 for v in ("wt", "alt")
             ]
             require(
-                a != () and all(sum(h) == 64 for h in (x, y, a, b)), "Incomplete rows"
+                all(len(h) == 4 and sum(h) == 64 for h in (x, y, a, b)),
+                "Incomplete rows",
             )
             actual = predict.conditional(b) - predict.conditional(a)
             require(abs(actual - float(chosen["target"])) < 5.01e-11, "Target differs")
