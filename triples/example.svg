@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="546" viewBox="0 0 1120 546" role="img">
+<title>When do we need all three calls?</title><desc>In each illustration every pair shows all four patterns once. Only the second group includes a molecule protected at all three sites. The measured test asks which group is more likely.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="546.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">01   /   WHAT PAIR COUNTS CAN HIDE</text>
+<text x="44.0" y="90.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">Can you spot the difference?</text>
+<text x="44.0" y="127.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Each line is one molecule. A filled circle means a protected call. An open circle means accessible.</text>
+<rect x="44.0" y="154.0" width="506.0" height="245.0" fill="#F4F7F8" rx="10"/>
+<text x="67.0" y="192.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">A   /   Zero or two protected sites</text>
+<line x1="75.0" y1="231.0" x2="518.0" y2="231.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="148.0" cy="231.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="297.0" cy="231.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="446.0" cy="231.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<line x1="75.0" y1="274.0" x2="518.0" y2="274.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="148.0" cy="274.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="297.0" cy="274.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="446.0" cy="274.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<line x1="75.0" y1="317.0" x2="518.0" y2="317.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="148.0" cy="317.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="297.0" cy="317.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="446.0" cy="317.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<line x1="75.0" y1="360.0" x2="518.0" y2="360.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="148.0" cy="360.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="297.0" cy="360.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="446.0" cy="360.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<rect x="570.0" y="154.0" width="506.0" height="245.0" fill="#F4F7F8" rx="10"/>
+<text x="593.0" y="192.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">B   /   One or three protected sites</text>
+<line x1="601.0" y1="231.0" x2="1044.0" y2="231.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="674.0" cy="231.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="823.0" cy="231.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="972.0" cy="231.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<line x1="601.0" y1="274.0" x2="1044.0" y2="274.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="674.0" cy="274.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="823.0" cy="274.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="972.0" cy="274.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<line x1="601.0" y1="317.0" x2="1044.0" y2="317.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="674.0" cy="317.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="823.0" cy="317.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="972.0" cy="317.0" r="11.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<rect x="586.0" y="341.0" width="474.0" height="38.0" fill="#E6F4F0" rx="8"/>
+<line x1="601.0" y1="360.0" x2="1044.0" y2="360.0" stroke="#A3B6C1" stroke-width="2"/>
+<circle cx="674.0" cy="360.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="823.0" cy="360.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="972.0" cy="360.0" r="11.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<text x="44.0" y="443.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Check any two positions. Both groups have the same four combinations.</text>
+<text x="44.0" y="481.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">Now look for a molecule with all three positions protected. Only B has one.</text>
+<text x="44.0" y="517.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">This is an illustration. On measured DNA, we ask which arrangement is more likely.</text>
+</g>
+</svg>

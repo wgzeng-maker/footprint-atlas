@@ -7,6 +7,10 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Recount [three-position choices](#three-position-patterns) and the exact alternatives | `python3 -S scripts/check_triples.py` and `make quartets-check` | Python standard library |
+| Repeat the four-row search and the optional six-row extension | `make quartets` and `make quartets-six` | Python standard library |
+| Check the three-site viewer, refit measured forecasts, repeat the mutation sweep and check extra draws | `make triples` | NumPy |
+| Repeat the nonlinear comparison on measured triples | `make triples-trees` | [Optional dependencies](../pairing/requirements.txt) |
 | Recount [group changes](#changes-inside-groups) and the strain comparison | `python3 -S scripts/check_shapes.py` and `python3 -S scripts/check_transfer.py` | Python standard library |
 | Refit the full pattern, group and spacing analyses | `make shapes` | NumPy |
 | Recount every [predicted pairing highlight](#changes-in-pairing) | `python3 -S scripts/check_association.py` | Python standard library |
@@ -54,6 +58,30 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Three-position patterns
+
+All calculations use the existing [predictions and original calls](../hidden/DATA.md). None run the neural network. The four-row search is small. The six-row extension can take about five CPU minutes. Allow roughly ten CPU minutes for the measured and edited sweeps combined on the reference machine. The nonlinear comparison can reuse the measured run by invoking `python3 -m triples.study --trees` in place of `python3 -m triples.study`. Use one OpenMP, OpenBLAS and MKL thread for direct invocations as the Make targets do.
+
+```sh
+make quartets
+make quartets-six
+make triples
+make triples-trees
+```
+
+`make check` verifies saved evidence, the two portable viewers, the W22 graph and the tests. `make reproduce` also repeats the four-row and NumPy analyses. The six-row search and scikit-learn fit are separate. Read the [proof](../quartets/METHODS.md), [split and scoring](../triples/METHODS.md) and [limits on interpretation](../triples/README.md).
+
+To verify that the installed CLI independently selects the archived examples, run the following from the checkout. The optional last line uses Node, Playwright and a local Chromium installation. Set `ATLAS_CHROMIUM` to the executable if needed.
+
+```sh
+footprint-atlas triples --archive --out my_analysis/check-triples
+footprint-atlas verify my_analysis/check-triples
+python3 scripts/check_triples_app.py --directory my_analysis/check-triples
+node scripts/check_triples.cjs triples/explore.html quartets/compare.html my_analysis/check-triples/report.html
+```
+
+The [independent recount](../scripts/check_triples.py) uses standard-library bit operations on the packed archive to verify all selected tables and the missing-call counts. The CLI and scientific sweep share the selection algorithm. Cross-checking the exports verifies their agreement, without constituting a second independent search.
 
 ## Changes inside groups
 

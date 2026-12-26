@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="618" viewBox="0 0 1120 618" role="img">
+<title>Which predictions hold up?</title><desc>Of 742 selected edits, 139 repeated the direction in both later samples. Only 48 had enough possible evidence to pass both checks. None passed. These are simulations.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="618.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="42.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">03   /   SIMULATED SINGLE-LETTER EDITS</text>
+<text x="44.0" y="89.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">A striking first result can fade</text>
+<text x="44.0" y="127.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">For each of 742 edits, pick the strongest three-site change in the first 64 draws per version.</text>
+<text x="44.0" y="156.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Use two new batches of 64 to check that same choice. Each gap spans at least 50 bases.</text>
+<rect x="32.0" y="184.0" width="1056.0" height="226.0" fill="#F4F7F8" rx="9"/>
+<text x="54.0" y="238.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Same direction in both batches</text>
+<rect x="421.0" y="220.0" width="461.0" height="22.0" fill="#DCE5EA" rx="4"/>
+<rect x="421.0" y="220.0" width="86.4" height="22.0" fill="#2858A3" rx="4"/>
+<text x="1065.0" y="238.0" fill="#2858A3" font-size="22" font-weight="700" text-anchor="end">139 / 742</text>
+<text x="54.0" y="302.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Could possibly pass both tests</text>
+<rect x="421.0" y="284.0" width="461.0" height="22.0" fill="#DCE5EA" rx="4"/>
+<rect x="421.0" y="284.0" width="29.8" height="22.0" fill="#00766C" rx="4"/>
+<text x="1065.0" y="302.0" fill="#00766C" font-size="22" font-weight="700" text-anchor="end">48 / 742</text>
+<text x="54.0" y="366.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Passed both tests</text>
+<rect x="421.0" y="348.0" width="461.0" height="22.0" fill="#DCE5EA" rx="4"/>
+<text x="1065.0" y="366.0" fill="#BB472E" font-size="22" font-weight="700" text-anchor="end">0 / 742</text>
+<text x="44.0" y="448.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Each bar starts with all 742 edits. Only 15 met both of the first two conditions.</text>
+<text x="44.0" y="481.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">For many choices, even the most extreme result allowed by the pair counts would fall short.</text>
+<line x1="44.0" y1="512.0" x2="1076.0" y2="512.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="44.0" y="553.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Extra draws existed for 35 repeaters. Just 10 kept the direction twice again.</text>
+<text x="44.0" y="587.0" fill="#BB472E" font-size="19" font-weight="700" text-anchor="start">These are model predictions. We have no matching measurements on the edited DNA.</text>
+</g>
+</svg>

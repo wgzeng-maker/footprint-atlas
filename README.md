@@ -2,9 +2,17 @@
 
 **When a DNA letter changes, which patterns become more common on single molecules? Which parts of that prediction could the experiment actually see?**
 
-Footprint Atlas compares saved single-molecule footprint predictions or measured reads. It scans every eligible site and pair, groups molecules by protection on the two sides of a region, and shows which positions change within each group. The maps keep missing measurements visible.
+Footprint Atlas compares saved single-molecule footprint predictions or measured reads. It scans eligible sites, pairs and triples. Its networks show how common each protection pattern is and what changes inside each group. The maps keep missing measurements visible.
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
+
+**[Can a network of pairs miss a change?](quartets/README.md)** Yes. In the example below, every pair has the same counts on both sides. Look for the one molecule protected at all three sites. The underlying molecule records tell us something the pair map leaves out.
+
+![Two sets of four molecules have identical pair tables. Only the second contains a molecule protected at all three sites.](triples/example.svg)
+
+**[Does that extra detail help?](triples/README.md)** A little on measured mouse DNA. A calibrated three-site forecast cut error by **0.16–0.30%** compared with two pair-based forecasts. On simulated edits, **0 of 742** selected three-site changes passed both checks. Most lacked the statistical power to do so. Use these maps to inspect predictions. The edits have no matching measurements.
+
+[Download the three-site viewer](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/triples/explore.html) · [Inspect one prediction in a terminal](#try-it-in-a-terminal) · [What we tested and why](PROGRESS.md)
 
 **[What would two averages hide?](shapes/README.md)** In a mouse prediction, the group protected at one site grew. Inside that group, protection at another site fell from **65% to 57%**. With the same two site totals, it could have risen to **73%**. A simple rule based on the original pairing predicts 59%. The separate experiment on two mouse strains gave no clear advantage to a version-specific pairing forecast.
 
@@ -41,6 +49,15 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py triples
+python3 -S review.py triples W22-C937G --response right
+python3 -S review.py quartets W22-G850C
+```
+
+<details>
+<summary>More examples, including measured reads and the earlier studies</summary>
+
+```sh
 python3 -S review.py within R02-G1404T --joint 1768
 python3 -S review.py versions
 python3 -S review.py shapes
@@ -58,6 +75,8 @@ python3 -S review.py edit R01-G922T --group HH --site 534
 python3 -S review.py validation
 ```
 
+</details>
+
 To scan the full archive and create new reports, install the package from this checkout. A CPU is sufficient.
 
 ```sh
@@ -69,6 +88,8 @@ footprint-atlas show my_analysis/mouse --window W13
 footprint-atlas verify my_analysis/mouse
 footprint-atlas within --archive --edit R02-G1404T --out my_analysis/groups
 footprint-atlas association --archive --window W13 --out my_analysis/changes
+footprint-atlas triples --archive --out my_analysis/triples
+footprint-atlas show my_analysis/triples W22-C937G --response right
 ```
 
 Open `my_analysis/mouse/report.html` for the interactive maps. The same directory contains tables and GraphML networks. For your own data, use the [aligned JSON or SMFNet HDF5 instructions](footprint_atlas/USAGE.md). Run `footprint-atlas run --demo --out my_analysis/demo` to see a constructed example where group-specific changes cancel in every single-site average.

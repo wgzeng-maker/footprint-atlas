@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="665" viewBox="0 0 1120 665" role="img">
+<title>The measured gain is small</title><desc>Change in squared probability error after adding a three-position prediction to a model using all pairs. Positive values favor the addition. The secondary panel has a wider range spanning zero.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="665.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="42.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">02   /   MEASURED ORIGINAL MOUSE DNA</text>
+<text x="44.0" y="89.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">A small gain after calibration</text>
+<text x="44.0" y="126.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Reduction in mean squared probability error after adding one three-site score to pair-based forecasts.</text>
+<rect x="32.0" y="204.0" width="1056.0" height="110.0" fill="#F4F7F8" rx="9"/>
+<text x="44.0" y="175.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="start">Comparison</text>
+<text x="655.0" y="175.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="middle">Lower error  →</text>
+<text x="1066.0" y="175.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="end">Relative gain</text>
+<line x1="369.0" y1="192.0" x2="369.0" y2="511.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="369.0" y="538.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">−0.00025</text>
+<line x1="464.0" y1="192.0" x2="464.0" y2="511.0" stroke="#455D6E" stroke-width="2"/>
+<text x="464.0" y="538.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<line x1="559.0" y1="192.0" x2="559.0" y2="511.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="559.0" y="538.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">0.00025</text>
+<line x1="654.0" y1="192.0" x2="654.0" y2="511.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="654.0" y="538.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">0.00050</text>
+<line x1="749.0" y1="192.0" x2="749.0" y2="511.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="749.0" y="538.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">0.00075</text>
+<line x1="844.0" y1="192.0" x2="844.0" y2="511.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="844.0" y="538.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">0.00100</text>
+<text x="44.0" y="239.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Linear fit</text>
+<line x1="683.5" y1="233.0" x2="808.5" y2="233.0" stroke="#00766C" stroke-width="3"/>
+<line x1="683.5" y1="226.0" x2="683.5" y2="240.0" stroke="#00766C" stroke-width="2"/>
+<line x1="808.5" y1="226.0" x2="808.5" y2="240.0" stroke="#00766C" stroke-width="2"/>
+<circle cx="743.6" cy="233.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="1066.0" y="240.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="end">+0.30%</text>
+<text x="44.0" y="290.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Tree fit</text>
+<line x1="512.0" y1="284.0" x2="716.2" y2="284.0" stroke="#00766C" stroke-width="3"/>
+<line x1="512.0" y1="277.0" x2="512.0" y2="291.0" stroke="#00766C" stroke-width="2"/>
+<line x1="716.2" y1="277.0" x2="716.2" y2="291.0" stroke="#00766C" stroke-width="2"/>
+<circle cx="612.2" cy="284.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="1066.0" y="291.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="end">+0.16%</text>
+<text x="44.0" y="341.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Equal weight per triple</text>
+<line x1="529.4" y1="335.0" x2="633.3" y2="335.0" stroke="#2858A3" stroke-width="3"/>
+<line x1="529.4" y1="328.0" x2="529.4" y2="342.0" stroke="#2858A3" stroke-width="2"/>
+<line x1="633.3" y1="328.0" x2="633.3" y2="342.0" stroke="#2858A3" stroke-width="2"/>
+<circle cx="581.0" cy="335.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="1066.0" y="342.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="end">+0.12%</text>
+<text x="44.0" y="392.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Calls on both sides</text>
+<line x1="703.4" y1="386.0" x2="836.9" y2="386.0" stroke="#2858A3" stroke-width="3"/>
+<line x1="703.4" y1="379.0" x2="703.4" y2="393.0" stroke="#2858A3" stroke-width="2"/>
+<line x1="836.9" y1="379.0" x2="836.9" y2="393.0" stroke="#2858A3" stroke-width="2"/>
+<circle cx="767.0" cy="386.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="1066.0" y="393.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="end">+0.33%</text>
+<text x="44.0" y="443.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Similar overall protection</text>
+<line x1="547.6" y1="437.0" x2="692.3" y2="437.0" stroke="#2858A3" stroke-width="3"/>
+<line x1="547.6" y1="430.0" x2="547.6" y2="444.0" stroke="#2858A3" stroke-width="2"/>
+<line x1="692.3" y1="430.0" x2="692.3" y2="444.0" stroke="#2858A3" stroke-width="2"/>
+<circle cx="618.4" cy="437.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="1066.0" y="444.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="end">+0.16%</text>
+<text x="44.0" y="494.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Secondary panel</text>
+<line x1="420.6" y1="488.0" x2="827.5" y2="488.0" stroke="#455D6E" stroke-width="3"/>
+<line x1="420.6" y1="481.0" x2="420.6" y2="495.0" stroke="#455D6E" stroke-width="2"/>
+<line x1="827.5" y1="481.0" x2="827.5" y2="495.0" stroke="#455D6E" stroke-width="2"/>
+<circle cx="623.5" cy="488.0" r="7.0" fill="#455D6E" stroke="none" stroke-width="1.6"/>
+<text x="1066.0" y="495.0" fill="#455D6E" font-size="20" font-weight="700" text-anchor="end">+0.17%</text>
+<line x1="44.0" y1="561.0" x2="1076.0" y2="561.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="44.0" y="595.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Points show means. Bars show 95% intervals from resampling whole regions with fits held fixed.</text>
+<text x="44.0" y="627.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">The first five rows use 100 regions. The secondary panel uses 10 others. Controls use the linear fit.</text>
+</g>
+</svg>

@@ -14,6 +14,8 @@
 
 This is a constructed alternative to a saved **prediction**, selected after looking at the results. It is possible under the pair counts. We have no evidence that the model would assign the alternative the same probability. The tiny change from 91.4% to 91.1% would be far too small to interpret as biology. The point is that even the *sign* can change if we discard the original molecules.
 
+[Download this example](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/quartets/compare.html) and open the saved HTML offline. With the right position as response, change the count from **51 to 52**. The [proof](METHODS.md) covers that particular move across all 528 pairs. The other slider choices preserve only the three pair tables in view. We have no proof that they can keep the rest of the window unchanged.
+
 ## How often did we find an example?
 
 | Table type | Tables checked | Four-row proof | Six-row family | Either |

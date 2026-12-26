@@ -4,8 +4,11 @@ PYTHON ?= python3
 .PHONY: pairing-check pairing pairing-trees
 .PHONY: association-check association
 .PHONY: shapes-check shapes
+.PHONY: quartets-check quartets quartets-six triples-check triples triples-trees
 
 demo:
+	$(PYTHON) -S review.py triples
+	$(PYTHON) -S review.py quartets W22-G850C
 	$(PYTHON) -S review.py within R02-G1404T --joint 1768
 	$(PYTHON) -S review.py versions
 	$(PYTHON) -S review.py association
@@ -18,7 +21,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -40,6 +43,34 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+quartets-check:
+	$(PYTHON) -S -m quartets.check
+	$(PYTHON) -S scripts/quartets_figures.py
+
+quartets: quartets-check
+	$(PYTHON) -S -m quartets.study
+
+quartets-six:
+	$(PYTHON) -S -m quartets.six
+
+triples triples-check triples-trees: export OPENBLAS_NUM_THREADS=1
+triples triples-check triples-trees: export MKL_NUM_THREADS=1
+triples triples-check triples-trees: export OMP_NUM_THREADS=1
+triples-check:
+	$(PYTHON) -S scripts/check_triples.py
+	$(PYTHON) -S scripts/triples_figures.py
+	$(PYTHON) -S review.py triples W22-C937G --response right
+	$(PYTHON) -m unittest -q triples.test_panel triples.test_changes triples.test_reserve
+	$(PYTHON) scripts/check_triples_app.py
+
+triples: triples-check
+	$(PYTHON) -m triples.study
+	$(PYTHON) -m triples.changes
+	$(PYTHON) -m triples.reserve
+
+triples-trees:
+	$(PYTHON) -m triples.study --only-trees
 
 shapes shapes-check: export OPENBLAS_NUM_THREADS=1
 shapes shapes-check: export MKL_NUM_THREADS=1
@@ -202,10 +233,13 @@ reference:
 	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
-reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes
+reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes quartets triples
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/quartets_figures.py --write
+	$(PYTHON) -S scripts/triples_figures.py --write
+	$(PYTHON) scripts/check_triples_app.py --write
 	$(PYTHON) -S scripts/shapes_figures.py --write
 	$(PYTHON) scripts/check_shapes_app.py --write
 	$(PYTHON) -S scripts/association_figures.py --write

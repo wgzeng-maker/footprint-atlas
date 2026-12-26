@@ -2,7 +2,28 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · What do the individual molecules add?
+## Current review · 26 December 2026 · Does a third position help?
+
+**Keep molecule-level calls. Hold off on buying more simulation time for the largest three-site changes.** The data support a small improvement on measured original mouse DNA. The evidence for individual simulated mutations is much weaker.
+
+![A four-row change preserves all 528 pairs but changes a count inside a group from 51 to 52.](quartets/switch.svg)
+
+| Question | Result | Consequence |
+| --- | --- | --- |
+| Can every pair agree while a three-site group changes? | Yes. We found exact alternatives in five single-edit samples from three regions. In the illustration one count suffices to reverse a tiny change. | Keep the original rows. The counterexample establishes a limitation of summaries. It says little about the typical size of that limitation. |
+| Does the missing detail predict real calls? | On 100 mouse regions, adding one three-site score lowered error by 0.30% with a linear fit and 0.16% with trees. Using raw smoothed frequencies increased error by 8.2% against the linear reference. | Show the calibrated comparison and its modest size. The test concerns unedited DNA. |
+| Can we pick a reliable mutation link? | Of 742 spaced choices, 139 kept the sign twice. Only 48 could possibly meet both evidence thresholds and none did. | Mark the map exploratory. A failure under this test leaves biological effects unresolved. |
+| Would more draws change our decision? | Of 35 repeaters with unused follow-up draws, 10 repeated twice again. No individual choice passed. The extra draws were concentrated in a few regions. | This selection rule has no demonstrated payoff for a larger campaign. |
+
+```sh
+python3 -S review.py triples
+python3 -S review.py triples W22-C937G --response right
+python3 -S review.py quartets W22-G850C
+```
+
+[Walkthrough](triples/README.md) · [Pair-preserving proof](quartets/METHODS.md) · [Checks and limitations](triples/METHODS.md) · [User guide](footprint_atlas/USAGE.md#inspect-three-positions) · [Reproduce](docs/reproduce.md#three-position-patterns)
+
+## Earlier review · 26 December 2026 · What do the individual molecules add?
 
 **Keep the tool for inspecting predictions. Hold a bigger simulation campaign.** In one example a group of molecules grew, but a second mark became less frequent within that group. The site averages alone also allow the opposite conclusion. A simple forecast that preserves the original relationship comes close to the model's actual answer.
 

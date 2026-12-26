@@ -44,6 +44,28 @@ In that example only 87 of 122 measured original molecules have both calls. Amon
 
 The [pairing benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/pairing/README.md) uses this summary to score forecasts on original DNA. The standard pilot and confirmation thresholds are unchanged.
 
+## Inspect three positions
+
+Use `triples` with an ordered panel of saved predictions. The program searches all retained triples for each single substitution and keeps the strongest early choice in each of two distance categories. It checks those same positions on two later batches and shows original measurement gaps. The [study](https://github.com/wgzeng-maker/footprint-atlas/blob/main/triples/README.md) found no individual choice that passed both statistical checks.
+
+```sh
+footprint-atlas triples --archive --edit W22-C937G --response right
+footprint-atlas triples --archive --out my_analysis/triples
+footprint-atlas show my_analysis/triples W22-C937G --response right
+footprint-atlas verify my_analysis/triples
+footprint-atlas triples --archive --edit W22-G850C --sites 513 827 1228 --response right --joint 52
+```
+
+In the first example, `11` means protected calls at 918 and 974. The response is position 1034. Look at both how many molecules meet `11` and how many of those have the third protected call. Use `--response left`, `middle` (default) or `right` to regroup the same observations. The offline report lets you rotate the response and try different counts at `111`. The other seven counts adjust together to keep all **three local** pair tables fixed. A trial is a mathematical possibility. It does not change the data or the saved network.
+
+* `--demo` gives a constructed example. `--input` accepts the aligned JSON or HDF5 layout below, with an HDF5 `--map` where needed. Each original and eligible edit requires at least 192 complete ordered draws. Use distinct seed blocks of 16 with matching order across versions. The first 64 choose positions, the next 64 and last 64 check them. Additional predictions are ignored here. Check seed provenance yourself. Counts cannot verify how rows were generated.
+* Optional measured calls on the original can contain missing entries. The report shows the complete cases and separate worst-case ranges over all completions. No calls for the edited DNA are required. The test uses only simulated draws. It assumes independent rows within each crossed comparison. The demo repeats constructed rows and has no inferential interpretation.
+* `--guard 5` excludes positions five bases or closer to **any** single edit in that window, including edits outside the requested subset. Identical assay grids are required by default. `--shared` takes their intersection. Short or empty grids remain visible as unresolved. Windows without a single edit do not enter this screen.
+* `--separation 50` requires both gaps to span at least 50 bases. Other triples have their own descriptive results. `--window` or `--edit` limits review. The primary cutoff still counts all single edits in the input. Choices made after seeing outcomes, including changing the settings, need fresh evidence.
+* `--sites` takes three increasing retained offsets and requires `--edit`. It bypasses selection. `--joint` with one edit changes the terminal illustration for the spaced or manual choice. Use the report to inspect the other distance category.
+
+The new output directory contains `report.html`, `triples.json.gz`, `sites.csv`, `draws.csv`, `screen.csv`, `groups.csv`, `counts.csv`, `recorded.csv` and one GraphML per window under `networks/`. Edges connect an edit to a choice and then to the four groups for each of three possible responses. They organize counts. They do not represent molecular transitions. In `recorded.csv`, `x` denotes a missing call.
+
 ## Check changes in pairing
 
 Use this **separate prediction check** to see how the sign and size of a link change across model batches. It scans every retained pair before choosing highlights. It works on the archive, the demo and the aligned JSON or HDF5 predictions described below.
