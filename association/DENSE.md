@@ -1,0 +1,12 @@
+# More than two candidate edits per neighborhood
+
+Most W windows have a short menu. A 16-draw site screen nearly matched the average signal retained by a 64-draw screen on W. The original CTCF score by itself came close too. The choices can differ even at a similar average. Challenge the recommendation with a longer menu before suggesting new inference.
+
+## Freeze the comparisons
+
+* Include every single substitution from the ten R windows, 37–57 per window, and separately repeat on W. R is a previously inspected set. Its windows share seed numbers, and R00 and R01 have a mixed numerical path in some early draws. Do not pool it with W or attach independent-window confidence intervals. Report R02–R09 as a sensitivity check. Both later sections always use the same implementation.
+* Choose the top **one** and, for R, the top **10% and 25%** per window, rounding up. Score mean absolute site shift in the first 64 draws, and in just the first 16, as well as mean absolute association numerator and peak agreement shift in the first 64. Use the original CTCF score, its product with positive loss using positive initial scores, loss alone, and a uniform choice for comparison. Use missing scores last. On ties give each edit its probability of being selected under uniform tie breaking. The target is the ratio of expected totals, not the mean of ratios over arbitrary tie breaks.
+* Keep all usable positions outside five bases of **any** of the candidate edits for the main comparison. This makes the same sites eligible for every choice. Repeat with the edit-specific guard. Keep the same minimum separation of 50 bases for pairs and use [the independent second and third sections](PLAN.md) to estimate squared change. The pilot is always separate. Show signal, weights, estimated signal share, number of windows with greater estimated numerator than random choice, total draws for a 128-draw follow-up and how many choices are shared with the 64-draw site screen. Show the range on omitting a window. Report individual windows even when estimates are negative.
+* A useful cheap strategy should be competitive on both menus, should improve on uniform selection and should have genuine cost savings. Similar numbers do not establish equivalence. A model-only success would still need experimental testing.
+
+These windows do not represent random edits, whole-genome screens or the excluded assay-grid-changing substitutions.
