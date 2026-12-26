@@ -173,6 +173,11 @@ def parser():
         help="Compare two outcomes at matching binary patterns, allowing missing calls.",
     )
     p.add_argument("table", type=Path, help="CSV with pattern,outcome,early,late")
+    p.add_argument(
+        "--consistent",
+        action="store_true",
+        help="Tighten the lower limit and find a feasible completion. Requires NumPy.",
+    )
     p.add_argument("--json", action="store_true", help="Print the result as JSON")
     return root
 
@@ -250,7 +255,7 @@ def main(argv=None):
             from . import matching
 
             with args.table.open(encoding="utf-8-sig", newline="") as stream:
-                summary = matching.from_csv(stream)
+                summary = matching.from_csv(stream, consistent=args.consistent)
             if args.json:
                 print(json.dumps(summary, allow_nan=False, indent=2))
             else:

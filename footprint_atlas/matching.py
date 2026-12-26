@@ -175,7 +175,7 @@ def binary(rows):
     )
 
 
-def from_csv(stream):
+def from_csv(stream, *, consistent=False):
     try:
         src = csv.reader(stream, strict=True)
         if next(src, None) != list(COLUMNS):
@@ -187,7 +187,17 @@ def from_csv(stream):
                     raise ValueError(f"Invalid counts or columns in row {line}")
                 yield r[0], r[1], int(r[2]), int(r[3])
 
-        return binary(parse())
+        rows = list(parse())
+        result = binary(rows)
+        if consistent and result["forced_fraction"]:
+            try:
+                from . import completions
+            except ImportError as exc:
+                raise ValueError(
+                    "Use --consistent with NumPy installed and Python site packages enabled"
+                ) from exc
+            result["consistent"] = completions.limits(rows, result)
+        return result
     except csv.Error as e:
         raise ValueError("Malformed pattern CSV") from e
 
@@ -211,6 +221,26 @@ def show(r):
     else:
         print(
             f"  With incomplete calls   {100 * r['lower']:+.2f} to {100 * r['upper']:+.2f} points"
+        )
+    if "consistent" in r:
+        x = r["consistent"]
+        print("  One completion per record")
+        print(
+            f"    Guaranteed limits     {100 * x['lower']:+.3f} to {100 * x['upper']:+.3f} points"
+        )
+        print(
+            f"    Feasible examples     {100 * x['feasible_low']:+.3f} and {100 * x['feasible_high']:+.3f} points"
+        )
+        print(
+            "    "
+            + {
+                "positive": "Every permitted completion gives a positive difference.",
+                "negative": "Every permitted completion gives a negative difference.",
+                "both_signs": "Both positive and negative differences are possible.",
+                "zero": "Every permitted completion gives zero difference.",
+                "zero_possible": "A zero difference is possible.",
+                "unresolved": "The sign remains unresolved.",
+            }[x["decision"]]
         )
     print("Conservative empirical bounds. Common patterns get more weight.")
     print("Pairs reuse observations. They do not increase biological replication.")
