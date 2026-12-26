@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img">
+<title>Can a molecule reveal when it was collected?</title><desc>A selected seven-site K562 reporter. The promoter label distinguishes 2 and 48 hour molecules better than any rule using the TF calls. Each time gets equal weight.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="660.0" fill="#FFFFFF" rx="0"/>
+<text x="46.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">01    /    DOUGHTY ET AL.      •      SEVEN SITES, BACKGROUND 1</text>
+<text x="46.0" y="97.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">Which sample did this molecule come from?</text>
+<text x="46.0" y="134.0" fill="#455D6E" font-size="22" font-weight="400" text-anchor="start">Pick a time with equal odds, then take a random molecule from that sample.</text>
+<rect x="46.0" y="164.0" width="499.0" height="147.0" fill="#F4F7F8" rx="11"/>
+<rect x="564.0" y="164.0" width="509.0" height="147.0" fill="#E6F4F0" rx="11"/>
+<line x1="62.0" y1="208.0" x2="340.0" y2="208.0" stroke="#455D6E" stroke-width="3"/>
+<circle cx="87.0" cy="208.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="125.0" cy="208.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="163.0" cy="208.0" r="10.0" fill="#FFFFFF" stroke="#455D6E" stroke-width="1.6"/>
+<circle cx="201.0" cy="208.0" r="10.0" fill="#FFFFFF" stroke="#455D6E" stroke-width="1.6"/>
+<circle cx="239.0" cy="208.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="277.0" cy="208.0" r="10.0" fill="#FFFFFF" stroke="#455D6E" stroke-width="1.6"/>
+<circle cx="315.0" cy="208.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<text x="509.0" y="214.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="end">128 layouts</text>
+<text x="67.0" y="257.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">TF occupancy</text>
+<text x="67.0" y="287.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Best lookup using all seven inferred calls</text>
+<rect x="587.0" y="189.0" width="105.0" height="38.0" fill="#00766C" rx="9"/>
+<text x="639.0" y="215.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">Active</text>
+<rect x="705.0" y="189.0" width="124.0" height="38.0" fill="#FFFFFF" rx="9"/>
+<text x="767.0" y="215.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="middle">Inactive</text>
+<text x="1040.0" y="214.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">2 labels</text>
+<text x="587.0" y="257.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Promoter state</text>
+<text x="587.0" y="287.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Guess 48 h if active, otherwise 2 h</text>
+<text x="46.0" y="361.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">CORRECT GUESSES</text>
+<line x1="288.0" y1="379.0" x2="288.0" y2="546.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="288.0" y="360.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">50% chance</text>
+<line x1="458.0" y1="379.0" x2="458.0" y2="546.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="458.0" y="360.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">55%</text>
+<line x1="628.0" y1="379.0" x2="628.0" y2="546.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="628.0" y="360.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">60%</text>
+<line x1="798.0" y1="379.0" x2="798.0" y2="546.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="798.0" y="360.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">65%</text>
+<line x1="968.0" y1="379.0" x2="968.0" y2="546.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="968.0" y="360.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">70%</text>
+<text x="48.0" y="419.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Replicate 1</text>
+<rect x="288.0" y="387.0" width="456.3" height="16.0" fill="#2858A3" rx="4"/>
+<text x="755.3" y="402.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="start">63.4%</text>
+<rect x="288.0" y="421.0" width="651.4" height="16.0" fill="#00766C" rx="4"/>
+<text x="950.4" y="436.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="start">69.2%</text>
+<text x="48.0" y="510.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Replicate 2</text>
+<rect x="288.0" y="478.0" width="375.0" height="16.0" fill="#2858A3" rx="4"/>
+<text x="674.0" y="493.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="start">61.0%</text>
+<rect x="288.0" y="512.0" width="607.3" height="16.0" fill="#00766C" rx="4"/>
+<text x="906.3" y="527.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="start">67.9%</text>
+<line x1="46.0" y1="568.0" x2="1073.0" y2="568.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="46.0" y="602.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Each sample contains different molecules. Both labels come from footprint interpretation.</text>
+<text x="46.0" y="632.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">This example was selected after looking at the data. Other DNA backgrounds gave weaker results.</text>
+</g>
+</svg>

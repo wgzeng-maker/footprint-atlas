@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="674" viewBox="0 0 1120 674" role="img">
+<title>Partial occupancy peaks in the middle</title><desc>In the second replicate the fraction with one to three factors peaks at two hours. Independent binding also gives a peak, but overstates the fraction.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="674.0" fill="#FFFFFF" rx="0"/>
+<text x="46.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">03    /    DOUGHTY ET AL.      •      EIGHT SITES, BACKGROUND 2      •      REPLICATE 2</text>
+<text x="46.0" y="96.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">A middle peak is easy to make</text>
+<text x="46.0" y="133.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Each bar shows the fraction of molecules assigned a particular number of bound factors.</text>
+<rect x="187.0" y="172.0" width="18.0" height="18.0" fill="#1E4564" rx="3"/>
+<text x="216.0" y="188.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">None</text>
+<rect x="379.0" y="172.0" width="18.0" height="18.0" fill="#EAB860" rx="3"/>
+<text x="408.0" y="188.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">One to three</text>
+<rect x="677.0" y="172.0" width="18.0" height="18.0" fill="#00766C" rx="3"/>
+<text x="706.0" y="188.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Four or more</text>
+<text x="46.0" y="249.0" fill="#152D42" font-size="24" font-weight="700" text-anchor="start">1 min</text>
+<rect x="187.0" y="216.0" width="544.3" height="49.0" fill="#1E4564" rx="0"/>
+<text x="459.2" y="249.0" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">62.9%</text>
+<rect x="731.3" y="216.0" width="300.1" height="49.0" fill="#EAB860" rx="0"/>
+<text x="881.4" y="249.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="middle">34.7%</text>
+<rect x="1031.4" y="216.0" width="21.6" height="49.0" fill="#00766C" rx="0"/>
+<text x="1060.0" y="247.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="start">2.5%</text>
+<text x="46.0" y="317.0" fill="#152D42" font-size="24" font-weight="700" text-anchor="start">2 h</text>
+<rect x="187.0" y="284.0" width="288.3" height="49.0" fill="#1E4564" rx="0"/>
+<text x="331.2" y="317.0" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">33.3%</text>
+<rect x="475.3" y="284.0" width="415.6" height="49.0" fill="#EAB860" rx="0"/>
+<text x="683.1" y="317.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="middle">48.0%</text>
+<rect x="890.9" y="284.0" width="162.1" height="49.0" fill="#00766C" rx="0"/>
+<text x="972.0" y="317.0" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">18.7%</text>
+<text x="46.0" y="385.0" fill="#152D42" font-size="24" font-weight="700" text-anchor="start">24 h</text>
+<rect x="187.0" y="352.0" width="115.3" height="49.0" fill="#1E4564" rx="0"/>
+<text x="244.7" y="385.0" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">13.3%</text>
+<rect x="302.3" y="352.0" width="355.6" height="49.0" fill="#EAB860" rx="0"/>
+<text x="480.1" y="385.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="middle">41.1%</text>
+<rect x="657.9" y="352.0" width="395.1" height="49.0" fill="#00766C" rx="0"/>
+<text x="855.5" y="385.0" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">45.6%</text>
+<rect x="46.0" y="438.0" width="1027.0" height="163.0" fill="#F4F7F8" rx="12"/>
+<text x="68.0" y="474.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MOLECULES WITH ONE TO THREE FACTORS AT 2 HOURS</text>
+<text x="68.0" y="520.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Reported calls</text>
+<rect x="408.0" y="503.0" width="316.8" height="22.0" fill="#00766C" rx="4"/>
+<text x="734.8" y="521.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="start">48.0%</text>
+<text x="68.0" y="568.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">If sites bound independently</text>
+<rect x="408.0" y="551.0" width="527.7" height="22.0" fill="#2858A3" rx="4"/>
+<text x="945.7" y="569.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="start">80.0%</text>
+<text x="46.0" y="640.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">The independent model matches each site&#x27;s binding frequency. It misses how often the sites occur together.</text>
+</g>
+</svg>
