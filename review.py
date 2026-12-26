@@ -881,6 +881,7 @@ if __name__ == "__main__":
         choices=[
             *choices,
             "association",
+            "quartets",
             "shapes",
             "within",
             "hidden",
@@ -938,7 +939,14 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view in {"shapes", "within"}:
+    if args.view == "quartets":
+        from quartets.terminal import show
+
+        try:
+            show(args.key)
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+    elif args.view in {"shapes", "within"}:
         from shapes import terminal
 
         try:

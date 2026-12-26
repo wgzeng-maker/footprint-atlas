@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="738" viewBox="0 0 1120 738" role="img">
+<title>All 528 pairs agree. One group changes direction.</title><desc>SMFNet example for W22-G850C. Four of 128 draws can be rearranged while every pair and every row total stay identical. Within the group protected at 513 and 827, the count protected at 1228 can be 51 or 52 of 56. The original rate was 53 of 58.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="738.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MOUSE   /   W22-G850C     •     SAVED PREDICTIONS AND A MATHEMATICAL ALTERNATIVE</text>
+<text x="44.0" y="94.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">Same 528 pairs, different three-site pattern</text>
+<text x="44.0" y="129.0" fill="#455D6E" font-size="21" font-weight="400" text-anchor="start">Among molecules protected at 513 and 827, how many are also protected at 1228?</text>
+<circle cx="55.0" cy="164.0" r="8.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<text x="73.0" y="170.0" fill="#152D42" font-size="17" font-weight="400" text-anchor="start">Protected</text>
+<circle cx="192.0" cy="164.0" r="8.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<text x="210.0" y="170.0" fill="#152D42" font-size="17" font-weight="400" text-anchor="start">Accessible</text>
+<text x="389.0" y="170.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="start">Only four draws differ. The other 124 stay exactly the same.</text>
+<rect x="44.0" y="193.0" width="507.0" height="270.0" fill="#F4F7F8" rx="11"/>
+<text x="65.0" y="229.0" fill="#00766C" font-size="23" font-weight="700" text-anchor="start">Saved edited draws</text>
+<text x="511.0" y="265.0" fill="#455D6E" font-size="15" font-weight="700" text-anchor="middle">Total</text>
+<rect x="88.0" y="243.0" width="58.0" height="202.0" fill="#E0F3F0" rx="5"/>
+<text x="117.0" y="265.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="middle">513</text>
+<rect x="151.0" y="243.0" width="58.0" height="202.0" fill="#E0F3F0" rx="5"/>
+<text x="180.0" y="265.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="middle">827</text>
+<text x="243.0" y="265.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">860</text>
+<text x="306.0" y="265.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">1034</text>
+<text x="369.0" y="265.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">1046</text>
+<rect x="403.0" y="243.0" width="58.0" height="202.0" fill="#FFF0C7" rx="5"/>
+<text x="432.0" y="265.0" fill="#805108" font-size="16" font-weight="700" text-anchor="middle">1228</text>
+<text x="69.0" y="301.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">A</text>
+<line x1="95.0" y1="296.0" x2="457.0" y2="296.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="117.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="180.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="243.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="306.0" cy="296.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="369.0" cy="296.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="432.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#805108" stroke-width="1.6"/>
+<text x="511.0" y="302.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">18</text>
+<rect x="52.0" y="321.0" width="491.0" height="38.0" fill="#B1E2DA" rx="5"/>
+<text x="69.0" y="345.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">B</text>
+<line x1="95.0" y1="340.0" x2="457.0" y2="340.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="117.0" cy="340.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="180.0" cy="340.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="243.0" cy="340.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="306.0" cy="340.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="369.0" cy="340.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="432.0" cy="340.0" r="10.0" fill="#FFFFFF" stroke="#805108" stroke-width="1.6"/>
+<text x="511.0" y="346.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">23</text>
+<text x="69.0" y="389.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<line x1="95.0" y1="384.0" x2="457.0" y2="384.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="117.0" cy="384.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="180.0" cy="384.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="243.0" cy="384.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="306.0" cy="384.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="369.0" cy="384.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="432.0" cy="384.0" r="10.0" fill="#805108" stroke="#805108" stroke-width="1.6"/>
+<text x="511.0" y="390.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">19</text>
+<text x="69.0" y="433.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">D</text>
+<line x1="95.0" y1="428.0" x2="457.0" y2="428.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="117.0" cy="428.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="180.0" cy="428.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="243.0" cy="428.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="306.0" cy="428.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="369.0" cy="428.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="432.0" cy="428.0" r="10.0" fill="#805108" stroke="#805108" stroke-width="1.6"/>
+<text x="511.0" y="434.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">24</text>
+<rect x="568.0" y="193.0" width="507.0" height="270.0" fill="#F4F7F8" rx="11"/>
+<text x="589.0" y="229.0" fill="#2858A3" font-size="23" font-weight="700" text-anchor="start">Another possible table</text>
+<text x="1035.0" y="265.0" fill="#455D6E" font-size="15" font-weight="700" text-anchor="middle">Total</text>
+<rect x="612.0" y="243.0" width="58.0" height="202.0" fill="#E0F3F0" rx="5"/>
+<text x="641.0" y="265.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="middle">513</text>
+<rect x="675.0" y="243.0" width="58.0" height="202.0" fill="#E0F3F0" rx="5"/>
+<text x="704.0" y="265.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="middle">827</text>
+<text x="767.0" y="265.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">860</text>
+<text x="830.0" y="265.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">1034</text>
+<text x="893.0" y="265.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">1046</text>
+<rect x="927.0" y="243.0" width="58.0" height="202.0" fill="#FFF0C7" rx="5"/>
+<text x="956.0" y="265.0" fill="#805108" font-size="16" font-weight="700" text-anchor="middle">1228</text>
+<text x="593.0" y="301.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">A</text>
+<line x1="619.0" y1="296.0" x2="981.0" y2="296.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="641.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="704.0" cy="296.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="767.0" cy="296.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="830.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="893.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="956.0" cy="296.0" r="10.0" fill="#FFFFFF" stroke="#805108" stroke-width="1.6"/>
+<text x="1035.0" y="302.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">18</text>
+<text x="593.0" y="345.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">B</text>
+<line x1="619.0" y1="340.0" x2="981.0" y2="340.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="641.0" cy="340.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="704.0" cy="340.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="767.0" cy="340.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="830.0" cy="340.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="893.0" cy="340.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="956.0" cy="340.0" r="10.0" fill="#FFFFFF" stroke="#805108" stroke-width="1.6"/>
+<text x="1035.0" y="346.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">23</text>
+<text x="593.0" y="389.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">C</text>
+<line x1="619.0" y1="384.0" x2="981.0" y2="384.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="641.0" cy="384.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="704.0" cy="384.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="767.0" cy="384.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="830.0" cy="384.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="893.0" cy="384.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="956.0" cy="384.0" r="10.0" fill="#805108" stroke="#805108" stroke-width="1.6"/>
+<text x="1035.0" y="390.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">19</text>
+<rect x="576.0" y="409.0" width="491.0" height="38.0" fill="#B1E2DA" rx="5"/>
+<text x="593.0" y="433.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">D</text>
+<line x1="619.0" y1="428.0" x2="981.0" y2="428.0" stroke="#829CA9" stroke-width="2"/>
+<circle cx="641.0" cy="428.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="704.0" cy="428.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="767.0" cy="428.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="830.0" cy="428.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="893.0" cy="428.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="956.0" cy="428.0" r="10.0" fill="#805108" stroke="#805108" stroke-width="1.6"/>
+<text x="1035.0" y="434.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">24</text>
+<text x="44.0" y="496.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Each green row has both marks. At 1228, B is accessible on the left and D is protected on the right.</text>
+<text x="44.0" y="524.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Totals use all 33 retained sites. Only the six needed to see this rearrangement are drawn.</text>
+<line x1="44.0" y1="546.0" x2="1075.0" y2="546.0" stroke="#D7E1E6" stroke-width="2"/>
+<text x="44.0" y="581.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Original DNA</text>
+<text x="44.0" y="625.0" fill="#152D42" font-size="31" font-weight="700" text-anchor="start">53 / 58    91.4%</text>
+<text x="397.0" y="581.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="start">Saved edited draws</text>
+<text x="397.0" y="625.0" fill="#00766C" font-size="31" font-weight="700" text-anchor="start">51 / 56    91.1%</text>
+<text x="752.0" y="581.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="start">Same edited pairs</text>
+<text x="752.0" y="625.0" fill="#2858A3" font-size="31" font-weight="700" text-anchor="start">52 / 56    92.9%</text>
+<rect x="44.0" y="656.0" width="1031.0" height="58.0" fill="#F4F7F8" rx="8"/>
+<text x="63.0" y="692.0" fill="#BB472E" font-size="21" font-weight="700" text-anchor="start">One count flips a tiny decrease into an increase. This is a limit of the summary.</text>
+</g>
+</svg>
