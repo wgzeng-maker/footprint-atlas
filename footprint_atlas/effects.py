@@ -33,7 +33,7 @@ class Section:
 def tables(x, ij, blocks=4):
     """Counts for each 16-draw block at each pair. 00,01,10,11."""
     check(
-        blocks in (4, 6)
+        blocks in (4, 6, 8)
         and x.ndim == 2
         and len(x) == blocks * BLOCK
         and x.shape[1] > 0
@@ -115,3 +115,49 @@ def split(x, y, ij):
         section(x[j : j + BATCH], y[j : j + BATCH], ij) for j in range(0, DEPTH, BATCH)
     ]
     return parts[0], separate(parts[1], parts[2])
+
+
+GROUPS = tuple(combinations(range(8), 4))
+BLOCK_PAIRS = tuple(combinations(range(8), 2))
+ORDERS = np.array(
+    [
+        [BLOCK_PAIRS.index((g[i], g[j])) for i, j in zip(FIRST, SECOND, strict=True)]
+        for g in GROUPS
+    ]
+)
+
+
+def divisions(w, a):
+    """Products on all 35 unordered divisions of eight independent seed blocks.
+
+    w and a contain counts shaped (4 cells, 8 blocks, n pairs). Use chunks
+    on large grids. Row zero is the historical first-four vs last-four split.
+    """
+    check(
+        w.shape == a.shape and w.ndim == 3 and w.shape[:2] == (4, 8),
+        "Eight blocks of four cell counts required",
+    )
+    i, j = np.asarray(BLOCK_PAIRS).T
+    tw, uw = together(w, i, j)
+    ta, ua = together(a, i, j)
+    vw = tw + uw
+    va = ta + ua
+    d, h = np.zeros((2, len(GROUPS), w.shape[2]), dtype=np.int64)
+    for q, r in zip(ORDERS.T, ORDERS.T[::-1], strict=True):
+        d += ta[q] * uw[r] - ua[q] * tw[r]
+        h += va[q] * vw[r]
+    check((abs(d) <= h).all() and (h <= DENOMINATOR).all(), "Division sums")
+    m = len(GROUPS) // 2
+    u, v = slice(m), slice(None, m - 1, -1)
+    return Evidence(d[u] * d[v], d[u] * h[v] + h[u] * d[v], h[u] * h[v])
+
+
+def averaged(w, a):
+    """Average the numerators and denominators over cuts, before division."""
+    slices = divisions(w, a)
+    return Evidence(
+        *(
+            value.sum(0) / (len(value) * DENOMINATOR**2)
+            for value in (slices.squared, slices.linear, slices.weight)
+        )
+    )

@@ -101,3 +101,71 @@ class Effects(unittest.TestCase):
         self.assertEqual(
             Fraction(int(out.h.sum()), len(states) * e.DENOMINATOR), Fraction(4, 256)
         )
+
+
+class Permutations(unittest.TestCase):
+    def test_every_split(self):
+        x = np.asarray([[int(d) for d in f"{(i * 31) % 251:08b}"] for i in range(128)])
+        y = x.copy()
+        y[::3, 1] = y[::3, 4]
+        pairs = np.triu_indices(8, 1)
+        w, a = (e.tables(z, pairs, 8) for z in (x, y))
+        results = e.divisions(w, a)
+        self.assertEqual(results.weight.shape, (35, 28))
+        for row, g in enumerate(e.GROUPS[:35]):
+            right = set(range(8)) - set(g)
+            self.assertEqual(sorted(right), list(e.GROUPS[-row - 1]))
+
+            def contrast(ids):
+                arr = np.array(sorted(ids))
+                return e.contrast(w[:, arr, :], a[:, arr, :])
+
+            sep = e.separate(contrast(g), contrast(right))
+            for k in ("squared", "linear", "weight"):
+                np.testing.assert_array_equal(
+                    getattr(results, k)[row] / e.DENOMINATOR**2, getattr(sep, k)
+                )
+        for idx in (np.arange(8)[::-1], [4, 1, 5, 2, 7, 6, 3, 0]):
+            test = e.averaged(w[:, idx], a[:, idx])
+            for k in ("squared", "linear", "weight"):
+                np.testing.assert_array_equal(
+                    getattr(test, k),
+                    getattr(results, k).sum(0) / (35 * e.DENOMINATOR**2),
+                )
+
+    def test_eight_explicit(self):
+        x = np.asarray([[int(d) for d in f"{(i * 29) % 127:07b}"] for i in range(128)])
+        y = x.copy()
+        y[::2, 3] = y[::2, 4]
+        p, q = 3, 4
+        ij = np.array([p]), np.array([q])
+
+        def hist(z):
+            return [
+                list(map(int, np.bincount(2 * b[:, p] + b[:, q], minlength=4)))
+                for b in np.split(z, 8)
+            ]
+
+        w, a = hist(x), hist(y)
+
+        def product(i, j, k, m):
+            tw = w[i][0] * w[j][3]
+            uw = w[i][1] * w[j][2]
+            ta = a[k][0] * a[m][3]
+            ua = a[k][1] * a[m][2]
+            return ta * uw - ua * tw, (ta + ua) * (tw + uw)
+
+        num = den = linear = 0
+        for order in permutations(range(8)):
+            d, h = product(*order[:4])
+            d2, h2 = product(*order[4:])
+            num += d * d2
+            den += h * h2
+            linear += d * h2 + h * d2
+        test = e.averaged(e.tables(x, ij, 8), e.tables(y, ij, 8))
+        np.testing.assert_allclose(
+            [test.squared[0], test.linear[0], test.weight[0]],
+            np.array([num, linear, den]) / (40320 * 16**8),
+            rtol=1e-13,
+            atol=0,
+        )
