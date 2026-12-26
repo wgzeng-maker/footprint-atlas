@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from . import features, nominate, repeat
+from . import features, nominate, repeat, selection
 
 
 class Repeats(unittest.TestCase):
@@ -47,7 +47,31 @@ class Repeats(unittest.TestCase):
         self.assertEqual(result["same"], 10)
         self.assertEqual(result["half_all"], 5)
         self.assertAlmostEqual(result["fraction"], 0.75)
+        rotations = list(selection.rotate(z, block))
+        self.assertEqual(len(rotations), 3)
+        first = rotations[0]
+        self.assertEqual(first["near0"], 10)
+        self.assertEqual(first["area0"], 10)
+        self.assertAlmostEqual(first["top_chosen_full"], scores["top_first_full"])
+        self.assertAlmostEqual(first["all_average_full"], scores["all_later_full"])
+        self.assertAlmostEqual(first["all_single_full"], (0.6**2 + 0.7**2) / 2)
+        self.assertAlmostEqual(
+            first["all_single_full"] - first["all_average_full"], 0.1**2 / 4
+        )
         block[-1][0][1, :] = 800_000
         newer, _ = repeat.panel(z, block)
         self.assertEqual(newer[0]["half_all"], 0)
         self.assertAlmostEqual(newer[0]["retained"], -0.1)
+
+    def test_near_both_endpoints(self):
+        candidates = np.array([[0, 50], [1, 61], [1, 75], [300, 400], [280, 410]])
+        picks = np.array([[0], [1], [2]])
+        shifts = np.ones((3, 5))
+        shifts[1, 1] = -1
+        near = selection.proximity(candidates, np.arange(5), picks, shifts)
+        self.assertEqual(near["near0"], 0)
+        self.assertEqual(near["near15"], 1)
+        self.assertEqual(near["same15"], 0)
+        self.assertEqual(near["near50"], 2)
+        self.assertEqual(near["same50"], 1)
+        self.assertEqual(near["area147"], 6)

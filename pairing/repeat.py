@@ -153,12 +153,14 @@ def panel(r, batch):
     return nominated, out
 
 
-def run(regions):
+def run(regions, *, rotations=None, short=False):
     from . import trees
 
     drawing = inputs()
     old = {r["window"]: r for r in links.read("trees")}
     for depth, group in ((64, "W"), (192, "R")):
+        if short and depth != 64:
+            continue
         train = [
             r if depth == 192 else update(r, drawing[r.name][0])
             for r in regions
@@ -181,6 +183,10 @@ def run(regions):
             if not r.name.startswith(group) or r.name not in drawing:
                 continue
             seq = [predict(r, b, fits) for b in drawing[r.name]]
+            if group == "W" and rotations is not None:
+                from . import selection
+
+                rotations.extend(selection.rotate(r, seq))
             yield panel(r, seq)
 
 
@@ -252,7 +258,8 @@ def main():
     args = p.parse_args()
     picks = []
     windows = []
-    for more, row in run(study.inputs()):
+    rotations = []
+    for more, row in run(study.inputs(), rotations=rotations):
         picks.extend(more)
         windows.append(row)
     check(len(windows) == 109, "Missing window")
@@ -265,6 +272,9 @@ def main():
         ("batch_scores", summary_loss),
     ):
         table(key, rows, args.write, directory=study.RESULTS)
+    from . import selection
+
+    selection.report(rotations, args.write)
     for row in totals:
         print(
             f"{row['depth']} draws   {row['repeats']} of {row['follow']} repeat nominations, {row['half_all']} of {row['pairs']} retain half   {row['fraction']:.1%} mean retained"
