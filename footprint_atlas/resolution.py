@@ -40,7 +40,17 @@ def denominator(order, n, k):
         return 1
     if m == 1:
         return comb(n + k, k)
-    return sum(balanced(n, m, t) * balanced(k, m, t) for t in range(top + 1))
+    # Update the binomials together. Each ratio yields an exact integer
+    # and needs only small factors even at large, uneven depths.
+    a, b = divmod(n, m)
+    c, d = divmod(k, m)
+    term = total = 1
+    for t in range(top):
+        term *= (a - t) ** (m - b) * (a + 1 - t) ** b
+        term *= (c - t) ** (m - d) * (c + 1 - t) ** d
+        term //= (t + 1) ** (2 * m)
+        total += term
+    return total
 
 
 def depth_floor(order, sizes):

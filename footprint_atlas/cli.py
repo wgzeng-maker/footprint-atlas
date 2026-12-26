@@ -384,6 +384,9 @@ def parser():
     association_parser(commands)
     within_parser(commands)
     triples_parser(commands)
+    from . import resolution_cli
+
+    resolution_cli.add(commands)
     return root
 
 
@@ -443,7 +446,11 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "triples":
+        if args.action == "resolution":
+            from . import resolution_cli
+
+            resolution_cli.run(args)
+        elif args.action == "triples":
             from . import triple_report
 
             triple_report.run(args)

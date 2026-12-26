@@ -57,6 +57,15 @@ class Resolution(unittest.TestCase):
         for n, k in product(range(25), repeat=2):
             self.assertEqual(r.denominator(1, n, k), comb(n + k, k))
 
+    def test_recurrence(self):
+        for width, n, k in product(range(1, 8), (16, 47, 286, 1234), (3, 32, 101, 364)):
+            m = 2 ** (width - 1)
+            expected = sum(
+                r.balanced(n, m, t) * r.balanced(k, m, t)
+                for t in range(min(n, k) // m + 1)
+            )
+            self.assertEqual(r.denominator(width, n, k), expected)
+
     def test_extremes(self):
         for width in range(1, 8):
             for a, b in ((0, 0), (1, 6), (8, 9), (29, 16), (103, 164)):

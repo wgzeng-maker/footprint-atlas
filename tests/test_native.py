@@ -87,6 +87,42 @@ class H5(unittest.TestCase):
             store.read_report(out)["records"][1]["pairs"]["status"], "few_joint_reads"
         )
 
+    def test_resolution_reads_measurements_only(self):
+        from footprint_atlas import cli
+        import json
+        import io
+        from contextlib import redirect_stdout, redirect_stderr
+
+        self.sample("CAGCAAGCTC", "CTGCAAGCTC", [0, 3, 7, 9], obs=[3])
+        common = [
+            "resolution",
+            "--input",
+            str(self.path),
+            "--map",
+            str(self.mapping),
+            "--edit",
+            "X-variant",
+            "--json",
+        ]
+        stream = io.StringIO()
+        with redirect_stdout(stream):
+            cli.main([*common, "--guard", "0", "--sites", "13"])
+        r = json.loads(stream.getvalue())
+        self.assertEqual(r["available"], [[14, 14]])
+        self.assertEqual(r["sizes"], [[13, 13]])
+        self.assertEqual(r["observed_excess"], -6.5)
+        self.assertEqual(r["source"], "measured")
+        self.assertNotIn("-private", stream.getvalue())
+        for flags, reason in [
+            (["--sites", "13"], "edit guard"),
+            (["--guard", "0", "--sites", "10"], "uncertain"),
+            (["--guard", "0", "--sites", "15"], "measurable"),
+        ]:
+            stream = io.StringIO()
+            with redirect_stderr(stream), self.assertRaises(SystemExit):
+                cli.main([*common, *flags])
+            self.assertIn(reason, stream.getvalue())
+
     def test_within_replays_native_wt_without_edit_observations(self):
         from contextlib import redirect_stdout
         import io
