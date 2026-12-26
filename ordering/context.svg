@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="597" viewBox="0 0 1120 597" role="img">
+<title>Probe locations change the answer</title><desc>Error in predicted differences between reporter backgrounds. With the nearest probes, linking inside and outside pairs on the same read buys 0.06 points. Using the same coordinates across backgrounds changes the result.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="597.0" fill="#FFFFFF" rx="0"/>
+<text x="40.0" y="39.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MEASURED REPORTERS     /     DOUGHTY ET AL.     /     GAPPED MAPPING</text>
+<text x="40.0" y="85.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">Probe locations change the answer</text>
+<text x="40.0" y="121.0" fill="#455D6E" font-size="21" font-weight="400" text-anchor="start">How closely can four marks reproduce the authors’ TF annotation rates?</text>
+<text x="40.0" y="153.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Mean error in the difference between two DNA backgrounds, in points. Smaller is better.</text>
+<rect x="40.0" y="177.0" width="1040.0" height="86.0" fill="#F4F7F8" rx="9"/>
+<text x="382.5" y="207.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="middle">Outside</text>
+<text x="576.0" y="207.0" fill="#2858A3" font-size="18" font-weight="700" text-anchor="middle">Inside</text>
+<text x="767.5" y="207.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="middle">Outside</text>
+<line x1="200.0" y1="235.0" x2="950.0" y2="235.0" stroke="#152D42" stroke-width="2"/>
+<rect x="496.0" y="217.0" width="160.0" height="36.0" fill="#E0EAF8" rx="5"/>
+<text x="576.0" y="242.0" fill="#152D42" font-size="17" font-weight="700" text-anchor="middle">TetO motif</text>
+<circle cx="382.0" cy="235.0" r="9.0" fill="#00766C" stroke="#FFFFFF" stroke-width="1.6"/>
+<circle cx="495.0" cy="235.0" r="9.0" fill="#2858A3" stroke="#FFFFFF" stroke-width="1.6"/>
+<circle cx="656.0" cy="235.0" r="9.0" fill="#2858A3" stroke="#FFFFFF" stroke-width="1.6"/>
+<circle cx="768.0" cy="235.0" r="9.0" fill="#00766C" stroke="#FFFFFF" stroke-width="1.6"/>
+<text x="40.0" y="302.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">Information retained</text>
+<text x="392.0" y="302.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="start">Nearest outside sites</text>
+<text x="40.0" y="345.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Two inside marks</text>
+<rect x="392.0" y="330.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="392.0" y="330.0" width="212.1" height="16.0" fill="#00766C" rx="2"/>
+<text x="707.0" y="345.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">20.11</text>
+<text x="40.0" y="394.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Two outside marks</text>
+<rect x="392.0" y="379.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="392.0" y="379.0" width="50.9" height="16.0" fill="#00766C" rx="2"/>
+<text x="707.0" y="394.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">4.83</text>
+<text x="40.0" y="443.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Both pairs, re-paired</text>
+<rect x="392.0" y="428.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="392.0" y="428.0" width="49.1" height="16.0" fill="#00766C" rx="2"/>
+<text x="707.0" y="443.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">4.66</text>
+<text x="40.0" y="492.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">All four on one read</text>
+<rect x="392.0" y="477.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="392.0" y="477.0" width="48.5" height="16.0" fill="#00766C" rx="2"/>
+<text x="707.0" y="492.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">4.60</text>
+<text x="755.0" y="302.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="start">Shared coordinates</text>
+<rect x="755.0" y="330.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="755.0" y="330.0" width="212.2" height="16.0" fill="#2858A3" rx="2"/>
+<text x="1070.0" y="345.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">20.13</text>
+<rect x="755.0" y="379.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="755.0" y="379.0" width="164.3" height="16.0" fill="#2858A3" rx="2"/>
+<text x="1070.0" y="394.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">15.58</text>
+<rect x="755.0" y="428.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="755.0" y="428.0" width="149.8" height="16.0" fill="#2858A3" rx="2"/>
+<text x="1070.0" y="443.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">14.21</text>
+<rect x="755.0" y="477.0" width="232.0" height="16.0" fill="#F4F7F8" rx="2"/>
+<rect x="755.0" y="477.0" width="128.8" height="16.0" fill="#2858A3" rx="2"/>
+<text x="1070.0" y="492.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">12.22</text>
+<line x1="40.0" y1="515.0" x2="1080.0" y2="515.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="40.0" y="547.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Re-pairing keeps the two pairs’ separate distributions and removes the link between them.</text>
+<text x="40.0" y="576.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">The authors also used local marks to infer TF occupancy. This measures agreement with their calls.</text>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="550" viewBox="0 0 1120 550" role="img">
+<title>Which rules worked on later predictions?</title><desc>The full search wins on early draws and loses most of its gain on later ones. Allowing pairs flags two more edits than single positions.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="550.0" fill="#FFFFFF" rx="0"/>
+<text x="40.0" y="39.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MOUSE     /     742 SIMULATED SINGLE-LETTER EDITS</text>
+<text x="40.0" y="86.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">Which rules worked on later predictions?</text>
+<text x="40.0" y="122.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Mean increase in the fraction of draws meeting each rule, in percentage points</text>
+<rect x="40.0" y="144.0" width="1040.0" height="55.0" fill="#F4F7F8" rx="8"/>
+<text x="57.0" y="179.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">Choose a rule using</text>
+<rect x="372.0" y="165.0" width="12.0" height="12.0" fill="#2858A3" rx="2"/>
+<text x="392.0" y="179.0" fill="#2858A3" font-size="18" font-weight="700" text-anchor="start">First 64 draws</text>
+<rect x="672.0" y="165.0" width="12.0" height="12.0" fill="#00766C" rx="2"/>
+<text x="692.0" y="179.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="start">Next 128 draws</text>
+<text x="1058.0" y="179.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="end">Passed</text>
+<text x="57.0" y="238.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Total protected count</text>
+<rect x="372.0" y="222.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="372.0" y="222.0" width="38.7" height="16.0" fill="#2858A3" rx="2"/>
+<text x="619.0" y="238.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">4.2</text>
+<rect x="672.0" y="222.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="672.0" y="222.0" width="9.3" height="16.0" fill="#00766C" rx="2"/>
+<text x="919.0" y="238.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">1.0</text>
+<text x="1058.0" y="238.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">1</text>
+<text x="57.0" y="300.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">One position</text>
+<rect x="372.0" y="284.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="372.0" y="284.0" width="61.8" height="16.0" fill="#2858A3" rx="2"/>
+<text x="619.0" y="300.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">6.7</text>
+<rect x="672.0" y="284.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="672.0" y="284.0" width="32.2" height="16.0" fill="#00766C" rx="2"/>
+<text x="919.0" y="300.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">3.5</text>
+<text x="1058.0" y="300.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">17</text>
+<rect x="40.0" y="326.0" width="1040.0" height="58.0" fill="#E6F4F0" rx="7"/>
+<text x="57.0" y="362.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Up to two positions</text>
+<rect x="372.0" y="346.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="372.0" y="346.0" width="81.5" height="16.0" fill="#2858A3" rx="2"/>
+<text x="619.0" y="362.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">8.8</text>
+<rect x="672.0" y="346.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="672.0" y="346.0" width="33.1" height="16.0" fill="#00766C" rx="2"/>
+<text x="919.0" y="362.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">3.6</text>
+<text x="1058.0" y="362.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">19</text>
+<text x="57.0" y="424.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Any increasing rule</text>
+<rect x="372.0" y="408.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="372.0" y="408.0" width="179.8" height="16.0" fill="#2858A3" rx="2"/>
+<text x="619.0" y="424.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">19.3</text>
+<rect x="672.0" y="408.0" width="186.0" height="16.0" fill="#E6EBEF" rx="3"/>
+<rect x="672.0" y="408.0" width="2.8" height="16.0" fill="#00766C" rx="2"/>
+<text x="919.0" y="424.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">0.3</text>
+<text x="1058.0" y="424.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">0</text>
+<line x1="40.0" y1="453.0" x2="1080.0" y2="453.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="40.0" y="486.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">The pair search retained all 17 single-position flags and added two.</text>
+<text x="40.0" y="519.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Passing required a large enough increase and two corrected checks on later draws.</text>
+</g>
+</svg>
