@@ -50,9 +50,9 @@ The tests include small problems where every possible assignment of missing read
 
 ## Reporter studies
 
-These are research analyses in the source checkout. `python3 -S review.py reporters` gives a plain-text overview. Use `time`, `spacing`, `exposure`, `activation`, `expression`, `dose` or `challenge` in place of `reporters` to focus on one question. The installed [response command](../footprint_atlas/USAGE.md#test-a-fixed-response-across-samples) also uses SciPy.
+These are research analyses in the source checkout. `python3 -S review.py reporters` gives a plain-text overview. Use `time`, `matched`, `spacing`, `exposure`, `activation`, `expression`, `dose` or `challenge` in place of `reporters` to focus on one question. The installed [response command](../footprint_atlas/USAGE.md#test-a-fixed-response-across-samples) also uses SciPy.
 
-**Offline.** The [first checker](../scripts/check_reporters.py) recomputes errors from frozen predictions, checks molecule counts, reweights dose groups and checks the network. The [chemical checker](../scripts/check_exposure.py) and [mixture checker](../scripts/check_mixtures.py) independently recompute ranks, control comparisons, available positions and transferred bounds using only Python's standard library. The optional fit command rebuilds the smaller models from aggregate counts. Allow roughly two minutes of CPU time on a small Linux machine. The two tests specific to raw alignment also need the optional packages in `exposure/requirements.txt`.
+**Offline.** The [first checker](../scripts/check_reporters.py) recomputes errors from frozen predictions, checks molecule counts, reweights dose groups and checks the network. The [chemical checker](../scripts/check_exposure.py) and [mixture checker](../scripts/check_mixtures.py) independently recompute ranks, control comparisons, available positions and transferred bounds using only Python's standard library. The [matching checker](../scripts/check_matched.py) recovers the complete-call tables from the partial data, verifies 48 focal bounds, reconstructs both signs for the same reads and checks a concrete change to 15 promoter marks. The optional fit command rebuilds the smaller models and all matching tables from aggregate counts. Allow roughly three minutes of CPU time on a small Linux machine. The two tests specific to raw alignment also need the optional packages in `exposure/requirements.txt`.
 
 ```sh
 make reporter-check
@@ -122,17 +122,20 @@ python3 -m mixtures.probe_source --directory data/costa
 
 ### Optional paired-read audit
 
-This stage processes public FASTQ files. Across the [first set](../exposure/libraries.csv), [other pools](../exposure/extra.csv), [sorted libraries](../exposure/sorted_libraries.csv) and [harvest times](../mixtures/time_libraries.csv) there are 54 distinct runs, about 3.34 GB of compressed reads. The commands below fetch several runs more than once, about 4.6 GB total if every transfer succeeds on the first attempt. Each verifies byte counts and MD5 checksums before processing. Expect tens of minutes of CPU time and potentially hours of network time. Start with a single run, for example `python3 -m mixtures.time_reads --download --run SRR27838900`. No GPU or model inference is involved.
+This stage processes public FASTQ files. Across the [first set](../exposure/libraries.csv), [other pools](../exposure/extra.csv), [sorted libraries](../exposure/sorted_libraries.csv) and [harvest times](../mixtures/time_libraries.csv) there are 54 distinct runs, about 3.34 GB of compressed reads. The commands below fetch several runs more than once, about 5.1 GB total if every transfer succeeds on the first attempt. Each verifies byte counts and MD5 checksums before processing. Expect tens of minutes of CPU time and potentially hours of network time. Start with a single run, for example `python3 -m mixtures.time_reads --download --run SRR27838900`. No GPU or model inference is involved.
 
 ```sh
 python3 -m exposure.recount --download
 python3 -m exposure.panel_reads --download
 python3 -m exposure.spike_raw --download
 python3 -m mixtures.time_reads --download
+python3 -m mixtures.partial --download
 make reporters
 ```
 
-Alternatively use `--directory data/reads` in place of `--download`. Place the paired files under the basenames from the ledgers, together with `opJS45.amplicon.fa` and `GSE345733_pJS082.amplicon.fa.gz` in that directory. The four commands each support `--run` for one accession in the corresponding ledger. If the public mirror fails, retry or use this local mode. The commands compare all rebuilt counts with the archived counts by default. The aggregate analysis and figure checks work without these downloads. Do not commit the source reads.
+Alternatively use `--directory data/reads` in place of `--download`. Place the paired files under the basenames from the ledgers, together with `opJS45.amplicon.fa` and `GSE345733_pJS082.amplicon.fa.gz` in that directory. The five commands each support `--run` for one accession in the corresponding ledger. If the public mirror fails, retry or use this local mode. The commands compare all rebuilt counts with the archived counts by default. The aggregate analysis and figure checks work without these downloads. Do not commit the source reads.
+
+The last two commands read the same twelve libraries. The second preserves incomplete calls. A single-library check with saved files is `python3 -m mixtures.partial --directory data/reads --run SRR27838900`. To recompute the [matching study](../mixtures/READING.md) without downloads, run `python3 -m mixtures.matched`, `python3 -m mixtures.consistent` and `python3 -m mixtures.stability` in order. Each command verifies the saved results by default.
 
 ## Rebuild the application report
 

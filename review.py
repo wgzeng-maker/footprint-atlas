@@ -728,6 +728,50 @@ def timing():
     print("changed. These snapshots cannot tell us when a molecule switched.")
 
 
+def matched():
+    print("MEASURED    Does the promoter change when the edge pattern agrees?")
+    print("Two batches of the same seven-motif DNA. One dot per motif.")
+    print("A * means both edges were unmarked. A . means at least one mark.")
+    print()
+    for name, pattern in (("2 hours", "1101111"), ("48 hours", "1111101")):
+        print(
+            f"  {name:<10}  {' '.join('*' if x == '1' else '.' for x in pattern)}     {pattern.count('1')} unmarked"
+        )
+    key = dict(series="main", design="b1_7sites", rep=2)
+    (r,) = study_rows("compression", method="gapped", coarse="count", **key)
+    print(
+        f"\n{1 - float(r['retained']):.0%} of count matches differ in position in this example."
+    )
+    print("Complete reads, second replicate, primary mapping.")
+    print("\nSmallest possible late minus early change in the percentage of")
+    print("promoters with at least two marks. Each cell brackets that")
+    print("minimum with a lower limit and an attainable example.")
+    print("  Match on                  2 to 48 h            2 to 24 h")
+    for view, name in (
+        ("count", "Count unmarked"),
+        ("both", "Which are unmarked"),
+        ("individual", "All edge calls"),
+    ):
+        fields = []
+        for s in ("main", "control"):
+            (z,) = study_rows("consistent_summary", series=s, view=view, exclude=0)
+            fields.append(
+                f"{100 * float(z['lowest']):+6.2f} to {100 * float(z['reachable']):+6.2f}"
+            )
+        print(f"  {name:<22} {fields[0]}    {fields[1]}")
+    print("Two replicates, two mappings each. Different cells match different")
+    print("molecules. These limits only allow missing calls to vary.")
+    (r,) = study_rows("stability", method="relaxed", view="individual", **key)
+    print(
+        f"\nIn one 48-hour comparison, changing {int(r['flips_example'])} carefully chosen promoter"
+    )
+    print(
+        f"marks out of {int(r['called']):,} could erase the increase after filling gaps."
+    )
+    print("That tests fragility. The actual error rate is unknown. Neither")
+    print("detailed view passed the sampling check consistently.")
+
+
 def spacing():
     print("MEASURED    Why do two TFs look like neighbors?")
     print("Six-site reporter, background 0, 24 hours, two sites called bound.")
@@ -775,7 +819,16 @@ def exposure():
 
 
 def reporters():
-    for view in (timing, spacing, exposure, activation, expression, dose, challenge):
+    for view in (
+        timing,
+        matched,
+        spacing,
+        exposure,
+        activation,
+        expression,
+        dose,
+        challenge,
+    ):
         view()
         print()
 
@@ -784,6 +837,7 @@ if __name__ == "__main__":
     choices = {
         "reporters": reporters,
         "time": timing,
+        "matched": matched,
         "spacing": spacing,
         "exposure": exposure,
         "challenge": challenge,

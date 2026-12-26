@@ -10,6 +10,7 @@ from reporter_figures import (
     TEAL,
     LIGHT,
     BLUE,
+    RED,
     RULE,
     BG,
     WHITE,
@@ -366,6 +367,123 @@ def exposure():
     return p.save()
 
 
+def matched():
+    p = Plot(
+        "How much pattern detail should a match keep?",
+        "Selected seven-motif reporter. Matching by count admits many different arrangements. For the same reporter, using every edge mark leaves the shorter time comparison vulnerable to reversal. Each line brackets the minimum over possible completions, without sampling uncertainty.",
+        938,
+    )
+    p.section(46, 44, "05    /    DOUGHTY ET AL.      •      MEASURED CHEMICAL MARKS")
+    p.text(46, 96, "When do two molecules count as a match?", 36, INK, True)
+    p.text(
+        46,
+        134,
+        "Each circle is a motif. A filled circle means both tested edges were unmarked.",
+        22,
+        MUTED,
+    )
+    p.rect(46, 165, 537, 193, BG, 12)
+    p.rect(600, 165, 473, 193, LIGHT, 12)
+    for i in range(7):
+        p.text(199 + 49 * i, 200, str(i + 1), 17, MUTED, True, "middle")
+    for y, caption, word in [(243, "2 hours", "1101111"), (302, "48 hours", "1111101")]:
+        if not any(
+            int(r["early" if y == 243 else "late"])
+            for r in subset("matched_example", pattern=word)
+        ):
+            raise ValueError("Unseen example")
+        p.text(66, y + 7, caption, 19, INK, True)
+        diagram(p, 199, y, [BLUE if bit == "1" else WHITE for bit in word], 49)
+        p.text(550, y + 6, "6", 19, BLUE, True, "middle")
+    p.text(550, 200, "Total", 15, MUTED, True, "middle")
+    row = one(
+        "compression",
+        series="main",
+        design="b1_7sites",
+        rep=2,
+        method="gapped",
+        coarse="count",
+    )
+    p.text(626, 204, "Same count, different positions", 22, TEAL, True)
+    p.text(
+        626, 248, f"{1 - float(row['retained']):.0%} of count matches", 31, INK, True
+    )
+    p.text(626, 283, "differ at one or more motifs.", 21, INK)
+    p.text(626, 320, "Complete reads in replicate 2, primary mapping", 17, MUTED)
+    p.text(46, 415, "How small could the promoter change be?", 30, INK, True)
+    p.text(
+        46,
+        451,
+        "We filled the missing marks in ways that favor the early sample. Values are percentage points.",
+        20,
+        MUTED,
+    )
+    p.text(46, 504, "Require a match on", 18, MUTED, True)
+    for k, (series, caption) in enumerate(
+        (("main", "2 to 48 hours"), ("control", "2 to 24 hours"))
+    ):
+        start = 321 + 390 * k
+        p.text(start + 153, 504, caption, 22, INK, True, "middle")
+
+        def xpos(t):
+            return start + 19.0 * (t + 4)
+
+        for t in (-4, 0, 4, 8, 12):
+            x = xpos(t)
+            p.line(x, 533, x, 733, INK if t == 0 else RULE, 2 if t == 0 else 1)
+            p.text(x, 758, str(t).replace("-", "−"), 16, MUTED, False, "middle")
+        for i, (view, label) in enumerate(
+            (
+                ("count", "Count unmarked"),
+                ("both", "Which are unmarked"),
+                ("individual", "All 14 edge calls"),
+            )
+        ):
+            r = one("consistent_summary", series=series, view=view, exclude=0)
+            low, high = 100 * float(r["lowest"]), 100 * float(r["reachable"])
+            y = 559 + i * 74
+            if not k:
+                p.text(46, y + 6, label, 21, INK, True)
+            col = RED if high < 0 else TEAL
+            p.line(xpos(low), y, xpos(high), y, col, 6)
+            p.dot(xpos(low), y, 5, col)
+            p.dot(xpos(high), y, 5, WHITE, col)
+            right = high < 5.5
+            p.rect(
+                xpos(high) + 10 if right else xpos(low) - 157, y - 14, 147, 27, WHITE
+            )
+            p.text(
+                xpos(high) + 14 if right else xpos(low) - 14,
+                y + 6,
+                f"{low:+.2f} to {high:+.2f}".replace("-", "−"),
+                18,
+                col,
+                True,
+                "start" if right else "end",
+            )
+    p.line(46, 784, 1073, 784)
+    p.dot(55, 821, 6, TEAL)
+    p.text(74, 828, "Guaranteed lower limit", 19, INK, True)
+    p.dot(369, 821, 6, WHITE, TEAL)
+    p.text(388, 828, "Achievable example", 19, INK, True)
+    p.text(1046, 828, "Red means a decrease is possible.", 18, RED, True, "end")
+    p.text(
+        46,
+        870,
+        "Each line brackets the smallest change across two replicates and two mappings of the same reads.",
+        19,
+        MUTED,
+    )
+    p.text(
+        46,
+        902,
+        "Recorded calls stay fixed. These limits leave out sampling error and incorrect calls.",
+        19,
+        MUTED,
+    )
+    return p.save()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
@@ -375,6 +493,7 @@ def main():
         ("mixtures/spacing.svg", spacing),
         ("mixtures/counts.svg", counts),
         ("exposure/perturbations.svg", exposure),
+        ("mixtures/matched.svg", matched),
     ):
         path = ROOT / name
         text = drawing()
@@ -382,7 +501,7 @@ def main():
             path.write_text(text, encoding="utf-8")
         if text != path.read_text(encoding="utf-8"):
             raise ValueError(f"Rebuild {name}")
-    print("Four chemical and configuration figures checked.")
+    print("Five chemical and configuration figures checked.")
 
 
 if __name__ == "__main__":

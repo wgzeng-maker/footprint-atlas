@@ -19,6 +19,20 @@ Imagine flipping a coin to choose the 2-hour or 48-hour sample and drawing one m
 
 The bottom comparison asks a different question. It uses marks directly at three promoter positions and two positions per motif. It keeps reads with all 17 calls. The promoter marks changed substantially, yet they lost their lead over the motif-edge patterns. More positions, different classification rules and which reads qualify all matter. The experiment does **not** establish a hidden regulator, biological memory or a particular transition.
 
+## What counts as the same pattern?
+
+We asked a second question about this reporter. If we draw one early and one late molecule with matching motif marks, is the late one more likely to have a highly marked promoter? Here we call the promoter highly marked if at least two of its three probes have a mark. These are chemical measurements. An unmarked pair of motif edges is compatible with protection by several different actors.
+
+![Two molecules show the same number of motifs with unmarked edges and disagree on their positions. Increasing the detail required of a match weakens the guaranteed promoter difference.](matched.svg)
+
+**Read one line.** Require the same seven answers to “are both edges of this motif unmarked?” In the main experiment, no way to fill missing calls can bring the late increase below **2.61 percentage points**. One allowed completion gives **3.15**. The exact minimum lies between them. This is the weakest comparison across two biological replicates with two alignment rules each, restricted to reads that passed the conversion filter. The rules reuse the same data.
+
+**What changes with more detail?** Matching every individual edge separately leaves only **0.33 points** guaranteed in the main experiment. In the shorter series we can fill the very same gaps and get **+7.20** or **−2.79 points** in one replicate. Only missing edge calls changed between these examples. The promoter assignments stayed fixed. A forced direction on recorded reads still leaves sampling noise and measurement errors. Neither detailed comparison passed our technical sampling check consistently.
+
+**What changes with less detail?** In replicate 2 of the main experiment, 66% of complete pairs matching by count disagreed on which motifs had both edges unmarked. The promoter difference was 15.3 points in these newly admitted pairs and 8.2 points in the pairs matching on position. The coarse result of 12.9 points mixes those two populations. It cannot tell us what would happen with every motif held fixed.
+
+These shifts and the earlier timing result answer different questions. The chemical marks still lost the timing comparison. The [controls, limits and two counterexamples](READING.md) explain what we can establish without assuming the missing values resemble the observed ones. Run `python3 -S review.py matched` for a text version.
+
 ## How far does the result travel?
 
 The example above was chosen after seeing results. We also fixed a comparison in replicate 1 and applied it to replicate 2 across all 12 designs with five to eight sites in three DNA backgrounds. Each design was allowed its own rule and could change that rule between replicates. Only variation with sample time within a replicate was forbidden.

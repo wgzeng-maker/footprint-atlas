@@ -2,7 +2,25 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · What gets lost when we label a molecule?
+## Current review · 26 December 2026 · When do two molecules match?
+
+**Keep the count, positions and missing marks together.** Matching on fewer features gives more comparisons. It also groups together molecules that differ in ways we can measure.
+
+![On the seven-motif example, matching by count accepts many disagreements about position. The more detailed comparison admits a reversal in the shorter experiment.](mixtures/matched.svg)
+
+We went back to the same 12 sequencing libraries and retained partial calls. Matching on which motifs had two unmarked edges still left more promoter marking at 48 hours across all ways of filling the gaps. The minimum increase on this selected design was at least **2.61 percentage points**. With every edge recorded separately, the lower limit fell to **0.33 points**. In one mapping of the second replicate, [15 targeted changes](mixtures/READING.md#how-many-called-marks-would-have-to-be-wrong) after filling gaps could erase the difference. We have no evidence that these particular calls were wrong.
+
+The results concern the recorded reads. Neither detailed view passed the technical sampling check consistently. A separate 24-hour comparison allows **both signs** with every edge retained. We can demonstrate that ambiguity with two different completions of the same data.
+
+```sh
+python3 -S review.py matched
+python3 -S scripts/check_matched.py
+python3 -m footprint_atlas match mixtures/results/matched_example.csv --consistent
+```
+
+[Read the result](mixtures/README.md#what-counts-as-the-same-pattern) · [How the proof works](mixtures/READING.md) · [Try your own table](footprint_atlas/USAGE.md#match-partially-observed-patterns)
+
+## Earlier comparison · 26 December 2026 · What gets lost when we label a molecule?
 
 **Keep the software and the measurement checks. Hold the mechanism claim and further simulations.**
 

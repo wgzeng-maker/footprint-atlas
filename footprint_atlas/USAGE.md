@@ -159,6 +159,33 @@ high,80,0.75,40,0.60
 
 The example file compares downstream marking between a control and an inhibitor on one reporter. The program gives each pattern the smaller of its two sample fractions as weight, then sums the weighted differences of the means. It also reports the remainder and how much the result could change if either sample has too few observations for a pattern (default 10). A separate calculation uses only pattern counts and the two overall means. It gives the range of possible first means if the same response probabilities generated both samples while matching the second mean exactly. These are empirical checks, without sampling uncertainty. [Worked comparison](../exposure/README.md) · [Equations](../exposure/WITHIN.md)
 
+## Match partially observed patterns
+
+Use `match` to compare a binary outcome between two collections while requiring the same recorded pattern. Imagine drawing one early read and one late read independently, keeping the pair if its patterns agree. The result is the difference in the positive outcome fractions among these matches, late minus early. Common patterns on both sides get the most weight. Use `mixture` above if you want the smaller pattern fraction as the weight.
+
+```sh
+footprint-atlas match mixtures/results/matched_example.csv
+footprint-atlas match mixtures/results/matched_example.csv --consistent --json
+```
+
+The example lives in the [repository](https://github.com/wgzeng-maker/footprint-atlas/blob/main/mixtures/results/matched_example.csv). For another comparison use the following columns. Read `pattern` as text to preserve leading zeros. Keep exactly one row per pattern and outcome, with nonnegative integer frequencies in each sample.
+
+```csv
+pattern,outcome,early,late
+011,0,31,16
+011,1,10,27
+0?1,1,4,0
+110,?,3,5
+```
+
+Use `0` and `1` for known calls and `?` for a missing bit. Use the same features, order and meaning on both sides. A missing bit can take either value, even if another missing bit on that row is filled. The outcome must be free to vary separately from the pattern given the observed calls. For instance, use three disjoint promoter probes for the outcome and motif edges for the pattern. This cannot handle mutually exclusive labels or an outcome computed from those same incomplete pattern bits. A site removed by a DNA edit is structurally absent. Remove it from both patterns before comparing, and record the change in eligibility separately.
+
+* The default command gives conservative lower and upper limits allowing every possible match to count separately. If no match is guaranteed, it reports an unresolved result. `complete` here means the supplied pattern and outcome are both determined, even if a raw probe was missing.
+* `--consistent` keeps one assignment per observation. It tightens the limits and constructs actual examples near each end. When two examples have opposite signs, both directions are possible. A limit alone crossing zero can be inconclusive. The tighter method enumerates compatible labels for each row and limits the expansion to control memory. For highly ambiguous tables use the default command.
+* The example is the main 2-to-48-hour comparison from replicate 2 under the primary mapping. Requiring seven indicators to match gives +8.41 points among resolved patterns and outcomes. The tighter limits are +3.20 to +13.84 points across all permitted fillings. The [report](../mixtures/README.md#what-counts-as-the-same-pattern) also includes the other replicate and a second mapping. Its +2.61 is the weakest lower limit across all four.
+
+The limits concern the supplied records. They do not include sampling uncertainty or errors at known positions. `log_e_lower` is a separate one-sided technical score under independent sampling, in natural log units. The [proof and example](../mixtures/READING.md) explain the assumptions. The number of matched pairs can be much larger than the number of reads.
+
 ## Test a fixed response across samples
 
 Suppose every molecular pattern has its own probability of an outcome. Can these probabilities stay fixed as the mixture of patterns changes? Use at least two samples. The optional solver needs NumPy and SciPy.
