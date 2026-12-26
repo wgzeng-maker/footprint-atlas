@@ -332,6 +332,9 @@ def flat(x, limit):
         guts[key + "_pass"] = int(
             e is not None and e[key] is not None and e[key] <= limit
         )
+        if guts[key] is not None:
+            # Tiny positive attainable probabilities must never print as zero.
+            guts[key] = f"{guts[key]:.12g}"
     obs = e["observed"] if e is not None else None
     return dict(
         **out,
