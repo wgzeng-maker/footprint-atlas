@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 
 import numpy as np
 
-from footprint_atlas import data, design, store, workflow, cli, web
+from footprint_atlas import data, design, store, workflow, cli, web, pairs, review
 from footprint_atlas.confirmation import assess
 
 
@@ -134,10 +134,17 @@ class Run(unittest.TestCase):
         )
         self.assertIn("one edit", invoke("show", self.loc, "--group", "LL", bad=True))
         self.assertEqual(len(records(self.loc / "context.csv")), 8)
+        details = invoke(
+            "show", self.loc, a["edit"], "--source", "measured", "--pair", "1", "5"
+        )
+        self.assertIn("Fewer than five", details)
+        self.assertIn("2 same, 0 split", details)
+        self.assertIn("100.0% observed", details)
+        self.assertIn("possibly no support", details)
         self.assertIn(
-            "Fewer than five",
+            "No two draws can differ",
             invoke(
-                "show", self.loc, a["edit"], "--source", "measured", "--pair", "1", "5"
+                "show", self.loc, a["edit"], "--source", "predicted", "--pair", "1", "5"
             ),
         )
         self.assertIn(
@@ -164,6 +171,11 @@ class Run(unittest.TestCase):
             )
             self.assertEqual(len(root.findall(".//{*}node")), 70)
         rows = records(self.loc / b["counts"])
+        self.assertEqual(tuple(rows[0]), pairs.MEASURED_COLUMNS)
+        self.assertEqual(tuple(records(self.loc / a["counts"])[0]), pairs.PAIR_COLUMNS)
+        self.assertEqual(
+            (rows[0]["wtx1"], rows[0]["altx1"], rows[0]["wtxx"]), ("7", "5", "0")
+        )
         self.assertTrue(all(row["large"] == "" for row in rows if row["left"] == "1"))
         self.assertTrue(all(row["pilot_delta"] == "" for row in rows))
         html = (self.loc / "report.html").read_text()
@@ -171,6 +183,37 @@ class Run(unittest.TestCase):
         self.assertNotIn("GCAA" * 6, html)
         self.assertNotIn("@@SCRIPT@@", html)
         self.assertIn("default-src 'none'", html)
+
+    def test_archived_pair_without_partial_columns(self):
+        path = self.root / "pairs"
+        path.mkdir()
+        with gzip.open(path / "old.csv.gz", "wt", newline="") as f:
+            out = csv.writer(f)
+            out.writerow(pairs.PAIR_COLUMNS)
+            out.writerow((1, 2, 3, 4, 5, 6, 7, 8, 9, 10, "", "", "", "0", "", ""))
+        row = dict(
+            counts="pairs/old.csv.gz", source="measured", pairs=dict(n_ref=20, n_alt=34)
+        )
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            review.pair(self.root, row, (2, 1))
+        self.assertEqual(buf.getvalue().count("older file"), 1)
+        self.assertIn("70 same, 72 split", buf.getvalue())
+
+    def test_partial_pairs(self):
+        x = np.random.default_rng(7).integers(-1, 2, (101, 11))
+        ij = np.triu_indices(x.shape[1], 1)
+        complete = pairs.counts(x, ij)
+        partial = pairs.partial_counts(x, ij, complete)
+        for k, (i, j) in enumerate(zip(*ij, strict=True)):
+            self.assertEqual(
+                partial[k].tolist(),
+                [
+                    int(((x[:, i] == a) & (x[:, j] == b)).sum())
+                    for a, b in [(0, -1), (1, -1), (-1, 0), (-1, 1), (-1, -1)]
+                ],
+            )
+            self.assertEqual(complete[k].sum() + partial[k].sum(), len(x))
 
     def test_guard_and_grid(self):
         doc = sample(edit=40)

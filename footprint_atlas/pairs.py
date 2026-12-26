@@ -5,6 +5,7 @@ import numpy as np
 
 from .core import check, scan
 from .design import grid
+from .cooccurrence import PARTIAL
 
 PAIR_COLUMNS = (
     "left",
@@ -24,6 +25,9 @@ PAIR_COLUMNS = (
     "quiet_endpoints",
     "pilot_choice",
 )
+MEASURED_COLUMNS = PAIR_COLUMNS + tuple(
+    prefix + key for prefix in ("wt", "alt") for key in PARTIAL
+)
 
 
 @dataclass
@@ -40,6 +44,19 @@ def counts(x, ij):
     return np.column_stack(
         ((z.T @ z)[ij], mixed[ij], mixed.T[ij], (o.T @ o)[ij])
     ).astype(np.int64)
+
+
+def partial_counts(x, ij, cells):
+    """Recover 0?, 1?, ?0, ?1 and ?? from observed site and pair totals."""
+    zero, one = [(x == k).sum(0, dtype=np.int64) for k in (0, 1)]
+    i, j = ij
+    a, b, c, d = cells.T
+    single = np.column_stack(
+        [zero[i] - a - b, one[i] - c - d, zero[j] - a - c, one[j] - b - d]
+    )
+    out = np.column_stack([single, len(x) - cells.sum(1) - single.sum(1)])
+    check((out >= 0).all(), "Inconsistent pair and site totals")
+    return out
 
 
 def agreement_range(known, n):
@@ -88,9 +105,11 @@ def summarize(w, tag, cfg, *, measured=False):
         examples=[],
     )
 
+    columns = MEASURED_COLUMNS if measured else PAIR_COLUMNS
+
     def unresolved(reason):
         return Counted(
-            dict(meta, status=reason), np.empty((0, len(PAIR_COLUMNS)), dtype=np.int64)
+            dict(meta, status=reason), np.empty((0, len(columns)), dtype=np.int64)
         )
 
     if not measured and min(len(x), len(y)) < 192:
@@ -114,13 +133,15 @@ def summarize(w, tag, cfg, *, measured=False):
     meta.update(
         pairs=len(i), jointly_read=int((co > 0).sum()), supported=int((co >= 5).sum())
     )
-    table = np.zeros((len(i), len(PAIR_COLUMNS)), dtype=np.int64)
+    table = np.zeros((len(i), len(columns)), dtype=np.int64)
     table[:, 0] = p[i]
     table[:, 1] = p[j]
     table[:, 2:6] = wt
     table[:, 6:10] = alt
     pilot_choice = []
     if measured:
+        table[:, 16:21] = partial_counts(a, ij, wt)
+        table[:, 21:26] = partial_counts(b, ij, alt)
         # Mark directions robust to arbitrary missing calls on these rows.
         # This is deliberately independent of sampling uncertainty.
         u, v = agreement_range(wt, len(a))

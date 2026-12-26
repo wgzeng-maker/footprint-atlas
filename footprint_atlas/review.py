@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from .store import read_report, verify
-from . import profiles
+from . import profiles, cooccurrence
 
 
 def overview(report):
@@ -132,6 +132,26 @@ def pair(base, row, positions):
             "Measured difference clears the missingness check   "
             + str(bool(int(hit["large"])))
         )
+    prediction = row["source"] == "predicted"
+    kind = "draw" if prediction else "read"
+    print(f"Among two {kind}s differing at both sites, how often are both")
+    print(f"protected positions on the same {kind}? Ranges allow missing calls.")
+    for key, n in (("wt", meta["n_ref"]), ("alt", meta["n_alt"])):
+        fixed = [int(hit[key + k]) for k in cooccurrence.COMPLETE]
+        if all(key + k in hit for k in cooccurrence.PARTIAL):
+            extra = [int(hit[key + k]) for k in cooccurrence.PARTIAL]
+        elif sum(fixed) == n:
+            extra = [0] * 5
+        else:
+            print(
+                f"{key:5}  This older file lacks partial counts. Rebuild to see limits."
+            )
+            continue
+        if sum(fixed) + sum(extra) != n:
+            raise ValueError("Partial counts do not match the number of observations.")
+        result = cooccurrence.limits(fixed + extra)
+        print(f"{key:5}  {cooccurrence.display(result, prediction=prediction)}")
+    print(f"Comparisons reuse {kind}s. This summary does not identify bound proteins.")
     return hit
 
 

@@ -138,7 +138,9 @@ def score_record(r):
 def write_pairs(path, table, source):
     with store.text_output(path) as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(pairs.PAIR_COLUMNS)
+        writer.writerow(
+            pairs.MEASURED_COLUMNS if source == "measured" else pairs.PAIR_COLUMNS
+        )
         # Chunking avoids materializing a Python list of every integer in large panels.
         for j in range(0, len(table), 4096):
             rows = table[j : j + 4096].tolist()
@@ -147,7 +149,7 @@ def write_pairs(path, table, source):
                     if min(sum(row[2:6]), sum(row[6:10])) < 5:
                         row[13] = None
                     row[10:13] = [None] * 3
-                    row[14:] = [None] * 2
+                    row[14:16] = [None] * 2
             writer.writerows(rows)
 
 
