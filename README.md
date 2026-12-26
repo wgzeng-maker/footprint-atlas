@@ -6,7 +6,7 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
-**Current research.** [Which links in a molecular network can we trust?](pairing/README.md) Adding SMFNet's pair information improved forecasts on the original mouse DNA in 68 of 100 regions. The average reduction in squared error was small at **0.36%**. The five highest-ranked pairs often changed with a different batch of model draws. We now show what missing calls could do to a link. The mouse edits below remain predictions.
+**Current research.** [Which predicted changes hold up on another batch?](association/README.md) For 303 single-letter edits, we chose one striking pair of positions per edit. The weighted change in pairing shrank from **19.3 to 2.3 percentage points** when we checked the same links on separate predictions. The new network view keeps the first estimate, two later checks and the original measurement gaps together. The edited mouse DNA remains experimentally untested.
 
 ![The interactive report for R01-G922T shows how the fractions in four protection groups change. Most alternative draws fall in the high/high group.](docs/example.png)
 
@@ -35,6 +35,9 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py association
+python3 -S review.py association W13-G913T
+python3 -S review.py association W13-G913T --pair 604 1261
 python3 -S review.py pairing
 python3 -S review.py links W00
 python3 -S review.py matched
@@ -55,6 +58,7 @@ python3 -m pip install .
 footprint-atlas run --archive --sensitivity --out my_analysis/mouse
 footprint-atlas show my_analysis/mouse --window W13
 footprint-atlas verify my_analysis/mouse
+footprint-atlas association --archive --window W13 --out my_analysis/changes
 ```
 
 Open `my_analysis/mouse/report.html` for the interactive maps. The same directory contains tables and GraphML networks. For your own data, use the [aligned JSON or SMFNet HDF5 instructions](footprint_atlas/USAGE.md). Run `footprint-atlas run --demo --out my_analysis/demo` to see a constructed example where group-specific changes cancel in every single-site average.
@@ -63,6 +67,8 @@ Open `my_analysis/mouse/report.html` for the interactive maps. The same director
 
 | Question | Result |
 | --- | --- |
+| [Would a simpler screen suffice?](association/README.md#what-should-we-spend-compute-on) | On the 100-region panel, a pilot using individual positions kept 71% of the estimated pairing signal at one edit per region. A motif score alone kept 69%. Performance on a denser panel depended heavily on a single region. |
+| [What did the screen leave out?](association/METHODS.md#which-mutations-could-we-compare) | Requiring identical readable positions excluded every maximal motif-score disruption for 64 of 164 distinct motif placements. We cannot infer how those missing edits would affect accessibility. |
 | [When does keeping both sides paired help?](reference/README.md#does-keeping-the-two-sides-paired-help) | At a ten-point cutoff, pairing added eight edits to the 54 identified by separate flank percentages in complete predictions. Three of the eight had additional predictions. None of those three reached ten points again. Under the stricter coverage check, all 28 could be identified from the separate percentages. |
 | [Can we prioritize with fewer draws?](hidden/README.md#what-to-do-with-the-software) | The first 64 draws let us keep 287 of 790 edits. Ranking by mean absolute site change retained all 118 later pair flags. Using the largest site change kept 117 of 118. Of the flagged edits with extra draws, only 22 of 44 repeated at the chosen pair. |
 | [What can averages hide?](hidden/RESULTS.md) | At W13-G913T the predicted average over 60 sites shifted by +0.03 percentage points while one site rose by 58.6 points. We checked 2,766,818 edit–pair comparisons. |

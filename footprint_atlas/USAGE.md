@@ -44,6 +44,27 @@ In that example only 87 of 122 measured original molecules have both calls. Amon
 
 The [pairing benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/pairing/README.md) uses this summary to score forecasts on original DNA. The standard pilot and confirmation thresholds are unchanged.
 
+## Check changes in pairing
+
+Use this **separate prediction check** to see how the sign and size of a link change across model batches. It scans every retained pair before choosing highlights. It works on the archive, the demo and the aligned JSON or HDF5 predictions described below.
+
+```sh
+footprint-atlas association --archive --edit W13-G913T
+footprint-atlas association --archive --window W13 --out my_analysis/pairing
+footprint-atlas show my_analysis/pairing W13-G913T --pair 604 1261
+footprint-atlas verify my_analysis/pairing
+```
+
+Take two molecules that differ at both positions. Pairing is the fraction of such comparisons with the two protected calls on one molecule. Each displayed number is the predicted change from original to edited DNA, in percentage points. A negative value indicates more split calls. The read count and missing-call range describe **measured original DNA only**, when supplied. Missing gaps can make a wide range possible. These results cannot identify binding, a time order or a causal interaction.
+
+**Input assumptions.** Use ordered predictions from independent blocks of 16 draws, with any shared random numbers aligned across versions in the same block order. Different versions may reuse the same random numbers in a block. The input format cannot prove these assumptions. Avoid applying the statistic to shuffled rows, biological replicates or trajectories. The command uses the first 192 predictions per version. If there are fewer, it records the status and omits unsupported estimates. Missing predicted calls exclude that pair from the affected section. Edited measurements, if present, are outside this diagnostic. Run the standard measured workflow to inspect them.
+
+* **Pilot** uses the first 64 draws to pick up to five disjoint pairs by the absolute association contrast, which accounts for support in both tables. **B** and **C** use the next two sets of 64 on the same pairs. **Later** pools products from all 35 divisions of the same 128 later draws into two sets of four blocks. It can differ from the average of B and C. A repeated sign is descriptive. The summary uses a weighted squared change and can be negative from sampling noise. [Calculation and tests](https://github.com/wgzeng-maker/footprint-atlas/blob/main/association/METHODS.md)
+* `--separation 50` sets the minimum distance in bases for the summary and highlights. Shorter pairs remain in the ledger. `--links 5` limits the highlighted pairs, `--links 0` disables highlights. The default `--guard 5` omits sites at most five bases from each edited base. `--common` applies the exclusion around every edit in the window, including versions outside the selected edit. `--shared` permits a changed assay grid and compares only the intersection. Without it, a changed grid blocks comparison. Use both flags to keep a single position set across versions with changing grids.
+* `--out` creates a new folder. `changes.csv` contains one record per edit. `sites.csv` preserves readout membership and counts at each coordinate. `links.csv` contains highlights when present. `networks/` contains one undirected GraphML network per edit with all candidate positions and highlighted edges. `--all-links` adds every retained pair to GraphML. Try it with a single edit first because this can make very large files. `pairs/` always contains every retained pair in a compressed CSV. `association.json.gz` and `manifest.json` support terminal review and integrity checks. A default full archive export took about 34 seconds and 156 MiB on one CPU setup. Performance will vary.
+
+**Ledger fields.** The pilot, B and C columns `*_d` and `*_h` are integer numerators and weights for each section. Divide the first by the second only for positive weight. Divide `linear_sum` by twice `weight_sum` for the pooled later estimate. The ratio of summed `squared_sum` to summed `weight_sum` over complete pairs in scope times 10,000 gives the displayed squared estimate. Individual contributions use scale factors `24 × 16⁴` for the section and `35 × (24 × 16⁴)²` for the validation sums. Zero weight means an undefined comparison. Weight −1 marks missing predictions. The nine `recorded_*` cells refer to original reads with x for a missing call. All nine values are −1 when measurements are unavailable. A rank of zero means the pilot did not highlight the pair.
+
 ## Use your own data
 
 Use descriptive nonidentifying window, version and interval labels. They appear in the report. Use a letter or digit first, followed by letters, digits or `_ . + -` without spaces. Names are case insensitive for uniqueness. The identifier becomes `window-version`. Sequences must be aligned, ungapped and of equal length, with one or more substitutions relative to `WT`. Windows can have multiple versions. Insertions, deletions, unaligned reads and ambiguous bases are unsupported.

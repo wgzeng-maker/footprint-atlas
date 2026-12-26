@@ -2,8 +2,10 @@ PYTHON ?= python3
 
 .PHONY: demo check audit replication human variants transfer hidden reproduce figures field workflow reference reporters reporter-check
 .PHONY: pairing-check pairing pairing-trees
+.PHONY: association-check association
 
 demo:
+	$(PYTHON) -S review.py association
 	$(PYTHON) -S review.py pairing
 	$(PYTHON) -S review.py masks R01-G922T
 	$(PYTHON) -S review.py validation
@@ -13,7 +15,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check
+check: field reference reporter-check pairing-check association-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -35,6 +37,27 @@ check: field reference reporter-check pairing-check
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+association-check:
+	$(PYTHON) -S scripts/check_association.py
+	$(PYTHON) -S scripts/association_figures.py
+	$(PYTHON) -S review.py association W13-G913T --pair 604 1261
+	$(PYTHON) -m unittest -q association.test_effects association.test_compare association.test_matched association.test_screen association.test_inventory
+
+association: export OPENBLAS_NUM_THREADS=1
+association: export MKL_NUM_THREADS=1
+association: export OMP_NUM_THREADS=1
+association: association-check
+	$(PYTHON) -m association.design
+	$(PYTHON) -m association.inventory
+	$(PYTHON) -m association.run
+	$(PYTHON) -m association.matched
+	$(PYTHON) -m association.concentration
+	$(PYTHON) -m association.screen
+	$(PYTHON) -m association.cheap
+	$(PYTHON) -m association.dense
+	$(PYTHON) -m association.order
+	$(PYTHON) -m association.panel
 
 pairing-check:
 	$(PYTHON) -S scripts/check_pairing.py
@@ -153,10 +176,11 @@ reference:
 	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
-reproduce: audit replication human variants transfer hidden field reference workflow pairing
+reproduce: audit replication human variants transfer hidden field reference workflow pairing association
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/association_figures.py --write
 	$(PYTHON) -S scripts/pairing_figures.py --write
 	$(PYTHON) -S scripts/reporter_figures.py --write
 	$(PYTHON) -S scripts/measurement_figures.py --write

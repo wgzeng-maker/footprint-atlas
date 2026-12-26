@@ -7,6 +7,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Recount every [predicted pairing highlight](#changes-in-pairing) | `python3 -S scripts/check_association.py` | Python standard library |
+| Refit association forecasts, run matched checks and compare review budgets | `make association` | NumPy |
 | Review [pair forecasts, selection and conditional power](#paired-positions) | `python3 -S review.py pairing` or `python3 -S scripts/check_pairing.py` | Python standard library |
 | Refit the linear forecasts and repeat the two conditional tests | `make pairing` | NumPy |
 | Refit the stronger nonlinear controls, select pairs and rotate the nomination batch | `make pairing-trees` | [Optional dependencies](../pairing/requirements.txt) |
@@ -50,6 +52,28 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Changes in pairing
+
+The [association study](../association/README.md) uses the same original mouse reads and saved predictions. It requires no new SMFNet draws. To inspect the results or independently recount the 3,946 highlighted links with standard Python, run
+
+```sh
+python3 -S review.py association
+python3 -S review.py association W13-G913T --pair 604 1261
+python3 -S scripts/check_association.py
+python3 -S scripts/association_figures.py
+```
+
+With NumPy installed, `make association-check` also checks the algebra and data handling. `make association` recomputes the screen, forecasts, matching, score-selection audit and all published changes from the original compact data. Results include numerical checks of every division of eight blocks and the comparison to direct enumeration. The standard implementation does not download data.
+
+An optional full export check compares every integer pair table and every highlighted network edge. Allow about 200 MiB of free space and use a fresh output directory.
+
+```sh
+python3 -m footprint_atlas association --archive --out my_analysis/changes
+python3 -m association.panel --report my_analysis/changes
+```
+
+The [motif assignment projection](../association/design.csv) was derived from the original selection manifests. Their checksums and the extraction function are in [design.py](../association/design.py). The default verification uses these released assignments. With the public [demo.fa](https://huggingface.co/datasets/kundajelab/smfnet-data-ont-mesc/blob/a96ada63892c4834156d5942abca198527293516/demo/demo.fa) from the [measurement audit](../visibility/DATA.md), `python3 -m association.inventory --fasta demo.fa` also verifies the four upstream searches that extend outside the local DNA crop.
 
 ## Paired positions
 

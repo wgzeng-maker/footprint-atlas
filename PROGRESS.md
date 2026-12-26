@@ -2,7 +2,28 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · Which links would we pick twice?
+## Current review · 26 December 2026 · Which predicted changes hold up?
+
+**Use the maps for inspection. Hold a larger simulation campaign.** The model predicts a repeatable change in how protected marks pair up across the main panel. The strongest individual links are unstable. A simple screen performs well enough here that the extra cost of ranking by pairs has no demonstrated benefit.
+
+![The second W13 link reverses sign between checks. The fifth keeps the same direction.](association/example.svg)
+
+| Decision | What informed it |
+| --- | --- |
+| Keep all pairs accessible and show later checks beside each highlighted link. | Only 317 of 1,512 W single-edit highlights repeated the original direction in both later batches. |
+| Keep the comparison with an upstream edit. Limit claims about CTCF. | The motif change produced the larger estimate in 42 of 61 regions. Five regions accounted for 96% of the net contrast. |
+| Retain simple motif and single-position baselines. | With one edit per W window, the original motif score retained 69% of estimated pairing signal and a 16-draw site pilot retained 71%. The denser R panel was sensitive to R01. |
+| Separate effects from detectability. | The assay-grid restriction excluded all strongest score losses in 64 of 164 motif placements. We only have measurements on the original DNA. |
+
+The command below works in a checkout with Python 3.12 alone.
+
+```sh
+python3 -S review.py association W13-G913T
+```
+
+[Illustrated review](association/README.md) · [Evidence and assumptions](association/METHODS.md) · [Export networks](footprint_atlas/USAGE.md#check-changes-in-pairing)
+
+## Earlier review · 26 December 2026 · Which links would we pick twice?
 
 **Use the network to choose what to examine. Keep the strength of the evidence visible.** We found a small benefit from keeping the model's pair information on original DNA and a large cost to choosing and scoring links with the same draws.
 
