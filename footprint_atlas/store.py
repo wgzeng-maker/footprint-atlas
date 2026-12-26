@@ -46,7 +46,9 @@ def verify(base):
     entries = doc.get("files")
     if (
         not isinstance(entries, dict)
-        or not set(entries).intersection({"report.json.gz", "plan.json"})
+        or not set(entries).intersection(
+            {"report.json.gz", "plan.json", "association.json.gz"}
+        )
         or not all(
             isinstance(k, str) and isinstance(v, str) and len(v) == 64
             for k, v in entries.items()

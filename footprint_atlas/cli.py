@@ -7,6 +7,76 @@ from pathlib import Path
 from . import __version__
 
 
+def association_parser(commands):
+    p = commands.add_parser(
+        "association",
+        allow_abbrev=False,
+        help="Check predicted changes in how two marks occur together across independent batches.",
+        description="Use ordered predictions only. Assumes separate seed blocks of 16 in the same order for both sequences. The first 64 draws select links. The next 128 evaluate them.",
+    )
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument(
+        "--archive",
+        action="store_true",
+        help="Saved mouse predictions and original coverage",
+    )
+    src.add_argument("--demo", action="store_true", help="Synthetic software check")
+    src.add_argument(
+        "--input",
+        type=Path,
+        help="Aligned JSON or SMFNet v2 HDF5 with ordered model predictions",
+    )
+    p.add_argument("--map", type=Path, help="Native HDF5 region mapping TSV")
+    p.add_argument("--window", help="Only this window")
+    p.add_argument("--edit", help="One window-version ID")
+    p.add_argument(
+        "--pair",
+        nargs=2,
+        type=int,
+        metavar=("LEFT", "RIGHT"),
+        help="With --edit, show one specific pair, including short pairs",
+    )
+    p.add_argument(
+        "--guard",
+        type=int,
+        default=5,
+        help="Omit sites up to this many bases from an edit. Default 5",
+    )
+    p.add_argument(
+        "--separation",
+        type=int,
+        default=50,
+        help="Minimum distance in bases for summaries and highlights. Ledger includes shorter pairs",
+    )
+    p.add_argument(
+        "--links",
+        type=int,
+        default=5,
+        help="Number of pilot highlights per edit. Default 5",
+    )
+    p.add_argument(
+        "--shared",
+        action="store_true",
+        help="Allow intersection of changed assay grids",
+    )
+    p.add_argument(
+        "--common",
+        action="store_true",
+        help="Apply the guard around every edited base in each window",
+    )
+    p.add_argument(
+        "--out",
+        type=Path,
+        help="New directory for tables, integer pair ledgers and networks",
+    )
+    p.add_argument(
+        "--all-links",
+        action="store_true",
+        help="Include every ledger edge in GraphML. Can make very large files",
+    )
+    return p
+
+
 def parser():
     root = argparse.ArgumentParser(
         prog="footprint-atlas", description=__doc__, allow_abbrev=False
@@ -179,6 +249,7 @@ def parser():
         help="Tighten the lower limit and find a feasible completion. Requires NumPy.",
     )
     p.add_argument("--json", action="store_true", help="Print the result as JSON")
+    association_parser(commands)
     return root
 
 
@@ -238,7 +309,11 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "response":
+        if args.action == "association":
+            from . import association_report
+
+            association_report.run(args)
+        elif args.action == "response":
             from . import response
 
             with args.table.open(encoding="utf-8-sig", newline="") as stream:
@@ -269,6 +344,16 @@ def main(argv=None):
                 print(json.dumps(summary, allow_nan=False, indent=2))
             else:
                 mixture.show(summary)
+        elif (
+            args.action == "show" and (args.directory / "association.json.gz").is_file()
+        ):
+            from . import association_report
+
+            if args.source or args.site is not None or args.group or args.span:
+                raise ValueError(
+                    "Association reports support --window, an edit ID or an edit with --pair"
+                )
+            association_report.show(args.directory, args.edit, args.window, args.pair)
         elif args.action == "show":
             from .review import show
 
