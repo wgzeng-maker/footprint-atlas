@@ -55,7 +55,7 @@ def cut(a, b, s):
     return (1, max(a, b)) if high else (-1, min(a, b))
 
 
-def solve(calls, targets, s):
+def solve(calls, targets, s, *, quotas=None, thresholds=None, spans=None):
     """Find one assignment. A cell always has the same variable across incident edges."""
     unknowns = {
         (p, j): ix
@@ -78,19 +78,28 @@ def solve(calls, targets, s):
             values.append(float(v))
         lower.append(float(rhs))
 
+    if quotas is not None:
+        for p, h in calls.items():
+            cells = [(unknowns[p, int(i)], 1) for i in np.flatnonzero(h < 0)]
+            constraint(cells, quotas[p])
+            constraint([(k, -1) for k, v in cells], -quotas[p])
     for (p, q), (a, b) in targets.items():
         direction, d = cut(a, b, s)
         if not direction:
             continue
-        coef = -direction * d / UNIT
+        coef = -direction * d / UNIT if thresholds is None else 0
+        if spans is not None and thresholds is None:
+            coef = -direction * float(spans[p, q][1])
         lhs = []
-        constant = 0
+        constant = 0 if thresholds is None else -direction * thresholds[p, q]
         for j, (x, y) in enumerate(zip(calls[p], calls[q], strict=True)):
+            if spans is not None and not spans[p, q][0][j]:
+                continue
             if x == 0:
                 continue
             if x == 1:
                 constant += coef
-            else:
+            elif coef:
                 lhs.append((unknowns[p, j], coef))
             if y == 0:
                 continue
@@ -123,7 +132,7 @@ def solve(calls, targets, s):
         integrality=np.arange(index) < len(unknowns),
         bounds=bounds,
         constraints=LinearConstraint(a, np.array(lower), np.inf),
-        options={"time_limit": 8.0},
+        options={"time_limit": 2.0 if quotas is not None else 8.0},
     )
     if status.x is None:
         return None
@@ -133,7 +142,7 @@ def solve(calls, targets, s):
     return filled
 
 
-def confirm(given, answer, targets, sign):
+def check_calls(given, answer):
     """Ignore all solver auxiliaries. Check every original call and all losses exactly."""
     for p, h in given.items():
         require(
@@ -144,6 +153,10 @@ def confirm(given, answer, targets, sign):
             ),
             "Changed observation",
         )
+
+
+def confirm(given, answer, targets, sign):
+    check_calls(given, answer)
     total = 0
     for (p, q), (a, b) in targets.items():
         n = sum(map(int, answer[p]))
