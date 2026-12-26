@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="675" viewBox="0 0 1120 675" role="img">
+<title>Keep both averages fixed and rearrange which two marks occur together</title><desc>Three ways of pairing the exact same site totals. The second-site rate in the protected group could decrease or increase. Only the middle panel shows the actual model draws.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="675.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MOLECULES   /   WHAT DOES THE EDITED PAIR ADD?</text>
+<text x="44.0" y="90.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">Same two averages, opposite answers</text>
+<text x="44.0" y="128.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">In each panel, 2,437 of 3,520 draws have 1435 protected and 1,768 have 1480 protected.</text>
+<text x="44.0" y="180.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">How often is 1480 protected among the draws with 1435 protected?</text>
+<rect x="44.0" y="204.0" width="332.0" height="310.0" fill="#FFF3DF" rx="10"/>
+<text x="64.0" y="241.0" fill="#985C0C" font-size="21" font-weight="700" text-anchor="start">Fewest together</text>
+<text x="64.0" y="288.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">28.1%</text>
+<text x="64.0" y="318.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">685 of 2,437 in this group</text>
+<rect x="64.0" y="339.0" width="202.2" height="105.0" fill="#FFFFFF" rx="0"/>
+<rect x="64.0" y="414.5" width="202.2" height="29.5" fill="#985C0C" rx="0"/>
+<rect x="266.2" y="339.0" width="89.8" height="105.0" fill="#FFFFFF" rx="0"/>
+<rect x="266.2" y="339.0" width="89.8" height="105.0" fill="#455D6E" rx="0"/>
+<line x1="266.2" y1="338.0" x2="266.2" y2="446.0" stroke="#152D42" stroke-width="2"/>
+<text x="64.0" y="485.0" fill="#BB472E" font-size="18" font-weight="700" text-anchor="start">−36.99 points vs original</text>
+<rect x="394.0" y="204.0" width="332.0" height="310.0" fill="#E6F4F0" rx="10"/>
+<text x="414.0" y="241.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">SMFNet prediction</text>
+<text x="414.0" y="288.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">57.3%</text>
+<text x="414.0" y="318.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">1,396 of 2,437 in this group</text>
+<rect x="414.0" y="339.0" width="202.2" height="105.0" fill="#FFFFFF" rx="0"/>
+<rect x="414.0" y="383.9" width="202.2" height="60.1" fill="#00766C" rx="0"/>
+<rect x="616.2" y="339.0" width="89.8" height="105.0" fill="#FFFFFF" rx="0"/>
+<rect x="616.2" y="407.9" width="89.8" height="36.1" fill="#455D6E" rx="0"/>
+<line x1="616.2" y1="338.0" x2="616.2" y2="446.0" stroke="#152D42" stroke-width="2"/>
+<text x="414.0" y="485.0" fill="#BB472E" font-size="18" font-weight="700" text-anchor="start">−7.81 points vs original</text>
+<rect x="744.0" y="204.0" width="332.0" height="310.0" fill="#FFF3DF" rx="10"/>
+<text x="764.0" y="241.0" fill="#985C0C" font-size="21" font-weight="700" text-anchor="start">Most together</text>
+<text x="764.0" y="288.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">72.5%</text>
+<text x="764.0" y="318.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">1,768 of 2,437 in this group</text>
+<rect x="764.0" y="339.0" width="202.2" height="105.0" fill="#FFFFFF" rx="0"/>
+<rect x="764.0" y="367.8" width="202.2" height="76.2" fill="#985C0C" rx="0"/>
+<rect x="966.2" y="339.0" width="89.8" height="105.0" fill="#FFFFFF" rx="0"/>
+<rect x="966.2" y="444.0" width="89.8" height="0.0" fill="#455D6E" rx="0"/>
+<line x1="966.2" y1="338.0" x2="966.2" y2="446.0" stroke="#152D42" stroke-width="2"/>
+<text x="764.0" y="485.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="start">+7.45 points vs original</text>
+<text x="44.0" y="553.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">The left part of each box is the 1435 protected group. Filled area means 1480 is protected.</text>
+<text x="44.0" y="593.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">The original group rate was 65.1%. Only the middle panel uses the predicted pairing.</text>
+<line x1="44.0" y1="616.0" x2="1076.0" y2="616.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="44.0" y="650.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">The extremes are mathematical possibilities at fixed counts. Neither represents an extra model run.</text>
+</g>
+</svg>

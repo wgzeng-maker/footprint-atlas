@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="735" viewBox="0 0 1120 735" role="img">
+<title>One predicted change inside two groups</title><desc>At site 1435 the protected group grows. Within that group, protection at site 1480 drops from 65.1 to 57.3 percent. The whole sample drops by 4.09 percentage points.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="735.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">SMFNET   /   MOUSE R02     •     MODEL PREDICTIONS</text>
+<text x="44.0" y="90.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">One DNA edit changes the mix of molecules</text>
+<text x="44.0" y="128.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Group the draws by site 1435. Then ask how often site 1480 is protected in each group.</text>
+<rect x="44.0" y="155.0" width="1032.0" height="78.0" fill="#152D42" rx="10"/>
+<text x="68.0" y="188.0" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="start">G → T at position 1404</text>
+<text x="68.0" y="216.0" fill="#CCE5ED" font-size="17" font-weight="400" text-anchor="start">3,520 draws per sequence</text>
+<line x1="470.0" y1="191.0" x2="1020.0" y2="191.0" stroke="#94ADBE" stroke-width="2"/>
+<line x1="470.0" y1="197.0" x2="1020.0" y2="197.0" stroke="#94ADBE" stroke-width="2"/>
+<circle cx="553.0" cy="194.0" r="7.0" fill="#8BE7D3" stroke="none" stroke-width="1.6"/>
+<text x="553.0" y="181.0" fill="#8BE7D3" font-size="15" font-weight="700" text-anchor="middle">Edit</text>
+<text x="553.0" y="221.0" fill="#8BE7D3" font-size="15" font-weight="700" text-anchor="middle">1404</text>
+<circle cx="711.1" cy="194.0" r="7.0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="711.1" y="181.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">Group</text>
+<text x="711.1" y="221.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">1435</text>
+<circle cx="940.6" cy="194.0" r="7.0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="940.6" y="181.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">Readout</text>
+<text x="940.6" y="221.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">1480</text>
+<line x1="560.0" y1="233.0" x2="560.0" y2="254.0" stroke="#455D6E" stroke-width="2"/>
+<line x1="296.0" y1="254.0" x2="824.0" y2="254.0" stroke="#455D6E" stroke-width="2"/>
+<line x1="296.0" y1="254.0" x2="296.0" y2="275.0" stroke="#455D6E" stroke-width="2"/>
+<circle cx="296.0" cy="275.0" r="4.0" fill="#455D6E" stroke="none" stroke-width="1.6"/>
+<rect x="44.0" y="275.0" width="504.0" height="245.0" fill="#F4F7F8" rx="11"/>
+<rect x="44.0" y="275.0" width="504.0" height="76.0" fill="#E9F0F8" rx="11"/>
+<text x="66.0" y="307.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Site 1435 is accessible</text>
+<text x="66.0" y="335.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Share of draws     39.0%  →  30.8%</text>
+<text x="66.0" y="384.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Site 1480 protected in this group</text>
+<text x="66.0" y="417.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Original</text>
+<rect x="156.0" y="403.0" width="273.0" height="14.0" fill="#D9E4E8" rx="4"/>
+<rect x="156.0" y="403.0" width="102.3" height="14.0" fill="#2858A3" rx="4"/>
+<text x="525.0" y="417.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="end">37.5%</text>
+<text x="66.0" y="450.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Edited</text>
+<rect x="156.0" y="436.0" width="273.0" height="14.0" fill="#D9E4E8" rx="4"/>
+<rect x="156.0" y="436.0" width="93.8" height="14.0" fill="#00766C" rx="4"/>
+<text x="525.0" y="450.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">34.3%</text>
+<text x="66.0" y="493.0" fill="#BB472E" font-size="20" font-weight="700" text-anchor="start">−3.13 percentage points</text>
+<line x1="824.0" y1="254.0" x2="824.0" y2="275.0" stroke="#455D6E" stroke-width="2"/>
+<circle cx="824.0" cy="275.0" r="4.0" fill="#455D6E" stroke="none" stroke-width="1.6"/>
+<rect x="572.0" y="275.0" width="504.0" height="245.0" fill="#F4F7F8" rx="11"/>
+<rect x="572.0" y="275.0" width="504.0" height="76.0" fill="#E6F4F0" rx="11"/>
+<text x="594.0" y="307.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Site 1435 is protected</text>
+<text x="594.0" y="335.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Share of draws     61.0%  →  69.2%</text>
+<text x="594.0" y="384.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Site 1480 protected in this group</text>
+<text x="594.0" y="417.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Original</text>
+<rect x="684.0" y="403.0" width="273.0" height="14.0" fill="#D9E4E8" rx="4"/>
+<rect x="684.0" y="403.0" width="177.7" height="14.0" fill="#2858A3" rx="4"/>
+<text x="1053.0" y="417.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="end">65.1%</text>
+<text x="594.0" y="450.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Edited</text>
+<rect x="684.0" y="436.0" width="273.0" height="14.0" fill="#D9E4E8" rx="4"/>
+<rect x="684.0" y="436.0" width="156.4" height="14.0" fill="#00766C" rx="4"/>
+<text x="1053.0" y="450.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">57.3%</text>
+<text x="594.0" y="493.0" fill="#BB472E" font-size="20" font-weight="700" text-anchor="start">−7.81 percentage points</text>
+<text x="44.0" y="562.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Change at site 1480 across all draws</text>
+<text x="44.0" y="610.0" fill="#00766C" font-size="31" font-weight="700" text-anchor="start">+2.28</text>
+<text x="44.0" y="639.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">From group sizes</text>
+<text x="421.0" y="610.0" fill="#BB472E" font-size="31" font-weight="700" text-anchor="start">−6.37</text>
+<text x="421.0" y="639.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">From rates inside groups</text>
+<text x="840.0" y="610.0" fill="#BB472E" font-size="31" font-weight="700" text-anchor="start">−4.09</text>
+<text x="840.0" y="639.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Total change</text>
+<text x="337.0" y="614.0" fill="#455D6E" font-size="31" font-weight="400" text-anchor="start">+</text>
+<text x="754.0" y="614.0" fill="#455D6E" font-size="31" font-weight="400" text-anchor="start">=</text>
+<line x1="44.0" y1="665.0" x2="1076.0" y2="665.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="44.0" y="702.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">All changes are in percentage points. No edited molecules were measured in this study.</text>
+</g>
+</svg>

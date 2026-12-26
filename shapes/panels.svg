@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="583" viewBox="0 0 1120 583" role="img">
+<title>A smaller mutation panel can make responses look simpler</title><desc>In ten densely edited regions, one direction captures 88.7 percent of estimated signal. Subsampling to two edits raises this fraction to 97 percent. Removing R01 reduces the full estimate to 65.5 percent.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="583.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">COMPRESSION   /   WHOLE PATTERNS</text>
+<text x="44.0" y="90.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">Two edits can make a region look simple</text>
+<text x="44.0" y="128.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">How much of the change across DNA versions follows one main direction in each region?</text>
+<rect x="44.0" y="156.0" width="1032.0" height="48.0" fill="#F4F7F8" rx="6"/>
+<circle cx="68.0" cy="180.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="87.0" y="187.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">All available single edits</text>
+<circle cx="437.0" cy="180.0" r="7.0" fill="#FFFFFF" stroke="#985C0C" stroke-width="1.6"/>
+<text x="455.0" y="187.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">All ways to keep just two edits per R region</text>
+<line x1="408.0" y1="231.0" x2="408.0" y2="463.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="408.0" y="490.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">0%</text>
+<line x1="563.8" y1="231.0" x2="563.8" y2="463.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="563.8" y="490.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">25%</text>
+<line x1="719.5" y1="231.0" x2="719.5" y2="463.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="719.5" y="490.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">50%</text>
+<line x1="875.2" y1="231.0" x2="875.2" y2="463.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="875.2" y="490.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">75%</text>
+<line x1="1031.0" y1="231.0" x2="1031.0" y2="463.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="1031.0" y="490.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">100%</text>
+<text x="44.0" y="260.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">100 W regions</text>
+<text x="44.0" y="284.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">2 to 5 edits per region</text>
+<line x1="408.0" y1="260.0" x2="1024.2" y2="260.0" stroke="#CDECE3" stroke-width="8"/>
+<circle cx="1024.2" cy="260.0" r="9.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="1008.2" y="267.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">98.9%</text>
+<text x="44.0" y="346.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">10 R regions</text>
+<text x="44.0" y="370.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">37 to 57 edits per region</text>
+<line x1="408.0" y1="346.0" x2="960.4" y2="346.0" stroke="#CDECE3" stroke-width="8"/>
+<circle cx="960.4" cy="346.0" r="9.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="944.4" y="353.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">88.7%</text>
+<line x1="971.4" y1="346.0" x2="1002.1" y2="346.0" stroke="#BB944E" stroke-width="2"/>
+<circle cx="1012.1" cy="346.0" r="8.0" fill="#FFFFFF" stroke="#985C0C" stroke-width="1.6"/>
+<text x="1012.1" y="329.0" fill="#985C0C" font-size="18" font-weight="700" text-anchor="middle">97.0%</text>
+<text x="44.0" y="432.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">9 R regions</text>
+<text x="44.0" y="456.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">After leaving out R01</text>
+<line x1="408.0" y1="432.0" x2="816.3" y2="432.0" stroke="#CDECE3" stroke-width="8"/>
+<circle cx="816.3" cy="432.0" r="9.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="800.3" y="439.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">65.5%</text>
+<line x1="827.3" y1="432.0" x2="964.1" y2="432.0" stroke="#BB944E" stroke-width="2"/>
+<circle cx="974.1" cy="432.0" r="8.0" fill="#FFFFFF" stroke="#985C0C" stroke-width="1.6"/>
+<text x="974.1" y="415.0" fill="#985C0C" font-size="18" font-weight="700" text-anchor="middle">90.9%</text>
+<line x1="44.0" y1="511.0" x2="1076.0" y2="511.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="44.0" y="540.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">First 64 draws fit the direction. The next 128 estimate its share of weighted squared change.</text>
+<text x="44.0" y="566.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">R01 supplies most of the R signal. A large fraction does not establish a biological mechanism.</text>
+</g>
+</svg>
