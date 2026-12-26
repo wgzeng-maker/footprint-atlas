@@ -1,0 +1,33 @@
+# Do predictions of three-site *changes* repeat?
+
+[Original data question](PLAN.md) · [Prediction provenance](../hidden/DATA.md) · [Scope of the within-group scan](../shapes/WITHIN.md)
+
+## Decision before scoring edits
+
+Adding a three-site contrast gave a small gain on the original W calls with the linear fit. A different question matters for an automated mutation map. Can the first 64 draws highlight a three-position relationship that changes reproducibly beyond the single and pair counts at those three positions?
+
+This retrospective screen reuses extensively studied simulations. It is a test of repeatability *inside the model*. It cannot validate a molecular effect in cells. Do not order new predictions merely because the software can draw a link.
+
+## Fixed search and selected examples
+
+Use the same 110 original windows, 742 single substitutions and the same shared grid as the [four-row study](../quartets/PLAN.md). Scan all 81,376,368 combinations of an edit with three retained sites. Present triples with both gaps at least 50 bases as the primary result. Keep a distinct inventory of shorter triples. Include every version with no eligible choice as a nonselection. Ignore double substitutions and follow-up rows.
+
+For each combination make two eight-cell tables in order 000 through 111 on the first 64 predictions. One table is for the original and one for the edit. At each sequence let L be the sum of the logs of counts plus 0.5 in odd cells minus the corresponding sum in even cells. Let V be the sum of all eight reciprocal smoothed counts. Use the signed difference (edited L minus original L) divided by the square root of the sum of both V values to **rank** triples. This ranking need not be calibrated and its nominal standard error ignores shared randomness. Prefer the largest absolute value in each gap category, breaking ties in ascending coordinate order. No choice by measured coverage or later effect. Report the actual cell counts and show missing original calls.
+
+Retain two disjoint sets of 64 evaluation draws, A and B. Check if both later differences have the pilot sign using the same smoothing within each version and batch. Ties count as failures. Compare magnitudes of the pilot and later estimates. Report counts, never use a chance rate based on independent fair signs. A skewed sign distribution and ties can affect this comparison.
+
+## What is being held fixed?
+
+For any triple, consider four molecules that show each of the four possible calls exactly once at every pair. The two possible arrangements contain the even or the odd words. For a sample histogram let E and O be the corresponding products of the four counts. Select two such sets, one from each version, which differ in parity. The edit receives the odd set in O(edit) E(original) of these comparisons and the even set in E(edit) O(original) of them. Under independent draws the population odds for the first outcome are the ratio of the three-way odds contrasts of the two sequence versions. Single-site and pair terms can vary freely. This definition concerns a marginal three-position distribution, without conditioning on the remainder of the molecule.
+
+For the aggregate score cross A from the edit with B from the original and then B from the edit with A from the original. Sum those two comparisons. This avoids using the same random seed on both sides of a comparison. They are **not** two independent replications. As a second calculation, require each contributing set of four to use one draw from each of the four different seed blocks of 16 in its half. Count the 24 assignments of words to blocks exactly. The first 64 draws always choose and score the early direction. Neither version of the aggregate uses a pilot row to measure later success.
+
+## Panel comparison
+
+* Primary panel W has different seeds per region. Report R separately because seeds repeat across regions. R00 and R01 also have earlier numerical differences. Summarize each region by weighting its edit and triple comparisons by the number of informative allocations described above. Give regions equal weight. Also report coverage, the number of edits contributing, the two chromosomes separately and leave-one-region-out ranges. Use 10,000 paired resamples of whole W windows stratified by chromosome, fitted models held fixed. R resampling is descriptive alone.
+* First ask how often the early direction matches the later allocation, giving half credit to an exact tie. Compare this rate with 50%. Then score a fixed no-change forecast, the raw smoothed early probability, and linear calibrations learned on the opposite W chromosome. The last two fits compare changes in individual frequencies and all three pair tables **with and without** the direct three-position score. Use antisymmetric features and weighted ridge with no intercept on the signed response (plus one for odd in the edit, minus one for odd in the original), scaled to unit root mean square at training. Penalty 0.001. Report squared error on that signed scale, including any extrapolation. These scores are real estimates, without a probability constraint. Use the same procedure in each gap category and with the distinct-block variant.
+* The primary test of added information is reduction in error from including the signed three-position ranking. Require improvement on both W chromosomes, a positive lower descriptive 95% limit and a positive mean after omitting any one region, including under the block check. Also require improvement over predicting zero for operational use. A gain in the weighted population does not validate the best link for an edit. Do not treat the enormous number of overlapping combinations as sample size.
+
+## Individual evidence
+
+For each selected primary triple condition on the three complete pair tables in each version and the combined total of 111 across the versions. Under equal three-way log odds, independent draws within and between samples give relative weights equal to reciprocal products of all sixteen cell factorials. Compare the two independent-seed halves crosswise as above. Take the larger of the two one-sided tail probabilities in the pilot direction. Use a threshold of 0.05 divided by 742, including nonselections. Do not assume independence of the two checks. This calculation assumes independent individual draws, an assumption separate from the block check. Record the minimum possible tail in each comparison to show lack of power. Treat the short-gap category and all other performance summaries as descriptive. If no individual link passes, label the network exploratory.
