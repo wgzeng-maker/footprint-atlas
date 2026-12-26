@@ -70,18 +70,24 @@ def endpoint(fixed, extra, *, upper=False):
     return total / size if size else None
 
 
-def log_evidence(win, loss, early, late):
+def log_evidence(win, loss, early, late, *, depth=1.0):
     """Log of a lower bound on an e-value for no positive matched shift.
 
     Use only for binary scores in {-1,0,+1}. Each observation would enter once
     per random disjoint pairing. The average over pairings dominates its
     geometric mean. The full cross product estimates the latter exactly.
     """
-    if min(early, late) <= 0 or win < 0 or loss < 0 or win + loss > early * late:
+    if (
+        not 0 < depth <= 1
+        or min(early, late) <= 0
+        or win < 0
+        or loss < 0
+        or win + loss > early * late
+    ):
         raise ValueError("Invalid matched-pair table")
 
     def score(t):
-        return (win * log1p(t) + loss * log1p(-t)) / max(early, late)
+        return depth * (win * log1p(t) + loss * log1p(-t)) / max(early, late)
 
     values = [score(t) for t in GRID]
     top = max(values)

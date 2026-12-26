@@ -282,6 +282,9 @@ def comparison(a, b):
                 log_lower=matching.log_evidence(
                     fixed[1], fixed[-1] + optional[-1], a.total, b.total
                 ),
+                log_tenth=matching.log_evidence(
+                    fixed[1], fixed[-1] + optional[-1], a.total, b.total, depth=0.1
+                ),
                 log_assigned=matching.log_evidence(
                     fixed[1],
                     fixed[-1] + optional[-1] + fail[-1],
