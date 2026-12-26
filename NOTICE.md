@@ -10,6 +10,8 @@
 
 ## Data
 
+The [analysis of group sizes and within-group changes](shapes/README.md) uses the same [prediction archives](hidden/DATA.md), [original measurements](reference/README.md) and [hybrid strain data](visibility/DATA.md#the-four-position-pilot) credited below. The installable package includes the additional packed prediction draws for offline reproduction of the screen.
+
 The [pairing study](pairing/README.md) reuses the [mouse ONT demonstration and archived draws](hidden/DATA.md) and the [hybrid mouse short-read calls and four-position forecasts](visibility/DATA.md). Its graphs contain local model offsets. It adds fitted forecasts, aggregate tables and conditional probability bounds. The two studies used different experimental systems.
 
 The [partially observed reporter tables](mixtures/READING.md) reuse the same 12 Doughty harvest libraries listed in the [run ledger](mixtures/time_libraries.csv). The alternate completions and promoter changes are mathematical examples derived from counts. They are not additional observations.

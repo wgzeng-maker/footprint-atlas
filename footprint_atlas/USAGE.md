@@ -65,6 +65,40 @@ Take two molecules that differ at both positions. Pairing is the fraction of suc
 
 **Ledger fields.** The pilot, B and C columns `*_d` and `*_h` are integer numerators and weights for each section. Divide the first by the second only for positive weight. Divide `linear_sum` by twice `weight_sum` for the pooled later estimate. The ratio of summed `squared_sum` to summed `weight_sum` over complete pairs in scope times 10,000 gives the displayed squared estimate. Individual contributions use scale factors `24 × 16⁴` for the section and `35 × (24 × 16⁴)²` for the validation sums. Zero weight means an undefined comparison. Weight −1 marks missing predictions. The nine `recorded_*` cells refer to original reads with x for a missing call. All nine values are −1 when measurements are unavailable. A rank of zero means the pilot did not highlight the pair.
 
+## Look inside the groups
+
+The `within` command chooses one pair of readouts per single edit using the first 64 predicted molecules per DNA version. Its question is whether changing the fraction in each group would predict the wrong direction for the overall change. The [worked example](https://github.com/wgzeng-maker/footprint-atlas/blob/main/shapes/README.md) shows why a pair of measurements on one molecule can settle which group changed.
+
+```sh
+footprint-atlas within --demo
+footprint-atlas within --archive --edit R02-G1404T --out my_analysis/groups
+footprint-atlas verify my_analysis/groups
+footprint-atlas show my_analysis/groups R02-G1404T --joint 1768
+footprint-atlas show my_analysis/groups --window R02
+```
+
+**Read the two branches.** X is the first chosen event. Split the molecules by whether X occurred, then count the second event Y in each group. Either event can be an accessible or a protected call. Group membership has no biological time direction. A label such as `R02-G1404T` refers to a window, an original letter, a zero-based offset and a new letter. Site numbers use the same coordinate system. Open `report.html` locally to select another edit or move the slider. The slider and `--joint` change the number of edited molecules with both events while preserving both edited site totals. The test results and exports always describe the supplied data.
+
+**Read the evidence.** The directional screen looks for an increase in X, a decrease in Y and positive association on the original DNA. “Signs only” means the directions repeated but the full rule did not pass. The test also checks whether the two separate frequencies by themselves allow stable rates at the observed proportions. A row candidate passes a multiple-comparison adjustment assuming independent row pairs. The separate block result allows arbitrary dependence within groups of 16. The conditional test asks about decreases within each group. A positive `row_bound` or `block_bound` gives a lower limit under that assumption. Failure to select or pass leaves the question open. All these tests concern simulation noise. Original-DNA coverage and the ranges for unknown calls address a separate source of uncertainty.
+
+| Option | What changes |
+| --- | --- |
+| `--input panel.json` or `--input samples.h5 --map labels.tsv` | Use ordered predictions from the adapters below. Include WT measurements if available. The command only checks measurements on WT. |
+| `--rows 192` | For supplied predictions, include this many rows starting at the beginning of every version. Use at least 192 and a multiple of 32. The first 64 are always reserved for selection. |
+| `--base-only` | Use only the first 192 draws of each archived sequence. Retains the same five-depth correction for comparison. |
+| `--guard 5` | Exclude all sites within this distance from any single substitution in the window, including the edited positions. Use 0 for just those positions. |
+| `--shared` | Explicitly allow an intersection of unequal assay grids. Unverifiable edge positions are always removed. |
+| `--min-group 5` | Minimum count in each X group for both pilot versions, from 1 to 32. |
+| `--edit ID` or `--window NAME` | Focus the terminal and initial HTML display. Ranking and corrections still use the full supplied panel. |
+| `--joint COUNT` | With one edit, inspect one possible pairing in the terminal. Out-of-range counts are rejected. |
+| `--out FOLDER` | Save the full report into a new directory. Omit to print the review alone. |
+
+Use corresponding rows across DNA versions, with prediction order preserved and separate random seeds for each 16-row block. The input format alone cannot prove that these assumptions hold. Do not apply the statistical interpretation to shuffled, sorted, repeated or unmatched draws. Use a fixed row count for external analyses. Varying thresholds after looking at the results makes these explorations descriptive. The supplied archive is retrospective.
+
+**Output files.** `windows.csv` records the common grid and exclusions. `edits.csv` keeps all single edits, including abstentions. `groups.csv` reports the group rates, the possible ranges and the fixed-odds comparison. `original.csv` records measured counts for all nine combinations of two binary calls or missing values. `first_check.csv` holds the initial 128-row results when more draws were available. Empty tables are omitted. In count columns `w` denotes original and `t` edited. Each digit is an event indicator in X,Y order. An `x` in a measurement count means unknown. Fractions in the tables are on the 0 to 1 scale, while a difference of 0.01 means one percentage point.
+
+The `networks` folder contains GraphML for each window with single edits. Follow each edit to the share of draws in each group, then to that group's response. An isolated edit means no pilot selection. The graph includes conditional ranges and measured support. `within.json.gz` supports offline terminal replay. `manifest.json` checks the bundle for changes. To examine every site or other pairs, use the main `run` workflow or the `association` command.
+
 ## Use your own data
 
 Use descriptive nonidentifying window, version and interval labels. They appear in the report. Use a letter or digit first, followed by letters, digits or `_ . + -` without spaces. Names are case insensitive for uniqueness. The identifier becomes `window-version`. Sequences must be aligned, ungapped and of equal length, with one or more substitutions relative to `WT`. Windows can have multiple versions. Insertions, deletions, unaligned reads and ambiguous bases are unsupported.

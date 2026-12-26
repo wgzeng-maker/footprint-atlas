@@ -7,6 +7,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Recount [group changes](#changes-inside-groups) and the strain comparison | `python3 -S scripts/check_shapes.py` and `python3 -S scripts/check_transfer.py` | Python standard library |
+| Refit the full pattern, group and spacing analyses | `make shapes` | NumPy |
 | Recount every [predicted pairing highlight](#changes-in-pairing) | `python3 -S scripts/check_association.py` | Python standard library |
 | Refit association forecasts, run matched checks and compare review budgets | `make association` | NumPy |
 | Review [pair forecasts, selection and conditional power](#paired-positions) | `python3 -S review.py pairing` or `python3 -S scripts/check_pairing.py` | Python standard library |
@@ -52,6 +54,32 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Changes inside groups
+
+The [window and conditional analyses](../shapes/README.md) start from the saved mouse predictions, the supplemental draws and measured unedited molecules described in [input provenance](../hidden/DATA.md). The held experiment uses the existing [B6 and CAST pilot](../visibility/DATA.md#the-four-position-pilot).
+
+```sh
+python3 -S review.py shapes
+python3 -S review.py within R02-G1404T --joint 1768
+python3 -S review.py versions
+python3 -S scripts/check_shapes.py
+python3 -S scripts/check_transfer.py
+python3 -S scripts/shapes_figures.py
+make shapes
+```
+
+`make shapes-check` runs the counts, command-line examples, study tests, illustrations, and software-to-table comparisons. The integer recount builds the ordered pilot choices again, checks both prediction depths and compares the weighted signal with sums from distinct seed blocks. The strain recount uses a separate recursion over possible shared counts and rational odds from the saved pattern probabilities. `make shapes` also recomputes all the numerical tables. It takes about a minute on a small CPU. No GPU or new draws are used. The numerical runs need NumPy.
+
+To rebuild the tables intentionally, run `python3 -m shapes.NAME --write` for `run`, `location`, `reserve`, `original`, `within`, `groups`, `transfer` and `spacing` in that order, replacing `NAME` each time. Then run `python3 scripts/check_shapes_app.py --write` and `python3 -S scripts/shapes_figures.py --write`. Omitting `--write` checks committed outputs. The example [GraphML](../shapes/R02.graphml) includes one full window. The [standalone report](../shapes/within.html) is a six-edit excerpt after ranking and adjusting all 742.
+
+With Playwright and Chromium installed, the local check below exercises the search, group filters, slider and narrow-screen layouts. It fails on external requests.
+
+```sh
+node scripts/check_within.cjs shapes/within.html
+```
+
+Set `ATLAS_CHROMIUM` to an existing Chromium executable if necessary. [Command options, assumptions and data formats](../footprint_atlas/USAGE.md#look-inside-the-groups)
 
 ## Changes in pairing
 

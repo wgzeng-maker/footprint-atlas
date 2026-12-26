@@ -2,7 +2,26 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · Which predicted changes hold up?
+## Current review · 26 December 2026 · What do the individual molecules add?
+
+**Keep the tool for inspecting predictions. Hold a bigger simulation campaign.** In one example a group of molecules grew, but a second mark became less frequent within that group. The site averages alone also allow the opposite conclusion. A simple forecast that preserves the original relationship comes close to the model's actual answer.
+
+![With both edited site totals fixed, the second mark could appear in 28.1% to 72.5% of the protected group. SMFNet predicts 57.3%.](shapes/alternatives.svg)
+
+| Question | Finding | Decision |
+| --- | --- | --- |
+| How far can we compress? | Keeping only two edits per region made one direction explain 97% of the estimated variation. With the full dense panel the fraction fell to 89%, or 66% omitting the dominant region. | Keep all available DNA versions. Report sensitivity to individual regions. |
+| Where do we need individual molecules? | Of four conditional declines supported by independent simulation rows, three were forced by the site totals once the original pairing was given. Only one allowed either direction. No decline passed under the block assumption. | Keep the full counts, the alternative pairings and both uncertainty checks. |
+| Does using the correct DNA version help on measured fragments? | Distance helped in both libraries. The shared model relationship gave a smaller gain. Version-specific information had no clear advantage on either library. | Keep mutation effects as predictions. The natural strains cannot validate the individual simulated edits. |
+
+```sh
+python3 -S review.py within R02-G1404T --joint 1768
+python3 -S review.py versions
+```
+
+[Walkthrough](shapes/README.md) · [Proofs and results](shapes/EVIDENCE.md) · [Run the new screen](footprint_atlas/USAGE.md#look-inside-the-groups) · [Reproduce](docs/reproduce.md#changes-inside-groups)
+
+## Earlier review · 26 December 2026 · Which predicted changes hold up?
 
 **Use the maps for inspection. Hold a larger simulation campaign.** The model predicts a repeatable change in how protected marks pair up across the main panel. The strongest individual links are unstable. A simple screen performs well enough here that the extra cost of ranking by pairs has no demonstrated benefit.
 

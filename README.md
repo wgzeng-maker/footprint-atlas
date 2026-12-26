@@ -6,7 +6,13 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
-**Current research.** [Which predicted changes hold up on another batch?](association/README.md) For 303 single-letter edits, we chose one striking pair of positions per edit. The weighted change in pairing shrank from **19.3 to 2.3 percentage points** when we checked the same links on separate predictions. The new network view keeps the first estimate, two later checks and the original measurement gaps together. The edited mouse DNA remains experimentally untested.
+**[What would two averages hide?](shapes/README.md)** In a mouse prediction, the group protected at one site grew. Inside that group, protection at another site fell from **65% to 57%**. With the same two site totals, it could have risen to **73%**. A simple rule based on the original pairing predicts 59%. The separate experiment on two mouse strains gave no clear advantage to a version-specific pairing forecast.
+
+![One DNA edit is associated with a larger protected group and a lower rate within that group.](shapes/branches.svg)
+
+[Try different pairings offline](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/shapes/within.html) · [Review the measured test](shapes/EVIDENCE.md#what-did-the-measured-fragments-show) · [Read the evidence in a terminal](#try-it-in-a-terminal)
+
+**Earlier study.** [Which predicted changes hold up on another batch?](association/README.md) For 303 single-letter edits, we chose one striking pair of positions per edit. The weighted change in pairing shrank from **19.3 to 2.3 percentage points** when we checked the same links on separate predictions. The new network view keeps the first estimate, two later checks and the original measurement gaps together. The edited mouse DNA remains experimentally untested.
 
 ![The interactive report for R01-G922T shows how the fractions in four protection groups change. Most alternative draws fall in the high/high group.](docs/example.png)
 
@@ -35,6 +41,9 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py within R02-G1404T --joint 1768
+python3 -S review.py versions
+python3 -S review.py shapes
 python3 -S review.py association
 python3 -S review.py association W13-G913T
 python3 -S review.py association W13-G913T --pair 604 1261
@@ -58,6 +67,7 @@ python3 -m pip install .
 footprint-atlas run --archive --sensitivity --out my_analysis/mouse
 footprint-atlas show my_analysis/mouse --window W13
 footprint-atlas verify my_analysis/mouse
+footprint-atlas within --archive --edit R02-G1404T --out my_analysis/groups
 footprint-atlas association --archive --window W13 --out my_analysis/changes
 ```
 
