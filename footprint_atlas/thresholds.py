@@ -108,6 +108,32 @@ def break_rate(original, alternative):
     return F(hi, step)
 
 
+def display(original, alternative):
+    if not sum(original) or not sum(alternative):
+        print("One-way site shifts   unresolved. A sample is empty.")
+        return
+    v = bounds(original, alternative)
+    print("Could each site move in just one direction in a hypothetical matching?")
+    if v.forced:
+        side = "00 and 11" if v.forced > 0 else "01 and 10"
+        print(f"No. Both {side} increased while the other two patterns decreased.")
+        print(
+            f"At least {abs(v.forced):.3%} of the mass must be exceptions on these rows."
+        )
+        print(
+            f"An error allowance of {break_rate(original, alternative):.4%} per table can erase this."
+        )
+    elif v.status == "compatible":
+        print("Yes for every completion. Other explanations remain possible.")
+    else:
+        print(
+            f"Unresolved. Gaps allow no exceptions or as much as {max(-v.lower, v.upper):.3%}."
+        )
+    print(
+        "This compares distributions. It does not track individual molecules or account for sampling error."
+    )
+
+
 def tails(original, alternative):
     """Conservative exact one-sided p-values for the two alternating sign patterns.
 
@@ -132,3 +158,49 @@ def tails(original, alternative):
         )
 
     return directional(True), directional(False)
+
+
+@dataclass(frozen=True)
+class Matching:
+    reverse_left: bool
+    reverse_right: bool
+    scale: int
+    counts: tuple
+    exceptions: int
+
+
+def matching(original, alternative):
+    """One optimal matching of complete histograms, never a biological history.
+
+    Relabel each site so its total can only go up, then match equal
+    patterns. Route the surplus in each mixed cell to 11, and cover each
+    mixed deficit from 00. Use any remaining 00 surplus for 11. Any
+    leftover mass must violate the ordering at one site.
+    """
+    x, y = validated(original), validated(alternative)
+    if sum(x[4:]) + sum(y[4:]):
+        raise ValueError("Choose complete histograms before requesting a matching")
+    n, m = sum(x), sum(y)
+    scale = lcm(n, m)
+    a, b = [v * (scale // n) for v in x[:4]], [v * (scale // m) for v in y[:4]]
+    left = sum(a[2:]) > sum(b[2:])
+    right = a[1] + a[3] > b[1] + b[3]
+    mask = 2 * int(left) + int(right)
+    flows = [[0] * 4 for _ in range(4)]
+
+    def assign(i, j):
+        t, u = i ^ mask, j ^ mask
+        amt = min(a[t], b[u])
+        flows[t][u] += amt
+        a[t] -= amt
+        b[u] -= amt
+        return amt
+
+    for t in range(4):
+        assign(t, t)
+    for i, j in ((0, 1), (0, 2), (1, 3), (2, 3), (0, 3)):
+        assign(i, j)
+    failure = sum(assign(i, j) for i, j in ((3, 1), (3, 2), (1, 0), (2, 0)))
+    if any(a) or any(b) or F(failure, scale) != abs(bounds(x, y).forced):
+        raise ArithmeticError("Matching did not attain the required mass")
+    return Matching(left, right, scale, tuple(map(tuple, flows)), failure)

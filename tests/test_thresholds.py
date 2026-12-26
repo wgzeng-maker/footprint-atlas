@@ -99,6 +99,35 @@ class TestThresholds(unittest.TestCase):
                 self.assertEqual(z.lower, z.upper)
                 self.assertEqual(z.forced, agreement_rule(x, y))
                 self.assertEqual(abs(z.forced), matching_oracle(x, y))
+                v = th.matching(x, y)
+                self.assertEqual(
+                    [sum(t) for t in v.counts], [j * v.scale // n for j in x]
+                )
+                self.assertEqual(
+                    list(map(sum, zip(*v.counts, strict=True))),
+                    [j * v.scale // m for j in y],
+                )
+                mask = 2 * v.reverse_left + v.reverse_right
+                opposites = sum(
+                    v.counts[i][j]
+                    for i, j in product(range(4), repeat=2)
+                    if (i ^ mask) & ~(j ^ mask)
+                )
+                self.assertEqual(F(opposites, v.scale), abs(z.forced))
+                self.assertEqual(v.exceptions, opposites)
+                # Among complete rows, both the row cost and the summed
+                # Hamming cost achieve their lower bounds in this match.
+                mean = F(
+                    sum(
+                        v.counts[i][j] * (i ^ j).bit_count()
+                        for i, j in product(range(4), repeat=2)
+                    ),
+                    v.scale,
+                )
+                margins = sum(
+                    abs(F(x[i] + x[3], n) - F(y[i] + y[3], m)) for i in (1, 2)
+                )
+                self.assertEqual(mean, margins + 2 * abs(z.forced))
 
     def test_every_filling(self):
         for n, m in ((1, 1), (1, 2), (2, 2), (2, 3)):
@@ -138,6 +167,8 @@ class TestThresholds(unittest.TestCase):
                 self.assertEqual(value, worst)
 
     def test_invalid(self):
+        with self.assertRaises(ValueError):
+            th.matching((1, 0, 0, 0), (0, 0, 0, 0, 1, 0, 0, 0, 0))
         for function in (th.bounds, th.break_rate, th.tails):
             for v in (
                 (1, 1),
