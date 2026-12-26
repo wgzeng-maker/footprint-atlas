@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+<key id="meaning" for="graph" attr.name="meaning" attr.type="string"/>
+<key id="kind" for="node" attr.name="kind" attr.type="string"/>
+<key id="label" for="node" attr.name="label" attr.type="string"/>
+<key id="position" for="node" attr.name="position" attr.type="long"/>
+<key id="measured" for="node" attr.name="measured" attr.type="long"/>
+<key id="usage" for="node" attr.name="usage" attr.type="string"/>
+<key id="edit" for="node" attr.name="edit" attr.type="string"/>
+<key id="family" for="node" attr.name="family" attr.type="string"/>
+<key id="direction" for="node" attr.name="direction" attr.type="string"/>
+<key id="passed" for="node" attr.name="passed" attr.type="boolean"/>
+<key id="unknown" for="node" attr.name="unknown" attr.type="long"/>
+<key id="rule" for="node" attr.name="rule" attr.type="string"/>
+<key id="role" for="edge" attr.name="role" attr.type="string"/>
+<key id="change" for="edge" attr.name="change" attr.type="double"/>
+<key id="early" for="edge" attr.name="early" attr.type="double"/>
+<key id="first" for="edge" attr.name="first" attr.type="double"/>
+<key id="second" for="edge" attr.name="second" attr.type="double"/>
+<key id="low_tied" for="edge" attr.name="low_tied" attr.type="double"/>
+<key id="high_tied" for="edge" attr.name="high_tied" attr.type="double"/>
+<key id="association_test" for="edge" attr.name="association_test" attr.type="double"/>
+<key id="ref_count" for="edge" attr.name="ref_count" attr.type="long"/>
+<key id="alt_count" for="edge" attr.name="alt_count" attr.type="long"/>
+<graph id="rules" edgedefault="directed">
+<data key="meaning">Selected model protection rules and their sites. Edges indicate definitions or predicted frequency differences. No physical paths.</data>
+<node id="s534"><data key="kind">site</data><data key="label">534</data><data key="position">534</data><data key="usage">retained</data><data key="measured">97</data></node>
+<node id="s562"><data key="kind">site</data><data key="label">562</data><data key="position">562</data><data key="usage">retained</data><data key="measured">97</data></node>
+<node id="s588"><data key="kind">site</data><data key="label">588</data><data key="position">588</data><data key="usage">retained</data><data key="measured">111</data></node>
+<node id="s591"><data key="kind">site</data><data key="label">591</data><data key="position">591</data><data key="usage">retained</data><data key="measured">109</data></node>
+<node id="s596"><data key="kind">site</data><data key="label">596</data><data key="position">596</data><data key="usage">retained</data><data key="measured">110</data></node>
+<node id="s633"><data key="kind">site</data><data key="label">633</data><data key="position">633</data><data key="usage">retained</data><data key="measured">111</data></node>
+<node id="s662"><data key="kind">site</data><data key="label">662</data><data key="position">662</data><data key="usage">retained</data><data key="measured">100</data></node>
+<node id="s667"><data key="kind">site</data><data key="label">667</data><data key="position">667</data><data key="usage">retained</data><data key="measured">110</data></node>
+<node id="s687"><data key="kind">site</data><data key="label">687</data><data key="position">687</data><data key="usage">retained</data><data key="measured">103</data></node>
+<node id="s704"><data key="kind">site</data><data key="label">704</data><data key="position">704</data><data key="usage">retained</data><data key="measured">103</data></node>
+<node id="s724"><data key="kind">site</data><data key="label">724</data><data key="position">724</data><data key="usage">retained</data><data key="measured">103</data></node>
+<node id="s800"><data key="kind">site</data><data key="label">800</data><data key="position">800</data><data key="usage">retained</data><data key="measured">102</data></node>
+<node id="s853"><data key="kind">site</data><data key="label">853</data><data key="position">853</data><data key="usage">retained</data><data key="measured">100</data></node>
+<node id="s882"><data key="kind">site</data><data key="label">882</data><data key="position">882</data><data key="usage">retained</data><data key="measured">111</data></node>
+<node id="s889"><data key="kind">site</data><data key="label">889</data><data key="position">889</data><data key="usage">retained</data><data key="measured">108</data></node>
+<node id="s897"><data key="kind">site</data><data key="label">897</data><data key="position">897</data><data key="usage">retained</data><data key="measured">107</data></node>
+<node id="s912"><data key="kind">site</data><data key="label">912</data><data key="position">912</data><data key="usage">guard</data><data key="measured">107</data></node>
+<node id="s916"><data key="kind">site</data><data key="label">916</data><data key="position">916</data><data key="usage">guard</data><data key="measured">115</data></node>
+<node id="s920"><data key="kind">site</data><data key="label">920</data><data key="position">920</data><data key="usage">guard</data><data key="measured">115</data></node>
+<node id="s927"><data key="kind">site</data><data key="label">927</data><data key="position">927</data><data key="usage">guard</data><data key="measured">102</data></node>
+<node id="s956"><data key="kind">site</data><data key="label">956</data><data key="position">956</data><data key="usage">retained</data><data key="measured">109</data></node>
+<node id="s970"><data key="kind">site</data><data key="label">970</data><data key="position">970</data><data key="usage">guard</data><data key="measured">105</data></node>
+<node id="s985"><data key="kind">site</data><data key="label">985</data><data key="position">985</data><data key="usage">retained</data><data key="measured">101</data></node>
+<node id="s1020"><data key="kind">site</data><data key="label">1020</data><data key="position">1020</data><data key="usage">retained</data><data key="measured">105</data></node>
+<node id="s1086"><data key="kind">site</data><data key="label">1086</data><data key="position">1086</data><data key="usage">retained</data><data key="measured">117</data></node>
+<node id="s1118"><data key="kind">site</data><data key="label">1118</data><data key="position">1118</data><data key="usage">retained</data><data key="measured">107</data></node>
+<node id="s1176"><data key="kind">site</data><data key="label">1176</data><data key="position">1176</data><data key="usage">retained</data><data key="measured">109</data></node>
+<node id="s1182"><data key="kind">site</data><data key="label">1182</data><data key="position">1182</data><data key="usage">retained</data><data key="measured">109</data></node>
+<node id="s1192"><data key="kind">site</data><data key="label">1192</data><data key="position">1192</data><data key="usage">retained</data><data key="measured">98</data></node>
+<node id="s1196"><data key="kind">site</data><data key="label">1196</data><data key="position">1196</data><data key="usage">retained</data><data key="measured">107</data></node>
+<node id="s1201"><data key="kind">site</data><data key="label">1201</data><data key="position">1201</data><data key="usage">retained</data><data key="measured">107</data></node>
+<node id="s1206"><data key="kind">site</data><data key="label">1206</data><data key="position">1206</data><data key="usage">retained</data><data key="measured">113</data></node>
+<node id="s1215"><data key="kind">site</data><data key="label">1215</data><data key="position">1215</data><data key="usage">retained</data><data key="measured">106</data></node>
+<node id="s1230"><data key="kind">site</data><data key="label">1230</data><data key="position">1230</data><data key="usage">retained</data><data key="measured">118</data></node>
+<node id="s1235"><data key="kind">site</data><data key="label">1235</data><data key="position">1235</data><data key="usage">retained</data><data key="measured">106</data></node>
+<node id="s1241"><data key="kind">site</data><data key="label">1241</data><data key="position">1241</data><data key="usage">retained</data><data key="measured">109</data></node>
+<node id="s1264"><data key="kind">site</data><data key="label">1264</data><data key="position">1264</data><data key="usage">retained</data><data key="measured">112</data></node>
+<node id="s1273"><data key="kind">site</data><data key="label">1273</data><data key="position">1273</data><data key="usage">retained</data><data key="measured">116</data></node>
+<node id="s1295"><data key="kind">site</data><data key="label">1295</data><data key="position">1295</data><data key="usage">retained</data><data key="measured">116</data></node>
+<node id="s1307"><data key="kind">site</data><data key="label">1307</data><data key="position">1307</data><data key="usage">retained</data><data key="measured">108</data></node>
+<node id="s1316"><data key="kind">site</data><data key="label">1316</data><data key="position">1316</data><data key="usage">retained</data><data key="measured">112</data></node>
+<node id="s1332"><data key="kind">site</data><data key="label">1332</data><data key="position">1332</data><data key="usage">retained</data><data key="measured">112</data></node>
+<node id="s1334"><data key="kind">site</data><data key="label">1334</data><data key="position">1334</data><data key="usage">retained</data><data key="measured">105</data></node>
+<node id="s1377"><data key="kind">site</data><data key="label">1377</data><data key="position">1377</data><data key="usage">retained</data><data key="measured">107</data></node>
+<node id="s1428"><data key="kind">site</data><data key="label">1428</data><data key="position">1428</data><data key="usage">retained</data><data key="measured">112</data></node>
+<node id="s1434"><data key="kind">site</data><data key="label">1434</data><data key="position">1434</data><data key="usage">retained</data><data key="measured">113</data></node>
+<node id="s1437"><data key="kind">site</data><data key="label">1437</data><data key="position">1437</data><data key="usage">retained</data><data key="measured">111</data></node>
+<node id="s1446"><data key="kind">site</data><data key="label">1446</data><data key="position">1446</data><data key="usage">retained</data><data key="measured">110</data></node>
+<node id="s1456"><data key="kind">site</data><data key="label">1456</data><data key="position">1456</data><data key="usage">retained</data><data key="measured">111</data></node>
+<node id="s1484"><data key="kind">site</data><data key="label">1484</data><data key="position">1484</data><data key="usage">retained</data><data key="measured">113</data></node>
+<node id="s1509"><data key="kind">site</data><data key="label">1509</data><data key="position">1509</data><data key="usage">retained</data><data key="measured">108</data></node>
+<node id="s1527"><data key="kind">site</data><data key="label">1527</data><data key="position">1527</data><data key="usage">retained</data><data key="measured">101</data></node>
+<node id="s1533"><data key="kind">site</data><data key="label">1533</data><data key="position">1533</data><data key="usage">retained</data><data key="measured">109</data></node>
+<node id="e0"><data key="kind">edit</data><data key="label">R01-G922C</data><data key="edit">R01-G922C</data><data key="position">922</data></node>
+<node id="r0_0"><data key="kind">event</data><data key="label">956</data><data key="edit">R01-G922C</data><data key="family">site</data><data key="direction">more</data><data key="passed">true</data><data key="unknown">37</data><data key="rule">80000000</data></node>
+<edge source="e0" target="r0_0"><data key="role">prediction</data><data key="early">0.5</data><data key="change">0.421875</data><data key="low_tied">0.421875</data><data key="high_tied">0.421875</data><data key="first">0.390625</data><data key="second">0.453125</data></edge>
+<edge source="r0_0" target="s956"><data key="role">uses</data></edge>
+<node id="r0_1"><data key="kind">event</data><data key="label">at least 33</data><data key="edit">R01-G922C</data><data key="family">count</data><data key="direction">more</data><data key="passed">false</data><data key="unknown">78</data><data key="rule">at least 33</data></node>
+<edge source="e0" target="r0_1"><data key="role">prediction</data><data key="early">0.171875</data><data key="change">0.1796875</data><data key="low_tied">0.1328125</data><data key="high_tied">0.1796875</data><data key="first">0.125</data><data key="second">0.234375</data></edge>
+<edge source="r0_1" target="s534"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s562"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s588"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s591"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s596"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s633"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s662"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s667"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s687"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s704"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s724"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s800"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s853"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s882"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s889"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s897"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s956"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s985"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1020"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1086"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1118"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1176"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1182"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1192"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1196"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1201"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1206"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1215"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1230"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1235"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1241"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1264"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1273"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1295"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1307"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1316"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1332"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1334"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1377"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1428"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1434"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1437"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1446"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1456"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1484"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1509"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1527"><data key="role">uses</data></edge>
+<edge source="r0_1" target="s1533"><data key="role">uses</data></edge>
+<node id="r0_2"><data key="kind">event</data><data key="label">882 or 956</data><data key="edit">R01-G922C</data><data key="family">pair</data><data key="direction">more</data><data key="passed">true</data><data key="unknown">39</data><data key="rule">400000000|80000000</data></node>
+<edge source="e0" target="r0_2"><data key="role">prediction</data><data key="early">0.53125</data><data key="change">0.5546875</data><data key="low_tied">0.5546875</data><data key="high_tied">0.5546875</data><data key="first">0.515625</data><data key="second">0.59375</data><data key="association_test">1.0</data></edge>
+<edge source="r0_2" target="s882"><data key="role">uses</data></edge>
+<edge source="r0_2" target="s956"><data key="role">uses</data></edge>
+<node id="r0_2_0"><data key="kind">state</data><data key="label">00</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_2" target="r0_2_0"><data key="role">pair pattern</data><data key="ref_count">87</data><data key="alt_count">16</data><data key="change">-0.5546875</data></edge>
+<node id="r0_2_1"><data key="kind">state</data><data key="label">01</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_2" target="r0_2_1"><data key="role">pair pattern</data><data key="ref_count">8</data><data key="alt_count">16</data><data key="change">0.0625</data></edge>
+<node id="r0_2_2"><data key="kind">state</data><data key="label">10</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_2" target="r0_2_2"><data key="role">pair pattern</data><data key="ref_count">16</data><data key="alt_count">33</data><data key="change">0.1328125</data></edge>
+<node id="r0_2_3"><data key="kind">state</data><data key="label">11</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_2" target="r0_2_3"><data key="role">pair pattern</data><data key="ref_count">17</data><data key="alt_count">63</data><data key="change">0.359375</data></edge>
+<node id="r0_3"><data key="kind">event</data><data key="label">48 clauses</data><data key="edit">R01-G922C</data><data key="family">full</data><data key="direction">more</data><data key="passed">false</data><data key="unknown">38</data><data key="rule">39e053114000|87f8e0007e03|bec3ee007003|c070e1bf83eb|bfd05c03fc1f|7ef5f807e0f|fb3da39c13c7|fff85a0783f3|ff0bff81fe01|fc2f87ff81f0|ff9c6077e1fa|fce7c007f3fb|fc77dd00fe1f|f91ffe01fe0f|7f99e0f7f20f|fe10e7febec3|7ffe7fe03f8|fc1857ff83ff|fbe03807ffff|bf9e61ffe1f8|3ef985ffdfe|fe18efff13e7|cfef7ffa03e9|bfdaab1fd3eb|bf8f7061fdff|7ffe7fe0fc7|fc73de057fff|fa38fe23fdff|a7ef783fe3fd|8bffe7ff9ee0|fbef1807ffff|ffff601ffff8|ff77fc03fdef|7fb1fe03ffff|fffffe003fff|ff39efff33cf|fc77dc0fffff|cbfffc1ffdfc|fff7edfe0ff3|ff5feffcfe0f|ff17f5fff1fb|ffeff9fff3f8|e7efdbffddfe|bef7fb7fdffe|83ff7fffffff|ff7feff1ffff|f7effdffffef|7fff7effffff</data></node>
+<edge source="e0" target="r0_3"><data key="role">prediction</data><data key="early">0.8125</data><data key="change">0.09375</data><data key="low_tied">-0.3515625</data><data key="high_tied">0.7265625</data><data key="first">0.09375</data><data key="second">0.09375</data></edge>
+<edge source="r0_3" target="s534"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s562"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s588"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s591"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s596"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s633"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s662"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s667"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s687"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s704"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s724"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s800"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s853"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s882"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s889"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s897"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s956"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s985"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1020"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1086"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1118"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1176"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1182"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1192"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1196"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1201"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1206"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1215"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1230"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1235"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1241"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1264"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1273"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1295"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1307"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1316"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1332"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1334"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1377"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1428"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1434"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1437"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1446"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1456"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1484"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1509"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1527"><data key="role">uses</data></edge>
+<edge source="r0_3" target="s1533"><data key="role">uses</data></edge>
+<node id="r0_4"><data key="kind">event</data><data key="label">800</data><data key="edit">R01-G922C</data><data key="family">site</data><data key="direction">less</data><data key="passed">false</data><data key="unknown">44</data><data key="rule">1000000000</data></node>
+<edge source="e0" target="r0_4"><data key="role">prediction</data><data key="early">-0.203125</data><data key="change">-0.1640625</data><data key="low_tied">-0.1640625</data><data key="high_tied">-0.1640625</data><data key="first">-0.03125</data><data key="second">-0.296875</data></edge>
+<edge source="r0_4" target="s800"><data key="role">uses</data></edge>
+<node id="r0_5"><data key="kind">event</data><data key="label">at least 19</data><data key="edit">R01-G922C</data><data key="family">count</data><data key="direction">less</data><data key="passed">false</data><data key="unknown">33</data><data key="rule">at least 19</data></node>
+<edge source="e0" target="r0_5"><data key="role">prediction</data><data key="early">-0.046875</data><data key="change">0.0390625</data><data key="low_tied">0.0390625</data><data key="high_tied">0.046875</data><data key="first">0.09375</data><data key="second">-0.015625</data></edge>
+<edge source="r0_5" target="s534"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s562"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s588"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s591"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s596"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s633"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s662"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s667"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s687"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s704"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s724"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s800"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s853"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s882"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s889"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s897"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s956"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s985"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1020"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1086"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1118"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1176"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1182"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1192"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1196"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1201"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1206"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1215"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1230"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1235"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1241"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1264"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1273"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1295"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1307"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1316"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1332"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1334"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1377"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1428"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1434"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1437"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1446"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1456"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1484"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1509"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1527"><data key="role">uses</data></edge>
+<edge source="r0_5" target="s1533"><data key="role">uses</data></edge>
+<node id="r0_6"><data key="kind">event</data><data key="label">800 &amp; 1086</data><data key="edit">R01-G922C</data><data key="family">pair</data><data key="direction">less</data><data key="passed">false</data><data key="unknown">43</data><data key="rule">1010000000</data></node>
+<edge source="e0" target="r0_6"><data key="role">prediction</data><data key="early">-0.328125</data><data key="change">-0.25</data><data key="low_tied">-0.25</data><data key="high_tied">-0.25</data><data key="first">-0.109375</data><data key="second">-0.390625</data><data key="association_test">1.0</data></edge>
+<edge source="r0_6" target="s800"><data key="role">uses</data></edge>
+<edge source="r0_6" target="s1086"><data key="role">uses</data></edge>
+<node id="r0_6_0"><data key="kind">state</data><data key="label">00</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_6" target="r0_6_0"><data key="role">pair pattern</data><data key="ref_count">6</data><data key="alt_count">2</data><data key="change">-0.03125</data></edge>
+<node id="r0_6_1"><data key="kind">state</data><data key="label">01</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_6" target="r0_6_1"><data key="role">pair pattern</data><data key="ref_count">13</data><data key="alt_count">38</data><data key="change">0.1953125</data></edge>
+<node id="r0_6_2"><data key="kind">state</data><data key="label">10</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_6" target="r0_6_2"><data key="role">pair pattern</data><data key="ref_count">18</data><data key="alt_count">29</data><data key="change">0.0859375</data></edge>
+<node id="r0_6_3"><data key="kind">state</data><data key="label">11</data><data key="edit">R01-G922C</data></node>
+<edge source="r0_6" target="r0_6_3"><data key="role">pair pattern</data><data key="ref_count">91</data><data key="alt_count">59</data><data key="change">-0.25</data></edge>
+<node id="r0_7"><data key="kind">event</data><data key="label">46 clauses</data><data key="edit">R01-G922C</data><data key="family">full</data><data key="direction">less</data><data key="passed">false</data><data key="unknown">36</data><data key="rule">5f9827be03c3|bb705c03fc1f|fc3277d403eb|fc2927ff81f0|fff8522583f3|fc705d07fc1f|fb10f1be83eb|f8e119ffc3f0|fe187ffa03e9|7f9900f7f25f|7f3077fe03f8|7f183dff03c7|7f0185ffdfe|ff1861ffe1f8|bfb07021fdff|781e63ffc1fe|ff31181ffff8|fe1061fff3f3|7ff0313ff1fc|ff81bff8fc7|ff9c3877f1fa|ff3071fff1f8|fc193ffff20f|fb31387ff3f3|f91077ff83ff|7f909f9fe3f3|3fb97f807f6f|ffe019fff3f8|ff1877fffe03|fa381e2ffdff|7c195fff83ff|fff265ff83f3|ffb01fffd3e3|fe18f83ff3ff|b8f01fdffdfe|bfb0397fdffe|3fcf39bfe3fd|fffa741ffdfc|ff9f73ffc3f8|bff919fff3fc|797ffdff83eb|fef01fff9fff|fc707fffcfff|7f987e9fffff|ffffd80ffdff|7f307bffffff</data></node>
+<edge source="e0" target="r0_7"><data key="role">prediction</data><data key="early">-0.71875</data><data key="change">0.0703125</data><data key="low_tied">-0.5</data><data key="high_tied">0.6640625</data><data key="first">0.03125</data><data key="second">0.109375</data></edge>
+<edge source="r0_7" target="s534"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s562"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s588"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s591"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s596"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s633"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s662"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s667"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s687"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s704"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s724"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s800"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s853"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s882"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s889"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s897"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s956"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s985"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1020"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1086"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1118"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1176"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1182"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1192"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1196"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1201"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1206"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1215"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1230"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1235"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1241"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1264"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1273"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1295"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1307"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1316"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1332"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1334"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1377"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1428"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1434"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1437"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1446"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1456"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1484"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1509"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1527"><data key="role">uses</data></edge>
+<edge source="r0_7" target="s1533"><data key="role">uses</data></edge>
+</graph></graphml>

@@ -125,13 +125,20 @@ def summary():
     print("FOOTPRINT ATLAS    Single-molecule protection patterns\n")
     trials = read("default/edits", "variants")
     considered = sum(r["status"] == "usable" for r in trials)
-    print("What could the measurements resolve?")
+    print("How much does the choice of rule matter?")
+    print("  A rule using up to two sites flagged 19 simulated edits. One site found 17.")
+    print("  Try python3 -S review.py order R01-G922C --pair 882 956")
+    print("\nWhat could the measurements resolve?")
     print("  In 236 human regions, only three balanced choices could pass the test.")
-    print("  No extra three-site change passed. Try python3 -S review.py resolution 8-20")
+    print(
+        "  No extra three-site change passed. Try python3 -S review.py resolution 8-20"
+    )
     print("\nDoes a third position help?")
     print("  Slightly on measured original DNA after calibration.")
     print("  None of the 742 three-site edit choices passed both simulation tests.")
-    print("  Try python3 -S review.py triples or python3 -S review.py quartets W22-G850C")
+    print(
+        "  Try python3 -S review.py triples or python3 -S review.py quartets W22-G850C"
+    )
     print("\nWhich changes need single-molecule information?")
     print("  In the main example, the predicted group rate falls from 65% to 57%.")
     print("  The same two edited averages also allow a rise to 73%.")
@@ -890,6 +897,7 @@ if __name__ == "__main__":
             "association",
             "quartets",
             "resolution",
+            "order",
             "triples",
             "shapes",
             "within",
@@ -945,7 +953,14 @@ if __name__ == "__main__":
         metavar=("LEFT", "RIGHT"),
         help="Inspect a retained pair for an archived edit or a shortlisted original pair",
     )
+    ap.add_argument(
+        "--max-opposing",
+        type=int,
+        help="With order and a full edit ID, limit the number of incomplete molecules opposing the observed pair sign",
+    )
     args = ap.parse_args()
+    if args.max_opposing is not None and args.view != "order":
+        ap.error("--max-opposing applies to order")
     if args.joint is not None and (
         args.view not in ("within", "triples") or not args.key
     ):
@@ -963,16 +978,23 @@ if __name__ == "__main__":
     if args.group and (args.view != "edit" or not args.key or args.results):
         ap.error("Use --group with an archived edit")
     if args.pair and (
-        args.view not in {"hidden", "association", "links"} or not args.key
+        args.view not in {"hidden", "association", "links", "order"} or not args.key
     ):
         ap.error(
-            "Use --pair with association or hidden and an edit ID, or links and a window"
+            "Use --pair with association, order or hidden and an edit ID, or links and a window"
         )
     if args.results and args.view not in {"edit", "window"}:
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "resolution":
+    if args.view == "order":
+        from ordering.terminal import show
+
+        try:
+            show(args.key, args.pair, args.max_opposing)
+        except ValueError as e:
+            ap.error(str(e))
+    elif args.view == "resolution":
         from resolution.terminal import show
 
         try:
