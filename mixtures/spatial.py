@@ -61,7 +61,18 @@ def fit(h, model="sites", penalty=1.0):
     require(1 << n == h.size, "All binary layouts required")
     groups = count_map(n)
     member, design, _ = structure(n)
-    x = design[model]
+    return fit_grouped(h, design[model], groups, member, penalty)
+
+
+def fit_grouped(h, x, groups, member, penalty):
+    """Use the same solver when grouping by both occupancy and an exclusion mask."""
+    require(
+        len(h) == len(groups) == len(x) == member.shape[0]
+        and h.sum() > 0
+        and h.min() >= 0
+        and penalty > 0,
+        "Design dimensions or totals",
+    )
     nk = h @ member
     args = x, groups, member, h, nk, penalty
     beta = np.zeros(x.shape[1])
