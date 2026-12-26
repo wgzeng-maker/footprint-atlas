@@ -185,6 +185,7 @@ class Outputs:
         for directory in ("pairs", "networks"):
             (base / directory).mkdir()
         self.scores = []
+        self.pair_evidence = []
         self.groups = []
         self.coverage = []
         self.targets = []
@@ -200,6 +201,9 @@ class Outputs:
         write_pairs(self.base / r["counts"], table, r["source"])
         network.graph(self.base / r["graph"], r, table)
         self.scores.append(score_record(r))
+        self.pair_evidence.extend(
+            dict(common, **v) for v in r["pairs"].get("information", [])
+        )
         self.context.extend(dict(common, **v) for v in r["context"])
         self.sensitivity.extend(dict(common, **v) for v in r["sensitivity"])
         if "confirmation" in r:
@@ -275,6 +279,7 @@ class Outputs:
     def finish(self):
         for key in (
             "scores",
+            "pair_evidence",
             "groups",
             "coverage",
             "targets",

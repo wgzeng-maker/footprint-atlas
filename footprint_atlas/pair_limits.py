@@ -89,3 +89,73 @@ def changes(before, after):
     c, d = limits(after)
     check(a.joint.low.shape == c.joint.low.shape, "Different pair collections")
     return {"sites": c - a, "original": c - b, "both": d - b}
+
+
+def _convert(known, missing):
+    flat = np.column_stack((known, missing))
+    return flat[:, [0, 1, 4, 2, 3, 5, 6, 7, 8]].reshape(-1, 3, 3)
+
+
+def overview(table, points):
+    """Screen every saved pair. Keep only up to four examples in the report.
+
+    Only declare a threshold if the entire interval lies beyond it. This
+    describes the stored rows, including blanks. There is no noise model.
+    """
+    check(table.ndim == 2 and table.shape[1] in (16, 26), "Unrecognized pair ledger")
+    check(0 < points <= 100, "Specify a percentage-point cutoff")
+    if not len(table):
+        return [], []
+    missing = (
+        table[:, 16:] if table.shape[1] == 26 else np.zeros((len(table), 10), np.int64)
+    )
+    x = _convert(table[:, 2:6], missing[:, :5])
+    y = _convert(table[:, 6:10], missing[:, 5:])
+    spans = changes(x, y)
+    joint = np.minimum(x[:, :2, :2].sum((1, 2)), y[:, :2, :2].sum((1, 2)))
+    left = np.minimum(x[:, 1, :2].sum(1), y[:, 1, :2].sum(1))
+    right = np.minimum(x[:, :2, 1].sum(1), y[:, :2, 1].sum(1))
+    reverse = changes(x.swapaxes(1, 2), y.swapaxes(1, 2))
+    scores = []
+    picks = []
+    for event, source, support in (
+        ("joint", spans, joint),
+        ("within", spans, left),
+        ("reverse", reverse, right),
+        ("excess", spans, joint),
+    ):
+        risk = np.zeros(len(table), dtype=np.int8)
+        for stage, info in enumerate(source.values(), 1):
+            v = getattr(info, "within" if event == "reverse" else event)
+            amount = np.maximum(v.low, -v.high)
+            flag = (support >= 5) & (100 * amount + 1e-12 >= points)
+            risk[(risk == 0) & flag] = stage
+        # The tightest range is last. Include lower-support cases as
+        # unresolved regardless of point estimate.
+        idx = risk >= 2
+        example = None
+        if idx.any():
+            k = int(np.argmax(np.where(idx, amount, -np.inf)))
+            example = tuple(map(int, table[k, :2]))
+            picks.append(k)
+        low = support < 5
+        below = (
+            (~low) & (risk == 0) & (100 * np.maximum(v.high, -v.low) + 1e-12 < points)
+        )
+        unresolved = (~low) & (risk == 0) & ~below
+        scores.append(
+            dict(
+                metric=event,
+                points=points,
+                total=len(table),
+                sites=int((risk == 1).sum()),
+                original=int((risk == 2).sum()),
+                both=int((risk == 3).sum()),
+                below=int(below.sum()),
+                uncertain=int(unresolved.sum()),
+                few=int(low.sum()),
+                left=example[0] if example else None,
+                right=example[1] if example else None,
+            )
+        )
+    return scores, picks

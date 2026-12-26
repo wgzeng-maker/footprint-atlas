@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from footprint_atlas.store import read_report, verify  # noqa: E402
+from footprint_atlas.pair_evidence import EVENTS, compare  # noqa: E402
 from variants.predictions import load  # noqa: E402
 
 
@@ -78,12 +79,64 @@ def check_pairs(path, record, inputs):
     )
     states = record["map"]["groups"]
     links = {}
+    examples = {
+        r["metric"]: (r["left"], r["right"])
+        for r in record["pairs"]["information"]
+        if r["left"] is not None
+    }
+    found = set()
     for e in edges:
+        values = {k.attrib["key"]: k.text for k in e.findall("{*}data")}
+        if values["relation"] == "pair_example":
+            metric = values["pair_measure"]
+            lo, hi = examples[metric]
+            check(
+                metric not in found
+                and e.get("source") == f"p{lo}"
+                and e.get("target") == f"p{hi}",
+                "Duplicate or misdirected pair example",
+            )
+            found.add(metric)
+            if metric in ("within", "reverse"):
+                check(
+                    int(values["given_position"]) == (lo if metric == "within" else hi),
+                    "Wrong conditioning group",
+                )
+            (row,) = table[(table[:, 0] == lo) & (table[:, 1] == hi)]
+            stages = compare([*row[2:6], *([0] * 5)], [*row[6:10], *([0] * 5)])[
+                EVENTS.index(metric)
+            ]
+            for interval, columns in zip(
+                stages,
+                (
+                    ("sites_min", "sites_max"),
+                    ("original_links_min", "original_links_max"),
+                    ("minimum_change", "maximum_change"),
+                ),
+                strict=True,
+            ):
+                check(
+                    interval is not None
+                    and all(
+                        float(values[name]) == float(v)
+                        for name, v in zip(columns, interval, strict=True)
+                    ),
+                    "Different network evidence",
+                )
+            check(
+                10 * min(map(abs, stages[2])) >= 1
+                and stages[2][0] * stages[2][1] > 0
+                and 10 * max(stages[0][0], -stages[0][1]) < 1,
+                "Example does not need pairing",
+            )
         if e.attrib["source"] in {"LL", "LH", "HL", "HH"}:
-            values = {k.attrib["key"]: k.text for k in e.findall("{*}data")}
             check(values["relation"] == "within_group", "Unexpected site relation")
             links[e.attrib["source"], int(e.attrib["target"][1:])] = values
-    check(len(edges) == expected + 2 * len(states) + len(links), "Network edge count")
+    check(found == examples.keys(), "Missing network explanation")
+    check(
+        len(edges) == expected + 2 * len(states) + len(links) + len(found),
+        "Network edge count",
+    )
     if not states:
         check(not links, "Unresolved groups cannot have profiles")
         return

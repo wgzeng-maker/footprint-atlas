@@ -6,6 +6,7 @@ import numpy as np
 from .core import check, scan
 from .design import grid
 from .cooccurrence import PARTIAL, payload
+from . import pair_evidence, pair_limits
 
 PAIR_COLUMNS = (
     "left",
@@ -65,7 +66,7 @@ def agreement_range(known, n):
     return same / n, (same + n - known.sum(1)) / n
 
 
-def extract_evidence(row, n_ref, n_alt, predicted):
+def extract_evidence(row, n_ref, n_alt, predicted, *, detail=False):
     left, right = map(int, row[:2])
     wt, alt = [list(map(int, row[s : s + 4])) for s in (2, 6)]
 
@@ -75,6 +76,11 @@ def extract_evidence(row, n_ref, n_alt, predicted):
     l1, h1 = bound(wt, n_ref)
     l2, h2 = bound(alt, n_alt)
     missed = [0] * 10 if predicted else list(map(int, row[16:26]))
+    more = (
+        dict(evidence=pair_evidence.payload(wt + missed[:5], alt + missed[5:]))
+        if detail
+        else {}
+    )
     return dict(
         left=left,
         right=right,
@@ -82,6 +88,7 @@ def extract_evidence(row, n_ref, n_alt, predicted):
         alt=alt,
         paired_wt=payload(wt + missed[:5]),
         paired_alt=payload(alt + missed[5:]),
+        **more,
         low=l2 - h1,
         high=h2 - l1,
         large=bool(row[13]),
@@ -201,8 +208,9 @@ def summarize(w, tag, cfg, *, measured=False):
     chosen = best(large, 4) + best(quiet, 4) + pilot_choice
     if measured and not chosen and (co >= 5).any():
         chosen = [int(np.argmax(co))]
+    meta["information"], additional = pair_limits.overview(table, cfg.pair_points)
     meta["examples"] = [
-        extract_evidence(table[k], len(a), len(b), not measured)
-        for k in dict.fromkeys(chosen)
+        extract_evidence(table[k], len(a), len(b), not measured, detail=True)
+        for k in dict.fromkeys(chosen + additional)
     ]
     return Counted(meta, table)

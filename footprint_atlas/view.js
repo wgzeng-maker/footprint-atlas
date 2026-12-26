@@ -250,7 +250,7 @@ function draw() {
     return;
   }
   $('files').innerHTML =
-    `<a download href="${esc(r.graph)}">Network · GraphML</a><a download href="${esc(r.counts)}">All pairs · CSV.gz</a><a download href="groups.graphml">All maps · GraphML</a><a download href="sites.csv.gz">All sites · CSV.gz</a><a download href="profiles.csv.gz">Within groups · CSV.gz</a><a download href="placements.csv.gz">Coverage · CSV.gz</a>${originalFor(r)?.counts ? `<a download href="${esc(originalFor(r).counts)}">Measured original · CSV.gz</a>` : ''}<span class="fine">${sourceNotice}</span>`;
+    `<a download href="${esc(r.graph)}">Network · GraphML</a><a download href="${esc(r.counts)}">All pairs · CSV.gz</a>${r.pairs.information?.length ? '<a download href="pair_evidence.csv">What pairing adds · CSV</a>' : ''}<a download href="groups.graphml">All maps · GraphML</a><a download href="sites.csv.gz">All sites · CSV.gz</a><a download href="profiles.csv.gz">Within groups · CSV.gz</a><a download href="placements.csv.gz">Coverage · CSV.gz</a>${originalFor(r)?.counts ? `<a download href="${esc(originalFor(r).counts)}">Measured original · CSV.gz</a>` : ''}<span class="fine">${sourceNotice}</span>`;
 }
 
 const svgText = (x, y, s, size = 14, fill = navy, weight = 550, anchor = 'middle') =>
@@ -693,6 +693,7 @@ function pairs(r) {
     ? `The quiet-endpoint rule compares the first 64 with the next 128 draws. Both sites stay within ${cfg.site_points} points in each sample and agreement shifts at least ${cfg.pair_points} points both times. The two rules can flag different pairs. Repeated predictions can still reflect chance.`
     : 'These are descriptive counts across many comparisons. Sampling noise can produce large shifts even with complete readings.';
   head += `<div class="explain">${main}</div>`;
+  if (m.information?.length) head += evidenceSummary(m);
   if (m.examples.length) {
     head += `<section class="panel"><div class="row"><h2>Inspect a pair</h2><select id="pairSelect" aria-label="Highlighted pair">${m.examples.map((p, i) => `<option value="${i}">${p.left} / ${p.right}${p.pilot_choice ? ' · Pilot choice' : p.quiet ? ' · Quiet endpoints' : p.large ? ' · Large change' : ' · Best covered'}</option>`).join('')}</select></div>
     <div id="pairExample"></div></section>`;
@@ -702,6 +703,37 @@ function pairs(r) {
     `<p class="fine intro">${expl} ${data.portable ? 'This excerpt includes selected examples only.' : 'Only selected examples appear here. All tested pairs are available in the CSV below.'}</p>` +
     profile(r)
   );
+}
+const evidenceNames = ['Both protected', 'Right given left', 'Left given right', 'Excess over product'];
+function evidenceSummary(m) {
+  const p = m.information[0].points;
+  const body = m.information.map((x, i) => [
+    evidenceNames[i],
+    ...[x.sites, x.original, x.both, x.below, x.uncertain, x.few].map(fmt),
+    x.left == null ? '—' : `${x.left} / ${x.right}`,
+  ]);
+  return `<details id="evidenceSummary"><summary>What does keeping pairs add across all ${fmt(m.pairs)} links?</summary>
+    <p>Count a change of at least ${p} percentage points only if it survives every way of filling missing calls. The first three columns show the first step where we can tell.</p>
+    ${table(['Measure', 'Site totals', '+ Original links', '+ Both versions', 'Smaller', 'Uncertain', 'Too few', 'Example'], body)}
+    <p class="fine">"Given left" restricts the group to molecules protected on the left. Excess subtracts the product of the two site percentages expressed as fractions. Too few means fewer than five complete pairs in either version for that group. The example has the largest guaranteed shift among pairs that needed linked information. These are descriptive counts. The same molecules contribute to many pairs.</p></details>`;
+}
+function evidenceDetail(p) {
+  if (!p.evidence) return '';
+  const support = (label, h) => [
+    label,
+    fmt(h.reduce((s, n) => s + n, 0)),
+    fmt(h[2] + h[3]),
+    fmt(h[1] + h[3]),
+  ];
+  const body = p.evidence.map((row, i) => [
+    evidenceNames[i],
+    ...row.map((z) => z ? diff(...z) : 'Unresolved'),
+  ]);
+  return `<details id="pairEvidence"><summary>Can the site percentages alone tell us what changed?</summary>
+    <p>Start with the separate totals at ${p.left} and ${p.right}. Restore the original pairs, then the alternative pairs. Each column shows the possible change in percentage points.</p>
+    ${table(['Measure', 'Site totals', '+ Original pairs', '+ Both versions'], body)}
+    ${table(['Complete rows', 'Total', 'Protected at ' + p.left, 'Protected at ' + p.right], [support('Original', p.wt), support('Alternative', p.alt)])}
+    <p class="fine">Right given left asks how often ${p.right} is protected among molecules protected at ${p.left}. Reverse the roles for left given right. If a group can be empty, its change stays unresolved. The screen sets aside groups with fewer than five complete rows in either version. Ranges include missing calls. Sampling uncertainty and assay mistakes remain possible.</p></details>`;
 }
 function pairingInfo(r, p) {
   if (!p.paired_wt || !p.paired_alt) return '';
@@ -755,6 +787,7 @@ function example(r) {
     table([p.left + ' / ' + p.right, 'Original', 'Alternative'], counts) +
     `<p class="dim intro">${message}</p>` +
     baseline +
+    evidenceDetail(p) +
     pairingInfo(r, p);
 }
 function coverage(r) {

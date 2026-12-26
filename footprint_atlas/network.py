@@ -36,6 +36,13 @@ DECLARATIONS = {
     },
     "edge": {
         "relation": "string",
+        "pair_measure": "string",
+        "given_position": "long",
+        "sites_min": "double",
+        "sites_max": "double",
+        "original_links_min": "double",
+        "original_links_max": "double",
+        "cutoff_points": "double",
         "definite": "long",
         "possible": "long",
         "total": "long",
@@ -104,6 +111,8 @@ def graph(path, record, table):
     description += (
         "Groups summarize frequencies. Position links describe agreement. "
         "Within-group links compare every supported outside position, including unchanged ones. "
+        "Pair examples compare the intervals permitted by separate counts, then "
+        "original links, then all links. The conditioning position defines a subgroup. "
         "Edges are undirected and exploratory."
     )
     with path.open("x", encoding="utf-8", newline="") as f:
@@ -187,6 +196,28 @@ def graph(path, record, table):
                         original_known=item["wt_called"],
                         alternative_known=item["alt_called"],
                     )
+        for i, item in enumerate(meta.get("information", [])):
+            if item["left"] is None:
+                continue
+            a, b = item["left"], item["right"]
+            example = next(
+                z for z in meta["examples"] if (z["left"], z["right"]) == (a, b)
+            )
+            sites, original, both = example["evidence"][i]
+            edge(
+                f"p{a}",
+                f"p{b}",
+                relation="pair_example",
+                pair_measure=item["metric"],
+                given_position={"within": a, "reverse": b}.get(item["metric"]),
+                cutoff_points=item["points"],
+                sites_min=sites[0],
+                sites_max=sites[1],
+                original_links_min=original[0],
+                original_links_max=original[1],
+                minimum_change=both[0],
+                maximum_change=both[1],
+            )
         for row in table[(table[:, 13:15] > 0).any(1)]:
             info = extract_evidence(row, meta["n_ref"], meta["n_alt"], predicted)
             edge(

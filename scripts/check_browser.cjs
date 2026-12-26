@@ -171,6 +171,26 @@ async function inspect(browser, filename) {
         await page.selectOption('#pairSelect', String(h.pairs - 1));
         const left = await page.evaluate(() => current.pairs.examples.at(-1).left);
         assert((await read('#pairExample')).includes(String(left)));
+        await page.locator('#evidenceSummary summary').click();
+        assert.equal(await page.locator('#evidenceSummary tbody tr').count(), 4);
+        await page.locator('#pairEvidence summary').click();
+        const bodies = page.locator('#pairEvidence tbody');
+        const changes = await bodies.first().locator('tr').allTextContents();
+        const ex = await page.evaluate(() => current.pairs.examples.at(-1));
+        assert.equal(changes.length, 4);
+        ex.evidence.forEach((row, i) =>
+          row.forEach((interval) => {
+            if (!interval) assert(changes[i].includes('Unresolved'));
+            else interval.forEach((v) => assert(changes[i].includes((100 * v).toFixed(1) + ' pp')));
+          }),
+        );
+        const groups = await bodies.last().locator('tr').evaluateAll((rows) =>
+          rows.map((row) => Array.from(row.cells).slice(1).map((td) => Number(td.textContent.replaceAll(',', '')))),
+        );
+        assert.deepEqual(groups, [ex.wt, ex.alt].map(([a,b,c,d]) => [a+b+c+d, c+d, b+d]));
+        await size(320);
+        await page.locator('#pairEvidence summary').click();
+        await page.locator('#evidenceSummary summary').click();
         await page.locator('#pairingInfo summary').click();
         assert.match(await read('#pairingInfo'), /Together %/);
         const examples = await page.evaluate(() => {
