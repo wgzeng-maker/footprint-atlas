@@ -1,0 +1,5 @@
+stage,panel,edits,chosen,extended,all_signs,feasible_signs,passing,block,uniform,stable,candidates,original_positive
+combined,R,439,424,101,72,35,1,0,1,0,1,0
+combined,W,303,295,0,57,23,0,0,0,0,0,0
+original,R,439,424,0,65,27,0,0,0,0,0,0
+original,W,303,295,0,57,23,0,0,0,0,0,0
