@@ -128,9 +128,9 @@ class Frame:
     neutral: np.ndarray
 
 
-def reference(raw, study):
+def templates(raw):
+    """The 29 reporter sequences in the verified reference, in read orientation."""
     require(hashlib.sha256(raw).hexdigest() == UPSTREAM_SHA, "opJS45 checksum")
-    require(study in ("costa", "doughty"), "Unknown study")
     refs = {}
     for r in raw.split(b">")[1:]:
         name, *lines = r.splitlines()
@@ -138,12 +138,33 @@ def reference(raw, study):
         if name.startswith((b"opJS4_", b"opJS5_")):
             require(len(seq) == BP, "Reference length")
             refs[name.split()[0].decode("ascii")] = seq
-    target = refs.pop(REGIONS["reporter"])
+    target = refs[REGIONS["reporter"]]
     require(
-        len(refs) == 28
+        len(refs) == 29
         and all(x[: SHORT + OFFSET] == target[: SHORT + OFFSET] for x in refs.values()),
         "Panel",
     )
+    return refs
+
+
+def non_targets(target):
+    """Omit GpC, CpG, primer ends and the central gap in both studies."""
+    return np.array(
+        [
+            j
+            for j in range(32, 602)
+            if (j < SHORT or j >= BP - LONG)
+            and target[j] == C
+            and target[j - 1] != 71
+            and target[j + 1] != 71
+        ]
+    )
+
+
+def reference(raw, study):
+    require(study in ("costa", "doughty"), "Unknown study")
+    refs = templates(raw)
+    target = refs.pop(REGIONS["reporter"])
     start, stop = (OFFSET, OFFSET + 600) if study == "costa" else (0, BP)
     grid = [
         m.start() + 1 + OFFSET
@@ -154,18 +175,8 @@ def reference(raw, study):
         all((start <= p < start + SHORT) ^ (stop - LONG <= p < stop) for p in PROBES),
         "Ambiguous coverage",
     )
-    # Same interior on each reference. Omit both GpC and CpG contexts,
-    # primer ends and the central gap between the original study's mates.
-    neutral = np.array(
-        [
-            j
-            for j in range(32, 602)
-            if (j < SHORT or j >= BP - LONG)
-            and target[j] == C
-            and target[j - 1] != 71
-            and target[j + 1] != 71
-        ]
-    )
+    neutral = non_targets(target)
+    require(len(neutral) == 86, "Unexpected control positions")
 
     def long_end(s):
         return s[stop - LONG : stop].translate(COLLAPSE)
@@ -306,13 +317,18 @@ def gapped(frame, other, lo, hi):
     return out[:count], d1[:count], d2[:count]
 
 
-def clean(frame, a, d1, d2):
-    neutral = a[:, frame.neutral]
+def conversion(neutral):
     ok = (neutral == C) | (neutral == T)
     n = ok.sum(axis=1)
-    converted = (n * 10 >= 9 * len(frame.neutral)) & (
+    converted = (n * 10 >= 9 * neutral.shape[1]) & (
         20 * (neutral == C).sum(axis=1) <= n
     )
+    return ok, converted
+
+
+def clean(frame, a, d1, d2):
+    neutral = a[:, frame.neutral]
+    ok, converted = conversion(neutral)
     targets = a[:, PROBES]
     called = (targets == C) | (targets == T)
     complete = called.all(axis=1)

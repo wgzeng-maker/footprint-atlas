@@ -1,3 +1,5 @@
 -r ../activation/requirements.txt
 # Only required to rebuild gapped alignments from public reads.
 edlib==1.3.9.post1
+# Vectorized edit distances for the multi-reporter negative controls.
+rapidfuzz==3.14.3

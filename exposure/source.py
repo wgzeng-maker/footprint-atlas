@@ -90,9 +90,10 @@ def ena(accession):
         return list(csv.DictReader(io.TextIOWrapper(res), delimiter="\t"))
 
 
-def make_inputs(metadata, runs):
+def make_inputs(metadata, runs, *, calibration=True):
     out = []
-    for group, rep, name in [(v, 1, k) for k, v in COSTA.items()] + [
+    pilot = [(v, 1, k) for k, v in COSTA.items()] if calibration else []
+    for group, rep, name in pilot + [
         (g, r, v["sample"]) for (g, r), v in sorted(metadata.items())
     ]:
         hits = [x for x in runs if x["library_name"] == name]
@@ -129,7 +130,9 @@ def make_inputs(metadata, runs):
             record[f"md5_{j}"] = md
         require(j == 2, "Paired reads required")
         out.append(record)
-    require(len({r["run"] for r in out}) == len(out) == 24, "Duplicate public runs")
+    require(len({r["run"] for r in out}) == len(out), "Duplicate public runs")
+    if calibration:
+        require(len(out) == 24, "Unexpected number of libraries")
     return out
 
 
