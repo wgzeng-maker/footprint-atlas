@@ -207,6 +207,98 @@ def reversal(data, cells, rule, record):
     )
 
 
+def check_changes(groups):
+    original = {
+        name: dict(groups["main", "2", "relaxed", t])
+        for name, t in [("early", "120"), ("late", "2880")]
+    }
+    before = {side: Counter() for side in original}
+    after = {side: Counter() for side in original}
+    changes = 0
+    called = 0
+    for r in read(RES / "promoter_flips.csv"):
+        s, x, n, ch = r["side"], r["observed"], int(r["count"]), int(r["changed"])
+        check(original[s].pop(x) == n and 0 <= ch <= n, "Count after changing calls")
+        full = r["edges"] + r["core"]
+        check(
+            len(full) == 17
+            and all(a == b or a == "?" for a, b in zip(x, full, strict=True))
+            and set(full + r["after"]) <= set("01"),
+            "Filling before changing calls",
+        )
+        called += n * (3 - x[-3:].count("?"))
+        for j, (a, b) in enumerate(zip(r["core"], r["after"], strict=True)):
+            if a != b:
+                check(x[14 + j] == a, "Only change previously recorded marks")
+                changes += ch
+        key = r["edges"], int(r["core"].count("0") >= 2)
+        before[s][key] += n
+        after[s][key] += n - ch
+        after[s][r["edges"], int(r["after"].count("0") >= 2)] += ch
+    check(
+        not any(original.values()) and (changes, called) == (15, 70718),
+        "Witness coverage",
+    )
+    a, v = score(before["early"], before["late"])
+    b, w = score(after["early"], after["late"])
+    check(
+        v == w and v.total() == 6451617 and (a.total(), b.total()) == (41235, -1980),
+        "Wrong mark example",
+    )
+    print(
+        f"{changes} promoter flips out of {called} verified. Matched excess {a.total()} to {b.total()}."
+    )
+
+
+def stability(raw):
+    full = {
+        (r["series"], r["design"], r["rep"], r["method"], r["view"]): r
+        for r in raw
+        if r["early"] == "120" and r["late"] == LATE[r["series"]]
+    }
+    stable = read(RES / "stability.csv")
+    coverage = read(RES / "coverage.csv")
+    compression = read(RES / "compression.csv")
+    check(
+        (len(stable), len(coverage), len(compression)) == (288, 4608, 192),
+        "Sensitivity size",
+    )
+    for r in compression:
+        k = r["series"], r["design"], r["rep"], r["method"]
+        coarse = full[k + (r["coarse"],)]
+        fine = full[k + (r["fine"],)]
+        same = int(r["same"])
+        extra = int(r["extra"])
+        check(
+            int(coarse["pairs"]) == same + extra and int(fine["pairs"]) == same,
+            "Compressed matches",
+        )
+        near(r["retained"], same / (same + extra), "Fraction retained")
+        near(r["all_effect"], coarse["effect"], "Coarse shift")
+        near(r["fine_effect"], fine["effect"], "Fine shift")
+        near(
+            (same * float(r["fine_effect"]) + extra * float(r["extra_effect"] or 0))
+            / (same + extra),
+            coarse["effect"],
+            "Mixture identity",
+        )
+    for r in stable:
+        db = 2 * max(0, int(r["net_lower"])) ** 2 / int(r["scale_upper"])
+        near(db, r["exponent"], "Conditional exponent")
+        check(
+            (db > log(2592 / 0.05)) == bool(int(r["conditional"]))
+            and (db > 10 * log(2592 / 0.05)) == bool(int(r["tenth"])),
+            "Conditional check",
+        )
+        check(
+            int(r["flips_lower"])
+            <= int(r["flips_example"])
+            == int(r["ones"]) + 2 * int(r["twos"]),
+            "Flip bounds",
+        )
+    print("Validated 192 coarsening comparisons and 288 sensitivity tables.")
+
+
 def verify():
     groups = input_tables()
     example = {
@@ -221,6 +313,8 @@ def verify():
         target[k] = r
     check(set(instr) == set(product(RULES, ("early", "late"))), "Examples")
     raw = read(RES / "matched.csv")
+    check_changes(groups)
+    stability(raw)
     cons = read(RES / "consistent.csv")
     check(len(raw) == 864 and len(cons) == 576, "Endpoint coverage")
 
