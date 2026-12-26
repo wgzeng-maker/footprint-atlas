@@ -38,3 +38,9 @@ Keep aggregate counts and relative positions only. Release neither molecule patt
 ## Ties as a sensitivity check
 
 A wiring check on 2-01 showed 10 tied short placements and 26 tied long ones in the pilot. Before processing the rest of the panel, add the full range across equally strong early choices. Each choice keeps its own pilot direction. For the unrestricted family consider all equally good increasing rules, including both directions when tied. Combine this uncertainty with arbitrary missing calls. The check data can locate the ends of this range for diagnosis. They must never choose the rule used for the main score or test.
+
+## Numerical correction before release
+
+An independent check of the profile choices caught loss of precision in the long-span threshold differences. Subtracting two computed probabilities close to one produced spurious winners. We retained the original estimand, computed its difference by recurrence and saved tiny scores in significant digits. Thirteen of the 83 long independent choices moved, seven also changed direction. No choice at another scale or under mean ranking changed. All short-span conditional counts replayed exactly. The per-region long-span scores in the current release supersede the preliminary values in commit `ff06a6f`.
+
+An [independent check](../scripts/audit_patches.py) represents the input probabilities as exact binary rationals, slides their generating polynomials with integer multiplication and exact division, and compares each selected span and tie count. This checks numerical evaluation of the specified proxy. It does not make a tiny predicted difference reliable. For 68 of 83 regions even the strongest long independent score was smaller than 0.1 percentage point.

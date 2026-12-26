@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
+from math import comb, isclose
 from itertools import product, combinations
 from unittest import TestCase
 import numpy as np
@@ -172,6 +173,20 @@ class WindowTests(TestCase):
             self.assertEqual(expected, scan.mirror(q))
         scan = Windows(np.array([-45, -41]), Span(1, 1))
         self.assertIsNone(scan.mirror(scan.pick("site", np.zeros(2))))
+
+    def test_almost_certain_is_not_exactly_certain(self):
+        # Both tails round to 1. The first position matters precisely when
+        # the remaining 74 sites contribute 37 protected calls.
+        scan = Windows(np.arange(33, 108), Span(75, 75))
+        p = np.full((2, 75), 15 / 16)
+        p[1, 0] = 31 / 32
+        exact = Fraction(comb(74, 37) * 15**37, 32 * 16**74)
+        self.assertLess(exact, Fraction(1, 10**20))
+        for side in (1, -1):
+            delta = scan.prediction(p[::side])["independent"].item()
+            self.assertTrue(
+                isclose(delta, side * float(exact), rel_tol=1e-13, abs_tol=0)
+            )
 
     def test_rules_and_ties_directly(self):
         rng = np.random.default_rng(73)

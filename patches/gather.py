@@ -166,7 +166,7 @@ def forecasts(cache):
                         rank=mode,
                         target=target,
                         **identity(c),
-                        score=format(c.difference, ".10f"),
+                        score=format(c.difference, ".10g"),
                         direction=chosen.sign,
                         **dict(zip(ORDER[2:], values, strict=True)),
                     )

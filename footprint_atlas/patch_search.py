@@ -251,36 +251,39 @@ class Windows:
         )
         check(len(self.order) == 1, "Use one protected block for forecasts")
         a, b = self.bounds.T
-        z = np.pad(p.cumsum(axis=1), ((0, 0), (1, 0)))
-        avg = (z[:, b] - z[:, a]) / (b - a)
+        change = p[1] - p[0]
         if self.size == 1:
-            direct = p[:, a]
-            return {mode: direct[1] - direct[0] for mode in ("independent", "mean")}
-        result = tail_grid(p, a, b, self.k[:, 0])
-        return dict(independent=result[1] - result[0], mean=avg[1] - avg[0])
+            return {mode: change[a] for mode in ("independent", "mean")}
+        z = np.r_[0.0, change.cumsum()]
+        independent = tail_difference(p, a, b, self.k[:, 0])
+        return dict(independent=independent, mean=(z[b] - z[a]) / (b - a))
 
 
-def tail_grid(p, a, b, k):
-    """Poisson-binomial recursion in both versions for all requested intervals."""
+def tail_difference(p, a, b, k):
+    """Compute the contrast without subtracting two nearly saturated tails.
+
+    For each threshold r, the running difference obeys
+    D'(r) = (1-v) D(r) + v D(r-1) + (v-u) P_first(S=r-1)
+    when adding a site whose two probabilities are u and v. D(0) is zero.
+    """
     if not len(a):
-        return np.empty((len(p), 0))
+        return np.empty(0)
     length = b - a
     width = int(k.max())
-    # Keep each probability below its threshold. Accumulate first hits only.
-    dist = np.zeros((len(p), len(a), width), dtype=np.float64)
-    dist[:, :, 0] = 1.0
-    ans = np.zeros(dist.shape[:2])
-    j = np.arange(len(a))
+    mass = np.zeros((len(a), width), dtype=float)
+    delta = np.zeros((len(a), width + 1), dtype=float)
+    mass[:, 0] = 1
     for step in range(int(length.max())):
-        u = p[:, np.minimum(a + step, b - 1)] * (step < length)
-        ans += u * dist[:, j, k - 1]
-        # States >= k in narrower rows cannot enter a later first hit.
-        last = min(step + 1, width)
-        moved = dist[:, :, :last] * u[:, :, None]
-        dist[:, :, :last] -= moved
-        e = min(last, width - 1)
-        dist[:, :, 1 : e + 1] += moved[:, :, :e]
-    return ans
+        u, v = p[:, np.minimum(a + step, b - 1)] * (step < length)
+        u, v = u[:, None], v[:, None]
+        m = min(width, step + 1)
+        delta[:, 1 : m + 1] = (
+            (1 - v) * delta[:, 1 : m + 1] + v * delta[:, :m] + (v - u) * mass[:, :m]
+        )
+        e = min(m, width - 1)
+        mass[:, 1 : e + 1] = (1 - u) * mass[:, 1 : e + 1] + u * mass[:, :e]
+        mass[:, 0] *= 1 - u[:, 0]
+    return delta[np.arange(len(a)), k]
 
 
 def choose(pos, ref, alt, segments=HUMAN, spans=SPANS):
