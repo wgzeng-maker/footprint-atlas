@@ -157,6 +157,17 @@ def parser():
     p.add_argument(
         "--json", action="store_true", help="Print the numerical result as JSON"
     )
+    p = commands.add_parser(
+        "response",
+        help="Bound the error of any fixed response to a set of pattern frequencies.",
+    )
+    p.add_argument("table", type=Path, help="CSV with sample,mean and pattern counts")
+    p.add_argument(
+        "--held", type=Path, help="Apply frozen sample weights to another replicate"
+    )
+    p.add_argument(
+        "--json", action="store_true", help="Include numerical weights and contrasts"
+    )
     return root
 
 
@@ -216,7 +227,20 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "mixture":
+        if args.action == "response":
+            from . import response
+
+            with args.table.open(encoding="utf-8-sig", newline="") as stream:
+                if args.held is None:
+                    summary = response.from_tables(stream)
+                else:
+                    with args.held.open(encoding="utf-8-sig", newline="") as held:
+                        summary = response.from_tables(stream, held)
+            if args.json:
+                print(json.dumps(summary, allow_nan=False, indent=2))
+            else:
+                response.show(summary)
+        elif args.action == "mixture":
             from . import mixture
 
             with args.table.open(encoding="utf-8-sig", newline="") as stream:

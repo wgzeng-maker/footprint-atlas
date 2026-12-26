@@ -17,6 +17,7 @@ Evidence = "https://github.com/wgzeng-maker/footprint-atlas/blob/main/PROGRESS.m
 
 [project.optional-dependencies]
 hdf5 = ["h5py>=3.12,<4"]
+response = ["scipy>=1.13,<2"]
 
 [project.scripts]
 footprint-atlas = "footprint_atlas.cli:main"
