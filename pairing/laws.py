@@ -170,10 +170,22 @@ def distribution(reference, variant, first, second, mode):
     r0 = prod(
         a**n * b**m for a, b, n, m in zip(s1, s2, reference, variant, strict=True)
     )
+    experiment = weighted_law(allocations(reference, variant, s1, s2, mode), r0)
+    if mode == "total":
+        check(
+            experiment.assignments == comb(sum(reference) + sum(variant), sum(variant)),
+            "Assignment count",
+        )
+    return experiment
+
+
+def weighted_law(events, r0):
+    """Integer null multiplicities and forecast factors, including the observation."""
     total = weighted = squared = h = 0
     ratio = []
     weight = []
-    for w, r in allocations(reference, variant, s1, s2, mode):
+    for w, r in events:
+        check(w > 0 and r > 0 and r0 > 0, "Positive integer masses required")
         total += w
         weighted += w * r
         squared += w * r * r
@@ -181,11 +193,6 @@ def distribution(reference, variant, first, second, mode):
         weight.append(w)
         ratio.append(r / r0)
     check(total > 0 and 1 in ratio, "Actual observation must be possible")
-    if mode == "total":
-        check(
-            total == comb(sum(reference) + sum(variant), sum(variant)),
-            "Assignment count",
-        )
     if total * squared == weighted * weighted:
         return Law(
             len(weight),
