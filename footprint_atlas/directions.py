@@ -45,14 +45,14 @@ def center(g):
     return (g - g.mean(axis=-2, keepdims=True)) / (4 * g.shape[-1])
 
 
-def products(x, block=BLOCK):
-    """Cross-Grams for all blocks and views. x is versions by draws by sites.
+def raw_products(x, block=BLOCK):
+    """Uncentered sign products. x is versions by draws by sites.
 
     Hamming distances need only small exact integer dot products. Accumulate
     each histogram as integers, while evaluating the kernels in float64.
     """
     x = np.asarray(x)
-    check(x.ndim == 3 and x.shape[0] >= 3, "Expected at least three version matrices")
+    check(x.ndim == 3 and x.shape[0] >= 2, "Expected an original and an alternative")
     m, n, p = x.shape
     check(
         3 <= p <= 16384 and block > 0 and n >= block and n % block == 0,
@@ -79,7 +79,17 @@ def products(x, block=BLOCK):
             out[:, i, j] = k
             if i != j:
                 out[:, j, i] = k.swapaxes(-2, -1)
-    return center(out)
+    return out
+
+
+def products(x, block=BLOCK):
+    check(np.ndim(x) == 3 and len(x) >= 3, "Expected at least three version matrices")
+    return center(raw_products(x, block))
+
+
+def responses(g):
+    """Gram of changes from version zero on the probability scale."""
+    return (g[..., 1:, 1:] - g[..., :1, 1:] - g[..., 1:, :1] + g[..., :1, :1]) * 0.25
 
 
 def axes(g, k=3):
