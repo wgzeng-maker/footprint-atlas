@@ -6,6 +6,10 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Check the mouse label screen by matching, recount all 397,028 extra pairs and audit reporter projections and fits | `make ordering-check` | Python standard library |
+| Refit the protection rules on all 742 simulated edits and compare the offline gallery | `make ordering-edits` | NumPy |
+| Repeat the reporter tests and check 2,304 optima by linear programming | `make ordering-reporters` | [NumPy and SciPy](../activation/requirements.txt) |
+| Replay both [protection rule studies](#protection-rules) | `make ordering` | NumPy and SciPy |
 | Recount the measured three-site checks and inspect one region | `make resolution-check` | NumPy for tests, Python alone for the recount scripts |
 | Recompute all saved resolution tables and strain likelihoods | `make resolution` | NumPy |
 | Check the optimized search against small complete sweeps | `make resolution-kernel` | NumPy and a C++17 compiler |
@@ -61,6 +65,27 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Protection rules
+
+The [label study](../ordering/README.md) uses the saved [mouse archive](../hidden/DATA.md) and [reporter counts](../ordering/REPORTERS.md). From a checkout, `make ordering-check` uses Python alone. It independently reconstructs every winning definition, the number of unresolved original reads, all deeper pair tests, every four-probe histogram's edge counts and every fitted model's optimality conditions. `make reproduce` includes `make ordering-edits`. The separate reporter replay needs SciPy. From the repository root the combined run takes several CPU minutes. No model inference or network access is needed.
+
+```sh
+python3 -m pip install -r activation/requirements.txt
+make ordering
+python3 -m footprint_atlas labels --archive --out my_analysis/labels
+python3 -S scripts/check_labels.py my_analysis/labels
+python3 -S -m footprint_atlas show my_analysis/labels R01-G922C --explain sites
+```
+
+The optional full export audit verifies the network edges for every region and compares the decoded offline data to the public example. With Node, Playwright and Chromium available, run `node scripts/check_labels.cjs ordering/explore.html my_analysis/labels/index.html`. Set `ATLAS_CHROMIUM` to the Chromium executable when using a system installation. The browser check covers local-only loading, filtering, all imputation limits with an observed direction, example controls and narrow displays.
+
+**Optional raw recount.** Use `data/doughty.zip` and `data/opJS45.amplicon.fa` from the [reporter instructions](#reporter-studies). The first command recounts joint annotations from Table 4. The second downloads the eight two-hour and eight-hour paired libraries in the [ledger](../mixtures/time_libraries.csv) unless a valid per-library count cache is present. To use previously downloaded FASTQs add `--directory data/reads`. A complete network recount of 3,356,835 read pairs took about nine minutes here. Allow longer on a slower connection. Use an empty cache for a completely fresh audit. Both commands verify results against the saved aggregates without changing them.
+
+```sh
+python3 -m ordering.source --archive data/doughty.zip --fasta data/opJS45.amplicon.fa
+python3 -m ordering.flank_source --fasta data/opJS45.amplicon.fa --cache data/four-counts
+```
 
 ## What can the counts resolve?
 

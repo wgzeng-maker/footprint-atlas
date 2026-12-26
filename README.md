@@ -6,6 +6,27 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+## When does one position tell us about another?
+
+In one mouse example, SMFNet predicts that a single DNA change makes protection at position 956 much more common. **Which molecules account for that increase?** Look at position 882 on each predicted molecule.
+
+![With 882 open, predicted protection at 956 rises from 11.9% to 68.9%. With 882 protected, it rises from 50.0% to 70.0%. Only the original DNA was measured.](ordering/example.svg)
+
+This was the strongest candidate in a search of **397,028** edit–pair combinations with additional predictions. None passed the correction for searching every pair in either direction. Only original DNA has matching experimental measurements.
+
+**[Explore the evidence](ordering/README.md)** · [Download the offline viewer](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/ordering/explore.html) · [Check the measured reporters](ordering/REPORTERS.md)
+
+Across **742 simulated edits**, we also asked how much detail a rule needs to spot a repeatable change in protection. Searching all pairs retained all 17 single-position flags and found two more. The most flexible rules looked best initially and failed on later draws. The software shows how much a conclusion depends on the rule, the reads and missing calls.
+
+```sh
+python3 -S review.py order
+python3 -S review.py order R01-G922C --pair 882 956
+python3 -S review.py order R01-G922C --explain sites
+```
+
+<details>
+<summary>Earlier results on measured human DNA, three-site patterns and mouse predictions</summary>
+
 ## Can a striking change already be explained by pairs?
 
 **Yes.** In one measured human region the fraction of molecules protected at three positions was **46% on one DNA version and 24% on the other**. Once we accounted for pair counts and the overall mix of patterns, 12 was the most likely count on the second version. We observed 12.
@@ -46,6 +67,8 @@ python3 -S review.py triples --filter room --filter repeated
 
 **[Download the interactive example](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/docs/example.html)** and open the saved HTML file locally. It contains ten edits and works offline. GitHub's code view displays the source. The entire project can also be reviewed in a terminal.
 
+</details>
+
 ## Read one map
 
 For `R01-G922T`, the model predicts high protection on **both sides** in 27 of 128 original draws and 92 of 128 edited draws. That is a jump from 21% to 72%. Among just those high/high molecules, protection farther away averages about 73% before and after the edit. A group can become more common while changing little inside.
@@ -69,6 +92,8 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py order W29-C918G
+python3 -S review.py order reporters
 python3 -S review.py resolution
 python3 -S review.py triples
 python3 -S review.py triples W22-C937G --response right
@@ -166,6 +191,8 @@ The [original network gallery](docs/networks.md) displays 32 selected simulated 
 </details>
 
 ## What this project adds
+
+The [protection rule screen](footprint_atlas/USAGE.md#compare-protection-rules) searches every eligible position. It reports the exact range of later predictions across all definitions tied for the best early score. For two positions it also computes the fewest incomplete readings that would need to support the opposite conclusion. [Mathematics and independent checks](ordering/METHODS.md)
 
 The [resolution calculator](footprint_atlas/USAGE.md#can-the-molecules-test-this-comparison) tells you whether a planned molecule count can possibly meet a cutoff, then checks actual coverage and the patterns observed on individual reads. [Proof and limits](resolution/METHODS.md)
 

@@ -44,6 +44,48 @@ In that example only 87 of 122 measured original molecules have both calls. Amon
 
 The [pairing benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/pairing/README.md) uses this summary to score forecasts on original DNA. The standard pilot and confirmation thresholds are unchanged.
 
+## Compare protection rules
+
+**For saved predictions**, use `labels`. It checks every common eligible position for each single substitution. You can compare the best one-site definition, a minimum number of protected positions, a definition using up to two sites and any increasing rule. An increasing rule that is true stays true when more positions become protected. The last family can contain many alternative groups of positions. A close fit on the first draws is common. Use the later checks and the range across equally good definitions.
+
+```sh
+footprint-atlas labels --demo
+footprint-atlas labels --archive --out my_analysis/labels
+footprint-atlas verify my_analysis/labels
+footprint-atlas show my_analysis/labels R01-G922C
+footprint-atlas show my_analysis/labels R01-G922C --explain sites
+footprint-atlas show my_analysis/labels W29-C918G --explain more
+```
+
+* Supply `--input` in place of `--archive` for [aligned JSON](#aligned-json) or [native HDF5](#native-smfnet-files) with `--map`. Keep prediction rows in acquisition order. Each version needs at least 192 full predictions on retained positions. The analysis uses the first 64 for selection and the next two blocks of 64 for crossed checks. It assumes independent seed blocks of 16 with the same boundaries for both versions. Arbitrarily reordered rows, a duplicated simulation or autocorrelated samples invalidate this sampling interpretation. Only the built-in archive uses the separately documented extra predictions.
+* One common grid per region keeps positions farther than `--guard` bases from **every** single substitution there. The default is 5. `--shared` permits intersecting different grids. Eligibility uncertainty, a changed grid and proximity to an edit are recorded separately. Measured original calls may be incomplete. An empty grid stays unresolved.
+* `--window R01` or `--edit R01-G922C` limits the displayed and exported cases. The correction still counts all single substitutions in the supplied collection. `--explain sites` lists the positions, exclusions and numbers of readings. `--explain more` and `--explain less` expand the selected rules in each direction. The terminal table's Unknown column counts original measurements that leave that rule undecided.
+* `--out` writes a new directory with `screen.csv`, `rules.csv.gz`, `positions.csv`, `labels.json.gz`, per-window GraphML and a standalone `index.html`. An arrow goes from an edit to a definition and from there to the positions it uses. Pattern counts describe the two later checks pooled. “More” and “less” describe the early choice. The display and graph give signed changes as edited minus original. In the rule table `early`, `later`, `low`, `high` and `weakest` use the selected direction. The [study](https://github.com/wgzeng-maker/footprint-atlas/blob/main/ordering/README.md) distinguishes a change in frequency from a change in dependence.
+
+**For measured calls or your own counts**, use `order`. This is an empirical comparison with no assumed sampling model. With a CSV the command needs only Python's standard library. The header is exact. Give each distinct pattern once and use nonnegative integer counts. Patterns are ordered from left to right and use `1` for protected, `0` for accessible and `?` for unknown.
+
+```csv
+pattern,first,second
+00,26,14
+01,12,3
+10,6,23
+11,5,8
+1?,1,0
+?0,0,2
+```
+
+```sh
+footprint-atlas order --demo --rule '1|2' --threshold 2 --targets .5 .8
+footprint-atlas order --table counts.csv --sites 882 956 --rule '882,956' --max-opposing 1
+footprint-atlas order --table counts.csv --held later.csv --flip 1 --json
+```
+
+CSV positions are named 1, 2, … by default. `--sites` renames them in increasing order. With measured JSON or native HDF5 use `--input` and `--edit`. Here `--sites` selects shared verified offsets outside the guard around the chosen substitution or substitutions, and both versions must have measured rows. An optional `--held` file checks the same frozen definitions and also gives limits across ties. For counts files you are responsible for matching the order and meaning of the columns. In all cases use genuinely separate rows for a later check.
+
+Use commas for AND and a vertical bar for OR, quoting the argument in a shell. `--rule '1,2|3'` accepts either positions 1 and 2 together or position 3 alone. `--threshold 2` requires any two positives. `--flip 1 4` makes an accessible call positive at 1 and 4, useful for a definition requiring open flanks. Missing calls stay missing. Set the definition before checking a new sample.
+
+Guaranteed maximizes the minimum effect across possible fillings. Optimistic maximizes the maximum. For a supplied definition the effect is always second minus first. With exactly two sites `--max-opposing` limits how many incomplete rows may oppose the sign observed on complete rows. The command also reports how many would have to oppose it to erase that sign. With `--targets` give the two observed fractions to match with **one** score. For increasing scores the minimum worst error is exact. For arbitrary scores the result can be a lower bound. [Proof and limits](https://github.com/wgzeng-maker/footprint-atlas/blob/main/ordering/METHODS.md)
+
 ## Inspect three positions
 
 Use `triples` with an ordered panel of saved predictions. The program searches all retained triples for each single substitution and keeps the strongest early choice in each of two distance categories. It checks those same positions on two later batches and shows original measurement gaps. The [study](https://github.com/wgzeng-maker/footprint-atlas/blob/main/triples/README.md) found no individual choice that passed both statistical checks.

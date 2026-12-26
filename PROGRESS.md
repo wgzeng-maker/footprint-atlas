@@ -2,7 +2,26 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · Could the molecules answer the question?
+## Current review · 26 December 2026 · How should we label a molecule?
+
+**Keep the simple screen. Hold new inference.** An automatic search across all eligible positions found 19 repeatable predicted increases when allowed to choose one or two sites. One site alone flagged 17 of those. Both additional hits and the largest apparent effects need a measurement check.
+
+![A rule using up to two positions passed for 19 edits. Giving the search freedom to combine any number of protected positions raised the early score but produced zero passing edits.](ordering/selection.svg)
+
+* **Prediction.** In R01 the model predicts that the call at 882 tells us much less about 956 after the edit. The extra predictions passed a focused test using the pair chosen earlier. Across every eligible pair in the deeper archive the adjusted p value was 0.068. Both tests used the same extra draws. [Example and alternatives](ordering/README.md)
+* **Measurement.** Both positions were readable on 102 of 146 original molecules. At least 42 of the other 44 would need opposite calls to erase the observed direction. We have no matched edited molecules. [How the sensitivity control works](ordering/METHODS.md)
+* **Independent reporter question.** We recounted marks in eight public libraries from Doughty and colleagues. Adding flanks greatly improved agreement with published TF fractions. In the primary comparison, keeping all four marks on the same read added little beyond the two local distributions. The result depends on probe placement. [Measurement study](ordering/REPORTERS.md)
+
+```sh
+python3 -S review.py order
+python3 -S review.py order R01-G922C --pair 882 956 --max-opposing 22
+python3 -S review.py order R01-G922C --explain sites
+python3 -S review.py order reporters
+```
+
+[Download the offline rule viewer](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/ordering/explore.html) · [Recount the evidence](docs/reproduce.md#protection-rules) · [Use your own counts](footprint_atlas/USAGE.md#compare-protection-rules)
+
+## 26 December 2026 · Could the molecules answer the question?
 
 **Keep the coverage and evidence checks. Hold additional simulations selected by the largest three-site score.** A negative result can come from a study that could never distinguish the alternatives. We now count the alternatives explicitly.
 
