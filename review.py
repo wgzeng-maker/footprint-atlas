@@ -833,8 +833,15 @@ def reporters():
         print()
 
 
+def pairing():
+    from pairing.terminal import overview
+
+    overview()
+
+
 if __name__ == "__main__":
     choices = {
+        "pairing": pairing,
         "reporters": reporters,
         "time": timing,
         "matched": matched,
@@ -862,6 +869,7 @@ if __name__ == "__main__":
         choices=[
             *choices,
             "hidden",
+            "links",
             "masks",
             "region",
             "pattern",
@@ -891,20 +899,27 @@ if __name__ == "__main__":
         type=int,
         nargs=2,
         metavar=("LEFT", "RIGHT"),
-        help="Inspect any retained pair for an archived edit",
+        help="Inspect a retained pair for an archived edit or a shortlisted original pair",
     )
     args = ap.parse_args()
     if args.site is not None and not args.group:
         ap.error("Use --site with --group")
     if args.group and (args.view != "edit" or not args.key or args.results):
         ap.error("Use --group with an archived edit")
-    if args.pair and (args.view != "hidden" or not args.key):
-        ap.error("Use --pair with hidden and an edit ID")
+    if args.pair and (args.view not in {"hidden", "links"} or not args.key):
+        ap.error("Use --pair with hidden and an edit ID, or links and a window")
     if args.results and args.view not in {"edit", "window"}:
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "masks":
+    if args.view == "links":
+        from pairing.terminal import region as show_links
+
+        try:
+            show_links((args.key or "W00").upper(), args.pair)
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+    elif args.view == "masks":
         from reference.terminal import display
 
         try:

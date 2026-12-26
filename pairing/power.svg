@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="672" viewBox="0 0 1120 672" role="img">
+<title>How often could the best test detect the exact forecast?</title><desc>At five percent false positives the best test has about 78 percent power allowing site shifts, 15.7 percent once site totals are fixed and five percent with pair totals also fixed.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="672.0" fill="#FFFFFF" rx="0"/>
+<text x="46.0" y="45.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">04   /   TWO NATURAL DNA VERSIONS    ·    66 REGIONS    ·    FOUR SHARED POSITIONS</text>
+<text x="46.0" y="95.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">Could the experiment tell the difference?</text>
+<text x="46.0" y="136.0" fill="#152D42" font-size="21" font-weight="400" text-anchor="start">Suppose the predicted change between mouse strains is exactly right.</text>
+<text x="46.0" y="168.0" fill="#152D42" font-size="21" font-weight="400" text-anchor="start">How often could the best test detect it, allowing 5% false positives?</text>
+<text x="465.0" y="225.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">0%</text>
+<line x1="465.0" y1="241.0" x2="465.0" y2="487.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="600.0" y="225.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">25%</text>
+<line x1="600.0" y1="241.0" x2="600.0" y2="487.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="735.0" y="225.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">50%</text>
+<line x1="735.0" y1="241.0" x2="735.0" y2="487.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="870.0" y="225.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">75%</text>
+<line x1="870.0" y1="241.0" x2="870.0" y2="487.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="1005.0" y="225.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">100%</text>
+<line x1="1005.0" y1="241.0" x2="1005.0" y2="487.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="46.0" y="274.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">All four-site changes</text>
+<text x="46.0" y="301.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Individual sites can contribute</text>
+<rect x="465.0" y="262.0" width="421.3" height="30.0" fill="#2858A3" rx="5"/>
+<text x="901.3" y="285.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="start">78.0%</text>
+<text x="46.0" y="359.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Beyond individual sites</text>
+<text x="46.0" y="386.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Site totals are held fixed</text>
+<rect x="465.0" y="347.0" width="84.8" height="30.0" fill="#00766C" rx="5"/>
+<text x="564.8" y="370.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="start">15.7%</text>
+<text x="46.0" y="444.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Beyond all pairs</text>
+<text x="46.0" y="471.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Site and pair totals are fixed</text>
+<rect x="465.0" y="432.0" width="27.0" height="30.0" fill="#455D6E" rx="5"/>
+<text x="507.0" y="455.0" fill="#455D6E" font-size="20" font-weight="700" text-anchor="start">5.0%</text>
+<path d="M492.0,238 V483" stroke="#BB472E" stroke-width="2.5" stroke-dasharray="6,5"/>
+<text x="504.0" y="508.0" fill="#BB472E" font-size="16" font-weight="700" text-anchor="start">5% by chance</text>
+<rect x="46.0" y="534.0" width="1028.0" height="105.0" fill="#E6F4F0" rx="10"/>
+<text x="68.0" y="571.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">The observed comparison did not establish the predicted change.</text>
+<text x="68.0" y="603.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">These are best-case chances of detection given the recorded totals and the stated assumptions.</text>
+</g>
+</svg>

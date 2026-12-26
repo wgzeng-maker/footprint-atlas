@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="718" viewBox="0 0 1120 718" role="img">
+<title>Identical percentages can come from different molecules</title><desc>Two toy pairs show how two positions can be protected on the same molecule or different molecules. In W00 the observed comparison is evenly split, but missing calls make a wide range possible.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="718.0" fill="#FFFFFF" rx="0"/>
+<text x="46.0" y="45.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">01   /   HOW TO READ A PAIR</text>
+<text x="46.0" y="94.0" fill="#152D42" font-size="37" font-weight="700" text-anchor="start">Same percentages, different molecules</text>
+<text x="46.0" y="131.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">At each position, one of the two molecules is protected. Where are the two protected marks?</text>
+<rect x="46.0" y="158.0" width="500.0" height="202.0" fill="#F4F7F8" rx="12"/>
+<text x="72.0" y="195.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Together</text>
+<text x="278.0" y="222.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">Position A</text>
+<text x="435.0" y="222.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">Position B</text>
+<text x="71.0" y="264.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Molecule 1</text>
+<line x1="212.0" y1="258.0" x2="501.0" y2="258.0" stroke="#97ADB8" stroke-width="3"/>
+<circle cx="278.0" cy="258.0" r="13.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="435.0" cy="258.0" r="13.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<text x="71.0" y="315.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Molecule 2</text>
+<line x1="212.0" y1="309.0" x2="501.0" y2="309.0" stroke="#97ADB8" stroke-width="3"/>
+<circle cx="278.0" cy="309.0" r="13.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="435.0" cy="309.0" r="13.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<rect x="572.0" y="158.0" width="500.0" height="202.0" fill="#F4F7F8" rx="12"/>
+<text x="598.0" y="195.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Split</text>
+<text x="804.0" y="222.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">Position A</text>
+<text x="961.0" y="222.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">Position B</text>
+<text x="597.0" y="264.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Molecule 1</text>
+<line x1="738.0" y1="258.0" x2="1027.0" y2="258.0" stroke="#97ADB8" stroke-width="3"/>
+<circle cx="804.0" cy="258.0" r="13.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="961.0" cy="258.0" r="13.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="597.0" y="315.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Molecule 2</text>
+<line x1="738.0" y1="309.0" x2="1027.0" y2="309.0" stroke="#97ADB8" stroke-width="3"/>
+<circle cx="804.0" cy="309.0" r="13.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="961.0" cy="309.0" r="13.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="63.0" cy="397.0" r="9.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<text x="83.0" y="403.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Protected</text>
+<circle cx="245.0" cy="397.0" r="9.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="265.0" y="403.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Accessible</text>
+<text x="1070.0" y="403.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="end">Illustration only</text>
+<line x1="46.0" y1="430.0" x2="1074.0" y2="430.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="46.0" y="470.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MEASURED EXAMPLE   /   W00    ·    POSITIONS 757 AND 899</text>
+<text x="46.0" y="510.0" fill="#152D42" font-size="26" font-weight="700" text-anchor="start">Only 78 of 138 molecules have both readings.</text>
+<text x="46.0" y="546.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Among comparisons that differ at both positions, how often are both marks on the same molecule?</text>
+<rect x="76.0" y="594.0" width="967.0" height="12.0" fill="#D7E1E6" rx="6"/>
+<rect x="194.7" y="594.0" width="733.7" height="12.0" fill="#9AD5C9" rx="6"/>
+<circle cx="194.7" cy="600.0" r="9.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="194.7" y="580.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">12.3%</text>
+<circle cx="559.5" cy="600.0" r="9.0" fill="#152D42" stroke="none" stroke-width="1.6"/>
+<text x="559.5" y="580.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">50.0% observed</text>
+<circle cx="928.4" cy="600.0" r="9.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="928.4" y="580.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">88.2%</text>
+<text x="76.0" y="637.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">0%</text>
+<text x="1043.0" y="637.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="middle">100%</text>
+<text x="560.0" y="638.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="middle">Possible range if we fill in the missing calls</text>
+<text x="46.0" y="689.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">This range holds recorded marks fixed. Sampling and measurement errors are separate uncertainties.</text>
+</g>
+</svg>

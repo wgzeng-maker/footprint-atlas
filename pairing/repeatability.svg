@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="757" viewBox="0 0 1120 757" role="img">
+<title>How much survives a different batch of draws?</title><desc>Top-five links rarely repeat exactly. Using another batch to estimate the score reduces the error. A fixed compromise on the selection batch is competitive.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="757.0" fill="#FFFFFF" rx="0"/>
+<text x="46.0" y="45.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">03   /   STABILITY OF THE SHORTLIST     ·     100 REGIONS</text>
+<text x="46.0" y="92.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">The five highest ranks keep changing</text>
+<text x="46.0" y="129.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Each batch has 64 saved predictions for the same DNA. How often does a top-five pair reappear?</text>
+<rect x="46.0" y="154.0" width="1028.0" height="224.0" fill="#F4F7F8" rx="12"/>
+<text x="71.0" y="190.0" fill="#152D42" font-size="17" font-weight="700" text-anchor="start">Allowed shift at each end</text>
+<text x="415.0" y="190.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="start">Either direction</text>
+<text x="696.0" y="190.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="start">Same direction</text>
+<text x="1024.0" y="190.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Area*</text>
+<text x="70.0" y="229.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Exact pair</text>
+<rect x="343.0" y="214.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="343.0" y="214.0" width="7.2" height="16.0" fill="#00766C" rx="5"/>
+<text x="517.0" y="229.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="start">4.5%</text>
+<rect x="632.0" y="214.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="632.0" y="214.0" width="7.1" height="16.0" fill="#2858A3" rx="5"/>
+<text x="806.0" y="229.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="start">4.5%</text>
+<text x="1024.0" y="229.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="end">0.24%</text>
+<text x="70.0" y="268.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">15 bases</text>
+<rect x="343.0" y="253.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="343.0" y="253.0" width="19.4" height="16.0" fill="#00766C" rx="5"/>
+<text x="517.0" y="268.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="start">12.3%</text>
+<rect x="632.0" y="253.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="632.0" y="253.0" width="18.7" height="16.0" fill="#2858A3" rx="5"/>
+<text x="806.0" y="268.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="start">11.8%</text>
+<text x="1024.0" y="268.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="end">1.66%</text>
+<text x="70.0" y="307.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">50 bases</text>
+<rect x="343.0" y="292.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="343.0" y="292.0" width="57.3" height="16.0" fill="#00766C" rx="5"/>
+<text x="517.0" y="307.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="start">36.3%</text>
+<rect x="632.0" y="292.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="632.0" y="292.0" width="46.7" height="16.0" fill="#2858A3" rx="5"/>
+<text x="806.0" y="307.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="start">29.6%</text>
+<text x="1024.0" y="307.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="end">9.52%</text>
+<text x="70.0" y="346.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">147 bases</text>
+<rect x="343.0" y="331.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="343.0" y="331.0" width="124.3" height="16.0" fill="#00766C" rx="5"/>
+<text x="517.0" y="346.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="start">78.7%</text>
+<rect x="632.0" y="331.0" width="158.0" height="16.0" fill="#D7E1E6" rx="5"/>
+<rect x="632.0" y="331.0" width="94.2" height="16.0" fill="#2858A3" rx="5"/>
+<text x="806.0" y="346.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="start">59.6%</text>
+<text x="1024.0" y="346.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="end">39.64%</text>
+<text x="46.0" y="409.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">* Share of all eligible pairs close enough to a later pick, averaged across regions.</text>
+<text x="46.0" y="462.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">ERROR ON THE ORIGINAL MEASURED MOLECULES     /     LOWER IS BETTER</text>
+<rect x="46.0" y="485.0" width="328.0" height="137.0" fill="#F4F7F8" rx="10"/>
+<text x="66.0" y="519.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Choose and score</text>
+<text x="66.0" y="551.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Same 64 draws</text>
+<text x="66.0" y="598.0" fill="#152D42" font-size="33" font-weight="700" text-anchor="start">0.2535</text>
+<rect x="396.0" y="485.0" width="328.0" height="137.0" fill="#E6F4F0" rx="10"/>
+<text x="416.0" y="519.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Score separately</text>
+<text x="416.0" y="551.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Another 64 draws</text>
+<text x="416.0" y="598.0" fill="#00766C" font-size="33" font-weight="700" text-anchor="start">0.2422</text>
+<rect x="746.0" y="485.0" width="328.0" height="137.0" fill="#F4F7F8" rx="10"/>
+<text x="766.0" y="519.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Average forecasts</text>
+<text x="766.0" y="551.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Two other sets of 64</text>
+<text x="766.0" y="598.0" fill="#152D42" font-size="33" font-weight="700" text-anchor="start">0.2397</text>
+<text x="46.0" y="670.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">A simple midpoint on the first batch also did well (0.2409).</text>
+<text x="46.0" y="708.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">These comparisons reuse the same windows. A later batch changes the estimated score,</text>
+<text x="46.0" y="734.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">while the chosen positions stay fixed. There are no measurements of the simulated edits.</text>
+</g>
+</svg>

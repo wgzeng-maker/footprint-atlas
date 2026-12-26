@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="question" for="graph" attr.name="question" attr.type="string" />
+  <key id="window" for="graph" attr.name="window" attr.type="string" />
+  <key id="label" for="node" attr.name="label" attr.type="string" />
+  <key id="offset" for="node" attr.name="offset" attr.type="int" />
+  <key id="read_count" for="node" attr.name="read_count" attr.type="int" />
+  <key id="protected" for="node" attr.name="protected" attr.type="int" />
+  <key id="rank_model" for="edge" attr.name="rank_model" attr.type="int" />
+  <key id="rank_coverage" for="edge" attr.name="rank_coverage" attr.type="int" />
+  <key id="total" for="edge" attr.name="total" attr.type="int" />
+  <key id="called" for="edge" attr.name="called" attr.type="int" />
+  <key id="base" for="edge" attr.name="base" attr.type="double" />
+  <key id="full" for="edge" attr.name="full" attr.type="double" />
+  <key id="measured" for="edge" attr.name="measured" attr.type="double" />
+  <key id="minimum" for="edge" attr.name="minimum" attr.type="double" />
+  <key id="maximum" for="edge" attr.name="maximum" attr.type="double" />
+  <key id="has_score" for="edge" attr.name="has_score" attr.type="boolean" />
+  <key id="defined_for_every_completion" for="edge" attr.name="defined_for_every_completion" attr.type="boolean" />
+  <key id="sampling" for="edge" attr.name="sampling" attr.type="string" />
+  <key id="robust" for="edge" attr.name="robust" attr.type="string" />
+  <key id="count_00" for="edge" attr.name="count_00" attr.type="int" />
+  <key id="count_01" for="edge" attr.name="count_01" attr.type="int" />
+  <key id="count_10" for="edge" attr.name="count_10" attr.type="int" />
+  <key id="count_11" for="edge" attr.name="count_11" attr.type="int" />
+  <key id="count_0x" for="edge" attr.name="count_0x" attr.type="int" />
+  <key id="count_1x" for="edge" attr.name="count_1x" attr.type="int" />
+  <key id="count_x0" for="edge" attr.name="count_x0" attr.type="int" />
+  <key id="count_x1" for="edge" attr.name="count_x1" attr.type="int" />
+  <key id="count_xx" for="edge" attr.name="count_xx" attr.type="int" />
+  <graph id="W00" edgedefault="undirected">
+    <data key="window">W00</data>
+    <data key="question">Original DNA only. Two reads differ at both positions. Are both protected calls on one read? Ranks highlight disagreements between forecasts. No contacts, edited measurements or time order are inferred.</data>
+    <node id="p757">
+      <data key="label">757</data>
+      <data key="offset">757</data>
+      <data key="read_count">95</data>
+      <data key="protected">64</data>
+    </node>
+    <node id="p764">
+      <data key="label">764</data>
+      <data key="offset">764</data>
+      <data key="read_count">95</data>
+      <data key="protected">54</data>
+    </node>
+    <node id="p849">
+      <data key="label">849</data>
+      <data key="offset">849</data>
+      <data key="read_count">0</data>
+      <data key="protected">0</data>
+    </node>
+    <node id="p882">
+      <data key="label">882</data>
+      <data key="offset">882</data>
+      <data key="read_count">81</data>
+      <data key="protected">55</data>
+    </node>
+    <node id="p899">
+      <data key="label">899</data>
+      <data key="offset">899</data>
+      <data key="read_count">91</data>
+      <data key="protected">50</data>
+    </node>
+    <node id="p1014">
+      <data key="label">1014</data>
+      <data key="offset">1014</data>
+      <data key="read_count">92</data>
+      <data key="protected">54</data>
+    </node>
+    <node id="p1065">
+      <data key="label">1065</data>
+      <data key="offset">1065</data>
+      <data key="read_count">101</data>
+      <data key="protected">54</data>
+    </node>
+    <node id="p1085">
+      <data key="label">1085</data>
+      <data key="offset">1085</data>
+      <data key="read_count">107</data>
+      <data key="protected">52</data>
+    </node>
+    <node id="p1152">
+      <data key="label">1152</data>
+      <data key="offset">1152</data>
+      <data key="read_count">96</data>
+      <data key="protected">63</data>
+    </node>
+    <node id="p1200">
+      <data key="label">1200</data>
+      <data key="offset">1200</data>
+      <data key="read_count">104</data>
+      <data key="protected">64</data>
+    </node>
+    <node id="p1220">
+      <data key="label">1220</data>
+      <data key="offset">1220</data>
+      <data key="read_count">107</data>
+      <data key="protected">66</data>
+    </node>
+    <node id="p1226">
+      <data key="label">1226</data>
+      <data key="offset">1226</data>
+      <data key="read_count">107</data>
+      <data key="protected">66</data>
+    </node>
+    <node id="p1266">
+      <data key="label">1266</data>
+      <data key="offset">1266</data>
+      <data key="read_count">107</data>
+      <data key="protected">56</data>
+    </node>
+    <node id="p1285">
+      <data key="label">1285</data>
+      <data key="offset">1285</data>
+      <data key="read_count">110</data>
+      <data key="protected">70</data>
+    </node>
+    <edge id="pair_757_899" source="p757" target="p899">
+      <data key="rank_model">1</data>
+      <data key="rank_coverage">2</data>
+      <data key="has_score">true</data>
+      <data key="defined_for_every_completion">true</data>
+      <data key="total">138</data>
+      <data key="called">78</data>
+      <data key="base">0.5094110000</data>
+      <data key="full">0.7179120000</data>
+      <data key="measured">0.5000000000</data>
+      <data key="minimum">0.1227621483</data>
+      <data key="maximum">0.8815232722</data>
+      <data key="sampling">unresolved</data>
+      <data key="robust">unresolved</data>
+      <data key="count_00">12</data>
+      <data key="count_01">14</data>
+      <data key="count_10">24</data>
+      <data key="count_11">28</data>
+      <data key="count_0x">5</data>
+      <data key="count_1x">12</data>
+      <data key="count_x0">5</data>
+      <data key="count_x1">8</data>
+      <data key="count_xx">30</data>
+    </edge>
+    <edge id="pair_764_882" source="p764" target="p882">
+      <data key="rank_model">2</data>
+      <data key="has_score">true</data>
+      <data key="defined_for_every_completion">true</data>
+      <data key="total">138</data>
+      <data key="called">69</data>
+      <data key="base">0.3994840000</data>
+      <data key="full">0.5804200000</data>
+      <data key="measured">0.4273684211</data>
+      <data key="minimum">0.0723965763</data>
+      <data key="maximum">0.9101717305</data>
+      <data key="sampling">unresolved</data>
+      <data key="robust">unresolved</data>
+      <data key="count_00">7</data>
+      <data key="count_01">17</data>
+      <data key="count_10">16</data>
+      <data key="count_11">29</data>
+      <data key="count_0x">17</data>
+      <data key="count_1x">9</data>
+      <data key="count_x0">3</data>
+      <data key="count_x1">9</data>
+      <data key="count_xx">31</data>
+    </edge>
+    <edge id="pair_849_1014" source="p849" target="p1014">
+      <data key="rank_model">3</data>
+      <data key="has_score">false</data>
+      <data key="defined_for_every_completion">false</data>
+      <data key="total">138</data>
+      <data key="called">0</data>
+      <data key="base">0.6954530000</data>
+      <data key="full">0.5149210000</data>
+      <data key="minimum">0.0000000000</data>
+      <data key="maximum">1.0000000000</data>
+      <data key="count_00">0</data>
+      <data key="count_01">0</data>
+      <data key="count_10">0</data>
+      <data key="count_11">0</data>
+      <data key="count_0x">0</data>
+      <data key="count_1x">0</data>
+      <data key="count_x0">38</data>
+      <data key="count_x1">54</data>
+      <data key="count_xx">46</data>
+    </edge>
+    <edge id="pair_1065_1226" source="p1065" target="p1226">
+      <data key="rank_model">5</data>
+      <data key="rank_coverage">1</data>
+      <data key="has_score">true</data>
+      <data key="defined_for_every_completion">true</data>
+      <data key="total">138</data>
+      <data key="called">95</data>
+      <data key="base">0.7016520000</data>
+      <data key="full">0.5269530000</data>
+      <data key="measured">0.4696969697</data>
+      <data key="minimum">0.1932969602</data>
+      <data key="maximum">0.7833655706</data>
+      <data key="sampling">unresolved</data>
+      <data key="robust">unresolved</data>
+      <data key="count_00">16</data>
+      <data key="count_01">28</data>
+      <data key="count_10">20</data>
+      <data key="count_11">31</data>
+      <data key="count_0x">3</data>
+      <data key="count_1x">3</data>
+      <data key="count_x0">5</data>
+      <data key="count_x1">7</data>
+      <data key="count_xx">25</data>
+    </edge>
+    <edge id="pair_1085_1152" source="p1085" target="p1152">
+      <data key="rank_model">4</data>
+      <data key="rank_coverage">3</data>
+      <data key="has_score">true</data>
+      <data key="defined_for_every_completion">true</data>
+      <data key="total">138</data>
+      <data key="called">92</data>
+      <data key="base">0.5414480000</data>
+      <data key="full">0.3647390000</data>
+      <data key="measured">0.4461538462</data>
+      <data key="minimum">0.1645234493</data>
+      <data key="maximum">0.7894736842</data>
+      <data key="sampling">unresolved</data>
+      <data key="robust">unresolved</data>
+      <data key="count_00">15</data>
+      <data key="count_01">30</data>
+      <data key="count_10">18</data>
+      <data key="count_11">29</data>
+      <data key="count_0x">10</data>
+      <data key="count_1x">5</data>
+      <data key="count_x0">0</data>
+      <data key="count_x1">4</data>
+      <data key="count_xx">27</data>
+    </edge>
+    <edge id="pair_1200_1266" source="p1200" target="p1266">
+      <data key="rank_coverage">5</data>
+      <data key="has_score">true</data>
+      <data key="defined_for_every_completion">true</data>
+      <data key="total">138</data>
+      <data key="called">99</data>
+      <data key="base">0.4552600000</data>
+      <data key="full">0.3019210000</data>
+      <data key="measured">0.4290657439</data>
+      <data key="minimum">0.1932969602</data>
+      <data key="maximum">0.7369469908</data>
+      <data key="sampling">unresolved</data>
+      <data key="robust">unresolved</data>
+      <data key="count_00">16</data>
+      <data key="count_01">22</data>
+      <data key="count_10">30</data>
+      <data key="count_11">31</data>
+      <data key="count_0x">2</data>
+      <data key="count_1x">3</data>
+      <data key="count_x0">5</data>
+      <data key="count_x1">3</data>
+      <data key="count_xx">26</data>
+    </edge>
+    <edge id="pair_1220_1285" source="p1220" target="p1285">
+      <data key="rank_coverage">4</data>
+      <data key="has_score">true</data>
+      <data key="defined_for_every_completion">true</data>
+      <data key="total">138</data>
+      <data key="called">104</data>
+      <data key="base">0.4997510000</data>
+      <data key="full">0.3461530000</data>
+      <data key="measured">0.3267411866</data>
+      <data key="minimum">0.1580041580</data>
+      <data key="maximum">0.6820950061</data>
+      <data key="sampling">unresolved</data>
+      <data key="robust">unresolved</data>
+      <data key="count_00">10</data>
+      <data key="count_01">29</data>
+      <data key="count_10">27</data>
+      <data key="count_11">38</data>
+      <data key="count_0x">2</data>
+      <data key="count_1x">1</data>
+      <data key="count_x0">3</data>
+      <data key="count_x1">3</data>
+      <data key="count_xx">25</data>
+    </edge>
+  </graph>
+</graphml>
