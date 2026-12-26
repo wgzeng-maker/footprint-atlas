@@ -8,6 +8,7 @@ from random import Random
 import unittest
 
 from footprint_atlas import dominance as d
+from footprint_atlas import calibration
 
 
 def upsets(width):
@@ -165,3 +166,97 @@ class Monotone(unittest.TestCase):
             d.Label((3,)).describe("a")
         with self.assertRaises(ValueError):
             d.upper_tail(2, 1, 0, 1)
+
+
+def nearest(events, u, v, a, b):
+    """Enumerate every pair of deterministic rules that can reach the required sum."""
+    p, q = sum(u.values()), sum(v.values())
+    z = Fraction(a + b) * p * q
+    choices = {
+        (sum(u.get(k, 0) for k in f) * q, sum(v.get(k, 0) for k in f) * p)
+        for f in events
+    }
+    best = 0
+    for x, y in choices:
+        if x + y == z:
+            best = max(x, best)
+        if x + y >= z:
+            continue
+        for i, j in choices:
+            if i + j > z:
+                best = max(best, x + (i - x) * (z - x - y) / (i + j - x - y))
+    return max(Fraction(), a - Fraction(best, p * q))
+
+
+class Calibration(unittest.TestCase):
+    def test_brute_hulls_and_separators(self):
+        gen = Random(765)
+        for monotone in (True, False):
+            for width in (1, 2, 3):
+                events = (
+                    upsets(width)
+                    if monotone
+                    else [
+                        set(j for j in range(1 << width) if i >> j & 1)
+                        for i in range(1 << (1 << width))
+                    ]
+                )
+                for _ in range(11):
+                    u, v = (
+                        {k: gen.randrange(1, 5) for k in range(1 << width)}
+                        for _ in range(2)
+                    )
+                    solver = calibration.Frontier(u, v, monotone=monotone)
+                    for a, b in [
+                        (1, 0),
+                        (Fraction(9, 10), Fraction(4, 5)),
+                        (Fraction(3, 4), Fraction(1, 6)),
+                        (Fraction(1, 5), Fraction(1, 5)),
+                    ]:
+                        result = solver.fit(a, b)
+                        self.assertEqual(result.error, nearest(events, u, v, a, b))
+                        w = result.weight
+                        self.assertEqual(
+                            result.support,
+                            max(
+                                w * Fraction(sum(u[x] for x in f), sum(u.values()))
+                                - (1 - w)
+                                * Fraction(sum(v[x] for x in f), sum(v.values()))
+                                for f in events
+                            ),
+                        )
+                        self.assertEqual(
+                            result.error, max(0, w * a - (1 - w) * b - result.support)
+                        )
+
+    def test_all_completions(self):
+        for x, y in [
+            ({"1?": 3, "00": 2}, {"01": 2, "1?": 1}),
+            ({"??": 1}, {"??": 1}),
+            ({"1?": 1, "?1": 1, "00": 1}, {"10": 1, "01": 1}),
+        ]:
+            p, q = d.counts(x), d.counts(y)
+            for order in (True, False):
+                solver = calibration.optimistic(p, q, monotone=order)
+                for a, b in [
+                    (1, 0),
+                    (Fraction(3, 4), Fraction(1, 2)),
+                    (Fraction(3, 4), Fraction(1, 6)),
+                ]:
+                    best = min(
+                        calibration.Frontier(u, v, monotone=order).fit(a, b).error
+                        for u, v in product(completions(x), completions(y))
+                    )
+                    if order:
+                        self.assertEqual(solver.fit(a, b).error, best)
+                    else:
+                        self.assertLessEqual(solver.fit(a, b).error, best)
+
+    def test_small_difference_can_disguise_level_error(self):
+        f = calibration.Frontier({0: 1, 1: 3}, {0: 3, 1: 1})
+        self.assertEqual(f.fit(Fraction(3, 4), Fraction(1, 4)).error, 0)
+        self.assertEqual(f.fit(1, Fraction(1, 2)).error, Fraction(1, 8))
+        with self.assertRaises(ValueError):
+            f.fit(0, 1)
+        with self.assertRaises(ValueError):
+            f.fit(2, 0)
