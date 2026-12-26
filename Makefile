@@ -56,6 +56,7 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) scripts/check_report.py
 
 evidence-check:
+	$(PYTHON) -S scripts/check_evidence.py
 	$(PYTHON) -S review.py recheck
 	$(PYTHON) -S review.py recheck measured
 	$(PYTHON) -S review.py recheck R01-A976T

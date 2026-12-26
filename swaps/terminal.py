@@ -87,7 +87,10 @@ def network():
     u = [
         r
         for r in data(OUT / "baseline.csv.gz")
-        if r["series"] == "main" and r["comparison"] == "480" and int(r["passed"])
+        if r["series"] == "main"
+        and r["baseline"] == "0"
+        and r["comparison"] == "480"
+        and int(r["passed"])
     ]
     print("MEASURED REPORTERS    Changes in association of two unmarked calls")
     print("An arrow connects a replacement to a pair of readout positions.")
