@@ -209,3 +209,56 @@ def analyze(samples):
     if d.minimum < result.floor:
         raise ArithmeticError("Conditional tail contradicts the count bound")
     return result
+
+
+def orient(z, direction):
+    """Align the evidence to a pilot direction. Remove common integer factors."""
+    from math import gcd
+
+    if direction == 0:
+        return Law(0, (1,))
+    if direction not in (-1, 1):
+        raise ValueError("Use -1, 0 or 1 for the predicted direction")
+    common = gcd(*z.weights)
+    weights = tuple(x // common for x in z.weights)
+    if direction > 0:
+        return Law(z.start, weights)
+    return Law(-z.start - len(weights) + 1, weights[::-1])
+
+
+def interval(z, alpha=0.05):
+    """Numerically invert inclusive conditional tails for a common log odds tilt.
+
+    Returns log units. The lower (upper) endpoint is unbounded at the lower
+    (upper) end of the support. This is a working model for heterogeneous regions.
+    """
+    from math import exp, fsum, inf, log
+
+    if not 0 < alpha < 1 or not z.start <= 0 < z.start + len(z.weights):
+        raise ValueError("Invalid level or support")
+
+    def lower(a):
+        if a.start == 0:
+            return -inf
+        values = [log(x) for x in a.weights]
+
+        def probability(t):
+            weights = [x + t * (i + a.start) for i, x in enumerate(values)]
+            top = max(weights)
+            mass = [exp(x - top) for x in weights]
+            return fsum(mass[-a.start :]) / fsum(mass)
+
+        low, high = -1.0, 1.0
+        while probability(low) > alpha / 2:
+            low *= 2
+        while probability(high) < alpha / 2:
+            high *= 2
+        for _ in range(60):
+            mid = (low + high) / 2
+            if probability(mid) < alpha / 2:
+                low = mid
+            else:
+                high = mid
+        return (low + high) / 2
+
+    return lower(z), -lower(orient(z, -1))

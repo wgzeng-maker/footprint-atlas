@@ -134,3 +134,31 @@ class Resolution(unittest.TestCase):
         for z in (0, -1, 1.1, True):
             with self.assertRaises(ValueError):
                 r.denominator(z, 7, 7)
+
+
+class Intervals(unittest.TestCase):
+    def test_closed_forms(self):
+        from math import exp, inf, log
+
+        p = Fraction(1, 40)
+        one = r.Law(0, (4, 1))
+        self.assertEqual(r.interval(one)[0], -inf)
+        self.assertAlmostEqual(r.interval(one)[1], log(4 * (1 - p) / p))
+        opposite = r.orient(one, -1)
+        self.assertAlmostEqual(r.interval(opposite)[0], -log(4 * (1 - p) / p))
+        self.assertEqual(r.interval(opposite)[1], inf)
+        z = r.Law(-1, (1, 1, 1))
+        a, b = r.interval(z)
+        self.assertAlmostEqual((1 + exp(b)) / (1 + exp(b) + exp(2 * b)), 0.025)
+        self.assertAlmostEqual(a, -b)
+        self.assertEqual(r.interval(r.Law(0, (1,))), (-inf, inf))
+
+    def test_ties_and_gcd(self):
+        z = r.Law(-1, (10**160, 2 * 10**160, 10**160))
+        self.assertEqual(r.orient(z, 0), r.Law(0, (1,)))
+        self.assertEqual(r.orient(z, 1), r.Law(-1, (1, 2, 1)))
+        t = r.orient(z, -1)
+        self.assertEqual(t.tail(1), z.tail(-1))
+        self.assertAlmostEqual(r.interval(z)[0], r.interval(t)[0])
+        with self.assertRaises(ValueError):
+            r.orient(z, 2)
