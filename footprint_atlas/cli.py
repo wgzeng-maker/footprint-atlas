@@ -168,6 +168,12 @@ def parser():
     p.add_argument(
         "--json", action="store_true", help="Include numerical weights and contrasts"
     )
+    p = commands.add_parser(
+        "match",
+        help="Compare two outcomes at matching binary patterns, allowing missing calls.",
+    )
+    p.add_argument("table", type=Path, help="CSV with pattern,outcome,early,late")
+    p.add_argument("--json", action="store_true", help="Print the result as JSON")
     return root
 
 
@@ -240,6 +246,15 @@ def main(argv=None):
                 print(json.dumps(summary, allow_nan=False, indent=2))
             else:
                 response.show(summary)
+        elif args.action == "match":
+            from . import matching
+
+            with args.table.open(encoding="utf-8-sig", newline="") as stream:
+                summary = matching.from_csv(stream)
+            if args.json:
+                print(json.dumps(summary, allow_nan=False, indent=2))
+            else:
+                matching.show(summary)
         elif args.action == "mixture":
             from . import mixture
 
