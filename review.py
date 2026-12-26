@@ -869,6 +869,8 @@ if __name__ == "__main__":
         choices=[
             *choices,
             "association",
+            "shapes",
+            "within",
             "hidden",
             "links",
             "masks",
@@ -891,6 +893,11 @@ if __name__ == "__main__":
     )
     ap.add_argument("--site", type=int, help="Inspect one position within --group")
     ap.add_argument(
+        "--joint",
+        type=int,
+        help="Try a different count with both events at fixed averages for one within edit",
+    )
+    ap.add_argument(
         "--results",
         type=Path,
         help="Review an edit or window from a new scan directory",
@@ -903,6 +910,8 @@ if __name__ == "__main__":
         help="Inspect a retained pair for an archived edit or a shortlisted original pair",
     )
     args = ap.parse_args()
+    if args.joint is not None and (args.view != "within" or not args.key):
+        ap.error("Use --joint with within and one edit")
     if args.site is not None and not args.group:
         ap.error("Use --site with --group")
     if args.group and (args.view != "edit" or not args.key or args.results):
@@ -917,7 +926,17 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "association":
+    if args.view in {"shapes", "within"}:
+        from shapes import terminal
+
+        try:
+            if args.view == "shapes":
+                terminal.overview(args.key)
+            else:
+                terminal.show(args.key, args.joint)
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+    elif args.view == "association":
         from association.terminal import show
 
         try:

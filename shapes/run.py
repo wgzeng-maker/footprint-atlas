@@ -129,7 +129,10 @@ def gather():
                 row["row_bonferroni"] = min(1.0, row["row_p"] * tests)
                 row["block_bonferroni"] = min(1.0, row["block_p"] * tests)
                 checks.append(row)
-                claims.extend(comparison)
+                for item in comparison:
+                    for key in ("row_p", "block_p"):
+                        item[key] = f"{item[key]:.10e}"
+                    claims.append(item)
             cov = coverage(grid)
             for view, res in d.compare(grid.versions).items():
                 matrix = np.stack([res[k] for k in KEYS], axis=1)

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9pMrnOdFfPqxn9wzMNE2MG2pnS+STEYDS7OdUxOnKb0='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Within groups · Footprint Atlas</title>
+<style>:root{--ink:#163247;--water:#006d63;--mint:#dff5ee;--orange:#a34022;--gold:#8f5009;--fog:#edf3f5;--muted:#4e6574;--line:#c9d8dc;--blue:#315d89;--sand:#fcf4e8;}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f2f6f6;color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1280px,100%);margin:0 auto;padding-inline:24px}
+header{background:#132f41;color:white}
+.titlebar,.heading,.headline,.limits,.value{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.titlebar{padding-block:16px}.titlebar strong{font-size:20px;letter-spacing:-.5px}.sub{border-left:1px solid #7893a3;padding-left:14px;color:#d9e7ed}
+#source{font-size:13px;margin-left:auto;color:#9de6d4;font-weight:600}
+.dashboard{display:grid;grid-template-columns:255px minmax(0,1fr);gap:30px;align-items:start;padding-block:26px 44px}
+aside,main,.panel{min-width:0}
+aside{position:sticky;top:14px}
+h1,h2,h3,p{margin:0}h1{font-size:31px;line-height:1.15;letter-spacing:-1px;overflow-wrap:anywhere}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.45px}
+h3{font-size:16px;line-height:1.25}
+p{margin-top:10px}.fine,.intro,#scope,#support,#total{font-size:14px;color:var(--muted)}
+#total{margin:12px 0 7px}label{display:block;font-size:14px;font-weight:580;margin-top:14px}
+input,select,button{max-width:100%;font:inherit;color:inherit}
+input[type=search],select{display:block;width:100%;border:1px solid #a2b6c1;background:white;border-radius:7px;margin-top:5px;padding:9px}
+button{border:1px solid #9bb6b7;border-radius:6px;background:#fff;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+button:hover,button[aria-current=true]{background:var(--mint);color:#11584e}
+:focus-visible{outline:3px solid #bf5e09;outline-offset:2px}
+nav{max-height:calc(100vh - 386px);min-height:135px;overflow:auto;padding:4px;scrollbar-color:#90adb4 transparent}
+nav button{width:100%;display:block;text-align:left;overflow-wrap:anywhere;border:1px solid transparent;border-bottom:1px solid var(--line);padding:10px 11px;border-radius:3px;background:transparent}
+nav button[aria-current=true]{border:1px solid #7bb7a8;border-left:4px solid var(--water)}nav small{display:block;color:var(--muted);font-weight:450;font-size:12px}
+.headline{justify-content:space-between}#badge{font-size:13px;font-weight:bold;border-radius:6px;padding:6px 10px;background:#e2ebf0}#badge.positive{background:var(--mint);color:#11584e}
+#scope{margin-top:6px}
+.panel{background:white;padding:23px 26px;margin-top:18px;border-radius:12px;border:1px solid #d2dfe2}
+.heading,.limits,.value{justify-content:space-between}
+.intro{margin-top:6px}
+.summary{display:grid;align-items:center;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:6px;margin:18px 0 12px;background:var(--fog);border-radius:8px;padding:14px 16px;text-align:center;font-size:14px}
+.summary>span{font-size:24px;color:var(--muted)}
+.summary strong{display:block;font-size:clamp(19px,2.3vw,26px);letter-spacing:-.5px}
+.up{color:var(--water)}.down{color:var(--orange)}
+#explain{font-size:15px}
+#branches{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:20px}
+.branch{display:grid;grid-template-rows:auto 22px 1fr;min-width:0}
+.group,.detail{padding:14px;border:1px solid var(--line);border-radius:9px}
+.group{background:#f6f9fa}.group p{font-size:14px;margin-top:5px}
+.join{position:relative;justify-self:center;width:2px;background:#88a3ae}
+.join:after{position:absolute;content:"";bottom:0;left:-4px;border:5px solid transparent;border-top:7px solid #658694;border-bottom:0}
+.detail h3{margin-bottom:9px}
+.value{font-size:13px;gap:5px}
+.value strong{font-size:16px}
+.track{height:8px;border-radius:9px;background:#e5edef;overflow:hidden;margin:4px 0 9px}
+.track i{display:block;height:100%;background:var(--blue);border-radius:9px}.track.new i{background:var(--water)}.track.hyp i{background:var(--gold)}
+.delta{font-size:15px;font-weight:650}
+.sandbox{border-top:4px solid var(--water)}
+#slider-label{display:inline-block;max-width:75%;margin-top:16px}
+output{float:right;font-size:21px;font-weight:bold;margin-top:9px}
+#slider{width:100%;height:24px;cursor:ew-resize;accent-color:var(--water);margin:5px 0 1px}
+#actual{font-size:14px;text-align:center}
+#alternative{background:var(--mint);border-radius:7px;padding:12px 14px;margin-top:16px}
+#alternative.hyp{background:var(--sand)}
+.hypothetical{border-color:#b99154;background:#fffbf5}
+details{margin-top:15px}
+summary{font-weight:650;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+td,th{padding:6px 3px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+#quality p,#counts p{font-size:14px;color:var(--muted)}
+@media(max-width:950px){
+.dashboard{grid-template-columns:218px minmax(0,1fr);gap:16px}
+.wrap{padding-inline:16px}
+.panel{padding:18px}.summary{padding:10px 8px;gap:2px}
+.group,.detail{padding:10px}.branch{align-content:start}
+}
+@media(max-width:810px){
+.dashboard{display:block;padding-top:14px}aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-bottom:18px}
+aside h2,aside p{display:none}aside label{margin:0;min-width:0}
+nav,#total{grid-column:1/-1}
+#total{margin:4px 0 0}nav{min-height:0;max-height:120px;display:grid;grid-template-columns:1fr 1fr;align-content:start}
+nav button{padding:7px;font-size:13px}.sub{display:none}
+}
+@media(max-width:580px){
+.wrap{padding-inline:12px}.panel{padding:15px 13px}
+#branches{grid-template-columns:1fr}
+#source{font-size:12px;margin-left:0;width:100%}.titlebar{gap:6px}
+.summary{grid-template-columns:1fr;gap:3px;text-align:left;padding:12px}
+.summary>div{display:flex;justify-content:space-between;gap:4px;align-items:center}
+.summary>span{display:none}.summary>div:last-child{padding-top:4px;border-top:1px solid var(--line)}
+h1{font-size:26px}h2{font-size:19px}
+.limits{gap:5px}.limits span{width:100%;order:-1}
+.limits button{flex:1;padding:8px 4px}nav small{font-size:11px}
+#slider-label{max-width:66%;margin-top:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap titlebar">
+  <svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true">
+    <path d="M1 7H35M1 21H35" stroke="currentColor" stroke-width="2"/>
+    <g stroke="currentColor" stroke-width="2" fill="#132f41"><circle cx="9" cy="7" r="4"/><circle cx="26" cy="21" r="4"/></g>
+    <g fill="#6ad6c4"><circle cx="9" cy="21" r="5"/><circle cx="26" cy="7" r="5"/></g>
+  </svg>
+  <strong>Footprint Atlas</strong><span class="sub">Within groups</span><span id="source"></span>
+</div></header>
+<div class="wrap dashboard">
+  <aside>
+    <h2>Single edits</h2>
+    <label>Find a window or edit<input type="search" id="search" placeholder="Search by name"></label>
+    <label>Which edits to show<select id="filter">
+      <option value="any">All results</option>
+      <option value="row candidate">Row-based candidates</option>
+      <option value="signs only">Signs only</option>
+      <option value="did not repeat">Did not repeat</option>
+      <option value="no selection">No pair selected</option>
+    </select></label>
+    <div id="total" role="status"></div>
+    <nav id="list" aria-label="Select an edit"></nav>
+    <p class="fine">Ordered by the first 64 predictions. More draws were available for some edits. A highlighted result still needs experimental testing.</p>
+  </aside>
+  <main>
+    <p id="empty" hidden>No matching edit. Change the search or result filter.</p>
+    <section id="case">
+      <div class="headline"><h1 id="edit"></h1><span id="badge"></span></div>
+      <p id="scope"></p>
+      <p id="absent" hidden>No ordered pair met the early sign, frequency and support criteria. Other effects can still be present.</p>
+      <div id="analysis">
+        <section class="panel">
+          <h2 id="question"></h2>
+          <p class="intro" id="subtitle"></p>
+          <div class="summary">
+            <div><div>Group sizes alone</div><strong id="composition"></strong></div>
+            <span>+</span>
+            <div><div>Inside groups</div><strong id="inside"></strong></div>
+            <span>=</span>
+            <div><div>Overall change</div><strong id="net"></strong></div>
+          </div>
+          <p id="explain"></p>
+          <div id="branches"></div>
+          <p id="guide" class="fine">Arrows compare proportions in separate sets of predictions. Nothing here tracks a molecule over time.</p>
+        </section>
+        <section class="panel sandbox">
+          <div class="heading"><h2>Keep the averages, change the pairing</h2><button id="reset">Use predicted counts</button></div>
+          <p id="constraint"></p>
+          <label for="slider" id="slider-label">Edited molecules with both events</label>
+          <output id="joint" for="slider"></output>
+          <input type="range" id="slider" step="1" min="0" max="1" value="0">
+          <div class="limits"><button id="few"></button><span id="actual"></span><button id="many"></button></div>
+          <div id="alternative" role="status"></div>
+          <p class="fine" id="fixed"></p>
+        </section>
+        <section class="panel">
+          <h2>What did the experiment see?</h2>
+          <p id="coverage"></p><p id="support"></p>
+          <details><summary>Counts behind this comparison</summary><div id="counts"></div></details>
+          <details><summary>Evidence and assumptions</summary><div id="quality"></div></details>
+        </section>
+      </div>
+    </section>
+    <details class="panel" id="help">
+      <summary>How to read this screen</summary>
+      <p>Each site is a measurable DNA position. Protected and accessible are operational labels for the predicted marks. Neither proves a specific protein was bound.</p>
+      <p>The first 64 draws select one ordered pair per single edit. We choose which call to track at each position. The screen looks for an increase in the first event, a decrease in the second, and positive association between them on the original sequence. If only group sizes changed, the second event would have increased.</p>
+      <p>Later draws check the same directions. “Signs only” means the three signs recurred but the full rule did not pass. A row-based candidate passes the adjusted directional test assuming independent paired draws. Its two sample averages also admit a fixed response if the joint readings are discarded. Neither condition establishes a change in molecular interaction.</p>
+      <p>One group can gain members while the rate inside it falls. The first contribution uses the original rates at the edited group sizes. The second weights changes in those rates by the edited group sizes. The two add to the overall change.</p>
+      <p>Original means unedited DNA. All edit effects in this report are simulations. Pairing draws by their random seed reduces noise. These are separate samples, with no biological time axis.</p>
+    </details>
+  </main>
+</div>
+<script id="payload" type="application/json">{"depth":192,"edits":[{"adjusted":1.0,"after0":0.25,"after1":0.13392857142857142,"base":916,"before0":0.3469387755102041,"before1":0.4810126582278481,"block_adjusted":1.0,"block_p":0.7742642957651704,"composition":0.0345659228881426,"dx":0.2578125,"dy":-0.28125,"edit":"W66-C916T","feasible":0,"fixed0":1.1029829545454546,"fixed1":0.012073863636363636,"groups":[{"block_adjusted":1.0,"block_bound":null,"changed":0.25,"edit_n":16,"edit_pos":4,"edited_fraction":0.125,"group":0,"high":1.0,"low":0.0,"odds":0.09577064492030374,"orig":0.3469387755102041,"orig_n":49,"orig_pos":17,"original_fraction":0.3828125,"row_adjusted":1.0,"row_bound":null},{"block_adjusted":1.0,"block_bound":null,"changed":0.13392857142857142,"edit_n":112,"edit_pos":15,"edited_fraction":0.875,"group":1,"high":0.16964285714285715,"low":0.026785714285714284,"odds":0.1559613364399566,"orig":0.4810126582278481,"orig_n":79,"orig_pos":38,"original_fraction":0.6171875,"row_adjusted":1.0,"row_bound":null}],"n":128,"ordered":4692,"original":{"cells":[55,23,22,33,2,7,10,16,45],"complete":133,"event":"00","forced":55,"gap":0.008215962441314555,"guaranteed":1,"high":0.9330864850568633,"low":0.31725222863135816,"measured":213,"measured_q":0.7819905213270142,"predicted":32},"p_with":0.0954490247874805,"p_x":1.1641532182693481e-10,"p_y":2.202968119036086e-08,"pilot":0.0035006455394093737,"qualified":406,"rank":1,"row_p":0.0954490247874805,"signs":1,"sites":69,"stable":0,"status":"signs only","t00":12,"t01":4,"t10":97,"t11":15,"tag":"C916T","uniform":1.0,"w00":32,"w01":17,"w10":41,"w11":38,"weight":0.25067385444743934,"window":"W66","within":-0.3158159228881426,"x":689,"x_down":0,"x_event":1,"x_up":33,"y":821,"y_down":41,"y_event":0,"y_up":5},{"adjusted":1.0,"after0":0.28,"after1":0.33421052631578946,"base":922,"before0":0.5469107551487414,"before1":0.49521988527724664,"block_adjusted":1.0,"block_p":1.0,"composition":-0.012761183499525278,"dx":0.246875,"dy":-0.19583333333333333,"edit":"R01-G922A","feasible":1,"fixed0":0.9509054149085795,"fixed1":0.15765646976090014,"groups":[{"block_adjusted":1.0,"block_bound":null,"changed":0.28,"edit_n":200,"edit_pos":56,"edited_fraction":0.20833333333333334,"group":0,"high":1.0,"low":0.0,"odds":0.35951208418998193,"orig":0.5469107551487414,"orig_n":437,"orig_pos":239,"original_fraction":0.4552083333333333,"row_adjusted":1.0,"row_bound":null},{"block_adjusted":1.0,"block_bound":null,"changed":0.33421052631578946,"edit_n":760,"edit_pos":254,"edited_fraction":0.7916666666666666,"group":1,"high":0.4078947368421053,"low":0.14473684210526308,"odds":0.3132862936342153,"orig":0.49521988527724664,"orig_n":523,"orig_pos":259,"original_fraction":0.5447916666666667,"row_adjusted":0.0009391857367376751,"row_bound":0.016265864406705077}],"initial":{"after0":0.2962962962962963,"after1":0.2871287128712871,"before0":0.5666666666666667,"before1":0.5441176470588235,"block_p":1.0,"composition":-0.005813419117647067,"dx":0.2578125,"dy":-0.265625,"feasible":0,"fixed0":1.1020359848484849,"fixed1":0.07173295454545454,"n":128,"p_with":0.6677636496934688,"p_x":1.8044374883174896e-08,"p_y":5.820766091346741e-11,"row_p":0.6677636496934688,"signs":0,"t00":19,"t01":8,"t10":72,"t11":29,"w00":26,"w01":34,"w10":31,"w11":37,"within":-0.25981158088235295,"x_down":3,"x_up":36,"y_down":34,"y_up":0},"n":960,"ordered":2256,"original":{"cells":[21,20,31,13,8,8,7,11,27],"complete":85,"event":"","forced":0,"gap":0.0,"guaranteed":1,"high":0.7844228094575799,"low":0.08008213552361396,"measured":146,"measured_q":0.3057110862262038,"predicted":0},"p_with":0.9516947657298063,"p_x":1.2163619917742487e-57,"p_y":6.433712150425675e-41,"pilot":0.003692626953125,"qualified":225,"rank":2,"row_p":0.9516947657298063,"signs":0,"sites":48,"stable":0,"status":"did not repeat","t00":144,"t01":56,"t10":506,"t11":254,"tag":"G922A","uniform":1.0,"w00":198,"w01":239,"w10":264,"w11":259,"weight":0.08400718778077268,"window":"R01","within":-0.18307214983380804,"x":985,"x_down":14,"x_event":1,"x_up":251,"y":687,"y_down":208,"y_event":0,"y_up":20},{"adjusted":0.5809005614350606,"after0":0.3231292517006803,"after1":0.5630630630630631,"base":1404,"before0":0.34806629834254144,"before1":0.6270903010033445,"block_adjusted":1.0,"block_p":0.16674011290611698,"composition":0.019764200188473552,"dx":0.07083333333333333,"dy":-0.03229166666666667,"edit":"R02-G1404A","feasible":1,"fixed0":0.8058517156862746,"fixed1":0.34996936274509804,"groups":[{"block_adjusted":1.0,"block_bound":null,"changed":0.3231292517006803,"edit_n":294,"edit_pos":95,"edited_fraction":0.30625,"group":0,"high":0.9999999999999998,"low":0.0,"odds":0.2992712843274724,"orig":0.34806629834254144,"orig_n":362,"orig_pos":126,"original_fraction":0.3770833333333333,"row_adjusted":1.0,"row_bound":null},{"block_adjusted":1.0,"block_bound":null,"changed":0.5630630630630631,"edit_n":666,"edit_pos":375,"edited_fraction":0.69375,"group":1,"high":0.7057057057057057,"low":0.2642642642642643,"odds":0.5735949585701547,"orig":0.6270903010033445,"orig_n":598,"orig_pos":375,"original_fraction":0.6229166666666667,"row_adjusted":1.0,"row_bound":null}],"initial":{"after0":0.225,"after1":0.5340909090909091,"before0":0.2549019607843137,"before1":0.6233766233766234,"block_p":0.7410724382025013,"composition":0.03166579131652661,"dx":0.0859375,"dy":-0.0390625,"feasible":1,"fixed0":0.75,"fixed1":0.29545454545454547,"n":128,"p_with":3.737118191345031e-05,"p_x":0.00048828125,"p_y":0.11328125,"row_p":0.11328125,"signs":1,"t00":31,"t01":9,"t10":41,"t11":47,"w00":38,"w01":13,"w10":29,"w11":48,"within":-0.07072829131652661,"x_down":0,"x_up":11,"y_down":8,"y_up":3},"n":960,"ordered":5256,"original":{"cells":[48,10,16,19,2,1,11,4,40],"complete":93,"event":"00","forced":48,"gap":0.07204746136865342,"guaranteed":1,"high":0.9606492867683227,"low":0.34080717488789236,"measured":151,"measured_q":0.8507462686567164,"predicted":236},"p_with":2.9200506366905944e-17,"p_x":1.1611049148663012e-11,"p_y":9.714889320740723e-05,"pilot":0.09222461758483735,"qualified":486,"rank":55,"row_p":9.714889320740723e-05,"signs":1,"sites":73,"stable":0,"status":"signs only","t00":199,"t01":95,"t10":291,"t11":375,"tag":"G1404A","uniform":0.3604223937994809,"w00":236,"w01":126,"w10":223,"w11":375,"weight":0.0008361921097770155,"window":"R02","within":-0.05205586685514022,"x":1435,"x_down":20,"x_event":1,"x_up":88,"y":1480,"y_down":49,"y_event":1,"y_up":18},{"adjusted":1.9293094570300498e-12,"after0":0.34349030470914127,"after1":0.5728354534263439,"base":1404,"before0":0.3748180494905386,"before1":0.6509785647716683,"block_adjusted":1.0,"block_p":0.00025929089537775406,"composition":0.022830315325797938,"dx":0.08267045454545455,"dy":-0.04090909090909091,"edit":"R02-G1404T","feasible":1,"fixed0":0.8448687910028116,"fixed1":0.35002343017806936,"groups":[{"block_adjusted":1.0,"block_bound":null,"changed":0.34349030470914127,"edit_n":1083,"edit_pos":372,"edited_fraction":0.30767045454545455,"group":0,"high":0.9999999999999997,"low":0.0,"odds":0.3130351652040762,"orig":0.3748180494905386,"orig_n":1374,"orig_pos":515,"original_fraction":0.39034090909090907,"row_adjusted":1.0,"row_bound":null},{"block_adjusted":1.0,"block_bound":null,"changed":0.5728354534263439,"edit_n":2437,"edit_pos":1396,"edited_fraction":0.6923295454545455,"group":1,"high":0.7254821501846532,"low":0.28108329913828506,"odds":0.5863696824308517,"orig":0.6509785647716683,"orig_n":2146,"orig_pos":1397,"original_fraction":0.6096590909090909,"row_adjusted":3.749410466301001e-10,"row_bound":0.02209625896784928}],"initial":{"after0":0.21951219512195122,"after1":0.5517241379310345,"before0":0.2549019607843137,"before1":0.6233766233766234,"block_p":0.7904772674160014,"composition":0.02878708301502419,"dx":0.078125,"dy":-0.03125,"feasible":1,"fixed0":0.7171875,"fixed1":0.3171875,"n":128,"p_with":3.737118191345031e-05,"p_x":0.0009765625,"p_y":0.19384765625,"row_p":0.19384765625,"signs":1,"t00":32,"t01":9,"t10":39,"t11":48,"w00":38,"w01":13,"w10":29,"w11":48,"within":-0.060037083015024195,"x_down":0,"x_up":10,"y_down":8,"y_up":4},"n":3520,"ordered":5256,"original":{"cells":[48,10,16,19,2,1,11,4,40],"complete":93,"event":"00","forced":48,"gap":0.07384670379289585,"guaranteed":1,"high":0.9606492867683227,"low":0.34080717488789236,"measured":151,"measured_q":0.8507462686567164,"predicted":859},"p_with":1.9394258259337465e-58,"p_x":1.3964223312420726e-44,"p_y":3.2045677721748004e-16,"pilot":0.09222461758483735,"qualified":478,"rank":56,"row_p":3.2045677721748004e-16,"signs":1,"sites":73,"stable":0,"status":"row candidate","t00":711,"t01":372,"t10":1041,"t11":1396,"tag":"G1404T","uniform":1.188894643476851e-12,"w00":859,"w01":515,"w10":749,"w11":1397,"weight":0.0008304960514493782,"window":"R02","within":-0.06373940623488884,"x":1435,"x_down":87,"x_event":1,"x_up":378,"y":1480,"y_down":234,"y_event":1,"y_up":90},{"adjusted":1.0,"after0":0.4057971014492754,"after1":0.36929460580912865,"base":1392,"before0":0.4,"before1":0.398876404494382,"block_adjusted":1.0,"block_p":1.0,"composition":-0.00015800561797753472,"dx":0.140625,"dy":-0.013392857142857142,"edit":"R02-A1392T","feasible":1,"fixed0":0.4373937074829932,"fixed1":0.34215561224489793,"groups":[{"block_adjusted":1.0,"block_bound":null,"changed":0.4057971014492754,"edit_n":207,"edit_pos":84,"edited_fraction":0.46205357142857145,"group":0,"high":0.8357487922705314,"low":0.0,"odds":0.38675799989928006,"orig":0.4,"orig_n":270,"orig_pos":108,"original_fraction":0.6026785714285714,"row_adjusted":1.0,"row_bound":null},{"block_adjusted":1.0,"block_bound":null,"changed":0.36929460580912865,"edit_n":241,"edit_pos":89,"edited_fraction":0.5379464285714286,"group":1,"high":0.7178423236514523,"low":0.0,"odds":0.38564769303256863,"orig":0.398876404494382,"orig_n":178,"orig_pos":71,"original_fraction":0.39732142857142855,"row_adjusted":1.0,"row_bound":null}],"initial":{"after0":0.41509433962264153,"after1":0.38666666666666666,"before0":0.37662337662337664,"before1":0.4117647058823529,"block_p":1.0,"composition":0.006588999236058053,"dx":0.1875,"dy":0.0078125,"feasible":1,"fixed0":0.3740234375,"fixed1":0.4156901041666667,"n":128,"p_with":0.4143419918668038,"p_x":5.960464477539063e-08,"p_y":0.7734375,"row_p":0.7734375,"signs":0,"t00":31,"t01":22,"t10":46,"t11":29,"w00":48,"w01":29,"w10":30,"w11":21,"within":0.0012235007639419468,"x_down":0,"x_up":24,"y_down":3,"y_up":4},"n":448,"ordered":5256,"original":{"cells":[12,21,26,28,3,6,10,11,34],"complete":87,"event":"11","forced":28,"gap":0.026948320719016084,"guaranteed":1,"high":0.832,"low":0.09836065573770492,"measured":151,"measured_q":0.38095238095238093,"predicted":71},"p_with":0.5481332081462912,"p_x":9.28517516780164e-17,"p_y":0.1189422607421875,"pilot":0.18293425896200163,"qualified":113,"rank":130,"row_p":0.5481332081462912,"signs":0,"sites":73,"stable":0,"status":"did not repeat","t00":123,"t01":84,"t10":152,"t11":89,"tag":"A1392T","uniform":1.0,"w00":162,"w01":108,"w10":107,"w11":71,"weight":0.0007032144004634283,"window":"R02","within":-0.013234851524879607,"x":1435,"x_down":3,"x_event":0,"x_up":66,"y":928,"y_down":12,"y_event":0,"y_up":6},{"base":1447,"edit":"R02-T1447A","ordered":5256,"qualified":0,"sites":73,"status":"no selection","tag":"T1447A","window":"R02"}],"extra":true,"focus":"R02-G1404T","format":"footprint-atlas/within/1","guard":5,"looks":5,"minimum":5,"panel":742,"region":null,"sample":true,"shared":false,"source":"archive","version":"0.1.0","windows":[{"grid":[534,562,588,591,596,633,662,667,687,704,724,800,853,882,889,897,956,985,1020,1086,1118,1176,1182,1192,1196,1201,1206,1215,1230,1235,1241,1264,1273,1295,1307,1316,1332,1334,1377,1428,1434,1437,1446,1456,1484,1509,1527,1533],"guarded":5,"removed":0,"singles":46,"total":50,"unverified":0,"window":"R01"},{"grid":[546,559,580,585,601,610,656,669,697,701,714,733,753,765,769,773,777,781,785,789,793,797,803,807,817,819,833,843,847,850,860,864,869,922,928,935,940,948,961,988,996,1001,1018,1052,1066,1075,1083,1094,1098,1113,1124,1134,1153,1157,1166,1184,1206,1209,1211,1221,1232,1241,1250,1272,1380,1435,1480,1489,1497,1499,1504,1516,1518],"guarded":2,"removed":0,"singles":57,"total":61,"unverified":0,"window":"R02"},{"grid":[512,525,550,561,585,598,603,623,628,648,651,686,689,699,711,792,821,855,862,876,884,890,893,900,931,934,945,977,984,986,997,1002,1006,1013,1016,1017,1019,1021,1057,1077,1080,1088,1141,1149,1154,1199,1228,1239,1251,1262,1269,1317,1336,1340,1352,1355,1371,1376,1390,1413,1431,1445,1452,1465,1475,1485,1491,1508,1513],"guarded":1,"removed":0,"singles":2,"total":2,"unverified":0,"window":"W66"}]}</script>
+<script>'use strict';
+// Every label, including a window supplied by the user, is plain text.
+const doc = JSON.parse(document.getElementById('payload').textContent);
+const $ = id => document.getElementById(id);
+const put = (id, t) => { $(id).textContent = t; };
+const make = (tag, text = '', className = '') => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+};
+const call = b => b ? 'protected' : 'accessible';
+const pct = x => x == null ? 'unknown' : (100 * x).toFixed(1) + '%';
+const pp = x => x == null ? 'unknown' : (x > 0 ? '+' : '') + (100 * x).toFixed(2);
+const num = n => n.toLocaleString('en-US');
+const prob = x => x == null ? 'unknown' : Number(x.toPrecision(3)).toString();
+const color = x => x > 0 ? 'up' : x < 0 ? 'down' : '';
+const windows = new Map(doc.windows.map(w => [w.window, w]));
+const dummy = doc.source === 'demo';
+let row;
+function measure(id, x) {
+  put(id, pp(x));
+  $(id).className = color(x);
+}
+
+function bar(box, label, pos, n, kind) {
+  const value = make('div', '', 'value');
+  const rate = n ? pos / n : null;
+  value.append(make('span', label), make('strong', pct(rate)));
+  const track = make('div', '', 'track ' + kind);
+  const fill = make('i');
+  fill.style.width = (rate ?? 0) * 100 + '%';
+  track.append(fill);
+  box.append(value, track);
+}
+
+// Rearrange the two edited columns while preserving each one-site frequency.
+function reassign(z) {
+  const r = row;
+  const y = r.t01 + r.t11;
+  const hypothetical = z !== r.t11;
+  $('slider').value = z;
+  $('reset').disabled = !hypothetical;
+  $('few').disabled = z === Number($('slider').min);
+  $('many').disabled = z === Number($('slider').max);
+  put('joint', num(z));
+  $('branches').replaceChildren();
+  const feedback = [];
+  for (const g of r.groups) {
+    const branch = make('div', '', 'branch');
+    const group = make('div', '', 'group');
+    const state = call(g.group ? r.x_event : !r.x_event);
+    const k = g.group ? z : y - z;
+    const rate = g.edit_n ? k / g.edit_n : null;
+    const delta = g.orig == null || rate == null ? null : rate - g.orig;
+    group.append(make('h3', `${r.x} ${state}`),
+      make('p', `Share of draws   ${pct(g.original_fraction)} → ${pct(g.edited_fraction)}`));
+    const detail = make('div', '', 'detail' + (hypothetical ? ' hypothetical' : ''));
+    detail.append(make('h3', `${r.y} ${call(r.y_event)} in this group`));
+    bar(detail, 'Original', g.orig_pos, g.orig_n, '');
+    bar(detail, hypothetical ? 'Hypothetical' : 'Edited', k, g.edit_n, hypothetical ? 'hyp' : 'new');
+    detail.append(make('div', delta == null ? 'Change unresolved' : pp(delta) + ' points', 'delta ' + color(delta)));
+    branch.append(group, make('div', '', 'join'), detail);
+    $('branches').append(branch);
+    feedback.push(`${pct(rate)} when ${r.x} is ${state}`);
+  }
+  $('alternative').className = hypothetical ? 'hyp' : '';
+  put('alternative', (hypothetical ? 'Hypothetical pairing. ' : 'Predicted pairing. ') +
+    `Site ${r.y} is ${call(r.y_event)} on ${feedback.join(' and ')}.`);
+  put('guide', hypothetical ?
+    'Gold bars show a rearrangement of the edited calls. The group sizes and both site averages are fixed. The counts and tests below still describe the predictions.' :
+    'Arrows compare separate sets of predictions. Nothing here tracks a molecule over time.');
+}
+
+function explain(r) {
+  const x = r.t10 + r.t11, y = r.t01 + r.t11;
+  const lo = Math.max(0, x + y - r.n), hi = Math.min(x, y);
+  put('question', `How often is site ${r.y} ${call(r.y_event)}?`);
+  put('subtitle', `Group predictions by the call at site ${r.x}. Compare original and edited DNA over ${num(r.n)} draws each. All changes are in percentage points.`);
+  measure('composition', r.composition);
+  measure('inside', r.within);
+  measure('net', r.dy);
+  const intro = r.composition == null ? 'One original group is empty. Its response is unknown.' :
+    r.composition * r.dy < 0 ? 'Changing group sizes alone predicts the opposite direction.' :
+    'The first number uses the original rates inside both groups at the edited group sizes.';
+  put('explain', intro + ' ' + (r.feasible ?
+    'If you kept only site averages, the counts would also fit unchanged rates inside both groups.' :
+    'The two site averages alone rule out unchanged group rates at these sample counts.'));
+  put('constraint', `Of ${num(r.n)} edited draws, ${num(x)} have ${r.x} ${call(r.x_event)} and ${num(y)} have ${r.y} ${call(r.y_event)}. How many could have both?`);
+  $('slider').min = lo;
+  $('slider').max = hi;
+  $('slider').disabled = lo === hi;
+  put('few', 'Fewest · ' + num(lo));
+  put('many', 'Most · ' + num(hi));
+  put('actual', 'Predicted · ' + num(r.t11));
+  put('fixed', r.within == null ? 'The overall change stays fixed.' :
+    'The total change and both contributions stay fixed. Only the split of the response between groups can change.');
+  reassign(r.t11);
+}
+
+function evidence(r) {
+  const wt = r.original;
+  const seen = wt.measured > 0;
+  put('coverage', seen ? `In the original experiment, ${num(wt.complete)} of ${num(wt.measured)} molecules had readings at both positions. The edit effect is predicted.` :
+    'No measurements for the original DNA were supplied here. All results above come from predictions.');
+  const sign = !wt.guaranteed || wt.low == null || wt.high == null ? 'unresolved' :
+    wt.low > 0.5 ? 'positive' : wt.high < 0.5 ? 'negative' : 'unresolved';
+  put('support', seen ? `Allowing all completions of missing calls leaves the sign of association ${sign}. The smallest gap between original measured and predicted frequencies is ${pct(wt.gap)} in total variation. This is a sample comparison with sampling noise.` : '');
+  const table = make('table');
+  const head = make('tr');
+  for (const t of ['Original or edit', 'Neither', 'Y only', 'X only', 'Both']) head.append(make('th', t));
+  table.append(head);
+  for (const [prefix, tag] of [['w','Original'],['t','Edited']]) {
+    const tr = make('tr');
+    tr.append(make('th', tag));
+    for (const k of ['00','01','10','11']) tr.append(make('td', num(r[prefix+k])));
+    table.append(tr);
+  }
+  $('counts').replaceChildren(make('p', `X means ${r.x} ${call(r.x_event)}. Y means ${r.y} ${call(r.y_event)}. This table always shows the supplied prediction counts.`), table);
+  const q = $('quality');
+  q.replaceChildren();
+  const line = text => q.append(make('p',text));
+  line(`The first 64 draws gave ${num(r.qualified)} qualifying pairs out of ${num(r.ordered)} ordered pairs. Each original and edited group needed at least ${doc.minimum} pilot draws. The later check uses one pair chosen in that pilot.`);
+  if (dummy) {
+    line('This demonstration repeats constructed counts. It has no statistical evidence.');
+    return;
+  }
+  line(`The test asks whether X increased, Y decreased and the two events were positively associated on original DNA. Adjusted p using independent paired draws is ${prob(r.adjusted)}. Using independent blocks of 16 gives ${prob(r.block_adjusted)}. The threshold is 0.05.`);
+  if (r.status === 'row candidate' && !r.stable) {
+    line('Sampling uncertainty leaves open whether the underlying averages really allow unchanged group rates.');
+  }
+  if (doc.source === 'archive') {
+    line('Earlier follow-up favored selected edits. The correction covers five possible depths and the full single-edit panel. The analysis is retrospective. No mutation was tested experimentally here.');
+  }
+  for (const g of r.groups) {
+    const group = call(g.group ? r.x_event : !r.x_event);
+    const bounds = b => b ? (100*b).toFixed(2) + ' points' : 'unresolved';
+    line(`With ${r.x} ${group}, the lower bound on a drop in Y is ${bounds(g.row_bound)} under independent rows and ${bounds(g.block_bound)} under blocks. ` +
+      (g.odds == null ? '' : `Keeping the original odds ratio and using the edited averages gives ${pct(g.odds)} for Y, compared with ${pct(g.changed)} predicted.`));
+  }
+  line('Changing a conditional frequency alone does not establish a molecular interaction. The tests quantify simulation noise. They do not cover model error or earlier exploration.');
+}
+
+function select(r, scroll = false) {
+  row = r;
+  $('empty').hidden = !!r;
+  $('case').hidden = !r;
+  if (!r) return;
+  for (const b of $('list').children) {
+    const current = b.dataset.key === r.edit;
+    if (current) b.setAttribute('aria-current', 'true');
+    else b.removeAttribute('aria-current');
+    if (current && scroll) $('list').scrollTop = b.offsetTop - $('list').firstChild.offsetTop;
+  }
+  const w = windows.get(r.window);
+  put('edit', r.edit);
+  put('badge', r.status + (r.status === 'row candidate' && r.block_adjusted > 0.05 ? ' · block test unresolved' : ''));
+  $('badge').className = r.status === 'row candidate' ? 'positive' : '';
+  put('scope', `${r.sites} sites retained  ·  ${w.removed} outside the shared grid  ·  ${w.unverified} unverified  ·  ${w.guarded} within ${doc.guard} bases of edits`);
+  $('absent').hidden = !!r.qualified;
+  $('analysis').hidden = !r.qualified;
+  if (!r.qualified) return;
+  explain(r);
+  evidence(r);
+}
+
+function refresh(initial = false) {
+  const filter = $('filter').value;
+  const query = $('search').value.trim().toLowerCase();
+  const entries = doc.edits.filter(r => (filter === 'any' || r.status === filter) &&
+    r.edit.toLowerCase().includes(query));
+  const buttons = entries.map(r => {
+    const b = make('button', r.edit);
+    b.append(make('small', r.status + (r.qualified ? ` · ${r.x} / ${r.y}` : '')));
+    b.dataset.key = r.edit;
+    b.onclick = () => select(r);
+    return b;
+  });
+  $('list').replaceChildren(...buttons);
+  put('total', `${num(entries.length)} of ${num(doc.edits.length)} shown` +
+    (doc.sample ? ` · ${num(doc.panel)} screened` : ''));
+  const preferred = initial ? doc.focus : row?.edit;
+  select(entries.find(r => r.edit === preferred) || entries.find(r => r.status === 'row candidate') || entries[0], true);
+}
+$('slider').oninput = e => reassign(Number(e.target.value));
+$('few').onclick = () => reassign(Number($('slider').min));
+$('many').onclick = () => reassign(Number($('slider').max));
+$('reset').onclick = () => reassign(row.t11);
+$('search').oninput = () => refresh();
+$('filter').onchange = () => refresh();
+$('search').value = doc.region ? doc.region + '-' : '';
+if (dummy) $('filter').parentElement.hidden = true;
+const nav = $('list');
+new ResizeObserver(() => {
+  const active = nav.querySelector('[aria-current=true]');
+  if (active) nav.scrollTop = active.offsetTop - nav.firstChild.offsetTop;
+}).observe(nav);
+put('source', doc.sample ? 'Selected examples · saved SMFNet predictions' :
+  ({archive:'Saved mouse SMFNet predictions',input:'Supplied predictions',demo:'Constructed example'})[doc.source]);
+refresh(true);
+</script>
+</body>
+</html>

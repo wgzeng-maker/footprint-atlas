@@ -7,7 +7,7 @@ import numpy as np
 from activation.tables import table
 from footprint_atlas import data, shapes, within as fit
 from footprint_atlas.core import check
-from hidden.limits import lower, upper
+from footprint_atlas.within_scan import pilot_weight, stable
 from hidden.saved import load, tails
 from .location import additional
 from .run import OUT
@@ -16,31 +16,8 @@ EDITS = 742
 LOOKS = 5
 
 
-def stable(t, alpha):
-    """Sufficient condition for compatible population margins, under iid row pairs.
-
-    Bound x0,y0 in both directions, the increase x1-x0 from below and
-    the decrease y0-y1 from above. Separate cells within the latter two
-    differences cost two tails each. Only report for oriented transfers.
-    """
-    n = t["n"]
-    low = lambda k: lower(n, k, alpha / 8)  # noqa: E731
-    high = lambda k: upper(n, k, alpha / 8)  # noqa: E731
-    x, y = t["w10"] + t["w11"], t["w01"] + t["w11"]
-    dx = low(t["x_up"]) - high(t["x_down"])
-    drop = high(t["y_down"]) - low(t["y_up"])
-    # The sign checks must separately establish that Y went down.
-    return int(
-        dx > 0
-        and drop >= 0
-        and (1 - high(y)) * dx >= high(x) * drop
-        and low(y) * dx >= (1 - low(x)) * drop
-    )
-
-
 def weight(rank):
-    check(1 <= rank <= EDITS, "Invalid pilot rank")
-    return 0.5 * (1 / EDITS + 1 / (rank * (rank + 1)))
+    return pilot_weight(rank, EDITS)
 
 
 def evaluate(w, grid, tag, k, pick, extra):

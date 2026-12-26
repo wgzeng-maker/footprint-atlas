@@ -105,8 +105,8 @@ def extra_signs(grid, versions):
             up=up,
             down=down,
             directed=float(z.mean()),
-            row_p=rev.tail(up, down),
-            block_p=rev.block_p(z.reshape(-1, d.BLOCK).mean(1)),
+            row_p=f"{rev.tail(up, down):.10e}",
+            block_p=f"{rev.block_p(z.reshape(-1, d.BLOCK).mean(1)):.10e}",
         )
 
 

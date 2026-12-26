@@ -74,7 +74,7 @@ def analyze(key, stage, pilot, x, y, pick):
         )
 
 
-def focus(x, y, pick):
+def focus(x, y, pick, rank):
     n = len(x)
     check(n == 3520 and pick.x == pick.y == 1, "Selected R02 example changed")
     # Here X and Y are both the protection event after encoding.
@@ -116,7 +116,7 @@ def focus(x, y, pick):
                 signs=sum(t["signs"] for t in trials),
                 feasible=sum(t["signs"] * t["feasible"] for t in trials),
                 direct=sum(t["row_p"] * EDITS * LOOKS <= 0.05 for t in trials),
-                weighted=sum(t["row_p"] * LOOKS <= 0.05 * weight(56) for t in trials),
+                weighted=sum(t["row_p"] * LOOKS <= 0.05 * weight(rank) for t in trials),
             )
         )
     power = min(1.0, 0.05 / (EDITS * LOOKS) * (1 + mu) ** (n // 16))
@@ -144,19 +144,26 @@ def collect():
     cases = []
     out = {}
     checks = []
+    ranked = []
+    chosen = None
     for window in data.checked(data.files("archive"), "predicted"):
         grid = shapes.prepare(window)
         for key, stage, pilot, x, y, pick in case(grid, additional(window, grid, more)):
             cases.extend(analyze(key, stage, pilot, x, y, pick))
+            if stage == "original":
+                ranked.append((pick.pilot_p, key))
             if key == FOCUS:
                 if stage == "extended":
-                    out.update(focus(x, y, pick))
+                    chosen = x, y, pick
                     for n in (448, 960, 1472, 3520):
                         checks.extend(analyze(key, "prefix", pilot, x[:n], y[:n], pick))
                     checks.extend(analyze(key, "suffix", pilot, x[960:], y[960:], pick))
-    # Prefix rows used only to show stability, without adding inferential looks.
+    check(chosen is not None, "Missing focused comparison")
+    rank = [k for _, k in sorted(ranked)].index(FOCUS) + 1
+    out.update(focus(*chosen, rank))
+    # Truncated and suffix checks only show stability. No extra formal looks.
     for row in checks:
-        if row["stage"] == "prefix" and row["n"] != 3520:
+        if row["n"] != 3520:
             for k in list(row):
                 if k.startswith(("row_", "block_")):
                     row[k] = None
