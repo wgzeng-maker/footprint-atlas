@@ -191,6 +191,23 @@ async function inspect(browser, filename) {
         await size(320);
         await page.locator('#pairEvidence summary').click();
         await page.locator('#evidenceSummary summary').click();
+        const checks = await page.evaluate(() => current.pairs.repeat);
+        if (checks) {
+          await page.locator('#pairRepeat summary').click();
+          const text = await page.locator('#pairRepeat tbody tr').allTextContents();
+          assert.equal(text.length, 4);
+          checks.forEach((z, i) => {
+            if (z.left == null) assert(text[i].includes('No pilot pick'));
+            else {
+              assert(text[i].includes(z.left + ' / ' + z.right));
+              for (const key of ['pilot_delta', 'second_delta', 'third_delta']) {
+                if (z[key] != null) assert(text[i].includes((100*z[key]).toFixed(1) + ' pp'));
+              }
+            }
+          });
+          await size(320);
+          await page.locator('#pairRepeat summary').click();
+        } else assert.equal(await page.locator('#pairRepeat').count(), 0);
         await page.locator('#pairingInfo summary').click();
         assert.match(await read('#pairingInfo'), /Together %/);
         const examples = await page.evaluate(() => {

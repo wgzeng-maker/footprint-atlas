@@ -135,7 +135,7 @@ def overview(table, points):
         idx = risk >= 2
         example = None
         if idx.any():
-            k = int(np.argmax(np.where(idx, amount, -np.inf)))
+            k = int(np.flatnonzero(idx & (amount >= amount[idx].max() - 1e-14))[0])
             example = tuple(map(int, table[k, :2]))
             picks.append(k)
         low = support < 5

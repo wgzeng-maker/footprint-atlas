@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import gzip
 import math
 from pathlib import Path
 import sys
@@ -85,8 +86,58 @@ def check_pairs(path, record, inputs):
         if r["left"] is not None
     }
     found = set()
+    repeated = {
+        z["metric"]: z
+        for z in record["pairs"]["repeat"]
+        if z["outcome"] in ("repeated", "linked")
+    }
+    included = set()
     for e in edges:
         values = {k.attrib["key"]: k.text for k in e.findall("{*}data")}
+        if values["relation"] == "repeated_example":
+            name = values["pair_measure"]
+            item = repeated[name]
+            check(
+                name not in included and item["outcome"] == values["repeat_status"],
+                "Invalid repetition",
+            )
+            included.add(name)
+            p1, p2 = item["left"], item["right"]
+            check(
+                e.get("source") == f"p{p1}" and e.get("target") == f"p{p2}",
+                "Wrong check positions",
+            )
+            at = positions.index(p1), positions.index(p2)
+            stages = []
+            for block, key in enumerate(("pilot", "second", "third")):
+
+                def at_pair(data):
+                    h = data[block * 64 : (block + 1) * 64]
+                    return [
+                        *np.bincount(
+                            h[:, at[0]] * 2 + h[:, at[1]], minlength=4
+                        ).tolist(),
+                        *([0] * 5),
+                    ]
+
+                bounds = compare(at_pair(x), at_pair(y))[EVENTS.index(name)]
+                delta = float(bounds[2][0])
+                check(
+                    abs(delta - float(values[key + "_shift"])) < 1e-13
+                    and delta * item["pilot_delta"] > 0
+                    and abs(delta) + 1e-13 >= 0.10,
+                    "Incorrect check shift",
+                )
+                stages.append(
+                    next(
+                        n for n, (a, b) in enumerate(bounds, 1) if 10 * max(a, -b) >= 1
+                    )
+                )
+            check(
+                stages[0] >= 2
+                and (min(stages[1:]) >= 2) == (item["outcome"] == "linked"),
+                "Incorrect link requirement",
+            )
         if values["relation"] == "pair_example":
             metric = values["pair_measure"]
             lo, hi = examples[metric]
@@ -133,8 +184,10 @@ def check_pairs(path, record, inputs):
             check(values["relation"] == "within_group", "Unexpected site relation")
             links[e.attrib["source"], int(e.attrib["target"][1:])] = values
     check(found == examples.keys(), "Missing network explanation")
+    check(included == repeated.keys(), "Missing network repetition")
     check(
-        len(edges) == expected + 2 * len(states) + len(links) + len(found),
+        len(edges)
+        == expected + 2 * len(states) + len(links) + len(found) + len(included),
         "Network edge count",
     )
     if not states:
@@ -410,6 +463,41 @@ def cards(path):
         yield from csv.DictReader(f)
 
 
+def check_selected(path, records):
+    """Match the separate exact recheck, including unsuccessful reports."""
+    with gzip.open(ROOT / "recheck/results/edits.csv.gz", "rt", newline="") as stream:
+        ledger = {
+            (q["edit"], q["metric"], q["selection"]): q
+            for q in csv.DictReader(stream)
+            if q["minimum"] == "5"
+        }
+    with (path / "pair_repeat.csv").open(newline="") as stream:
+        outputs = list(csv.DictReader(stream))
+    export = {(q["edit"], q["metric"]): q for q in outputs}
+    check(len(export) == len(outputs) == 3160, "Missing fixed pairs")
+    for z in records:
+        edit = z["edit"]
+        for m in z["pairs"]["information"]:
+            a = ledger[edit, m["metric"], "pooled"]
+            check(
+                m["original"] + m["both"] == int(a["candidates"])
+                and str(m["left"] or "") == a["left"]
+                and str(m["right"] or "") == a["right"],
+                "Pooled pair changed",
+            )
+        for m in z["pairs"]["repeat"]:
+            a = ledger[edit, m["metric"], "pilot"]
+            x = export.pop((edit, m["metric"]))
+            for k, v in m.items():
+                check(x[k] == ("" if v is None else str(v)), "Export differs")
+                expected = f"{v:.10f}" if isinstance(v, float) else x[k]
+                check(expected == a[k], "Pilot check changed")
+    check(not export, "Unexpected fixed pairs")
+    print(
+        "All pilot choices, outcomes and pooled examples agree with the separate study."
+    )
+
+
 def audit(path, full=False):
     verify(path)
     report = read_report(path)
@@ -419,6 +507,7 @@ def audit(path, full=False):
     with (ROOT / "variants/results/default/patterns.csv").open(newline="") as f:
         groups = {(row["region"], row["state"]): row for row in csv.DictReader(f)}
     inputs = load()
+    check_selected(path, report["records"])
     supported = links = hits = total = 0
     check(
         len(report["records"]) == 790

@@ -250,7 +250,7 @@ function draw() {
     return;
   }
   $('files').innerHTML =
-    `<a download href="${esc(r.graph)}">Network · GraphML</a><a download href="${esc(r.counts)}">All pairs · CSV.gz</a>${r.pairs.information?.length ? '<a download href="pair_evidence.csv">What pairing adds · CSV</a>' : ''}<a download href="groups.graphml">All maps · GraphML</a><a download href="sites.csv.gz">All sites · CSV.gz</a><a download href="profiles.csv.gz">Within groups · CSV.gz</a><a download href="placements.csv.gz">Coverage · CSV.gz</a>${originalFor(r)?.counts ? `<a download href="${esc(originalFor(r).counts)}">Measured original · CSV.gz</a>` : ''}<span class="fine">${sourceNotice}</span>`;
+    `<a download href="${esc(r.graph)}">Network · GraphML</a><a download href="${esc(r.counts)}">All pairs · CSV.gz</a>${r.pairs.information?.length ? '<a download href="pair_evidence.csv">What pairing adds · CSV</a>' : ''}${r.pairs.repeat?.length ? '<a download href="pair_repeat.csv">Pilot checks · CSV</a>' : ''}<a download href="groups.graphml">All maps · GraphML</a><a download href="sites.csv.gz">All sites · CSV.gz</a><a download href="profiles.csv.gz">Within groups · CSV.gz</a><a download href="placements.csv.gz">Coverage · CSV.gz</a>${originalFor(r)?.counts ? `<a download href="${esc(originalFor(r).counts)}">Measured original · CSV.gz</a>` : ''}<span class="fine">${sourceNotice}</span>`;
 }
 
 const svgText = (x, y, s, size = 14, fill = navy, weight = 550, anchor = 'middle') =>
@@ -693,6 +693,7 @@ function pairs(r) {
     ? `The quiet-endpoint rule compares the first 64 with the next 128 draws. Both sites stay within ${cfg.site_points} points in each sample and agreement shifts at least ${cfg.pair_points} points both times. The two rules can flag different pairs. Repeated predictions can still reflect chance.`
     : 'These are descriptive counts across many comparisons. Sampling noise can produce large shifts even with complete readings.';
   head += `<div class="explain">${main}</div>`;
+  if (m.repeat?.length) head += repeatSummary(m);
   if (m.information?.length) head += evidenceSummary(m);
   if (m.examples.length) {
     head += `<section class="panel"><div class="row"><h2>Inspect a pair</h2><select id="pairSelect" aria-label="Highlighted pair">${m.examples.map((p, i) => `<option value="${i}">${p.left} / ${p.right}${p.pilot_choice ? ' · Pilot choice' : p.quiet ? ' · Quiet endpoints' : p.large ? ' · Large change' : ' · Best covered'}</option>`).join('')}</select></div>
@@ -705,6 +706,35 @@ function pairs(r) {
   );
 }
 const evidenceNames = ['Both protected', 'Right given left', 'Left given right', 'Excess over product'];
+function repeatSummary(m) {
+  const outcomes = {
+    none: 'No pilot pick',
+    few: 'Small group',
+    direction: 'Sign failed',
+    smaller: 'Below cutoff',
+    repeated: 'Repeated',
+    linked: 'Needed pairs twice',
+  };
+  const picked = m.repeat.filter((h) => h.left != null);
+  const repeated = picked.filter((h) => ['repeated', 'linked'].includes(h.outcome));
+  const block = (h, key) => {
+    const u = h[key + '_delta'];
+    return u == null ? '—' : diff(u, u) + ' · ' + fmt(h[key + '_n']);
+  };
+  const rows = m.repeat.map((h, i) => [
+    evidenceNames[i],
+    h.left == null ? '—' : h.left + ' / ' + h.right,
+    ...['pilot', 'second', 'third'].map((k) => block(h, k)),
+    outcomes[h.outcome],
+  ]);
+  const title = picked.length
+    ? `${repeated.length} of ${picked.length} pilot choices repeated in both later batches`
+    : 'No pilot pair needed linked data to clear the cutoff';
+  return `<details id="pairRepeat"><summary>${title}</summary>
+    <p>Choose one pair per measure using only the first 64 draws. Keep the largest change that needs linked data to establish a shift of at least ${m.repeat[0].points} points. Check the same pair and direction in two more batches of 64. Different measures may select the same pair.</p>
+    ${table(['Measure', 'Positions', 'Pilot', 'Batch B', 'Batch C', 'Outcome'], rows)}
+    <p class="fine">Each change is followed by the smaller group count across versions. Fewer than five leaves a batch unresolved. “Needed pairs twice” means both later changes cleared the cutoff and each needed linked data. “Repeated” means both cleared it and site totals explained at least one. These are checks on simulations. They do not test binding or biological reproducibility.</p></details>`;
+}
 function evidenceSummary(m) {
   const p = m.information[0].points;
   const body = m.information.map((x, i) => [
@@ -713,7 +743,7 @@ function evidenceSummary(m) {
     x.left == null ? '—' : `${x.left} / ${x.right}`,
   ]);
   return `<details id="evidenceSummary"><summary>What does keeping pairs add across all ${fmt(m.pairs)} links?</summary>
-    <p>Count a change of at least ${p} percentage points only if it survives every way of filling missing calls. The first three columns show the first step where we can tell.</p>
+    <p>Count a change of at least ${p} percentage points only if it survives every way of filling missing calls. The first three columns show the first step where we can tell. ${m.repeat?.length ? 'These counts pool the two later batches. Examples chosen after pooling can be extreme by chance.' : ''}</p>
     ${table(['Measure', 'Site totals', '+ Original links', '+ Both versions', 'Smaller', 'Uncertain', 'Too few', 'Example'], body)}
     <p class="fine">"Given left" restricts the group to molecules protected on the left. Excess subtracts the product of the two site percentages expressed as fractions. Too few means fewer than five complete pairs in either version for that group. The example has the largest guaranteed shift among pairs that needed linked information. These are descriptive counts. The same molecules contribute to many pairs.</p></details>`;
 }

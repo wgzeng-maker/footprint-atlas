@@ -186,6 +186,7 @@ class Outputs:
             (base / directory).mkdir()
         self.scores = []
         self.pair_evidence = []
+        self.pair_repeat = []
         self.groups = []
         self.coverage = []
         self.targets = []
@@ -204,6 +205,7 @@ class Outputs:
         self.pair_evidence.extend(
             dict(common, **v) for v in r["pairs"].get("information", [])
         )
+        self.pair_repeat.extend(dict(common, **v) for v in r["pairs"].get("repeat", []))
         self.context.extend(dict(common, **v) for v in r["context"])
         self.sensitivity.extend(dict(common, **v) for v in r["sensitivity"])
         if "confirmation" in r:
@@ -280,6 +282,7 @@ class Outputs:
         for key in (
             "scores",
             "pair_evidence",
+            "pair_repeat",
             "groups",
             "coverage",
             "targets",

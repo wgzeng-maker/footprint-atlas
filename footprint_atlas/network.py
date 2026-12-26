@@ -37,6 +37,10 @@ DECLARATIONS = {
     "edge": {
         "relation": "string",
         "pair_measure": "string",
+        "repeat_status": "string",
+        "pilot_shift": "double",
+        "second_shift": "double",
+        "third_shift": "double",
         "given_position": "long",
         "sites_min": "double",
         "sites_max": "double",
@@ -113,6 +117,7 @@ def graph(path, record, table):
         "Within-group links compare every supported outside position, including unchanged ones. "
         "Pair examples compare the intervals permitted by separate counts, then "
         "original links, then all links. The conditioning position defines a subgroup. "
+        "Repeated examples were chosen in the pilot and cleared the cutoff in both later blocks. "
         "Edges are undirected and exploratory."
     )
     with path.open("x", encoding="utf-8", newline="") as f:
@@ -217,6 +222,22 @@ def graph(path, record, table):
                 original_links_max=original[1],
                 minimum_change=both[0],
                 maximum_change=both[1],
+            )
+        for item in meta.get("repeat", []):
+            if item["outcome"] not in ("linked", "repeated"):
+                continue
+            a, b = item["left"], item["right"]
+            edge(
+                f"p{a}",
+                f"p{b}",
+                relation="repeated_example",
+                pair_measure=item["metric"],
+                given_position={"within": a, "reverse": b}.get(item["metric"]),
+                cutoff_points=item["points"],
+                repeat_status=item["outcome"],
+                pilot_shift=item["pilot_delta"],
+                second_shift=item["second_delta"],
+                third_shift=item["third_delta"],
             )
         for row in table[(table[:, 13:15] > 0).any(1)]:
             info = extract_evidence(row, meta["n_ref"], meta["n_alt"], predicted)

@@ -6,7 +6,7 @@ import numpy as np
 from .core import check, scan
 from .design import grid
 from .cooccurrence import PARTIAL, payload
-from . import pair_evidence, pair_limits
+from . import pair_evidence, pair_limits, pair_repeat
 
 PAIR_COLUMNS = (
     "left",
@@ -209,6 +209,9 @@ def summarize(w, tag, cfg, *, measured=False):
     if measured and not chosen and (co >= 5).any():
         chosen = [int(np.argmax(co))]
     meta["information"], additional = pair_limits.overview(table, cfg.pair_points)
+    if not measured:
+        meta["repeat"], fixed = pair_repeat.inspect(x, y, p, cfg.pair_points)
+        additional.extend(fixed)
     meta["examples"] = [
         extract_evidence(table[k], len(a), len(b), not measured, detail=True)
         for k in dict.fromkeys(chosen + additional)

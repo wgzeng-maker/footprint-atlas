@@ -40,6 +40,18 @@ def overview(report):
         print(
             "Flags describe the saved predictions. They are not experimental validation."
         )
+        fixed = [v for r in outcomes.values() for v in r.get("repeat", [])]
+        if fixed:
+            print("Separate check of one pair per measure, fixed in the first 64 draws")
+            print("Measure                 Picked   Repeated   Needed pairs twice")
+            for k, label in zip(
+                pair_evidence.EVENTS, pair_evidence.LABELS, strict=True
+            ):
+                counts = Counter(v["outcome"] for v in fixed if v["metric"] == k)
+                selected = counts.total() - counts["none"]
+                print(
+                    f"{label:<23} {selected:6} {counts['linked'] + counts['repeated']:10} {counts['linked']:20}"
+                )
         a = report["audit"]
         if a["pool"]:
             print(
@@ -159,6 +171,30 @@ def pair(base, row, positions):
     return hit
 
 
+def fixed_pairs(rows):
+    def change(v):
+        return "  -- " if v is None else f"{100 * v:+5.1f}"
+
+    labels = {
+        "few": "small group",
+        "direction": "sign failed",
+        "smaller": "below cutoff",
+        "repeated": "repeated",
+        "linked": "paired twice",
+    }
+    print(f"Pilot picks   cutoff {rows[0]['points']} pp, three blocks of 64")
+    print("Measure               Positions      Pilot     B     C    Outcome")
+    for z, tag in zip(rows, pair_evidence.LABELS, strict=True):
+        if z["outcome"] == "none":
+            print(f"{tag:<21} no pilot pick")
+            continue
+        pair = str(z["left"]) + " / " + str(z["right"])
+        deltas = " ".join(change(z[u + "_delta"]) for u in ("pilot", "second", "third"))
+        print(f"{tag:<21} {pair:<14} {deltas}    {labels[z['outcome']]}")
+    print("Paired twice means both checks required links to establish the cutoff.")
+    print("Repeated means at least one check could use the site totals alone.")
+
+
 def detail(base, r, config, positions=None):
     print(f"{r['edit']}   {r['source'].upper()}   {r['label']}")
     print(
@@ -176,6 +212,8 @@ def detail(base, r, config, positions=None):
             )
         else:
             print(f"{s['large']} retained a difference allowing for missing calls.")
+    if s.get("repeat"):
+        fixed_pairs(s["repeat"])
     h = r["map"]
     print(
         f"Groups   {h['status']}   {h['left']} left, {h['right']} right, {h['outside']} outside"
