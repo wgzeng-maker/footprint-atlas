@@ -6,7 +6,7 @@ import numpy as np
 from .core import check, scan
 from .design import grid
 from .cooccurrence import PARTIAL, payload
-from . import pair_evidence, pair_limits, pair_repeat
+from . import pair_evidence, pair_limits, pair_repeat, shift_scan, thresholds
 
 PAIR_COLUMNS = (
     "left",
@@ -26,9 +26,10 @@ PAIR_COLUMNS = (
     "quiet_endpoints",
     "pilot_choice",
 )
-MEASURED_COLUMNS = PAIR_COLUMNS + tuple(
+COUNT_COLUMNS = PAIR_COLUMNS + tuple(
     prefix + key for prefix in ("wt", "alt") for key in PARTIAL
 )
+MEASURED_COLUMNS = COUNT_COLUMNS + thresholds.COLUMNS
 
 
 @dataclass
@@ -115,7 +116,7 @@ def summarize(w, tag, cfg, *, measured=False):
         examples=[],
     )
 
-    columns = MEASURED_COLUMNS if measured else PAIR_COLUMNS
+    columns = COUNT_COLUMNS if measured else PAIR_COLUMNS
 
     def unresolved(reason):
         return Counted(
@@ -210,7 +211,16 @@ def summarize(w, tag, cfg, *, measured=False):
         chosen = [int(np.argmax(co))]
     meta["information"], additional = pair_limits.overview(table, cfg.pair_points)
     if not measured:
-        meta["repeat"], fixed = pair_repeat.inspect(x, y, p, cfg.pair_points)
+        indices, blocks = pair_repeat.tables(x, y)
+        meta["repeat"], fixed = pair_repeat.inspect_blocks(
+            indices, blocks, p, cfg.pair_points
+        )
+        original = (
+            w.measured.get("WT") if w.archive_original or cfg.mode == "both" else None
+        )
+        meta["shifts"] = shift_scan.choose(
+            indices, blocks, p, meta["repeat"], w.positions["WT"], original
+        )
         additional.extend(fixed)
     meta["examples"] = [
         extract_evidence(table[k], len(a), len(b), not measured, detail=True)

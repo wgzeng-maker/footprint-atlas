@@ -161,6 +161,13 @@ def inspect(x, y, positions, points, minimums=(5,), selections=("pilot",)):
         "Invalid pair grid or threshold",
     )
     indices, blocks = tables(x, y)
+    return inspect_blocks(indices, blocks, positions, points, minimums, selections)
+
+
+def inspect_blocks(
+    indices, blocks, positions, points, minimums=(5,), selections=("pilot",)
+):
+    """Reuse a validated grid of count tables across all prediction diagnostics."""
     rows, examples = [], []
     for event in EVENTS:
         metrics = [measure(a, b, event, points) for a, b in blocks]

@@ -312,6 +312,11 @@ def parser():
     p.add_argument("directory", type=Path)
     p.add_argument("edit", nargs="?")
     p.add_argument(
+        "--changes",
+        action="store_true",
+        help="Read the prediction network of edits sharing a pair. Optionally select an edit or window.",
+    )
+    p.add_argument(
         "--family",
         choices=("site", "pair", "short", "long", "triangle"),
         help="Readout family for combination reports",
@@ -490,7 +495,29 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "coupling":
+        if args.action == "show" and args.changes:
+            from . import changes, store
+
+            if (
+                args.source
+                or args.pair
+                or args.group
+                or args.span
+                or args.family
+                or args.explain
+                or args.joint is not None
+                or args.site is not None
+                or args.response
+            ):
+                raise ValueError("Use --changes alone or with an edit or --window")
+            files = store.verify(args.directory)["files"]
+            if "changes.csv" not in files or "report.json.gz" not in files:
+                raise ValueError(
+                    "Use --changes on a complete prediction run built with the current version"
+                )
+            doc = changes.document(store.read_report(args.directory))
+            changes.show(doc, args.edit, args.window)
+        elif args.action == "coupling":
             from . import coupling_cli
 
             coupling_cli.run(args)

@@ -168,6 +168,28 @@ def without(r, *omit):
     return {k: v for k, v in r.items() if k not in omit}
 
 
+def shift_results(row, baseline):
+    """Keep the two descriptive comparisons separate from an interaction test."""
+    from . import thresholds
+
+    for title, prefix in (
+        [("Comparison", ""), ("Baseline", "base_")]
+        if baseline
+        else [("Comparison", "")]
+    ):
+        keys = [prefix + name for name in ("wt", "alt")]
+        values = (
+            thresholds.export(*(row[k] for k in keys))
+            if all(k in row for k in keys)
+            else ("absent", None, None)
+        )
+        yield (
+            title,
+            dict(zip((prefix + k for k in thresholds.COLUMNS), values, strict=True)),
+            values,
+        )
+
+
 def save(base, doc):
     from .web import render
 
@@ -185,6 +207,8 @@ def save(base, doc):
                     k: "|".join(map(str, v)) if isinstance(v, (list, tuple)) else v
                     for k, v in row.items()
                 }
+                for _, extra, _ in shift_results(row, doc.get("baseline", False)):
+                    values.update(extra)
                 details.append(
                     dict(edit=r["edit"], left=r["left"], right=r["right"], **values)
                 )
@@ -281,6 +305,14 @@ def show_one(r, controlled=False):
             f"First failing error allowance   {float(Fraction(r['break_rate'])):.3%} in {r['weakest']}"
         )
     show_ranges(r["samples"])
+    print("One-way site shifts   Signed exception range in points, allowing all blanks")
+    print(
+        "Positive favors 00 and 11. Negative favors 01 and 10. These are descriptive limits."
+    )
+    for z in r["samples"]:
+        for title, _, (status, lo, hi) in shift_results(z, controlled):
+            bounds = "" if lo is None else f"{100 * lo:+.2f} to {100 * hi:+.2f}"
+            print(f"{z['sample']:<16} {title:<11}  {status:<12} {bounds}")
     print("Order   00 01 10 11 0x 1x x0 x1 xx    x means missing")
     for z in r["samples"]:
         if "base_wt" in z:

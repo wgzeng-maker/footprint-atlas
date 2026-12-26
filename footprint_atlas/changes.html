@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shared readouts · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#detail">Skip to the selected prediction</a>
+<header><div class="frame bar"><span class="brand"><svg width="35" height="30" viewBox="0 0 35 30" aria-hidden="true"><path d="M1 7H34M1 23H34" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" fill="#183449" stroke-width="2"><circle cx="11" cy="7" r="5"/><circle cx="24" cy="23" r="5"/></g><g fill="#92e3cf"><circle cx="24" cy="7" r="4"/><circle cx="11" cy="23" r="4"/></g></svg>Footprint Atlas</span><span class="eyebrow">Predictions · Offline</span></div></header>
+<main class="frame">
+<noscript>Enable local JavaScript to use the map or use the terminal command with --changes.</noscript>
+<h1>Which DNA edits share a readout?</h1>
+<p class="intro">A readout is a pair of positions in the same region. Each line connects an edit to the pair chosen in the first batch of predictions. A cluster of lines can come from just one stretch of DNA.</p>
+<section aria-label="Map controls" id="controls">
+  <label>DNA changes<select id="size"></select></label>
+  <label>Question<select id="mode"><option value="within">Right among left</option><option value="exception">One-way shifts</option></select></label>
+  <label>Show<select id="filter"></select></label>
+  <label>Find any edit<select id="jump"></select></label>
+</section>
+<div id="stats" role="status" aria-live="polite"></div>
+<p id="question"></p>
+<p id="empty" hidden>No edits meet these conditions. <button id="clear">See every edit</button></p>
+<div id="body">
+  <section id="network" class="card" aria-labelledby="where">
+    <div class="kicker" id="where">Edit network</div>
+    <div class="nav"><button id="prev" aria-label="Previous region">‹</button><select id="region" aria-label="Region"></select><button id="next" aria-label="Next region">›</button></div>
+    <p id="networkNote"></p>
+    <div class="headers"><span>Predicted edit</span><span>Left / right</span></div>
+    <div id="viewport"><div id="map"></div></div>
+    <p class="fine">Select an edit to see its counts. Select a pair to cycle through its edits. The links show selection only. No molecule is followed through time.</p>
+    <div id="key"><span>Selected</span><span>Shared pair</span><span>Other</span></div>
+  </section>
+  <section class="card" id="detail" aria-labelledby="name" tabindex="-1">
+    <div class="kicker">Selected prediction</div>
+    <div id="heading"><h2 id="name"></h2><span id="grade"></span></div>
+    <p id="coverage"></p>
+    <div id="explanation"></div>
+    <div id="details">
+      <div class="tabs" role="group" aria-label="Prediction batch"><button data-step="0">First 64</button><button data-step="1">Check 1</button><button data-step="2">Check 2</button></div>
+      <div id="readout"></div>
+      <div id="bars"></div><p id="contrast" hidden></p>
+      <div class="band" id="logic"></div>
+      <details id="counts"><summary>Four patterns and one possible matching</summary><div id="cells"></div><div id="match"></div></details>
+      <details id="evidence" open><summary>Did the prediction repeat?</summary><div id="held"></div></details>
+      <section id="original" class="band"></section>
+    </div>
+  </section>
+</div>
+<details id="help" class="card"><summary>How the map makes its choices</summary>
+<p id="eligibility"></p>
+<p>Each version supplies three batches of 64 complete prediction draws. The first batch selects a pair. The later two check it without replacing a failed choice. Each question can select a different pair. The same original predictions can be reused across many edits. No statistical significance or effect in cells follows from repetition.</p>
+<h3>Right among left</h3>
+<p id="cutoff"></p>
+<p>Separate totals often leave many possibilities for the overlap. We ask whether the cutoff is guaranteed after keeping the original pairings, the edited pairings or both. Needing both means neither set alone could settle the question. This is a statement about these counts.</p>
+<h3>One-way shifts</h3>
+<p>Try all ways of matching the two distributions. At each position, allow protection to increase or decrease, with one direction per position. The two directions can differ. If any matching works, an explanation based on moving two thresholds is possible for this pair. It need not work for all positions or all edits together.</p>
+<p>An exception is forced exactly when 00 and 11 both increase while 01 and 10 both decrease, or the reverse. The smallest of those four absolute changes gives the minimum fraction of exceptions. The search takes the largest such fraction in the first batch. Ties go to the lowest positions. We also compare batches in opposite order between versions to avoid reusing the same random seeds across a comparison.</p>
+<h3>Reading the numbers</h3>
+<p>All differences use edited minus original. Values marked pp are percentage points. A 1 denotes a protected call. An assay call cannot identify a particular protein. The measured counts here concern only original sequences, where provided. Other parts of a full run can include measured edits. Missing readings can hide a change at either site.</p>
+</details>
+</main>
+<script type="application/json" id="data">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

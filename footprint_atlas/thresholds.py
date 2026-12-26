@@ -90,6 +90,17 @@ def bounds(original, alternative):
     return Limits(F(lo - _best(y, x), scale), F(_best(x, y) - hi, scale))
 
 
+COLUMNS = ("shift_status", "shift_min", "shift_max")
+
+
+def export(original, alternative):
+    """Keep an empty sample distinct from a sampled zero or incomplete row."""
+    if not sum(original) or not sum(alternative):
+        return ("empty", None, None)
+    z = bounds(original, alternative)
+    return (z.status, float(z.lower), float(z.upper))
+
+
 def break_rate(original, alternative):
     """Smallest common fraction of suspect rows allowing zero, flooring by table."""
     x, y = validated(original), validated(alternative)

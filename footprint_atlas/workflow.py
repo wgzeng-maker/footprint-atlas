@@ -136,6 +136,8 @@ def score_record(r):
 
 
 def write_pairs(path, table, source):
+    from .thresholds import export
+
     with store.text_output(path) as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(
@@ -150,6 +152,7 @@ def write_pairs(path, table, source):
                         row[13] = None
                     row[10:13] = [None] * 3
                     row[14:16] = [None] * 2
+                    row.extend(export(row[2:6] + row[16:21], row[6:10] + row[21:26]))
             writer.writerows(rows)
 
 
@@ -387,6 +390,10 @@ def run(
         if checks:
             report["audit"] = audit_summary(design["decisions"], checks)
             store.save_rows(base / "audit.csv", [report["audit"]])
+            from . import changes
+
+            changes.save(base, report, html)
+            report["changes_map"] = bool(html)
         payload = store.encode(report)
         with store.text_output(base / "report.json.gz") as stream:
             stream.write(payload + "\n")

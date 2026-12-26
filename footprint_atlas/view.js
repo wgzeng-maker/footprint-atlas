@@ -76,7 +76,8 @@ function init() {
       : '') +
     (data.portable
       ? '<span class="tag">Excerpt · ranks from 790 edits</span>'
-      : '<span class="tag">Offline report</span>');
+      : '<span class="tag">Offline report</span>') +
+    (data.changes_map ? '<a class="tag" href="changes.html">Compare edits by shared pairs →</a>' : '');
   options(
     $('source'),
     channels.map((x) => [x, kind(x)]),
