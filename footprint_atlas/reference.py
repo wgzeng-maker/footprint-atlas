@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from .core import LABELS, check
+from .cooccurrence import payload
 from .design import grid
 from .compatibility import SINGLE, can_enter, histogram, gap, limits, projected_counts
 from .observability import compatible, opportunities, span
@@ -200,11 +201,12 @@ def attach(record, w, cfg):
     pos, x = w.positions["WT"], w.measured["WT"]
     for ex in record["pairs"]["examples"]:
         cols = np.searchsorted(pos, [ex["left"], ex["right"]])
-        q = x[:, cols]
-        q = q[(q >= 0).all(1)]
-        ex["original_observed"] = np.bincount(
-            2 * q[:, 0] + q[:, 1], minlength=4
-        ).tolist()
+        q = x[:, cols].copy()
+        q[q < 0] = 2
+        hist = np.bincount(3 * q[:, 0] + q[:, 1], minlength=9)
+        ordered = hist[[0, 1, 3, 4, 2, 5, 6, 7, 8]].tolist()
+        ex["original_observed"] = ordered[:4]
+        ex["paired_original"] = payload(ordered)
 
 
 def stress(w, tag, cfg, *, spanning=False, supplemental=None):

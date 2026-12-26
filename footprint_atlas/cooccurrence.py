@@ -67,6 +67,24 @@ def limits(cells):
     return Pairing(ratio(same, split), same, split, low, high, forced)
 
 
+def payload(cells):
+    """Represent undefined values as missing. Never divide by zero for display."""
+    result = limits(cells)
+    return dict(
+        same=result.same,
+        split=result.split,
+        guaranteed=result.guaranteed,
+        **{
+            k: float(v) if v is not None else None
+            for k, v in (
+                ("q", result.observed),
+                ("low", result.lower),
+                ("high", result.upper),
+            )
+        },
+    )
+
+
 def display(result, *, prediction=False):
     """Describe the complete case and the status under all completions."""
     value = (

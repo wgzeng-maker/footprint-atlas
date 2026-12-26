@@ -54,6 +54,18 @@ DECLARATIONS = {
         "alternative_definite": "long",
         "original_known": "long",
         "alternative_known": "long",
+        **{
+            f"paired_{version}_{label}": typ
+            for version in ("wt", "alt")
+            for label, typ in (
+                ("same", "long"),
+                ("split", "long"),
+                ("guaranteed", "boolean"),
+                ("q", "double"),
+                ("low", "double"),
+                ("high", "double"),
+            )
+        },
     },
 }
 
@@ -189,6 +201,11 @@ def graph(path, record, table):
                 pilot_change=info["pilot"],
                 first_change=info["first"],
                 second_change=info["second"],
+                **{
+                    f"paired_{version}_{field}": value
+                    for version in ("wt", "alt")
+                    for field, value in info["paired_" + version].items()
+                },
             )
         f.write("</graph>\n</graphml>\n")
 

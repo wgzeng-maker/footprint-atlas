@@ -5,7 +5,7 @@ import numpy as np
 
 from .core import check, scan
 from .design import grid
-from .cooccurrence import PARTIAL
+from .cooccurrence import PARTIAL, payload
 
 PAIR_COLUMNS = (
     "left",
@@ -74,11 +74,14 @@ def extract_evidence(row, n_ref, n_alt, predicted):
 
     l1, h1 = bound(wt, n_ref)
     l2, h2 = bound(alt, n_alt)
+    missed = [0] * 10 if predicted else list(map(int, row[16:26]))
     return dict(
         left=left,
         right=right,
         wt=wt,
         alt=alt,
+        paired_wt=payload(wt + missed[:5]),
+        paired_alt=payload(alt + missed[5:]),
         low=l2 - h1,
         high=h2 - l1,
         large=bool(row[13]),

@@ -703,6 +703,27 @@ function pairs(r) {
     profile(r)
   );
 }
+function pairingInfo(r, p) {
+  if (!p.paired_wt || !p.paired_alt) return '';
+  const predicted = r.source === 'predicted';
+  const kind = predicted ? 'draws' : 'reads';
+  const entries = [
+    ['Original ' + kind, p.paired_wt],
+    ['Alternative ' + kind, p.paired_alt],
+  ];
+  if (p.paired_original) entries.push(['Original experiment', p.paired_original]);
+  const rows = entries.map(([label, z]) => {
+    const span =
+      z.low == null
+        ? 'No possible comparison'
+        : range(z.low, z.high) + (z.guaranteed ? '' : ' if defined');
+    return [label, fmt(z.same), fmt(z.split), pct(z.q), span];
+  });
+  return `<details id="pairingInfo"><summary>Do the two protected marks fall on the same molecule?</summary>
+    <p class="dim intro">Compare two molecules that differ at both positions. Each position is protected on one of the two. The marks can sit together on one molecule or split across the two.</p>
+    ${table(['Sample', 'Together', 'Split', 'Together %', 'Allowing missing calls'], rows)}
+    <p class="fine">Together and split count comparisons that reuse molecules. A dash means no qualifying comparison. “If defined” means some ways to fill the gaps leave none. The range covers missing calls only. Sampling error and label errors can still matter.</p></details>`;
+}
 function example(r) {
   const p = r.pairs.examples[Number($('pairSelect').value)],
     m = r.pairs;
@@ -733,7 +754,8 @@ function example(r) {
   $('pairExample').innerHTML =
     table([p.left + ' / ' + p.right, 'Original', 'Alternative'], counts) +
     `<p class="dim intro">${message}</p>` +
-    baseline;
+    baseline +
+    pairingInfo(r, p);
 }
 function coverage(r) {
   const observed = originalFor(r);

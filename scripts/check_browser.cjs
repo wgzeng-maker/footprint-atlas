@@ -167,10 +167,25 @@ async function inspect(browser, filename) {
       for (const width of [320, 390, 768, 1024, 1440]) await size(width);
       await tab('agreements');
       if (h.pairs) {
-        assert.equal(await page.locator('#pairExample tbody tr').count(), 5);
+        assert.equal(await page.locator('#pairExample tbody').first().locator('tr').count(), 5);
         await page.selectOption('#pairSelect', String(h.pairs - 1));
         const left = await page.evaluate(() => current.pairs.examples.at(-1).left);
         assert((await read('#pairExample')).includes(String(left)));
+        await page.locator('#pairingInfo summary').click();
+        assert.match(await read('#pairingInfo'), /Together %/);
+        const examples = await page.evaluate(() => {
+          const p = current.pairs.examples.at(-1);
+          return [p.wt, p.alt, p.original_observed].filter(Boolean);
+        });
+        const comparisons = await page.locator('#pairingInfo tbody tr').allTextContents();
+        assert.equal(comparisons.length, examples.length);
+        for (let j = 0; j < examples.length; j++) {
+          const [a,b,c,d] = examples[j];
+          const n = a*d + b*c;
+          const percent = n ? (100*(a*d/n)).toFixed(1)+'%' : '—';
+          assert(comparisons[j].includes(percent));
+        }
+        await page.locator('#pairingInfo summary').click();
       }
       await size(320);
       await tab('coverage');

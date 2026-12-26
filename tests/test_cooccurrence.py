@@ -54,6 +54,11 @@ class PairTest(unittest.TestCase):
         self.assertIsNone(z.observed)
         self.assertFalse(z.guaranteed)
         self.assertIn("possibly", co.display(z))
+        displayed = co.payload([1, 0, 0, 0, 0, 0, 0, 0, 1])
+        self.assertFalse(displayed["guaranteed"])
+        self.assertIsNone(displayed["q"])
+        self.assertEqual((displayed["low"], displayed["high"]), (1, 1))
+        self.assertIsNone(co.payload([0] * 9)["low"])
         for bad in ([0] * 10, [0, -1] + [0] * 7, [0] * 8 + [0.0], [True] + [0] * 8):
             with self.assertRaises(ValueError):
                 co.limits(bad)
