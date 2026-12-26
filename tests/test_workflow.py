@@ -150,6 +150,12 @@ class Run(unittest.TestCase):
                 "show", self.loc, a["edit"], "--source", "predicted", "--pair", "1", "5"
             ),
         )
+        original = invoke(
+            "show", self.loc, a["edit"], "--source", "predicted", "--pair", "5", "1"
+        )
+        self.assertIn("MEASURED ORIGINAL ONLY", original)
+        self.assertIn("100.0% observed", original)
+        self.assertIn("2 same, 0 split", original)
         self.assertIn(
             "Pilot nominations",
             invoke("show", self.loc, b["edit"], "--source", "measured"),

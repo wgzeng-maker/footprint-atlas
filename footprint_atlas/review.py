@@ -376,6 +376,21 @@ def original_support(base, r, original, site, positions, span, group):
             print(
                 f"   Pair {a} and {b}   {sum(cells)} co-read, {cells[0] + cells[3]} agree, {n - sum(cells)} unknown."
             )
+            sites = {p: (m - z, z) for p, z, m in original["sites"]}
+            left, right = sites[a], sites[b]
+            aa, ab, ba, bb = cells
+            partial = [
+                left[0] - aa - ab,
+                left[1] - ba - bb,
+                right[0] - aa - ba,
+                right[1] - ab - bb,
+            ]
+            counts = cells + partial + [n - sum(cells) - sum(partial)]
+            estimate = cooccurrence.limits(counts)
+            print(
+                "   Both protected on one read among comparisons differing at both sites"
+            )
+            print("   " + cooccurrence.display(estimate))
         else:
             print("   No measured original pair at those coordinates.")
     if (
