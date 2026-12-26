@@ -109,11 +109,10 @@ def libraries():
 def local(row, hist):
     """All nine corresponding pairs in every version, including scrambled sites."""
     key = row["group"]
-    minute = (
-        int(key[6:])
-        if key.startswith("minute")
-        else (1440 if key.startswith("dose") else 0)
-    )
+    if key.startswith("minute"):
+        minute = int(key[6:])
+    else:
+        minute = 0 if key in ("untreated", "pilot") else 1440
     records = project(dict(row, series=key, minute=minute), hist)
     for record in records:
         d = pairs.Panel.unpack(record)

@@ -1,4 +1,4 @@
-"""The same local readout across all published collections, with explicit denominators."""
+"""The same local readout across selected public collections, with explicit denominators."""
 
 import argparse
 from itertools import product
@@ -15,7 +15,9 @@ LEVELS = {
     "main": times.TIMES,
     "control": pairs.LEVELS["control"],
     "dose": DOSES,
-    "pilot": (0,),
+    "pilot": (0, 1440),
+    "rtetr": (1440,),
+    "label": ("3.25", 15, 30),
 }
 META = ("series", "level", "rep", "view", "background", "slot")
 MODELS = ("separate", "frozen", "matched", "peer_frozen", "peer_matched")
@@ -32,15 +34,21 @@ def external(s, t):
         return "untreated" if t == 0 else f"minute{t}"
     if s == "dose":
         return f"dose{t}"
-    require(s == "pilot" and t == 0, "Unexpected series")
-    return "pilot"
+    if s == "pilot":
+        return "pilot" if t == 0 else "induced"
+    if s == "label":
+        return "label3" if t == "3.25" else f"label{t}"
+    require(s == "rtetr" and t == 1440, "Unexpected series")
+    return "rtetr"
 
 
 def load():
     """Return before and after tables for each block, in design order."""
     original = pairs.load()
     more = holdout.read(
-        data(pairs.OUT / "additional.csv.gz") + data(pairs.OUT / "timepoints.csv.gz")
+        data(pairs.OUT / "additional.csv.gz")
+        + data(pairs.OUT / "timepoints.csv.gz")
+        + data(pairs.OUT / "context.csv.gz")
     )
     result = {}
     for key in groups():
@@ -54,7 +62,7 @@ def load():
         result[key] = tuple(
             np.stack([at(k + d, k) for k in pairs.STEPS]) for d in (-1, 0)
         )
-    require(len(result) == 304 and len(more) == 18720, "Incomplete panel")
+    require(len(result) == 384 and len(more) == 25920, "Incomplete panel")
     return result
 
 
@@ -130,9 +138,9 @@ def difference(a, b):
         k: a[k] - b[k] for k in ("within", "reverse", "observed", "log_odds", *MODELS)
     }
     second = dict(intervals(b))
-    for tag, (l, h) in intervals(a):
-        val[tag + "_low"] = l - second[tag][1]
-        val[tag + "_high"] = h - second[tag][0]
+    for tag, (lower, upper) in intervals(a):
+        val[tag + "_low"] = lower - second[tag][1]
+        val[tag + "_high"] = upper - second[tag][0]
     return val
 
 
@@ -174,7 +182,7 @@ def main():
     write = p.parse_args().write
     rows = list(study(load()))
     gaps = list(contrasts(rows))
-    require(len(rows) == 2 * len(gaps) == 2736, "Incomplete course")
+    require(len(rows) == 2 * len(gaps) == 3456, "Incomplete course")
     forecast.output("course.csv.gz", rows, write)
     forecast.output("contrasts.csv.gz", gaps, write)
     forecast.output(
