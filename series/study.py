@@ -213,6 +213,8 @@ def scores(held):
                 for r in held
                 if r["where"] == where and sample in (r["sample"], "all")
             ]
+            if not rows:
+                continue
             for method in RANGES + FORECASTS:
 
                 def entry(field):
