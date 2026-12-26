@@ -901,6 +901,9 @@ if __name__ == "__main__":
             "resolution",
             "order",
             "patches",
+            "recheck",
+            "swaps",
+            "reuse",
             "combinations",
             "triples",
             "shapes",
@@ -1007,7 +1010,22 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "combinations":
+    if args.view in ("recheck", "swaps", "reuse"):
+        from recheck.terminal import show as show_mouse
+        from swaps.terminal import reuse, show as show_reporters
+
+        try:
+            if args.view == "reuse":
+                if args.key:
+                    ap.error("Use reuse without a key")
+                reuse()
+            elif args.view == "recheck":
+                show_mouse(args.key)
+            else:
+                show_reporters(args.key)
+        except ValueError as e:
+            ap.error(str(e))
+    elif args.view == "combinations":
         from combinations.tables import read as combined
         from footprint_atlas.combination_view import display
         try:
