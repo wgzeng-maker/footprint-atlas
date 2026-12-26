@@ -1,0 +1,131 @@
+window,panel,match,cases,five,doubles,site_warning,site_repeated,site_passed,pair_warning,pair_repeated,pair_passed
+R00,R,other,684,36,4,0,0,0,284,0,0
+R01,R,other,896,32,4,0,0,0,392,0,0
+R01,R,same CTCF,111,13,0,38,6,0,86,32,0
+R02,R,other,1414,58,4,0,0,0,579,0,0
+R02,R,same CTCF,144,15,0,0,0,0,144,0,0
+R03,R,other,1004,50,4,0,0,0,383,0,0
+R04,R,other,646,38,4,0,0,0,596,0,0
+R05,R,other,837,44,4,0,0,0,654,0,0
+R06,R,other,716,34,4,0,0,0,485,0,0
+R07,R,other,833,40,4,0,0,0,660,0,0
+R08,R,other,1441,73,4,0,0,0,828,0,0
+R09,R,other,645,32,4,0,0,0,276,0,0
+W00,W other,other,1,0,0,0,0,0,0,0,0
+W01,W other,other,1,0,0,0,0,0,1,0,0
+W02,W other,other,3,0,0,0,0,0,3,0,0
+W03,W other,other,1,0,0,0,0,0,1,0,0
+W04,W pilot,other,2,0,0,0,0,0,2,0,0
+W04,W pilot,same CTCF,1,1,1,1,1,1,1,1,1
+W05,W other,other,10,0,0,0,0,0,0,0,0
+W06,W other,other,1,0,0,0,0,0,1,0,0
+W07,W other,other,10,0,0,0,0,0,5,0,0
+W08,W other,other,1,0,0,0,0,0,1,0,0
+W09,W other,other,1,0,0,0,0,0,0,0,0
+W10,W other,other,1,0,0,0,0,0,0,0,0
+W11,W other,other,3,0,0,0,0,0,1,0,0
+W12,W other,other,1,0,0,0,0,0,0,0,0
+W13,W pilot,other,2,0,0,0,0,0,1,0,0
+W13,W pilot,same CTCF,1,1,1,1,1,0,1,1,1
+W14,W other,other,10,0,0,0,0,0,7,0,0
+W15,W other,other,1,0,0,0,0,0,0,0,0
+W16,W pilot,other,2,0,0,0,0,0,0,0,0
+W16,W pilot,same CTCF,1,1,1,0,0,0,1,0,0
+W17,W other,other,1,0,0,0,0,0,1,0,0
+W18,W other,other,1,0,0,0,0,0,1,0,0
+W19,W other,other,10,0,0,0,0,0,5,0,0
+W20,W other,other,1,0,0,0,0,0,0,0,0
+W21,W other,other,1,0,0,0,0,0,0,0,0
+W22,W pilot,other,2,0,0,0,0,0,0,0,0
+W22,W pilot,same CTCF,1,1,1,1,1,0,1,1,1
+W23,W other,other,3,0,0,0,0,0,3,0,0
+W24,W other,other,6,0,0,0,0,0,1,0,0
+W24,W other,unknown,4,0,0,0,0,0,2,0,0
+W25,W other,other,3,0,0,0,0,0,1,0,0
+W26,W other,other,3,0,0,0,0,0,1,0,0
+W27,W other,other,1,0,0,0,0,0,0,0,0
+W28,W other,other,1,0,0,0,0,0,1,0,0
+W29,W pilot,other,2,0,0,0,0,0,2,0,0
+W29,W pilot,same CTCF,1,1,1,1,1,0,1,1,1
+W30,W other,other,1,0,0,0,0,0,0,0,0
+W31,W other,other,1,0,0,0,0,0,1,0,0
+W31,W other,unknown,2,0,0,0,0,0,2,0,0
+W32,W other,other,10,1,0,0,0,0,2,0,0
+W33,W other,other,3,0,0,0,0,0,2,0,0
+W34,W other,other,1,0,0,0,0,0,1,0,0
+W35,W other,other,1,0,0,0,0,0,1,0,0
+W36,W other,other,10,0,0,0,0,0,10,0,0
+W37,W other,other,1,0,0,0,0,0,1,0,0
+W38,W other,other,1,0,0,0,0,0,0,0,0
+W39,W other,other,10,0,0,0,0,0,2,0,0
+W40,W other,other,1,0,0,0,0,0,1,0,0
+W41,W other,other,1,0,0,0,0,0,0,0,0
+W42,W other,other,10,0,0,0,0,0,3,0,0
+W43,W other,other,10,0,0,0,0,0,6,0,0
+W44,W pilot,other,2,0,0,0,0,0,2,0,0
+W44,W pilot,same CTCF,1,1,1,1,0,0,1,1,0
+W45,W other,other,3,0,0,0,0,0,2,0,0
+W46,W other,other,10,0,0,0,0,0,1,0,0
+W47,W other,other,10,0,0,0,0,0,5,0,0
+W48,W pilot,other,2,0,0,0,0,0,2,0,0
+W48,W pilot,same CTCF,1,1,1,1,1,0,1,1,1
+W49,W other,other,3,0,0,0,0,0,2,0,0
+W50,W other,other,9,0,0,0,0,0,5,0,0
+W51,W other,other,3,0,0,0,0,0,1,0,0
+W52,W other,other,1,0,0,0,0,0,1,0,0
+W53,W other,other,10,0,0,0,0,0,7,0,0
+W54,W other,other,10,0,0,0,0,0,5,0,0
+W55,W other,other,1,0,0,0,0,0,0,0,0
+W56,W other,other,1,0,0,0,0,0,1,0,0
+W57,W other,other,1,0,0,0,0,0,1,0,0
+W58,W other,other,1,0,0,0,0,0,0,0,0
+W59,W other,other,1,0,0,0,0,0,1,0,0
+W60,W other,other,3,0,0,0,0,0,3,0,0
+W61,W other,other,1,0,0,0,0,0,0,0,0
+W62,W other,other,10,0,0,0,0,0,10,0,0
+W63,W other,other,1,0,0,0,0,0,1,0,0
+W64,W other,other,10,0,0,0,0,0,5,0,0
+W65,W other,other,3,0,0,0,0,0,1,0,0
+W66,W other,other,1,0,0,0,0,0,0,0,0
+W67,W other,other,10,0,0,0,0,0,10,0,0
+W68,W other,other,3,0,0,0,0,0,0,0,0
+W69,W other,other,3,0,0,0,0,0,2,0,0
+W70,W other,other,3,0,0,0,0,0,0,0,0
+W71,W other,other,1,0,0,0,0,0,1,0,0
+W72,W other,other,1,0,0,0,0,0,0,0,0
+W73,W other,other,3,0,0,0,0,0,0,0,0
+W74,W other,other,1,0,0,0,0,0,0,0,0
+W75,W other,other,3,0,0,0,0,0,3,0,0
+W76,W other,other,3,0,0,0,0,0,2,0,0
+W77,W other,other,3,0,0,0,0,0,3,0,0
+W78,W other,other,1,0,0,0,0,0,1,0,0
+W78,W other,unknown,2,0,0,0,0,0,0,0,0
+W79,W other,other,3,0,0,0,0,0,2,0,0
+W80,W other,other,10,0,0,0,0,0,8,0,0
+W81,W other,other,10,0,0,0,0,0,3,0,0
+W82,W other,other,10,0,0,0,0,0,8,0,0
+W83,W other,other,1,0,0,0,0,0,1,0,0
+W84,W other,other,1,0,0,0,0,0,1,0,0
+W85,W other,other,1,0,0,0,0,0,0,0,0
+W86,W other,other,3,0,0,0,0,0,2,0,0
+W87,W other,other,1,0,0,0,0,0,0,0,0
+W88,W other,other,3,0,0,0,0,0,0,0,0
+W89,W other,other,1,0,0,0,0,0,0,0,0
+W90,W other,other,1,0,0,0,0,0,0,0,0
+W91,W other,other,10,0,0,0,0,0,8,0,0
+W92,W other,other,1,0,0,0,0,0,0,0,0
+W93,W other,other,1,0,0,0,0,0,0,0,0
+W94,W other,other,3,0,0,0,0,0,1,0,0
+W95,W other,other,3,0,0,0,0,0,2,0,0
+W96,W other,other,3,0,0,0,0,0,0,0,0
+W97,W other,other,6,0,0,0,0,0,6,0,0
+W97,W other,unknown,4,0,0,0,0,0,3,0,0
+W98,W other,other,1,0,0,0,0,0,0,0,0
+W99,W pilot,other,2,0,0,0,0,0,2,0,0
+W99,W pilot,same CTCF,1,0,1,1,0,0,1,1,0
+all,R,other,9116,437,40,0,0,0,5137,0,0
+all,R,same CTCF,255,28,0,38,6,0,230,32,0
+all,W other,other,338,1,0,0,0,0,180,0,0
+all,W other,unknown,12,0,0,0,0,0,7,0,0
+all,W pilot,other,16,0,0,0,0,0,11,0,0
+all,W pilot,same CTCF,8,7,8,7,5,1,8,7,5

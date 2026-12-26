@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710" viewBox="0 0 1120 710" role="img">
+<title>How much do the edited links help?</title><desc>Percentage reduction in mean squared error with identical site averages. In eight selected examples it was 9.1% overall and 24.7% near both edits. In forty other examples it was 0.8% overall.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="710.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="42.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">48 SAVED DOUBLE EDITS    /    SAME POSITION FREQUENCIES</text>
+<text x="42.0" y="90.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">How much do the edited links help?</text>
+<text x="42.0" y="129.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Both forecasts get the same site averages. Only the way they pair marks differs.</text>
+<text x="42.0" y="157.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">The bars show the drop in squared prediction error relative to keeping the original pairing odds.</text>
+<rect x="42.0" y="194.0" width="15.0" height="15.0" fill="#00766C" rx="3"/>
+<text x="66.0" y="208.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">8 doubles in one predicted motif per region</text>
+<rect x="580.0" y="194.0" width="15.0" height="15.0" fill="#2858A3" rx="3"/>
+<text x="604.0" y="208.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">40 doubles from the other panel</text>
+<line x1="345.0" y1="269.0" x2="345.0" y2="587.0" stroke="#D7E1E6" stroke-width="2.8"/>
+<text x="345.0" y="258.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">0%</text>
+<line x1="470.0" y1="269.0" x2="470.0" y2="587.0" stroke="#D7E1E6" stroke-width="1.6"/>
+<text x="470.0" y="258.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">5%</text>
+<line x1="595.0" y1="269.0" x2="595.0" y2="587.0" stroke="#D7E1E6" stroke-width="1.6"/>
+<text x="595.0" y="258.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">10%</text>
+<line x1="720.0" y1="269.0" x2="720.0" y2="587.0" stroke="#D7E1E6" stroke-width="1.6"/>
+<text x="720.0" y="258.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">15%</text>
+<line x1="845.0" y1="269.0" x2="845.0" y2="587.0" stroke="#D7E1E6" stroke-width="1.6"/>
+<text x="845.0" y="258.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">20%</text>
+<line x1="970.0" y1="269.0" x2="970.0" y2="587.0" stroke="#D7E1E6" stroke-width="1.6"/>
+<text x="970.0" y="258.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">25%</text>
+<text x="42.0" y="316.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">All readout pairs</text>
+<rect x="345.0" y="287.0" width="227.7" height="20.0" fill="#00766C" rx="3"/>
+<text x="581.7" y="303.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="start">9.1%</text>
+<rect x="345.0" y="313.0" width="19.3" height="20.0" fill="#2858A3" rx="3"/>
+<text x="373.3" y="329.0" fill="#2858A3" font-size="18" font-weight="700" text-anchor="start">0.8%</text>
+<text x="42.0" y="394.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Both readouts close</text>
+<rect x="345.0" y="365.0" width="618.4" height="20.0" fill="#00766C" rx="3"/>
+<text x="972.4" y="381.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="start">24.7%</text>
+<rect x="345.0" y="391.0" width="52.3" height="20.0" fill="#2858A3" rx="3"/>
+<text x="406.3" y="407.0" fill="#2858A3" font-size="18" font-weight="700" text-anchor="start">2.1%</text>
+<text x="42.0" y="472.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Only one close</text>
+<rect x="345.0" y="443.0" width="286.3" height="20.0" fill="#00766C" rx="3"/>
+<text x="640.3" y="459.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="start">11.5%</text>
+<rect x="345.0" y="469.0" width="36.3" height="20.0" fill="#2858A3" rx="3"/>
+<text x="390.3" y="485.0" fill="#2858A3" font-size="18" font-weight="700" text-anchor="start">1.5%</text>
+<text x="42.0" y="550.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Neither close</text>
+<rect x="345.0" y="521.0" width="157.7" height="20.0" fill="#00766C" rx="3"/>
+<text x="511.7" y="537.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="start">6.3%</text>
+<rect x="345.0" y="547.0" width="10.5" height="20.0" fill="#2858A3" rx="3"/>
+<text x="364.5" y="563.0" fill="#2858A3" font-size="18" font-weight="700" text-anchor="start">0.4%</text>
+<rect x="42.0" y="611.0" width="1036.0" height="73.0" fill="#F4F7F8" rx="8"/>
+<text x="60.0" y="640.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Close means within 100 bases of either edit. The two panels were selected differently.</text>
+<text x="60.0" y="665.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">These are changes in forecast error against the model. Biological accuracy remains unknown.</text>
+</g>
+</svg>

@@ -901,6 +901,7 @@ if __name__ == "__main__":
             "resolution",
             "order",
             "patches",
+            "combinations",
             "triples",
             "shapes",
             "within",
@@ -966,7 +967,11 @@ if __name__ == "__main__":
         choices=("sites", "more", "less"),
         help="With order and an edit ID, show coverage at every site or all selected definitions",
     )
+    ap.add_argument("--family",choices=("site","pair","triangle","short","long"),
+                    help="Readout family for the combination report")
     args = ap.parse_args()
+    if args.family and args.view!="combinations":
+        ap.error("Use --family with combinations")
     if args.explain and (
         args.view != "order"
         or args.pair
@@ -1002,7 +1007,16 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "patches":
+    if args.view == "combinations":
+        from combinations.tables import read as combined
+        from footprint_atlas.combination_view import display
+        try:
+            region=args.key.split("-",1)[0] if args.key else None
+            display(combined(region),args.key if region!=args.key else None,
+                    region if region==args.key else None,args.family or "pair")
+        except ValueError as e:
+            ap.error(str(e))
+    elif args.view == "patches":
         from patches.terminal import show
 
         try:

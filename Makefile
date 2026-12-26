@@ -8,8 +8,10 @@ PYTHON ?= python3
 .PHONY: resolution resolution-check resolution-kernel
 .PHONY: ordering ordering-check ordering-edits ordering-reporters
 .PHONY: patches patches-sources
+.PHONY: combinations-check combinations combinations-recount
 
 demo:
+	$(PYTHON) -S review.py combinations W04-C1211G+G1216A
 	$(PYTHON) -S review.py patches links
 	$(PYTHON) -S review.py order
 	$(PYTHON) -S review.py resolution
@@ -27,7 +29,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -49,6 +51,20 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+combinations-check:
+	$(PYTHON) -S -m combinations.study
+	$(PYTHON) -S scripts/check_combinations.py
+	$(PYTHON) -S scripts/combination_figures.py
+	$(PYTHON) -S review.py combinations W04-C1211G+G1216A
+
+combinations: combinations-check
+	$(PYTHON) -m combinations.source
+	$(PYTHON) -m combinations.sensitivity
+	$(PYTHON) -m combinations.balance
+
+combinations-recount:
+	$(PYTHON) -S -m combinations.audit
 
 patches:
 	$(PYTHON) -S -m patches.evaluate
