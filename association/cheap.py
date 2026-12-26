@@ -23,6 +23,14 @@ RANKS = (
 )
 
 
+def mae(x, y):
+    """Absolute differences in site frequencies, including decreases on uint8 input."""
+    delta = y.sum(0, dtype=np.int32) - x.sum(0, dtype=np.int32)
+    result = float(abs(delta).mean() / len(x))
+    check(0 <= result <= 1, "Invalid absolute frequency change")
+    return result
+
+
 def evaluate(w, tag, ann, focal):
     g = grid(w, tag, Settings())
     x, y = g.rows(w, tag)
@@ -39,17 +47,17 @@ def evaluate(w, tag, ann, focal):
     for rot in range(3):
         signal = effects.separate(parts[(rot + 1) % 3], parts[(rot + 2) % 3])
 
-        def mae(k):
+        def pilot(k):
             a = 64 * rot
-            return float(abs(y[a : a + k].sum(0) - x[a : a + k].sum(0)).mean() / k)
+            return mae(x[a : a + k], y[a : a + k])
 
         yield dict(
             window=w.name,
             edit=w.key(tag),
             rotation=rot,
-            sites=mae(64),
-            sites32=mae(32),
-            sites16=mae(16),
+            sites=pilot(64),
+            sites32=pilot(32),
+            sites16=pilot(16),
             motif=int(ann["prior"] or 0),
             loss=loss,
             product=product,
