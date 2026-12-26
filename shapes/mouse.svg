@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="674" viewBox="0 0 1120 674" role="img">
+<title>Distance helps most. A separate forecast for each version has little effect.</title><desc>In each of two mouse libraries, accounting for distance added much more to prediction than either SMFNet feature. Forecasts of differences between strains added nearly zero bits per pair.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="674.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">PUBLIC MOUSE DATA   /   B6 AND CAST     •     66 REGIONS</text>
+<text x="44.0" y="90.0" fill="#152D42" font-size="35" font-weight="700" text-anchor="start">Does the DNA version improve the forecast?</text>
+<text x="44.0" y="128.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Given both site totals, predict how often two marks appear on the same fragment.</text>
+<rect x="44.0" y="153.0" width="1032.0" height="56.0" fill="#F4F7F8" rx="8"/>
+<circle cx="71.0" cy="181.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="89.0" y="188.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">Library CII</text>
+<circle cx="260.0" cy="181.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="278.0" y="188.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">Library CI</text>
+<text x="442.0" y="188.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Gain in bits per pair. Higher means a better forecast.</text>
+<line x1="464.0" y1="230.0" x2="464.0" y2="514.0" stroke="#455D6E" stroke-width="1.4"/>
+<text x="464.0" y="540.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<line x1="582.5" y1="230.0" x2="582.5" y2="514.0" stroke="#D7E1E6" stroke-width="1.4"/>
+<text x="582.5" y="540.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">0.25</text>
+<line x1="701.0" y1="230.0" x2="701.0" y2="514.0" stroke="#D7E1E6" stroke-width="1.4"/>
+<text x="701.0" y="540.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">0.5</text>
+<line x1="819.5" y1="230.0" x2="819.5" y2="514.0" stroke="#D7E1E6" stroke-width="1.4"/>
+<text x="819.5" y="540.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">0.75</text>
+<line x1="938.0" y1="230.0" x2="938.0" y2="514.0" stroke="#D7E1E6" stroke-width="1.4"/>
+<text x="938.0" y="540.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="middle">1</text>
+<text x="44.0" y="263.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Distance between sites</text>
+<text x="44.0" y="294.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Added to a common pairing rate</text>
+<line x1="538.8" y1="257.0" x2="655.1" y2="257.0" stroke="#00766C" stroke-width="3"/>
+<line x1="538.8" y1="251.0" x2="538.8" y2="263.0" stroke="#00766C" stroke-width="2"/>
+<line x1="655.1" y1="251.0" x2="655.1" y2="263.0" stroke="#00766C" stroke-width="2"/>
+<circle cx="597.0" cy="257.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="1075.0" y="263.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="end">+0.2805</text>
+<line x1="734.7" y1="287.0" x2="914.0" y2="287.0" stroke="#2858A3" stroke-width="3"/>
+<line x1="734.7" y1="281.0" x2="734.7" y2="293.0" stroke="#2858A3" stroke-width="2"/>
+<line x1="914.0" y1="281.0" x2="914.0" y2="293.0" stroke="#2858A3" stroke-width="2"/>
+<circle cx="818.8" cy="287.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="1075.0" y="293.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="end">+0.7485</text>
+<text x="44.0" y="371.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Shared SMFNet prediction</text>
+<text x="44.0" y="402.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Added to the distance rule</text>
+<line x1="462.1" y1="365.0" x2="490.9" y2="365.0" stroke="#00766C" stroke-width="3"/>
+<line x1="462.1" y1="359.0" x2="462.1" y2="371.0" stroke="#00766C" stroke-width="2"/>
+<line x1="490.9" y1="359.0" x2="490.9" y2="371.0" stroke="#00766C" stroke-width="2"/>
+<circle cx="476.2" cy="365.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="1075.0" y="371.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="end">+0.0258</text>
+<line x1="472.7" y1="395.0" x2="509.3" y2="395.0" stroke="#2858A3" stroke-width="3"/>
+<line x1="472.7" y1="389.0" x2="472.7" y2="401.0" stroke="#2858A3" stroke-width="2"/>
+<line x1="509.3" y1="389.0" x2="509.3" y2="401.0" stroke="#2858A3" stroke-width="2"/>
+<circle cx="490.5" cy="395.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="1075.0" y="401.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="end">+0.0560</text>
+<text x="44.0" y="479.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Version-specific prediction</text>
+<text x="44.0" y="510.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Added to both earlier features</text>
+<line x1="462.3" y1="473.0" x2="465.2" y2="473.0" stroke="#00766C" stroke-width="3"/>
+<circle cx="463.8" cy="473.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="1075.0" y="479.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="end">−0.0004</text>
+<line x1="463.5" y1="503.0" x2="464.7" y2="503.0" stroke="#2858A3" stroke-width="3"/>
+<circle cx="464.1" cy="503.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="1075.0" y="509.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="end">+0.0002</text>
+<line x1="44.0" y1="563.0" x2="1076.0" y2="563.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="44.0" y="596.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Each rule was trained on the other library and other chromosomes. Lines span the middle 95%</text>
+<text x="44.0" y="622.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">of region resamples with the rules held fixed. The last two intervals include zero.</text>
+<text x="44.0" y="652.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">These natural DNA versions can differ at several bases. They do not test the R02 edit.</text>
+</g>
+</svg>

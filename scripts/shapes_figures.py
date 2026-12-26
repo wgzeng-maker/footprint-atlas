@@ -279,6 +279,106 @@ def direction():
     return p.save()
 
 
+def measured():
+    p = Plot(
+        "Distance helps most. A separate forecast for each version has little effect.",
+        "In each of two mouse libraries, accounting for distance added much more to prediction than either SMFNet feature. Forecasts of differences between strains added nearly zero bits per pair.",
+        674,
+    )
+    head(
+        p,
+        "PUBLIC MOUSE DATA   /   B6 AND CAST     •     66 REGIONS",
+        "Does the DNA version improve the forecast?",
+        "Given both site totals, predict how often two marks appear on the same fragment.",
+    )
+    p.rect(44, 153, 1032, 56, BG, 8)
+    for x, lib, c in [(71, "CII", TEAL), (260, "CI", BLUE)]:
+        p.dot(x, 181, 7, c)
+        p.text(x + 18, 188, "Library " + lib, 18, INK, True)
+    p.text(
+        442, 188, "Gain in bits per pair. Higher means a better forecast.", 18, MUTED
+    )
+    x0, scale = 464, 474
+    for j in range(5):
+        x = x0 + j * scale / 4
+        p.line(x, 230, x, 514, RULE if j else MUTED, 1.4)
+        p.text(x, 540, f"{j / 4:g}", 16, MUTED, False, "middle")
+    for i, (a, b, text, desc) in enumerate(
+        [
+            (
+                "spacing",
+                "constant",
+                "Distance between sites",
+                "Added to a common pairing rate",
+            ),
+            (
+                "common",
+                "spacing",
+                "Shared SMFNet prediction",
+                "Added to the distance rule",
+            ),
+            (
+                "specific",
+                "common",
+                "Version-specific prediction",
+                "Added to both earlier features",
+            ),
+        ]
+    ):
+        y = 245 + i * 108
+        p.text(44, y + 18, text, 22, INK, True)
+        p.text(44, y + 49, desc, 18, MUTED)
+        for j, (lib, c) in enumerate([("CII", TEAL), ("CI", BLUE)]):
+            r = one(
+                "spacing_scores",
+                method=a,
+                baseline=b,
+                strict="0",
+                library=lib,
+                chrom="0",
+            )
+            dot, lo, hi = [x0 + scale * float(r[k]) for k in ("gain", "low", "high")]
+            v = y + 12 + j * 30
+            p.line(lo, v, hi, v, c, 3)
+            if hi - lo > 12:
+                for u in (lo, hi):
+                    p.line(u, v - 6, u, v + 6, c, 2)
+            p.dot(dot, v, 7, c)
+            p.text(
+                1075,
+                v + 6,
+                f"{float(r['gain']):+.4f}".replace("-", "−"),
+                20,
+                c,
+                True,
+                "end",
+            )
+    p.line(44, 563, 1076, 563)
+    p.text(
+        44,
+        596,
+        "Each rule was trained on the other library and other chromosomes. Lines span the middle 95%",
+        18,
+        MUTED,
+    )
+    p.text(
+        44,
+        622,
+        "of region resamples with the rules held fixed. The last two intervals include zero.",
+        18,
+        MUTED,
+    )
+    p.text(
+        44,
+        652,
+        "These natural DNA versions can differ at several bases. They do not test the R02 edit.",
+        18,
+        INK,
+        True,
+    )
+    return p.save()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
@@ -287,6 +387,7 @@ def main():
         ("branches", branch),
         ("alternatives", alternatives),
         ("panels", direction),
+        ("mouse", measured),
     ]:
         text = make()
         ElementTree.fromstring(text)
@@ -296,7 +397,7 @@ def main():
         elif path.read_text(encoding="utf-8") != text:
             raise ValueError(f"Figure differs from the source tables at {name}")
     print(
-        "Checked the within-group example, exact alternative pairings and panel comparison."
+        "Checked the within-group example, alternative pairings, panels and measured forecasts."
     )
 
 

@@ -3,8 +3,11 @@ PYTHON ?= python3
 .PHONY: demo check audit replication human variants transfer hidden reproduce figures field workflow reference reporters reporter-check
 .PHONY: pairing-check pairing pairing-trees
 .PHONY: association-check association
+.PHONY: shapes-check shapes
 
 demo:
+	$(PYTHON) -S review.py within R02-G1404T --joint 1768
+	$(PYTHON) -S review.py versions
 	$(PYTHON) -S review.py association
 	$(PYTHON) -S review.py pairing
 	$(PYTHON) -S review.py masks R01-G922T
@@ -15,7 +18,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check
+check: field reference reporter-check pairing-check association-check shapes-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -37,6 +40,29 @@ check: field reference reporter-check pairing-check association-check
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+shapes shapes-check: export OPENBLAS_NUM_THREADS=1
+shapes shapes-check: export MKL_NUM_THREADS=1
+shapes shapes-check: export OMP_NUM_THREADS=1
+shapes-check:
+	$(PYTHON) -S scripts/check_shapes.py
+	$(PYTHON) -S scripts/check_transfer.py
+	$(PYTHON) -S scripts/shapes_figures.py
+	$(PYTHON) -S review.py shapes
+	$(PYTHON) -S review.py within R02-G1404T --joint 1768
+	$(PYTHON) -S review.py versions
+	$(PYTHON) -m unittest -q shapes.test_location shapes.test_reserve shapes.test_transfer shapes.test_spacing
+	$(PYTHON) scripts/check_shapes_app.py
+
+shapes: shapes-check
+	$(PYTHON) -m shapes.run
+	$(PYTHON) -m shapes.location
+	$(PYTHON) -m shapes.reserve
+	$(PYTHON) -m shapes.original
+	$(PYTHON) -m shapes.within
+	$(PYTHON) -m shapes.groups
+	$(PYTHON) -m shapes.transfer
+	$(PYTHON) -m shapes.spacing
 
 association-check:
 	$(PYTHON) -S scripts/check_association.py
@@ -176,10 +202,12 @@ reference:
 	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
-reproduce: audit replication human variants transfer hidden field reference workflow pairing association
+reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/shapes_figures.py --write
+	$(PYTHON) scripts/check_shapes_app.py --write
 	$(PYTHON) -S scripts/association_figures.py --write
 	$(PYTHON) -S scripts/pairing_figures.py --write
 	$(PYTHON) -S scripts/reporter_figures.py --write
