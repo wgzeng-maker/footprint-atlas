@@ -868,6 +868,7 @@ if __name__ == "__main__":
         nargs="?",
         choices=[
             *choices,
+            "association",
             "hidden",
             "links",
             "masks",
@@ -906,13 +907,24 @@ if __name__ == "__main__":
         ap.error("Use --site with --group")
     if args.group and (args.view != "edit" or not args.key or args.results):
         ap.error("Use --group with an archived edit")
-    if args.pair and (args.view not in {"hidden", "links"} or not args.key):
-        ap.error("Use --pair with hidden and an edit ID, or links and a window")
+    if args.pair and (
+        args.view not in {"hidden", "association", "links"} or not args.key
+    ):
+        ap.error(
+            "Use --pair with association or hidden and an edit ID, or links and a window"
+        )
     if args.results and args.view not in {"edit", "window"}:
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "links":
+    if args.view == "association":
+        from association.terminal import show
+
+        try:
+            show(args.key, args.pair)
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+    elif args.view == "links":
         from pairing.terminal import region as show_links
 
         try:
