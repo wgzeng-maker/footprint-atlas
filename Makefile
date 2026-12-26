@@ -1,8 +1,10 @@
 PYTHON ?= python3
 
 .PHONY: demo check audit replication human variants transfer hidden reproduce figures field workflow reference reporters reporter-check
+.PHONY: pairing-check pairing pairing-trees
 
 demo:
+	$(PYTHON) -S review.py pairing
 	$(PYTHON) -S review.py masks R01-G922T
 	$(PYTHON) -S review.py validation
 	$(PYTHON) -S review.py edit R01-G922T --group HH --site 534
@@ -11,7 +13,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check
+check: field reference reporter-check pairing-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -33,6 +35,32 @@ check: field reference reporter-check
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+pairing-check:
+	$(PYTHON) -S scripts/check_pairing.py
+	$(PYTHON) -S -m pairing.proof
+	$(PYTHON) -S -m pairing.reverse
+	$(PYTHON) -S scripts/pairing_figures.py
+	$(PYTHON) -S review.py pairing
+	$(PYTHON) -S review.py links W00 --pair 849 1014
+	$(PYTHON) -m unittest -q pairing.test_pairing pairing.test_links pairing.test_laws pairing.test_envelope pairing.test_repeat pairing.test_network
+
+pairing pairing-trees: export OPENBLAS_NUM_THREADS=1
+pairing pairing-trees: export MKL_NUM_THREADS=1
+pairing pairing-trees: export OMP_NUM_THREADS=1
+pairing: pairing-check
+	$(PYTHON) -m pairing.study
+	$(PYTHON) -m pairing.challenge
+	$(PYTHON) -m pairing.recount
+	$(PYTHON) -m pairing.strains
+	$(PYTHON) -m pairing.links
+	$(PYTHON) -m pairing.middle
+
+# Refit the nonlinear regressors with the optional pairing/requirements.txt.
+pairing-trees:
+	$(PYTHON) -m pairing.trees
+	$(PYTHON) -m pairing.nominate
+	$(PYTHON) -m pairing.repeat
 
 reporter-check:
 	$(PYTHON) -S scripts/check_reporters.py
@@ -125,10 +153,11 @@ reference:
 	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
-reproduce: audit replication human variants transfer hidden field reference workflow
+reproduce: audit replication human variants transfer hidden field reference workflow pairing
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/pairing_figures.py --write
 	$(PYTHON) -S scripts/reporter_figures.py --write
 	$(PYTHON) -S scripts/measurement_figures.py --write
 	$(PYTHON) -S field/figure.py

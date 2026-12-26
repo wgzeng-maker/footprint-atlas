@@ -1,0 +1,4 @@
+# Optional nonlinear fits, tested with Python 3.12 on Linux.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
