@@ -63,6 +63,8 @@ def summarize(items, resolution=300000):
         allowance = ceil(len(components) / 2)
         low = float(p[positions > allowance].sum())
         high = float(p[positions >= -allowance].sum())
+        opposite_low = float(q[positions < -allowance].sum())
+        opposite_high = float(q[positions <= allowance].sum())
         below = best_ranked(p, q, 0.05)
         above = (
             min(1.0, below * exp(len(components) * step))
@@ -72,6 +74,7 @@ def summarize(items, resolution=300000):
         check(below <= min(h, c) / PREC + 1e-7, "Numerical power exceeds proven bound")
     else:
         low = high = 1.0
+        opposite_low = opposite_high = 1.0
         below = above = 0.05
         step = 0.0
     return dict(
@@ -90,4 +93,6 @@ def summarize(items, resolution=300000):
         numeric_high=min(above, min(h, c) / PREC),
         tail_low=low,
         tail_high=high,
+        reverse_low=opposite_low,
+        reverse_high=opposite_high,
     )

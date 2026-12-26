@@ -7,6 +7,7 @@ from math import prod
 import random
 import unittest
 from . import envelope as e
+from . import reverse
 from .test_laws import brute, power
 
 
@@ -32,11 +33,13 @@ class EnvelopeTests(unittest.TestCase):
         for _ in range(80):
             models = []
             tables = []
+            threshold = 1
             for j in range(rng.randrange(1, 5)):
                 q = Counter()
                 for i in range(4):
                     q[rng.randrange(1, 23)] += rng.randrange(1, 11)
                 observed = rng.choice(list(q))
+                threshold *= observed
                 tables.append(q)
                 events = [(w, r) for r, w in q.items()]
                 grid, meta = e.grid(events, observed, 15)
@@ -46,6 +49,40 @@ class EnvelopeTests(unittest.TestCase):
             exact = power(tables)
             self.assertLessEqual(Fraction(low, e.UNIT), exact)
             self.assertGreaterEqual(Fraction(high, e.UNIT), exact)
+            self.check_tails(tables, threshold, models)
+
+    def check_tails(self, tables, threshold, models):
+        bounds = reverse.bounds(e.joint(models), sum(z.size > 1 for z in models))
+        null = forecast = total0 = total1 = 0
+        for outcomes in product(*(x.items() for x in tables)):
+            score = prod(k for k, w in outcomes)
+            weight = prod(w for k, w in outcomes)
+            null += weight * (score >= threshold)
+            forecast += weight * score * (score <= threshold)
+            total0 += weight
+            total1 += weight * score
+        for field, tail in (
+            ("null", Fraction(null, total0)),
+            ("forecast", Fraction(forecast, total1)),
+        ):
+            self.assertLessEqual(Fraction(bounds[field + "_low"], e.UNIT), tail)
+            self.assertGreaterEqual(Fraction(bounds[field + "_high"], e.UNIT), tail)
+
+    def test_tail_ties_and_many_factors(self):
+        unit = e.grid([(4, 99)], 99, 32)[0]
+        self.check_tails([Counter({99: 4})], 99, [unit])
+        # Large mass very close to the rounding boundary, and exact ties.
+        raw = Counter({31: 2, 32: 3, 33: 1})
+        grid = e.grid([(w, k) for k, w in raw.items()], 32, 32)[0]
+        self.check_tails([raw] * 8, 32**8, [grid] * 8)
+        self.check_tails(
+            [raw] * 7,
+            31 * 33 * 32**5,
+            [
+                e.grid([(w, k) for k, w in raw.items()], obs, 12)[0]
+                for obs in [31, 33] + [32] * 5
+            ],
+        )
 
     def test_matching_halves(self):
         rng = random.Random(312)

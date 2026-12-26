@@ -84,7 +84,7 @@ def certificate(envelope, quantity):
     )
 
 
-def build(inputs, selection, mode, base, records):
+def distributions(inputs, selection, mode, base, records):
     ids, hist, weights = inputs
     libs = ("CIII", "CIV") if selection == "additional" else ("CII", "CI")
     all_grids = []
@@ -116,8 +116,15 @@ def build(inputs, selection, mode, base, records):
         count = sum(z.size > 1 for z in pieces)
         all_grids.append(combined)
         counts.append(count)
-        yield lib, certificate(combined, count)
-    yield "pooled", certificate(e.joint(all_grids), sum(counts))
+        yield lib, combined, count
+    yield "pooled", e.joint(all_grids), sum(counts)
+
+
+def build(inputs, selection, mode, base, records):
+    for lib, distribution, count in distributions(
+        inputs, selection, mode, base, records
+    ):
+        yield lib, certificate(distribution, count)
 
 
 def main():

@@ -115,6 +115,13 @@ class ConditionalTests(unittest.TestCase):
             prod(c.total() for c in cases),
         )
         bound = ordering.summarize(items, resolution=20000)
+        scores = [
+            (prod(k for k, n in p), prod(k * n for k, n in p))
+            for p in product(*(c.items() for c in cases))
+        ]
+        reverse = sum(y for r, y in scores if r <= truth) / sum(y for r, y in scores)
+        self.assertLessEqual(bound["reverse_low"], reverse + 1e-9)
+        self.assertGreaterEqual(bound["reverse_high"], reverse - 1e-9)
         self.assertGreaterEqual(Fraction(bound["certified"], x.PREC), exact)
         self.assertLessEqual(bound["tail_low"], float(tail) + 1e-9)
         self.assertGreaterEqual(bound["tail_high"], float(tail) - 1e-9)
