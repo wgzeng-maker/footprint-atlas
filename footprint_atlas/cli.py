@@ -312,6 +312,11 @@ def parser():
     p.add_argument("directory", type=Path)
     p.add_argument("edit", nargs="?")
     p.add_argument(
+        "--family",
+        choices=("site", "pair", "short", "long", "triangle"),
+        help="Readout family for combination reports",
+    )
+    p.add_argument(
         "--explain",
         choices=("sites", "more", "less"),
         help="Labels report for one edit. Print position decisions or all selected definitions.",
@@ -389,11 +394,12 @@ def parser():
     association_parser(commands)
     within_parser(commands)
     triples_parser(commands)
-    from . import resolution_cli, order_cli, patch_cli
+    from . import resolution_cli, order_cli, patch_cli, combination_cli
 
     resolution_cli.add(commands)
     order_cli.add(commands)
     patch_cli.add(commands)
+    combination_cli.add(commands)
     p = commands.add_parser(
         "labels",
         allow_abbrev=False,
@@ -483,7 +489,35 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "patch":
+        if args.action == "combine":
+            from . import combination_cli
+
+            combination_cli.run(args)
+        elif (
+            args.action == "show"
+            and (args.directory / "combinations.json.gz").is_file()
+        ):
+            from . import combination_view
+
+            if (
+                args.pair
+                or args.source
+                or args.site is not None
+                or args.group
+                or args.span
+                or args.joint is not None
+                or args.response
+                or args.explain
+            ):
+                raise ValueError(
+                    "Combination reports support a combination or --window and optionally --family"
+                )
+            combination_view.show(
+                args.directory, args.edit, args.window, args.family or "pair"
+            )
+        elif args.action == "show" and args.family:
+            raise ValueError("--family requires a combination report")
+        elif args.action == "patch":
             from . import patch_cli
 
             patch_cli.run(args)

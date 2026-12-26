@@ -145,7 +145,13 @@ def screen(
             if window and w.name != window:
                 continue
             if combo and meta["key"] != combo:
-                continue
+                # Older W doubles sometimes list substitutions in reverse
+                # coordinate order. Only the verified archive has this alias.
+                if not w.archive_original:
+                    continue
+                swap = "+".join(reversed(meta["key"][len(w.name) + 1 :].split("+")))
+                if swap not in w.edits or w.key(swap) != combo:
+                    continue
             group.append((i, j, meta))
         if group:
             groups.append((w, group))

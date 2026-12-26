@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Two edits · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="mark"><svg width="40" height="27" viewBox="0 0 40 27" aria-hidden="true"><path d="M1 4H36M1 13H36M1 22H36" stroke="#9fbfcb" stroke-width="2"/><g fill="#55e6c8"><circle cx="11" cy="4" r="4"/><circle cx="28" cy="13" r="4"/><circle cx="15" cy="22" r="4"/></g></svg>Footprint Atlas</div>
+<div id="source">Local report</div></div></header>
+<main class="wrap">
+<div id="loading" role="status">Opening the saved comparisons…</div>
+<div id="app" hidden>
+<div class="opening">
+<div><div class="tag">Two edits on one DNA sequence</div>
+<h1>Can we add their effects?</h1>
+<p>Pick two substitutions. See what each does alone, then check their sum against the double edit when available.</p></div>
+<div class="tally"><b id="total"></b><span>combinations screened</span><span id="doubles"></span></div>
+</div>
+<nav aria-label="Select a comparison">
+<label>Region<select id="region"></select></label>
+<label>Show<select id="filter">
+<option value="all">All combinations</option><option value="passed">Passed the screen</option>
+<option value="repeat">Repeated or passed</option><option value="available">Has a saved double</option><option value="ctcf">Same CTCF match</option>
+</select></label>
+<label>Two edits<select id="choice"></select></label>
+<div class="move"><button id="prev" aria-label="Previous combination">←</button><button id="next" aria-label="Next combination">→</button></div>
+</nav>
+<div id="families" role="group" aria-label="Readout"></div>
+<p id="scope"></p>
+<div class="sheet">
+<section class="maincard">
+<div class="labelrow"><div class="tag" id="name"></div><span id="status"></span></div>
+<h2 id="event"></h2>
+<p id="where"></p>
+<div id="bars"></div>
+<div class="result" id="decision" aria-live="polite"></div>
+<p id="technical"></p>
+</section>
+<section class="mapcard"><div class="labelrow"><div class="tag">Combination network</div><b id="maptitle"></b></div>
+<svg id="map" aria-label="Mutation links. Use the selectors to navigate by keyboard." role="img"></svg>
+<div id="legend"></div>
+<p id="mapnote"></p>
+<p id="motif"></p>
+</section>
+</div>
+<div class="sheet lower">
+<section id="molecules">
+<div class="labelrow"><div class="tag">Model predictions</div><button id="units" type="button">Show percentages</button></div>
+<h2>Which patterns changed?</h2>
+<p id="cellsnote"></p>
+<div class="scroll" id="cells"></div>
+<div id="within"></div>
+</section>
+<section>
+<div class="tag" id="coverage-title">Measured original</div>
+<h2>What could we read?</h2>
+<div id="observed"></div>
+</section>
+</div>
+<details><summary>How to read the screen</summary>
+<p id="settings"></p>
+<p>In the first 64 simulated molecules per sequence, find the pattern or set of patterns whose summed change takes its predicted frequency furthest below zero. The sum equals the first single plus the second single minus the original. Recount that same group in each of two later batches of 64 draws. The bars pool those later batches. A negative count is an arithmetic warning. It cannot be a real proportion of molecules.</p>
+<p>A repeated warning reaches five percentage points in all three batches. Passing also requires a one-sided upper bound adjusted for five families and all candidate combinations. This check assumes independent prediction rows across draws. Blocks of 16 may share a seed. Counts of positive blocks give an additional check. A tie uses the first location in coordinate order.</p>
+<p>A triangle checks whether three individually valid pair forecasts could come from one set of molecules. The four groups describe which call differs from the other two. Spans count only retained positions. A threshold depends on which positions the assay can read. A missing call can leave group membership unresolved.</p>
+<p>Nodes stand for substitutions. A link means two substitutions were screened together. It does not establish an interaction between proteins. Each region was chosen earlier and few combinations have a saved double prediction. The analysis cannot validate edited DNA in cells or give transition rates.</p>
+</details>
+<footer>Footprint Atlas · Offline report · All coordinates are local offsets.</footer>
+</div>
+</main>
+<script type="application/octet-stream" id="saved">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
