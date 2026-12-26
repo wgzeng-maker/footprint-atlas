@@ -89,3 +89,112 @@ def crossed(first, second):
     sign, x, y = best_direction(a, b, 1)
     _, u, v = best_direction(a, b, 3)
     return Result(sign, x, y, u, v)
+
+
+@dataclass(frozen=True)
+class Gap:
+    """Difference in second-site protection given the first, 1 group minus 0 group."""
+
+    observed: Fraction | None
+    lower: Fraction | None
+    upper: Fraction | None
+    guaranteed: bool
+    complete: int
+    total: int
+
+
+def gap(table):
+    """Sharp probability differences. Digits in order 00,01,0?,10,11,1?,?0,?1,??.
+
+    For each possible size of the first-site positive group, place as many
+    second-site zeros there as possible to minimize its rate, filling unknown
+    second sites in favor of a decrease. This simultaneously maximizes the
+    second-site positive rate in the other group. Reverse for the maximum.
+    """
+    if len(table) != 9 or any(type(c) is not int or c < 0 for c in table):
+        raise ValueError("Expected nine nonnegative counts in 0,1,? order")
+    a, b, u, c, d, v, e, f, w = table
+    seen = Fraction(d, c + d) - Fraction(b, a + b) if a + b and c + d else None
+    n0, n1 = a + b + u, c + d + v
+    missing = e + f + w
+    low = high = None
+    for take in range(missing + 1):
+        rest = missing - take
+        x, y = n1 + take, n0 + rest
+        if not x or not y:
+            continue
+        small = Fraction(d + max(0, take - e - w), x) - Fraction(
+            b + u + min(rest, f + w), y
+        )
+        big = Fraction(d + v + min(take, f + w), x) - Fraction(
+            b + max(0, rest - e - w), y
+        )
+        if low is None or small < low:
+            low = small
+        if high is None or big > high:
+            high = big
+    return Gap(seen, low, high, min(n0, n1) > 0, a + b + c + d, sum(table))
+
+
+@dataclass(frozen=True)
+class Tipping:
+    """Smallest number of incomplete rows opposing the complete-case sign.
+
+    For positive association, an opposing row is 01 or 10. For a negative
+    association it is 00 or 11. Reaching zero is sufficient. The witness is
+    the completed 00,01,10,11 table, including all originally observed rows.
+    """
+
+    sign: int | None
+    incomplete: int
+    required: int | None
+    witness: tuple[int, ...] | None
+
+
+def tipping(table):
+    """Sharp sensitivity of a pair association without imputing the missing reads.
+
+    Work in the positive orientation, flipping column labels for a negative
+    association. For k new off-diagonal rows, enumerate the number put in 01.
+    At each split the product of the diagonal counts is concave in the
+    allocation of the remaining rows to 00, so check just the two endpoints.
+    """
+    if len(table) != 9 or any(type(c) is not int or c < 0 for c in table):
+        raise ValueError("Expected nine nonnegative counts in 0,1,? order")
+    a, b, u, c, d, v, e, f, w = table
+    total = u + v + e + f + w
+    if not (a + b and c + d):
+        return Tipping(None, total, None, None)
+    if a * d == b * c:
+        return Tipping(0, total, None, None)
+    direction = 1
+    if a * d < b * c:
+        direction = -1
+        a, b, c, d, e, f = b, a, d, c, f, e
+
+    def witness(k):
+        # s new 01, t new 10. Fully missing rows can satisfy either deficit.
+        for s in range(max(0, k - v - e - w), min(k, u + f + w) + 1):
+            t = k - s
+            if max(0, s - u - f) + max(0, t - v - e) > w:
+                continue
+            minimum = max(0, u - s) + max(0, e - t)
+            maximum = total - k - max(0, f - s) - max(0, v - t)
+            for j in (minimum, maximum):
+                p, q, r, z = a + j, b + s, c + t, d + total - k - j
+                if p * z <= q * r:
+                    return (p, q, r, z) if direction == 1 else (q, p, z, r)
+        return None
+
+    # Every partial row currently on the diagonal can move to an allowed
+    # off-diagonal cell. Complete rows already support both group denominators.
+    if witness(total) is None:
+        return Tipping(direction, total, None, None)
+    left, right = -1, total
+    while right > left + 1:
+        mid = (left + right) // 2
+        if witness(mid) is None:
+            left = mid
+        else:
+            right = mid
+    return Tipping(direction, total, right, witness(right))
