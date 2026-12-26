@@ -2,7 +2,29 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · When do two molecules match?
+## Current review · 26 December 2026 · Which links would we pick twice?
+
+**Use the network to choose what to examine. Keep the strength of the evidence visible.** We found a small benefit from keeping the model's pair information on original DNA and a large cost to choosing and scoring links with the same draws.
+
+![Five highlighted comparisons in the original W00 mouse window. Position 849 has no measurements.](pairing/nominations.svg)
+
+| Question | What we found | Decision |
+| --- | --- | --- |
+| Does the joint prediction help on original mouse DNA? | The best controlled comparison lowered average squared error by **0.36%**, improving 68 of 100 regions. | Retain the pair information alongside individual sites. |
+| Should we trust the top five disagreements? | At 64 draws there were 41 exact repeats in 1,000 opportunities on two later batches. Using different draws to score the initial picks reduced error. | Show coverage and uncertainty. Separate selection and scoring. |
+| Does the model predict which relationships change between DNA versions? | A different mouse experiment left only **15.7%** power for the specific prediction after fixing site totals. Neither pooled test established the change. | Hold biological claims about edited DNA. A larger simulated screen cannot supply missing measured comparisons. |
+
+The new [terminal and network views](pairing/METHODS.md#read-a-network) keep unsupported pairs. The main application's Site pairs tab also shows how two molecules with identical percentages can carry different patterns. Both work from saved records.
+
+```sh
+python3 -S review.py pairing
+python3 -S review.py links W00 --pair 849 1014
+python3 -S review.py links W65 --pair 851 992
+```
+
+[Read the short result](pairing/README.md) · [Study design](pairing/PLAN.md) · [Which questions are mathematically underpowered?](pairing/POWER.md) · [Reproduce](docs/reproduce.md#paired-positions)
+
+## Earlier comparison · 26 December 2026 · When do two molecules match?
 
 **Keep the count, positions and missing marks together.** Matching on fewer features gives more comparisons. It also groups together molecules that differ in ways we can measure.
 

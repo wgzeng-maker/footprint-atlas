@@ -7,6 +7,9 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
+| Review [pair forecasts, selection and conditional power](#paired-positions) | `python3 -S review.py pairing` or `python3 -S scripts/check_pairing.py` | Python standard library |
+| Refit the linear forecasts and repeat the two conditional tests | `make pairing` | NumPy |
+| Refit the stronger nonlinear controls, select pairs and rotate the nomination batch | `make pairing-trees` | [Optional dependencies](../pairing/requirements.txt) |
 | Read the [reporter studies](#reporter-studies) and check the aggregate evidence | `make reporter-check` | Python standard library |
 | Refit the promoter forecasts, motif classifiers, regional count models and the conditional checks | `make reporters` | [Optional dependencies](../activation/requirements.txt) |
 | Inspect a group or the effect of missing calls | `python3 -S review.py edit R01-G922T --group HH --site 534` or `python3 -S review.py masks` | Python standard library |
@@ -47,6 +50,27 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Paired positions
+
+These checks start from the archived [original DNA measurements and simulated draws](../hidden/DATA.md) and the [hybrid mouse panel](../visibility/DATA.md#the-four-position-pilot). No new SMFNet inference, downloads or GPU are required after installing dependencies. The first six commands use the standard library alone.
+
+```sh
+python3 -S review.py pairing
+python3 -S review.py links W00 --pair 849 1014
+python3 -S -m pairing.network W00 --out my_analysis/W00.graphml
+python3 -S scripts/check_pairing.py
+python3 -S -m pairing.proof
+python3 -S -m pairing.reverse
+make pairing-check
+make pairing
+python3 -m pip install -r pairing/requirements.txt
+make pairing-trees
+```
+
+`make pairing-check` verifies the charts, counts, tests and integer limits. It is part of `make check`. The [independent checker](../scripts/check_pairing.py) recounts all nine cells of each nominated pair from the compressed calls. `make pairing` also refits both directional ridge models, scrambles pair inputs, reconstructs the primary comparisons using bitsets and direct least squares and computes the numerical conditional distributions. It reuses the saved nonlinear nominations. Allow roughly two minutes on one CPU thread.
+
+`make pairing-trees` rebuilds the nonlinear models, both 192-draw shortlists, the 64-draw block analysis, nearby matches and error decomposition. Allow roughly three more minutes. It uses scikit-learn 1.8.0. Training is single threaded. Each command compares with the release tables by default. The `--write` options on research modules are for regenerating those tables in dependency order. Do not use them to check a result. The [plans](../pairing/PLAN.md) and [scope of the certificates](../pairing/POWER.md) distinguish the two experiments. These checks can validate the calculations on the supplied summaries but cannot reconstruct the historical collection of model draws.
 
 ## Reporter studies
 

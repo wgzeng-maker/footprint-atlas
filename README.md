@@ -6,7 +6,7 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
-**Current research.** When do two molecules count as a match? In a [measured example](mixtures/README.md#what-counts-as-the-same-pattern), two thirds of pairs matching on the number of unmarked motifs disagreed about their positions. With every edge kept separately, missing calls could even reverse a promoter comparison. The [matching tool](footprint_atlas/USAGE.md#match-partially-observed-patterns) shows which conclusions survive. The reporter studies use public experiments in human cells. The mouse edits below remain predictions.
+**Current research.** [Which links in a molecular network can we trust?](pairing/README.md) Adding SMFNet's pair information improved forecasts on the original mouse DNA in 68 of 100 regions. The average reduction in squared error was small at **0.36%**. The five highest-ranked pairs often changed with a different batch of model draws. We now show what missing calls could do to a link. The mouse edits below remain predictions.
 
 ![The interactive report for R01-G922T shows how the fractions in four protection groups change. Most alternative draws fall in the high/high group.](docs/example.png)
 
@@ -35,6 +35,8 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py pairing
+python3 -S review.py links W00
 python3 -S review.py matched
 python3 -S review.py time
 python3 -S review.py spacing

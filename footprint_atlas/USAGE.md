@@ -36,6 +36,14 @@ In `R01-C930A` the separate flank changes are 9.4 and 7.0 points, while the join
 
 The archive includes measured **original mouse DNA only**. Measured counts appear separately. Predictions of edited DNA have no matched experimental measurements. Links describe frequencies or agreement. They have no time direction.
 
+### How to read a pair
+
+In **Site pairs**, expand **Do the two protected marks fall on the same molecule?** Or use `footprint-atlas show my_analysis/mouse W17-C924G --pair 1068 1115`. The first table counts 00, 01, 10 and 11 on individual molecules. The second comparison takes **two** molecules that differ at both positions. They can be 00 with 11 (together), or 01 with 10 (split). The fraction together is undefined without such a comparison. The two questions can give different answers.
+
+In that example only 87 of 122 measured original molecules have both calls. Among informative comparisons 69.8% have both protected marks on one molecule, with a possible range of 35.2% to 87.9% if missing readings vary. The bounds hold reported calls fixed. Comparisons reuse molecules and do not supply extra experimental replication. No measured edited sample was available.
+
+The [pairing benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/pairing/README.md) uses this summary to score forecasts on original DNA. The standard pilot and confirmation thresholds are unchanged.
+
 ## Use your own data
 
 Use descriptive nonidentifying window, version and interval labels. They appear in the report. Use a letter or digit first, followed by letters, digits or `_ . + -` without spaces. Names are case insensitive for uniqueness. The identifier becomes `window-version`. Sequences must be aligned, ungapped and of equal length, with one or more substitutions relative to `WT`. Windows can have multiple versions. Insertions, deletions, unaligned reads and ambiguous bases are unsupported.
@@ -216,6 +224,8 @@ Values in CSV files are generally fractions or integer counts. Multiply a differ
 | `scores.csv` | One row per comparison and source, support status, pair totals, group distances, within-group decomposition and file links |
 | `sites.csv.gz` | All eligible positions on either version, known counts and an explanation of inclusion or exclusion for each map |
 | `pairs/*.csv.gz` | Every tested pair. Counts in order 00, 01, 10, 11. The first bit refers to the left coordinate. The three prediction delta fields are differences in **counts** per 64 draws. Divide by 64 for proportions. |
+| Partial cells in measured pair files | Each of `wt` and `alt` also has `0x`, `1x`, `x0`, `x1` and `xx` counts. An x indicates an unknown call. Rebuild older measured reports to recover these columns. Predicted tables retain their prior format. |
+| Extra fields on agreement edges in per-edit GraphML | `paired_wt_*` and `paired_alt_*` give `same`, `split`, `q` (fraction together), `low`, `high` and `guaranteed` (defined for every completion). Undefined fractions are omitted. A graph only displays selected edges. The pair files retain every comparison. |
 | `groups.csv`, `profiles.csv.gz`, `outside.csv.gz` | Group totals, conditional ranges and site counts among definite members. `can_zero` and `can_one` count additional possible members compatible with each value at that position. |
 | `coverage.csv`, `placements.csv.gz`, `targets.csv` | Sequence opportunities, observed counts for runs of starts `[first_start,stop_start)`, and any named spans |
 | `original.csv`, `original/*.csv.gz` | Experimental original group support, and every original pair table once per window. Only for the archive or `both` with original measurements. |

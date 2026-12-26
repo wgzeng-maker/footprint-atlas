@@ -10,6 +10,8 @@
 
 ## Data
 
+The [pairing study](pairing/README.md) reuses the [mouse ONT demonstration and archived draws](hidden/DATA.md) and the [hybrid mouse short-read calls and four-position forecasts](visibility/DATA.md). Its graphs contain local model offsets. It adds fitted forecasts, aggregate tables and conditional probability bounds. The two studies used different experimental systems.
+
 The [partially observed reporter tables](mixtures/READING.md) reuse the same 12 Doughty harvest libraries listed in the [run ledger](mixtures/time_libraries.csv). The alternate completions and promoter changes are mathematical examples derived from counts. They are not additional observations.
 
 The reporter studies use public experimental data. [Doughty, Hinks, Schaepe and colleagues](https://doi.org/10.1038/s41586-024-08219-w) supplied the supplementary tables for the [promoter analysis](activation/METHODS.md). We consulted their [programs and model notebook](https://github.com/GreenleafLab/synthetic_enhancer_footprinting_additional_materials/tree/e73a2263b72f0a493db479ad1bade457c35e0724). [Costa and colleagues](https://doi.org/10.64898/2026.09.04.749524) supplied the [GSE345733](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE345733) samples for the [expression analysis](expression/METHODS.md). We consulted Greenleaf Lab's [amplicon-smf code](https://github.com/GreenleafLab/amplicon-smf/tree/3f31d39bb1395fb7f9acf047680017836a005a2c) and [MethylDackel documentation](https://github.com/dpryan79/MethylDackel) to interpret calls. These directories contain our reanalysis, aggregated counts, derived comparisons, original figures and references to the public files. Original materials remain subject to their providers' terms.

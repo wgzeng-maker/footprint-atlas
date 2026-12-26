@@ -522,6 +522,7 @@ def documents():
         ROOT / "expression",
         ROOT / "exposure",
         ROOT / "mixtures",
+        ROOT / "pairing",
         ROOT / "field",
         ROOT / "orthogonal",
         ROOT / "reference",
