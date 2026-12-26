@@ -1,0 +1,4 @@
+role,attempted,selected,supported,observed,same,opposite,tied,pilot,retained
+primary,303,303,303,301,161,130,12,0.1927026738,0.0233513842
+double,8,8,8,8,6,2,0,0.5374578718,0.1434311562
+extra,101,101,101,101,49,52,0,0.2250109271,-0.0061620210
