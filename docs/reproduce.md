@@ -6,6 +6,9 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Recount the measured three-site checks and inspect one region | `make resolution-check` | NumPy for tests, Python alone for the recount scripts |
+| Recompute all saved resolution tables and strain likelihoods | `make resolution` | NumPy |
+| Check the optimized search against small complete sweeps | `make resolution-kernel` | NumPy and a C++17 compiler |
 | Read the examples | `make demo` | Python standard library |
 | Recount [three-position choices](#three-position-patterns) and the exact alternatives | `python3 -S scripts/check_triples.py` and `make quartets-check` | Python standard library |
 | Repeat the four-row search and the optional six-row extension | `make quartets` and `make quartets-six` | Python standard library |
@@ -58,6 +61,29 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## What can the counts resolve?
+
+[Study and conclusions](../resolution/README.md) · [Statistical assumptions](../resolution/METHODS.md) · [Matched strain study](../triples/STRAIN_RESULTS.md)
+
+```sh
+python3 -S review.py resolution 8-20
+python3 -S review.py triples --filter room --filter repeated
+python3 -S -m footprint_atlas resolution --depth 12 12 --tests 742 --direction up
+make resolution
+make resolution-kernel
+```
+
+`make resolution` takes about one minute on the reference CPU. It includes an independent recount of the [mouse readouts](../visibility/DATA.md#hybrid-mouse-data), the restricted version forecasts and the [human summaries](../resolution/results). It recomputes the mouse sweeps, exact strain likelihoods, human tests, intervals and paired chromosome bootstrap. No network access, model fitting or GPU is required. `make check` runs the independent checks and tests. `make reproduce` includes the recomputation. `make resolution-kernel` separately tests the optimized pilot screen on small examples. It compiles a temporary binary using `c++` with C++17 and native CPU optimization.
+
+The public human summaries include all six choices per region (three rules and two distance bands) and the eight-cell counts on each sample. They permit exact refitting of the tests. They do not contain the other per-molecule calls used to select sites. To **repeat the full search**, first build the [public Fiber-seq measurement cache](../field/DATA.md) through `field/run.py`, including the pinned decoder and dependencies in that guide. Reuse that cache without moving raw reads into the repository. Once prepared, the following replay used about two CPU minutes in this environment.
+
+```sh
+python3 -m resolution.gather --cache ../atlas-field
+python3 -m resolution.human
+```
+
+The reader verifies the existing selection, split, region coverage, per-window digest and absence of cross-region molecule reuse. It checks the optimized sweep against a nine-position direct search in each region. The selector receives only the pilot positions and their call masks. The code recounts the chosen histograms from reads and compares both nominations and test results to the published tables. Commands check outputs by default. Use `--write` only when intentionally rebuilding derived files, in order `triples.strains`, `resolution.mouse`, `resolution.gather`, `resolution.human`. The [figure script](../scripts/resolution_figures.py) takes the same flag.
 
 ## Three-position patterns
 

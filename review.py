@@ -125,7 +125,10 @@ def summary():
     print("FOOTPRINT ATLAS    Single-molecule protection patterns\n")
     trials = read("default/edits", "variants")
     considered = sum(r["status"] == "usable" for r in trials)
-    print("Does a third position help?")
+    print("What could the measurements resolve?")
+    print("  In 236 human regions, only three balanced choices could pass the test.")
+    print("  No extra three-site change passed. Try python3 -S review.py resolution 8-20")
+    print("\nDoes a third position help?")
     print("  Slightly on measured original DNA after calibration.")
     print("  None of the 742 three-site edit choices passed both simulation tests.")
     print("  Try python3 -S review.py triples or python3 -S review.py quartets W22-G850C")
@@ -886,6 +889,7 @@ if __name__ == "__main__":
             *choices,
             "association",
             "quartets",
+            "resolution",
             "triples",
             "shapes",
             "within",
@@ -968,7 +972,14 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "triples":
+    if args.view == "resolution":
+        from resolution.terminal import show
+
+        try:
+            show(args.key)
+        except ValueError as e:
+            ap.error(str(e))
+    elif args.view == "triples":
         from triples.terminal import listing, show
 
         try:

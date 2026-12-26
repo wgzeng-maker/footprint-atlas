@@ -10,6 +10,8 @@
 
 ## Data
 
+The [resolution study](resolution/README.md) reuses the [selected mouse fragments and four-site forecasts](visibility/DATA.md), [simulated mouse edit tables](hidden/DATA.md) and [GM12878 measurements](field/DATA.md) credited below. The human outputs give aggregate counts and positions relative to the focal variant. They do not include sequences, absolute genomic coordinates or per-read identifiers. The study measures conditional test resolution on these data.
+
 The [analysis of group sizes and within-group changes](shapes/README.md) uses the same [prediction archives](hidden/DATA.md), [original measurements](reference/README.md) and [hybrid strain data](visibility/DATA.md#the-four-position-pilot) credited below. The installable package includes the additional packed prediction draws for offline reproduction of the screen.
 
 The [pairing study](pairing/README.md) reuses the [mouse ONT demonstration and archived draws](hidden/DATA.md) and the [hybrid mouse short-read calls and four-position forecasts](visibility/DATA.md). Its graphs contain local model offsets. It adds fitted forecasts, aggregate tables and conditional probability bounds. The two studies used different experimental systems.

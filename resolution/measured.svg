@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="595" viewBox="0 0 1120 595" role="img">
+<title>Do the two DNA versions differ beyond their pairs?</title><desc>In region 8-20, 24 of 52 reference and 12 of 50 alternate reads carry three protected calls. At fixed pairs and pooled counts, 12 is the most probable alternate count under equal three-way odds.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="595.0" fill="#FFFFFF" rx="0"/>
+<text x="40.0" y="42.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">HUMAN FIBER-SEQ    /    REGION 8-20    /    MEASURED MOLECULES</text>
+<text x="40.0" y="89.0" fill="#152D42" font-size="32" font-weight="700" text-anchor="start">A large difference can come from simpler patterns</text>
+<text x="40.0" y="126.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">The two score-based rules picked the same three positions. We checked them on separate reads.</text>
+<line x1="40.0" y1="149.0" x2="1080.0" y2="149.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="40.0" y="189.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Protected at all three sites?</text>
+<text x="40.0" y="221.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">One dot per read with all three calls.</text>
+<line x1="536.0" y1="174.0" x2="536.0" y2="470.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="40.0" y="280.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="start">Reference</text>
+<text x="40.0" y="317.0" fill="#152D42" font-size="26" font-weight="700" text-anchor="start">24 / 52</text>
+<text x="181.0" y="317.0" fill="#455D6E" font-size="20" font-weight="700" text-anchor="start">46%</text>
+<circle cx="268.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="287.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="306.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="325.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="344.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="363.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="382.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="401.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="420.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="439.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="458.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="477.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="496.0" cy="264.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="268.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="287.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="306.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="325.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="344.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="363.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="382.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="401.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="420.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="439.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="458.0" cy="283.0" r="7.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="477.0" cy="283.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="496.0" cy="283.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="268.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="287.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="306.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="325.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="344.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="363.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="382.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="401.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="420.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="439.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="458.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="477.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="496.0" cy="302.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="268.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="287.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="306.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="325.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="344.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="363.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="382.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="401.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="420.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="439.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="458.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="477.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="496.0" cy="321.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<text x="40.0" y="402.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="start">Alternative</text>
+<text x="40.0" y="439.0" fill="#152D42" font-size="26" font-weight="700" text-anchor="start">12 / 50</text>
+<text x="181.0" y="439.0" fill="#455D6E" font-size="20" font-weight="700" text-anchor="start">24%</text>
+<circle cx="268.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="287.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="306.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="325.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="344.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="363.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="382.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="401.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="420.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="439.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="458.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="477.0" cy="386.0" r="7.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="496.0" cy="386.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="268.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="287.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="306.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="325.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="344.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="363.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="382.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="401.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="420.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="439.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="458.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="477.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="496.0" cy="405.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="268.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="287.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="306.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="325.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="344.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="363.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="382.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="401.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="420.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="439.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="458.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="477.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="496.0" cy="424.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="268.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="287.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="306.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="325.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="344.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="363.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="382.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="401.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="420.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="439.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<circle cx="458.0" cy="443.0" r="7.0" fill="#FFFFFF" stroke="#AABFC7" stroke-width="1.6"/>
+<text x="568.0" y="189.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">What if the pairs already explain it?</text>
+<text x="568.0" y="221.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Fix the pair counts and pooled patterns.</text>
+<text x="568.0" y="263.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="start">Alternative count</text>
+<text x="1074.0" y="263.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="end">Probability</text>
+<text x="569.0" y="300.0" fill="#455D6E" font-size="23" font-weight="700" text-anchor="start">10</text>
+<line x1="729.0" y1="292.0" x2="963.0" y2="292.0" stroke="#D7E1E6" stroke-width="7"/>
+<line x1="729.0" y1="292.0" x2="729.0" y2="292.0" stroke="#455D6E" stroke-width="7"/>
+<text x="1074.0" y="300.0" fill="#455D6E" font-size="20" font-weight="700" text-anchor="end">&lt; 0.01%</text>
+<text x="569.0" y="357.0" fill="#455D6E" font-size="23" font-weight="700" text-anchor="start">11</text>
+<line x1="729.0" y1="349.0" x2="963.0" y2="349.0" stroke="#D7E1E6" stroke-width="7"/>
+<line x1="729.0" y1="349.0" x2="738.3" y2="349.0" stroke="#455D6E" stroke-width="7"/>
+<text x="1074.0" y="357.0" fill="#455D6E" font-size="20" font-weight="700" text-anchor="end">3.96%</text>
+<rect x="557.0" y="383.0" width="526.0" height="46.0" fill="#E6F4F0" rx="8"/>
+<text x="616.0" y="414.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">observed</text>
+<text x="569.0" y="414.0" fill="#00766C" font-size="23" font-weight="700" text-anchor="start">12</text>
+<line x1="729.0" y1="406.0" x2="963.0" y2="406.0" stroke="#D7E1E6" stroke-width="7"/>
+<line x1="729.0" y1="406.0" x2="953.7" y2="406.0" stroke="#00766C" stroke-width="7"/>
+<text x="1074.0" y="414.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="end">96.03%</text>
+<text x="568.0" y="463.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Only these three counts fit the summaries.</text>
+<rect x="40.0" y="499.0" width="1040.0" height="72.0" fill="#152D42" rx="10"/>
+<text x="62.0" y="529.0" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="start">Expected 11.96    /    Observed 12</text>
+<text x="62.0" y="554.0" fill="#FFFFFF" font-size="18" font-weight="400" text-anchor="start">The data give no evidence of an extra three-site change in the initial direction.</text>
+</g>
+</svg>

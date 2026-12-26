@@ -5,8 +5,10 @@ PYTHON ?= python3
 .PHONY: association-check association
 .PHONY: shapes-check shapes
 .PHONY: quartets-check quartets quartets-six triples-check triples triples-trees
+.PHONY: resolution resolution-check resolution-kernel
 
 demo:
+	$(PYTHON) -S review.py resolution
 	$(PYTHON) -S review.py triples
 	$(PYTHON) -S review.py quartets W22-G850C
 	$(PYTHON) -S review.py within R02-G1404T --joint 1768
@@ -21,7 +23,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -43,6 +45,27 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+resolution resolution-check resolution-kernel: export OPENBLAS_NUM_THREADS=1
+resolution resolution-check resolution-kernel: export MKL_NUM_THREADS=1
+resolution resolution-check resolution-kernel: export OMP_NUM_THREADS=1
+resolution-check:
+	$(PYTHON) -S scripts/check_strain_triples.py
+	$(PYTHON) -S scripts/check_resolution.py
+	$(PYTHON) -S scripts/check_human_resolution.py
+	$(PYTHON) -S scripts/resolution_figures.py
+	$(PYTHON) -S review.py resolution 8-20
+	$(PYTHON) -S review.py triples --filter room --filter repeated --limit 3
+	$(PYTHON) -S -m footprint_atlas resolution --depth 12 12 --tests 742 --direction up
+	$(PYTHON) -m unittest -q triples.test_margins triples.test_ordering resolution.test_terminal
+
+resolution: resolution-check
+	$(PYTHON) -m triples.strains
+	$(PYTHON) -m resolution.mouse
+	$(PYTHON) -m resolution.human
+
+resolution-kernel:
+	$(PYTHON) -m resolution.selection
 
 quartets-check:
 	$(PYTHON) -S -m quartets.check
@@ -233,10 +256,11 @@ reference:
 	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
-reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes quartets triples
+reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes quartets triples resolution
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/resolution_figures.py --write
 	$(PYTHON) -S scripts/quartets_figures.py --write
 	$(PYTHON) -S scripts/triples_figures.py --write
 	$(PYTHON) scripts/check_triples_app.py --write

@@ -6,13 +6,33 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+## Can a striking change already be explained by pairs?
+
+**Yes.** In one measured human region the fraction of molecules protected at three positions was **46% on one DNA version and 24% on the other**. Once we accounted for pair counts and the overall mix of patterns, 12 was the most likely count on the second version. We observed 12.
+
+![Molecules in human region 8-20. The three-site count fell from 24 of 52 to 12 of 50. The expected count on the second version at fixed pairs and pooled patterns was 11.96.](resolution/measured.svg)
+
+**[Check what the counts can tell you](resolution/README.md)** · [Explore all 742 simulated edits offline](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/triples/explore.html) · [Terminal commands](#try-it-in-a-terminal)
+
+Across 236 measured human regions, choosing well-filled groups gave more chances to test an extra three-site relationship. Only three of those choices could reach the study threshold. None passed. This study uses natural DNA versions. The **simulated mouse edits** form a separate screen with no matching measurements.
+
+```sh
+python3 -S review.py resolution 8-20
+python3 -S review.py triples --filter room --filter repeated
+```
+
+<details>
+<summary>What pairs can miss and how well the three-site forecasts performed</summary>
+
 **[Can a network of pairs miss a change?](quartets/README.md)** Yes. In the example below, every pair has the same counts on both sides. Look for the one molecule protected at all three sites. The underlying molecule records tell us something the pair map leaves out.
 
 ![Two sets of four molecules have identical pair tables. Only the second contains a molecule protected at all three sites.](triples/example.svg)
 
-**[Does that extra detail help?](triples/README.md)** A little on measured mouse DNA. A calibrated three-site forecast cut error by **0.16–0.30%** compared with two pair-based forecasts. On simulated edits, **0 of 742** selected three-site changes passed both checks. Most lacked the statistical power to do so. Use these maps to inspect predictions. The edits have no matching measurements.
+**[Does that extra detail help?](triples/README.md)** A little on measured mouse DNA. A calibrated three-site forecast cut error by **0.16–0.30%** compared with two pair-based forecasts. On simulated edits, **0 of 742** selected three-site changes passed both checks. Only 48 could reach both cutoffs at the observed pair and pooled counts. Use these maps to inspect predictions. The edits have no matching measurements.
 
 [Download the three-site viewer](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/triples/explore.html) · [Inspect one prediction in a terminal](#try-it-in-a-terminal) · [What we tested and why](PROGRESS.md)
+
+</details>
 
 **[What would two averages hide?](shapes/README.md)** In a mouse prediction, the group protected at one site grew. Inside that group, protection at another site fell from **65% to 57%**. With the same two site totals, it could have risen to **73%**. A simple rule based on the original pairing predicts 59%. The separate experiment on two mouse strains gave no clear advantage to a version-specific pairing forecast.
 
@@ -49,6 +69,7 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py resolution
 python3 -S review.py triples
 python3 -S review.py triples W22-C937G --response right
 python3 -S review.py quartets W22-G850C
@@ -145,6 +166,8 @@ The [original network gallery](docs/networks.md) displays 32 selected simulated 
 </details>
 
 ## What this project adds
+
+The [resolution calculator](footprint_atlas/USAGE.md#can-the-molecules-test-this-comparison) tells you whether a planned molecule count can possibly meet a cutoff, then checks actual coverage and the patterns observed on individual reads. [Proof and limits](resolution/METHODS.md)
 
 The [SMFNet team](https://github.com/kundajelab/SMFNet) developed the model, sequence perturbation analyses and [footprint classification functions](support/vendor/call_states.py). Footprint Atlas adds a way to trace a network back to individual observations, track the effect of measurement gaps, compare alternative group definitions and test how much predictive information those summaries preserve. The [comparison with the upstream workflow](reference/README.md#how-this-relates-to-smfnet) explains which parts we reuse. The results are exploratory.
 

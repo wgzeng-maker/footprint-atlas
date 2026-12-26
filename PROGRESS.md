@@ -2,7 +2,25 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · Does a third position help?
+## Current review · 26 December 2026 · Could the molecules answer the question?
+
+**Keep the coverage and evidence checks. Hold additional simulations selected by the largest three-site score.** A negative result can come from a study that could never distinguish the alternatives. We now count the alternatives explicitly.
+
+![A balanced early choice gave more than one possible answer in 132 regions versus 96. At the study cutoff the difference was only 3 versus 1. Neither rule produced a passing result.](resolution/selection.svg)
+
+* **Measured mouse DNA.** In the selected hybrid fragments, 52,483 triples had readings on both versions in a common library. After fixing pairs and pooled patterns only 14 allowed another answer. These 14 were in four regions. The original four positions with model forecasts gave no room to evaluate version specificity.
+* **Measured human DNA.** We screened 5.51 billion combinations on early molecules, then checked three selection rules across 236 regions using different molecules. Balanced patterns helped a secondary measure of testability. The gain at the study threshold was small and uncertain. No three-site relationship passed and the early directions did not hold up collectively.
+* **Simulated mouse edits.** Of 139 choices whose direction repeated, 19 had a fixed answer in at least one check. Only 15 of the 139 could reach both cutoffs. None did. The [offline gallery](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/triples/explore.html) now covers all 742 single edits, and the CSV, graph and terminal views show the evidence limits.
+
+```sh
+python3 -S review.py resolution
+python3 -S review.py resolution 8-20
+python3 -S review.py triples --filter room --filter repeated --limit 15
+```
+
+[Interpret one measured case](resolution/README.md) · [Study design](resolution/HUMAN.md) · [What the strain forecast could test](triples/STRAIN_RESULTS.md) · [Math and limits](resolution/METHODS.md) · [Calculator](footprint_atlas/USAGE.md#can-the-molecules-test-this-comparison) · [Replay](docs/reproduce.md#what-can-the-counts-resolve)
+
+## 26 December 2026 · Does a third position help?
 
 **Keep molecule-level calls. Hold off on buying more simulation time for the largest three-site changes.** The data support a small improvement on measured original mouse DNA. The evidence for individual simulated mutations is much weaker.
 

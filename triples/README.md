@@ -1,6 +1,6 @@
 # Does a third position change the answer?
 
-[Project](../README.md) · [Why pairs can miss a change](../quartets/README.md) · [Methods](METHODS.md) · [Guide](../footprint_atlas/USAGE.md#inspect-three-positions) · [Tables](results)
+[Project](../README.md) · [Why pairs can miss a change](../quartets/README.md) · [Mouse strains](STRAIN_RESULTS.md) · [Methods](METHODS.md) · [Guide](../footprint_atlas/USAGE.md#inspect-three-positions) · [Tables](results)
 
 **Keep the molecule records. Use the maps to inspect hypotheses.** On measured mouse DNA, a third position helped us make a slightly better prediction. When we tried to pick one convincing three-position change per simulated mutation, **none of the 742 choices passed**. We have no experimental measurements for those mutations.
 

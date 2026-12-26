@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="609" viewBox="0 0 1120 609" role="img">
+<title>Which three-site comparisons could work?</title><desc>The score-first and balanced rules leave 96 and 132 regions with more than one possible count. Only one and three have any chance at the study cutoff. Neither rule produced a passing result.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="609.0" fill="#FFFFFF" rx="0"/>
+<text x="40.0" y="42.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MEASURED HUMAN MOLECULES    /    236 REGIONS    /    ONE CHOICE PER RULE AND REGION</text>
+<text x="40.0" y="89.0" fill="#152D42" font-size="32" font-weight="700" text-anchor="start">Balanced groups left more room to test a change</text>
+<text x="40.0" y="125.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Each rule used the first reads to choose three positions. The rest of the reads checked that choice.</text>
+<circle cx="48.0" cy="170.0" r="8.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="66.0" y="177.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Largest early score</text>
+<circle cx="338.0" cy="170.0" r="8.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="356.0" y="177.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Prefer well-filled groups</text>
+<text x="1076.0" y="177.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Regions out of 236</text>
+<line x1="40.0" y1="201.0" x2="1080.0" y2="201.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="40.0" y="254.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">More than one count fits</text>
+<rect x="410.0" y="228.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<rect x="410.0" y="228.0" width="240.8" height="14.0" fill="#2858A3" rx="4"/>
+<text x="1076.0" y="242.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">96</text>
+<rect x="410.0" y="254.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<rect x="410.0" y="254.0" width="331.1" height="14.0" fill="#00766C" rx="4"/>
+<text x="1076.0" y="268.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">132</text>
+<text x="40.0" y="327.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Could pass a single test</text>
+<rect x="410.0" y="301.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<rect x="410.0" y="301.0" width="75.3" height="14.0" fill="#2858A3" rx="4"/>
+<text x="1076.0" y="315.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">30</text>
+<rect x="410.0" y="327.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<rect x="410.0" y="327.0" width="117.9" height="14.0" fill="#00766C" rx="4"/>
+<text x="1076.0" y="341.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">47</text>
+<text x="40.0" y="400.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Could pass the study cutoff</text>
+<rect x="410.0" y="374.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<rect x="410.0" y="374.0" width="2.5" height="14.0" fill="#2858A3" rx="0"/>
+<text x="1076.0" y="388.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">1</text>
+<rect x="410.0" y="400.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<rect x="410.0" y="400.0" width="7.5" height="14.0" fill="#00766C" rx="0"/>
+<text x="1076.0" y="414.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">3</text>
+<text x="40.0" y="473.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Actually passed</text>
+<rect x="410.0" y="447.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<text x="1076.0" y="461.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="end">0</text>
+<rect x="410.0" y="473.0" width="592.0" height="14.0" fill="#F4F7F8" rx="5"/>
+<text x="1076.0" y="487.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">0</text>
+<rect x="40.0" y="518.0" width="1040.0" height="70.0" fill="#E6F4F0" rx="10"/>
+<text x="60.0" y="547.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="start">In 66 regions, only balancing left a choice. In 30, only the largest score did.</text>
+<text x="60.0" y="573.0" fill="#152D42" font-size="17" font-weight="400" text-anchor="start">A single test uses 0.05. The study required 0.05 / 708 for a selected direction across three rules.</text>
+</g>
+</svg>

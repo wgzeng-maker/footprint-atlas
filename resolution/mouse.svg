@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="481" viewBox="0 0 1120 481" role="img">
+<title>How much information remains as we add a position?</title><desc>Among 52,483 GCH triples with recorded comparisons, 12,440 had enough molecules for any move and 14 had any move with the observed margins.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="481.0" fill="#FFFFFF" rx="0"/>
+<text x="40.0" y="42.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">TWO MOUSE STRAINS    /    66 REGIONS    /    MEASURED FRAGMENTS</text>
+<text x="40.0" y="87.0" fill="#152D42" font-size="31" font-weight="700" text-anchor="start">Coverage alone can overstate what the reads tell us</text>
+<text x="40.0" y="125.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Each column counts sets of positions. Each row adds a condition for comparing the strains.</text>
+<rect x="40.0" y="154.0" width="1040.0" height="48.0" fill="#152D42" rx="5"/>
+<text x="58.0" y="185.0" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="start">Requirement</text>
+<text x="710.0" y="185.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="end">One site</text>
+<text x="883.0" y="185.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="end">Two sites</text>
+<text x="1056.0" y="185.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="end">Three sites</text>
+<rect x="40.0" y="204.0" width="1040.0" height="47.0" fill="#FFFFFF" rx="0"/>
+<text x="58.0" y="236.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Complete reads on both versions</text>
+<text x="710.0" y="236.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">1,280</text>
+<text x="883.0" y="236.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">10,494</text>
+<text x="1056.0" y="236.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">52,483</text>
+<rect x="40.0" y="253.0" width="1040.0" height="47.0" fill="#F4F7F8" rx="0"/>
+<text x="58.0" y="285.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Enough reads to allow a different arrangement</text>
+<text x="710.0" y="285.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">1,280</text>
+<text x="883.0" y="285.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">6,854</text>
+<text x="1056.0" y="285.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">12,440</text>
+<rect x="40.0" y="302.0" width="1040.0" height="47.0" fill="#E6F4F0" rx="0"/>
+<text x="58.0" y="334.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="start">Another count fits the measured summaries</text>
+<text x="710.0" y="334.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">1,161</text>
+<text x="883.0" y="334.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">2,200</text>
+<text x="1056.0" y="334.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">14</text>
+<rect x="40.0" y="351.0" width="1040.0" height="47.0" fill="#F4F7F8" rx="0"/>
+<text x="58.0" y="383.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">A count could pass one directional test</text>
+<text x="710.0" y="383.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">777</text>
+<text x="883.0" y="383.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">589</text>
+<text x="1056.0" y="383.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">3</text>
+<text x="40.0" y="433.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">We hold lower-order counts and the pooled patterns fixed. A single test uses 0.05.</text>
+<text x="40.0" y="459.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Choices overlap. No individual difference passed the correction for searching the full grid.</text>
+</g>
+</svg>
