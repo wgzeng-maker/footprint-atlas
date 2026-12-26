@@ -70,6 +70,36 @@ class H5(unittest.TestCase):
             0
         ]
 
+    def test_rules_keep_non_targets_and_missing_calls_separate(self):
+        from footprint_atlas import cli, label_screen, order_cli
+
+        self.sample("CAGCAAGCTC", "CTGCAAGCTC", [0, 3, 7, 9], obs=[3])
+        args = cli.parser().parse_args(
+            [
+                "order",
+                "--input",
+                str(self.path),
+                "--map",
+                str(self.mapping),
+                "--edit",
+                "X-variant",
+                "--guard",
+                "0",
+                "--rule",
+                "13,17",
+            ]
+        )
+        doc = order_cli.compare(args)
+        self.assertEqual(doc["sites"], [13, 17])
+        self.assertEqual(doc["rules"][0]["first"]["unknown"], 14)
+        self.assertEqual(doc["rules"][0]["second"]["unknown"], 1)
+        labels = label_screen.scan([self.readfile()], "input", guard=0)
+        self.assertEqual(labels["edits"][0]["positions"], 2)
+        self.assertEqual(
+            [r["why"] for r in labels["inventory"][0]["positions"]],
+            ["uncertain", "retained", "retained", "uncertain"],
+        )
+
     def test_sparse_cytosines(self):
         self.sample("CAGCAAGCTC", "CTGCAAGCTC", [0, 3, 6 + 1, 9], obs=[3])
         w = self.readfile()

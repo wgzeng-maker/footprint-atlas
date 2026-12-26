@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Protection rules · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap brand">
+<svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true">
+<path d="M2 8H33M2 20H33" fill="none" stroke="white" stroke-width="2"/>
+<g fill="#122f42" stroke="white" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><circle cx="26" cy="20" r="4"/></g>
+<g fill="#83dfcc"><circle cx="9" cy="20" r="5"/><circle cx="26" cy="8" r="5"/></g></svg>
+<strong>Footprint Atlas</strong><span>Protection rules</span><span id="source">Offline</span>
+</div></header>
+<div id="load" class="wrap" role="status">Opening the data stored in this file…</div>
+<div class="wrap frame" id="app" hidden>
+<aside>
+<h2>Single edits</h2>
+<label>Find an edit<input id="find" type="search" placeholder="Window or edit"></label>
+<label>Later checks<select id="filter">
+<option value="all">All edits</option><option value="yes">Any rule passed</option>
+<option value="both">Opposing rules passed</option><option value="weak">No rule passed</option>
+<option value="extra">Extra pair predictions</option><option value="empty">No usable sites</option></select></label>
+<div class="row"><small id="count" aria-live="polite"></small><button id="reset">Reset</button></div>
+<div id="list" aria-label="Matching edits"></div>
+<p id="note"></p>
+</aside>
+<main>
+<p id="nothing" hidden>No matching edits. Reset the filters to see every example.</p>
+<div id="selection">
+<div class="row title"><div><p class="cap">Predicted change</p><h1 id="name" aria-live="polite"></h1></div>
+<div class="switch" role="group" aria-label="Direction chosen on the first predictions">
+<button id="more" aria-pressed="true">More protection</button><button id="less" aria-pressed="false">Less</button></div></div>
+<p id="intro"></p>
+<div id="results">
+<section>
+<div class="row"><h2 id="question">Which molecules changed?</h2><label id="cohortBox">Prediction batch<select id="cohort"><option value="main">Two later checks</option><option value="extra">Additional draws</option></select></label></div>
+<p id="lead"></p>
+<div id="tree"></div>
+<div class="row" id="legend"><span><i></i>Original DNA</span><span><i></i>Edited DNA</span><small>Model predictions</small></div>
+<div id="evidence"></div>
+<details id="raw"><summary>Counts and evidence</summary><div id="counts"></div></details>
+</section>
+<section>
+<h2>Does the definition matter?</h2>
+<p>Each rule was chosen on 64 predictions per DNA version. Select one to inspect its later predictions and the effect of ties.</p>
+<div id="families"></div>
+<div class="row" id="tieHead"><strong id="rule"></strong><small>Edited minus original</small></div>
+<div id="chart"></div>
+<p id="meaning"></p>
+<details><summary>Read the exact rule</summary><div id="exact"></div></details>
+</section>
+<section>
+<h2>What could the measurement see?</h2>
+<p id="group"></p>
+<div id="coverage"></div>
+<div id="sites"></div>
+<details><summary>Check every candidate position</summary><div id="positions"></div></details>
+</section>
+</div>
+<p id="foot"></p>
+</div>
+</main>
+</div>
+<script id="payload" type="application/octet-stream">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

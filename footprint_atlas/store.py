@@ -53,6 +53,7 @@ def verify(base):
                 "association.json.gz",
                 "within.json.gz",
                 "triples.json.gz",
+                "labels.json.gz",
             }
         )
         or not all(

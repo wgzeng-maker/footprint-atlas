@@ -384,9 +384,40 @@ def parser():
     association_parser(commands)
     within_parser(commands)
     triples_parser(commands)
-    from . import resolution_cli
+    from . import resolution_cli, order_cli
 
     resolution_cli.add(commands)
+    order_cli.add(commands)
+    p = commands.add_parser(
+        "labels",
+        allow_abbrev=False,
+        help="Select and check simple to unrestricted protection labels for single edits.",
+        description="Use saved ordered 192-row predictions with seed blocks of 16. The screen trains on 64 draws and checks two crosses of later draws.",
+    )
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument("--archive", action="store_true", help="Saved mouse predictions")
+    src.add_argument("--demo", action="store_true", help="Constructed example")
+    src.add_argument("--input", type=Path, help="Aligned JSON or native SMFNet v2 HDF5")
+    p.add_argument("--map", type=Path, help="Native HDF5 region mapping")
+    sel = p.add_mutually_exclusive_group()
+    sel.add_argument("--edit", help="Only one single substitution")
+    sel.add_argument("--window", help="Only one region")
+    p.add_argument(
+        "--guard",
+        type=int,
+        default=5,
+        help="Exclude this many bases around all single substitutions in a region",
+    )
+    p.add_argument(
+        "--shared",
+        action="store_true",
+        help="Use the intersection when versions have different grids",
+    )
+    p.add_argument(
+        "--out",
+        type=Path,
+        help="New directory for offline review, tables and GraphML networks",
+    )
     return root
 
 
@@ -446,7 +477,29 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "resolution":
+        if args.action == "order":
+            from . import order_cli
+
+            order_cli.run(args)
+        elif args.action == "labels":
+            from . import label_screen
+
+            label_screen.run(args)
+        elif args.action == "show" and (args.directory / "labels.json.gz").is_file():
+            from . import label_view
+
+            if (
+                args.pair
+                or args.source
+                or args.site is not None
+                or args.group
+                or args.span
+                or args.joint is not None
+                or args.response
+            ):
+                raise ValueError("Labels reports support an edit or --window")
+            label_view.show(args.directory, args.edit, args.window)
+        elif args.action == "resolution":
             from . import resolution_cli
 
             resolution_cli.run(args)

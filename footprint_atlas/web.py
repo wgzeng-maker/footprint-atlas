@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def render(payload, view="view"):
-    if view not in ("view", "within", "triples"):
+    if view not in ("view", "within", "triples", "labels"):
         raise ValueError("Unknown report type")
     folder = Path(__file__).parent
     template = (folder / (view + ".html")).read_text(encoding="utf-8")

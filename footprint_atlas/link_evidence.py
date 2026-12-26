@@ -167,23 +167,12 @@ def tipping(table):
         return Tipping(None, total, None, None)
     if a * d == b * c:
         return Tipping(0, total, None, None)
-    direction = 1
-    if a * d < b * c:
-        direction = -1
-        a, b, c, d, e, f = b, a, d, c, f, e
+    direction = 1 if a * d > b * c else -1
 
     def witness(k):
-        # s new 01, t new 10. Fully missing rows can satisfy either deficit.
-        for s in range(max(0, k - v - e - w), min(k, u + f + w) + 1):
-            t = k - s
-            if max(0, s - u - f) + max(0, t - v - e) > w:
-                continue
-            minimum = max(0, u - s) + max(0, e - t)
-            maximum = total - k - max(0, f - s) - max(0, v - t)
-            for j in (minimum, maximum):
-                p, q, r, z = a + j, b + s, c + t, d + total - k - j
-                if p * z <= q * r:
-                    return (p, q, r, z) if direction == 1 else (q, p, z, r)
+        for p, q, r, z in adverse_tables(table, k):
+            if direction * (p * z - q * r) <= 0:
+                return (p, q, r, z)
         return None
 
     # Every partial row currently on the diagonal can move to an allowed
@@ -198,3 +187,46 @@ def tipping(table):
         else:
             right = mid
     return Tipping(direction, total, right, witness(right))
+
+
+def adverse_tables(table, k):
+    """Evaluate both endpoints at each off-diagonal split in positive orientation."""
+    a, b, u, c, d, v, e, f, w = table
+    total = u + v + e + f + w
+    direction = 1
+    if a * d < b * c:
+        direction = -1
+        a, b, c, d, e, f = b, a, d, c, f, e
+
+    # s new 01, t new 10. Fully missing rows can satisfy either deficit.
+    for s in range(max(0, k - v - e - w), min(k, u + f + w) + 1):
+        t = k - s
+        if max(0, s - u - f) + max(0, t - v - e) > w:
+            continue
+        minimum = max(0, u - s) + max(0, e - t)
+        maximum = total - k - max(0, f - s) - max(0, v - t)
+        for j in (minimum, maximum):
+            p, q, r, z = a + j, b + s, c + t, d + total - k - j
+            yield (p, q, r, z) if direction == 1 else (q, p, z, r)
+
+
+def opposed(table, limit):
+    """Worst conditional gap under an upper limit on the number of opposing calls.
+
+    For the positive orientation, moving a diagonal row to any allowed
+    discordant state cannot raise the gap. At fixed discordant counts the
+    gap is concave in the split of the remaining diagonal counts. For negative
+    association, flip the two columns before applying this argument.
+    """
+    if type(limit) is not int or limit < 0:
+        raise ValueError("Use a nonnegative integer limit")
+    info = tipping(table)
+    if not info.sign:
+        return None
+
+    def risk(t):
+        a, b, c, d = t
+        return Fraction(d, c + d) - Fraction(b, a + b)
+
+    values = map(risk, adverse_tables(table, min(limit, info.incomplete)))
+    return min(values) if info.sign > 0 else max(values)

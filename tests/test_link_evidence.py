@@ -22,6 +22,7 @@ def brute(rows):
     observed = contrast(original)
     out = set()
     changes = {}
+    risks = {}
     defined = True
     for choices in product(*(allowed[j] for j in rows)):
         complete = tuple(choices.count(j) for j in range(4))
@@ -30,17 +31,27 @@ def brute(rows):
             defined = False
             continue
         out.add(score)
-        if observed and score * observed <= 0:
+        if observed:
             ids = (1, 2) if observed > 0 else (0, 3)
-            changes[complete] = sum(complete[k] - original[k] for k in ids)
-    return cells, observed, out, changes, defined
+            amount = sum(complete[k] - original[k] for k in ids)
+            risks.setdefault(amount, []).append(score)
+            if score * observed <= 0:
+                changes[complete] = amount
+    return cells, observed, out, changes, defined, risks
 
 
 class ExactLinks(unittest.TestCase):
     def test_exhaust_completions(self):
         for m in range(6):
             for rows in combinations_with_replacement(range(9), m):
-                cells, observed, out, changes, defined = brute(rows)
+                cells, observed, out, changes, defined, risks = brute(rows)
+                if observed:
+                    for m0 in range(len(rows) + 1):
+                        scores = [v for k, arr in risks.items() if k <= m0 for v in arr]
+                        self.assertEqual(
+                            le.opposed(cells, m0),
+                            (min if observed > 0 else max)(scores),
+                        )
                 r = le.gap(cells)
                 f = le.tipping(cells)
                 self.assertEqual(r.total, len(rows))
