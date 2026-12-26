@@ -60,6 +60,14 @@ function reassign(z) {
     bar(detail, 'Original', g.orig_pos, g.orig_n, '');
     bar(detail, hypothetical ? 'Hypothetical' : 'Edited', k, g.edit_n, hypothetical ? 'hyp' : 'new');
     detail.append(make('div', delta == null ? 'Change unresolved' : pp(delta) + ' points', 'delta ' + color(delta)));
+    if (g.direction !== 'unresolved') {
+      const direction = {
+        'must increase':'force a rise', 'must decrease':'force a drop', 'same only':'fix the same rate',
+        'no increase':'rule out a rise', 'no decrease':'rule out a drop', 'either direction':'allow a rise or a drop',
+      }[g.direction];
+      detail.append(make('p', `Given the original pairs, the edited totals ${direction} at these counts (${pct(g.low)} to ${pct(g.high)}).`, 'fine'));
+    }
+    if (g.odds != null) detail.append(make('p', `Keeping the original odds ratio gives ${pct(g.odds)}.`, 'fine'));
     branch.append(group, make('div', '', 'join'), detail);
     $('branches').append(branch);
     feedback.push(`${pct(rate)} when ${r.x} is ${state}`);
@@ -103,6 +111,22 @@ function evidence(r) {
   const seen = wt.measured > 0;
   put('coverage', seen ? `In the original experiment, ${num(wt.complete)} of ${num(wt.measured)} molecules had readings at both positions. The edit effect is predicted.` :
     'No measurements for the original DNA were supplied here. All results above come from predictions.');
+  $('measured').replaceChildren();
+  if (seen) {
+    const table = make('table');
+    const header = make('tr');
+    for (const label of [`${r.x} call`, 'Complete', 'Allow missing calls']) header.append(make('th',label));
+    table.append(header);
+    for (const g of r.groups) {
+      const tr = make('tr');
+      const possible = g.measured_min_n === 0 ? ' if present' : '';
+      const span = g.measured_max_n ? `${pct(g.measured_low)} to ${pct(g.measured_high)}${possible}` : 'unavailable';
+      tr.append(make('th',call(g.group ? r.x_event : !r.x_event)),
+        make('td',`${g.measured_pos} / ${g.measured_n}`),make('td',span));
+      table.append(tr);
+    }
+    $('measured').append(make('p',`Measured share with ${r.y} ${call(r.y_event)} in each group. Ranges allow any value for each missing call.`,'fine'),table);
+  }
   const sign = !wt.guaranteed || wt.low == null || wt.high == null ? 'unresolved' :
     wt.low > 0.5 ? 'positive' : wt.high < 0.5 ? 'negative' : 'unresolved';
   put('support', seen ? `Allowing all completions of missing calls leaves the sign of association ${sign}. The smallest gap between original measured and predicted frequencies is ${pct(wt.gap)} in total variation. This is a sample comparison with sampling noise.` : '');
@@ -167,11 +191,14 @@ function select(r, scroll = false) {
 function refresh(initial = false) {
   const filter = $('filter').value;
   const query = $('search').value.trim().toLowerCase();
-  const entries = doc.edits.filter(r => (filter === 'any' || r.status === filter) &&
+  const entries = doc.edits.filter(r => (filter === 'any' || r.status === filter ||
+    (filter === 'conditional' && r.groups?.some(g => g.row_bound)) ||
+    (filter === 'informative' && r.groups?.some(g => g.row_bound && g.direction === 'either direction'))) &&
     r.edit.toLowerCase().includes(query));
   const buttons = entries.map(r => {
     const b = make('button', r.edit);
     b.append(make('small', r.status + (r.qualified ? ` · ${r.x} / ${r.y}` : '')));
+    if (r.groups?.some(g => g.row_bound)) b.append(make('small', 'Group drop · row test', 'flag'));
     b.dataset.key = r.edit;
     b.onclick = () => select(r);
     return b;

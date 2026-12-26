@@ -125,7 +125,12 @@ def summary():
     print("FOOTPRINT ATLAS    Single-molecule protection patterns\n")
     trials = read("default/edits", "variants")
     considered = sum(r["status"] == "usable" for r in trials)
-    print("Simulated mouse edits")
+    print("Which changes need single-molecule information?")
+    print("  In the main example, the predicted group rate falls from 65% to 57%.")
+    print("  The same two edited averages also allow a rise to 73%.")
+    print("  Try python3 -S review.py within R02-G1404T --joint 1768")
+    print("  Check the separate strain experiment with python3 -S review.py versions")
+    print("\nOriginal screen of single and double edits")
     print(
         f"  {len(trials)} screened. {considered} with enough sites for the default map, "
         f"{len(trials) - considered} unresolved."
@@ -839,8 +844,15 @@ def pairing():
     overview()
 
 
+def versions():
+    from shapes.terminal import versions as show_versions
+
+    show_versions()
+
+
 if __name__ == "__main__":
     choices = {
+        "versions": versions,
         "pairing": pairing,
         "reporters": reporters,
         "time": timing,

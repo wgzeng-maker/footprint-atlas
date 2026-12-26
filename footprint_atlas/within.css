@@ -46,6 +46,11 @@ nav button[aria-current=true]{border:1px solid #7bb7a8;border-left:4px solid var
 .track{height:8px;border-radius:9px;background:#e5edef;overflow:hidden;margin:4px 0 9px}
 .track i{display:block;height:100%;background:var(--blue);border-radius:9px}.track.new i{background:var(--water)}.track.hyp i{background:var(--gold)}
 .delta{font-size:15px;font-weight:650}
+nav small.flag{color:#724207;font-weight:620}
+.detail .fine{font-size:13px;line-height:1.4}
+#measured td,#measured th{overflow-wrap:anywhere}
+#measured table{table-layout:fixed}
+#measured th:last-child{width:45%}
 .sandbox{border-top:4px solid var(--water)}
 #slider-label{display:inline-block;max-width:75%;margin-top:16px}
 output{float:right;font-size:21px;font-weight:bold;margin-top:9px}

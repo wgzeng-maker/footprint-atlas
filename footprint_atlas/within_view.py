@@ -43,6 +43,80 @@ def limits(row):
     return max(0, x + y - n), min(x, y)
 
 
+def original_range(cells, group):
+    """Sharp empirical range for Y given an X label, allowing every missing call.
+
+    For the lower endpoint, assign any optional row admitting a negative
+    response to this group with Y=0. Keep optional known positives out.
+    Reverse these choices for the upper endpoint. Bounds are conditional
+    on the group being nonempty, which need not be guaranteed.
+    """
+    if group not in (0, 1) or len(cells) != 9 or min(cells) < 0:
+        raise ValueError("Expected an X group and nine nonnegative counts")
+    a, b = cells[2 * group : 2 * group + 2]
+    left = a + b + cells[4 + group]
+    x0, x1, xx = cells[6:]
+    maximum = left + x0 + x1 + xx
+    low = high = None
+    if maximum:
+        low = b / (left + x0 + xx) if left + x0 + xx else 1.0
+        high = (
+            (b + cells[4 + group] + x1 + xx) / (left + x1 + xx)
+            if left + x1 + xx
+            else 0.0
+        )
+    return dict(
+        measured_n=a + b,
+        measured_pos=b,
+        measured_low=low,
+        measured_high=high,
+        measured_min_n=left,
+        measured_max_n=maximum,
+    )
+
+
+def implications(n, y, orig_n, orig_pos, edit_n):
+    """Compare the fixed original table with *all* edited pairings at these margins."""
+    if not (
+        n > 0 and 0 <= y <= n and 0 <= orig_pos <= orig_n <= n and 0 <= edit_n <= n
+    ):
+        raise ValueError("Inconsistent conditional totals")
+    if not edit_n:
+        return dict(low=None, high=None, direction="unresolved")
+    a, b = max(0, y - (n - edit_n)), min(y, edit_n)
+    left = a * orig_n - orig_pos * edit_n
+    right = b * orig_n - orig_pos * edit_n
+    if not orig_n:
+        status = "unresolved"
+    elif right < 0:
+        status = "must decrease"
+    elif left > 0:
+        status = "must increase"
+    elif left == right:
+        status = "same only"
+    elif right == 0:
+        status = "no increase"
+    elif left == 0:
+        status = "no decrease"
+    else:
+        status = "either direction"
+    return dict(low=a / edit_n, high=b / edit_n, direction=status)
+
+
+def annotate(r):
+    """Keep empirical constraints distinct from statistical evidence."""
+    if not r["qualified"]:
+        return
+    for g in r["groups"]:
+        g.update(
+            implications(
+                r["n"], r["t01"] + r["t11"], g["orig_n"], g["orig_pos"], g["edit_n"]
+            )
+        )
+        if r["original"]:
+            g.update(original_range(r["original"]["cells"], g["group"]))
+
+
 def joint_counts(row, joint):
     if not row["qualified"]:
         raise ValueError("This edit has no selected pair")
@@ -103,12 +177,18 @@ def describe(r, *, joint=None, archive=False):
     print(
         f"\n  Edited molecules with both events   {r['t11']}   Possible from averages   {lo} to {hi}"
     )
+    print("  With the original pairs known, what do the edited averages allow?")
     for g in r["groups"]:
         if g["low"] is not None:
             label = state(r["x_event"] if g["group"] else 1 - r["x_event"])
             print(
                 f"    Y when {r['x']} is {label:<10}    {percent(g['low'])} to {percent(g['high'])}   predicted {percent(g['changed'])}"
             )
+            print(f"      Direction at these counts    {g['direction']}")
+            if g["odds"] is not None:
+                print(
+                    f"      Keeping the original odds ratio predicts {percent(g['odds'])}."
+                )
     if joint is not None:
         a, b, c, d = joint_counts(r, joint)
         print(
@@ -126,6 +206,19 @@ def describe(r, *, joint=None, archive=False):
         print(
             f"\n  Original measurements   {support['complete']} of {support['measured']} have both calls."
         )
+        print("  How much can missing calls alone change the measured group rates?")
+        for g in r["groups"]:
+            label = state(r["x_event"] if g["group"] else 1 - r["x_event"])
+            observed = f"{g['measured_pos']}/{g['measured_n']}"
+            span = (
+                f"{percent(g['measured_low'])} to {percent(g['measured_high'])}"
+                if g["measured_max_n"]
+                else "unavailable"
+            )
+            possible = "   group can be empty" if not g["measured_min_n"] else ""
+            print(
+                f"    Y when {r['x']} is {label:<10}    {observed:>8} complete    {span}{possible}"
+            )
         if "gap" in support:
             print(
                 f"  Smallest joint discrepancy after filling gaps   {percent(support['gap'])} (sample frequencies)."

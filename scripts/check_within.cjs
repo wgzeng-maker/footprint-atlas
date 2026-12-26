@@ -61,6 +61,8 @@ async function inspect(browser, filename) {
       assert.deepEqual(values,[1396,372,1041,3520]);
       assert.match(await read('coverage'), /93 of 151/);
       assert.match(await read('support'), /unresolved/);
+      assert.match(await read('measured'), /19 \/ 35/);
+      assert.match(await read('branches'), /allow a rise or a drop/);
       assert.match(await read('quality'), /2\.21 points/);
     }
   }
@@ -71,6 +73,12 @@ async function inspect(browser, filename) {
   assert.equal(await read('edit'), selected.key);
   await page.fill('#search','');
   if (!selected.demo) {
+    if (selected.key === 'R02-G1404T') {
+      await page.selectOption('#filter','informative');
+      assert.equal(await page.locator('#list button').count(), 1);
+      await page.selectOption('#filter','conditional');
+      assert.equal(await page.locator('#list button').count(), selected.sample ? 2 : 4);
+    }
     for (const status of ['no selection','did not repeat','signs only','row candidate']) {
       await page.selectOption('#filter',status);
       const expected = await page.evaluate(s => doc.edits.filter(r => r.status === s).length,status);

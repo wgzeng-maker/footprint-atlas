@@ -23,6 +23,8 @@
     <label>Which edits to show<select id="filter">
       <option value="any">All results</option>
       <option value="row candidate">Row-based candidates</option>
+      <option value="conditional">Any group with a supported drop</option>
+      <option value="informative">Drop needing the edited pair</option>
       <option value="signs only">Signs only</option>
       <option value="did not repeat">Did not repeat</option>
       <option value="no selection">No pair selected</option>
@@ -64,7 +66,7 @@
         </section>
         <section class="panel">
           <h2>What did the experiment see?</h2>
-          <p id="coverage"></p><p id="support"></p>
+          <p id="coverage"></p><div id="measured"></div><p id="support"></p>
           <details><summary>Counts behind this comparison</summary><div id="counts"></div></details>
           <details><summary>Evidence and assumptions</summary><div id="quality"></div></details>
         </section>
@@ -76,6 +78,7 @@
       <p>The first 64 draws select one ordered pair per single edit. We choose which call to track at each position. The screen looks for an increase in the first event, a decrease in the second, and positive association between them on the original sequence. If only group sizes changed, the second event would have increased.</p>
       <p>Later draws check the same directions. “Signs only” means the three signs recurred but the full rule did not pass. A row-based candidate passes the adjusted directional test assuming independent paired draws. Its two sample averages also admit a fixed response if the joint readings are discarded. Neither condition establishes a change in molecular interaction.</p>
       <p>One group can gain members while the rate inside it falls. The first contribution uses the original rates at the edited group sizes. The second weights changes in those rates by the edited group sizes. The two add to the overall change.</p>
+      <p>The separate group test searches for a drop in the second event in either group. A supported drop passes a simultaneous bound assuming independent prediction rows. “Drop needing the edited pair” means that at the original paired counts and the edited site totals, a rise and a fall were both possible. The block test and experiment can still be inconclusive.</p>
       <p>Original means unedited DNA. All edit effects in this report are simulations. Pairing draws by their random seed reduces noise. These are separate samples, with no biological time axis.</p>
     </details>
   </main>

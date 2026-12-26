@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stdout, redirect_stderr
 import csv
+from itertools import combinations_with_replacement, product
 import gzip
 import io
 import json
@@ -267,6 +268,66 @@ class Within(unittest.TestCase):
                 scan.supplements([])
         with self.assertRaises(ValueError):
             web.render("{}", view="../bad")
+
+    def test_missing_bounds_attainable(self):
+        outcomes = ("00", "01", "10", "11", "0x", "1x", "x0", "x1", "xx")
+
+        def allowed(t):
+            return [
+                q
+                for q in outcomes[:4]
+                if all(v == "x" or v == b for v, b in zip(t, q, strict=True))
+            ]
+
+        for rows in combinations_with_replacement(outcomes, 4):
+            cells = [rows.count(s) for s in outcomes]
+            completed = list(product(*(allowed(r) for r in rows)))
+            for g in (0, 1):
+                result = view.original_range(cells, g)
+                groups = [
+                    [q[1] for q in option if q[0] == str(g)] for option in completed
+                ]
+                rates = [group.count("1") / len(group) for group in groups if group]
+                sizes = list(map(len, groups))
+                self.assertEqual(result["measured_min_n"], min(sizes))
+                self.assertEqual(result["measured_max_n"], max(sizes))
+                self.assertEqual(result["measured_low"], min(rates, default=None))
+                self.assertEqual(result["measured_high"], max(rates, default=None))
+
+    def test_edited_directions_are_exact(self):
+        seen = set()
+        n = 6
+        categories = {
+            (-1,): "must decrease",
+            (1,): "must increase",
+            (0,): "same only",
+            (-1, 0): "no increase",
+            (0, 1): "no decrease",
+            (-1, 1): "either direction",
+        }
+        for original in range(1, n + 1):
+            for count in range(original + 1):
+                for size in range(1, n + 1):
+                    for total in range(n + 1):
+                        allowed = [
+                            v for v in range(size + 1) if 0 <= total - v <= n - size
+                        ]
+                        shifts = [v * original - count * size for v in allowed]
+                        names = {int(a > 0) - int(a < 0) for a in shifts}
+                        if min(names) < 0 < max(names):
+                            names.discard(0)
+                        result = view.implications(n, total, original, count, size)
+                        self.assertEqual(
+                            result["direction"], categories[tuple(sorted(names))]
+                        )
+                        self.assertEqual(
+                            (result["low"], result["high"]),
+                            (min(allowed) / size, max(allowed) / size),
+                        )
+                        seen.add(result["direction"])
+        self.assertEqual(seen, set(categories.values()))
+        self.assertEqual(view.implications(5, 5, 0, 0, 3)["direction"], "unresolved")
+        self.assertEqual(view.implications(5, 4, 3, 0, 0)["direction"], "unresolved")
 
     def test_weights_and_tie(self):
         for n in (1, 2, 80, 742):

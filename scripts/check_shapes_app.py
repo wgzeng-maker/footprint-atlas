@@ -83,7 +83,16 @@ def verify(doc, prior):
                 "Unexpected support",
             )
             if g["row_bound"]:
-                bound.append((key, i, g["low"] < g["orig"] < g["high"]))
+                check(
+                    g["direction"] in {"must decrease", "either direction"},
+                    "Unexpected direction",
+                )
+                check(
+                    (g["direction"] == "either direction")
+                    == (float(r["low"]) < r["orig"] < float(r["high"])),
+                    "Conditional rate span",
+                )
+                bound.append((key, i, g["direction"] == "either direction"))
         if study.pop("candidate"):
             candidates.append(key)
         compare(study, a, key)

@@ -8,7 +8,7 @@ import numpy as np
 
 from . import data, shapes, within as fit, group_change as groups, store, pair_gap
 from .core import check
-from .within_view import LABEL
+from .within_view import LABEL, annotate
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE / "_engine"
@@ -100,7 +100,6 @@ def evaluate_groups(first, last, tests):
     n = len(x)
     counts = fit.counts(x)
     m, b = y[:, 0].mean(), y[:, 1].mean()
-    limits = groups.intervals(m, b) if 0 < m < 1 else None
     odds = (
         groups.fixed_odds(counts, m, b)
         if min(counts) > 0 and 0 < m < 1 and 0 < b < 1
@@ -124,8 +123,6 @@ def evaluate_groups(first, last, tests):
             edit_pos=int(c.sum()),
             orig=float(a.mean()) if len(a) else None,
             changed=float(c.mean()) if len(c) else None,
-            low=float(limits[group][0]) if limits else None,
-            high=float(limits[group][1]) if limits else None,
             odds=float(odds[group]) if odds else None,
             original_fraction=len(a) / n,
             edited_fraction=len(c) / n,
@@ -191,6 +188,7 @@ def review(w, grid, k, more, minimum, tests):
         original=original(grid, pick, last[0]),
         **score,
     )
+    annotate(row)
     return row
 
 
