@@ -40,7 +40,8 @@ def heading():
     print("   " + "     ".join(r["region"] for r in sites))
     print("\n14-11    One position agreed with the short label on 61 of 62 reads.")
     print(" 7-14    The position totals alone even allow the direction to flip.")
-    print(" model   Did saved SMFNet profiles find the best locations?")
+    print(" model   Did saved SMFNet profiles locate a change?")
+    print(" links   What disappears when we separate the marks?")
     print("\nTry   python3 -S review.py patches 14-11")
     print("      python3 -S review.py patches model")
 
@@ -68,6 +69,48 @@ def forecast():
 
 def display(num, den):
     return f"{num}/{den}" if den else "no rows"
+
+
+def linkage():
+    gaps = next(
+        r
+        for r in data(OUT / "gaps.csv")
+        if r["panel"] == "additional" and r["family"] == "short"
+    )
+    print("MEASURED HUMAN DNA    What disappears when we separate the marks?")
+    print("In each 15-base stretch, count a molecule as LOW if fewer than half")
+    print("the selected positions show protection. Keep each version separate.")
+    print(f"Average within regions, then over {gaps['n']} regions.\n")
+    for key, label in (
+        ("observed", "Marks on their own molecules"),
+        ("shuffled", "Same counts, mixed molecules"),
+    ):
+        a, b = [100 * (1 - float(gaps[key + "_" + v])) for v in ("high", "low")]
+        print(f"{label:30} {'#' * round(a + b):30} {a:.2f} - {b:.2f}%")
+    print("Each # is half a percentage point. Ranges allow missing calls.")
+    print("Mixing is a calculation from the real counts. It discards the link")
+    print("between marks on the same molecule. Both bars use measured data.")
+    print("\nCan we predict the pattern from DNA?  Root mean squared error, points")
+    print("                                   How common    Version difference")
+    scores = [r for r in data(OUT / "performance.csv") if r["family"] == "short"]
+    for name, title in (
+        ("independent", "Independent positions"),
+        ("calibrated", "Adjusted average"),
+        ("mix", "Shared or independent"),
+    ):
+        items = [
+            r
+            for r in scores
+            if r["baseline"] == ("independent" if name == "mix" else name)
+        ]
+        x, y = [
+            100 * float(r["mix_rmse" if name == "mix" else "other_rmse"]) for r in items
+        ]
+        print(f"{title:<34} {x:>9.2f} {y:>20.2f}")
+    print("We fitted the adjustments on 44 other regions from the same study.")
+    print("The shared model helps with frequency versus independence. The")
+    print("adjusted average comes close. Both give similar errors for changes.")
+    print("These forecasts use position scores from SMFNet and our own rules.")
 
 
 def one(key):
@@ -166,5 +209,7 @@ def show(key=None):
         heading()
     elif key == "model":
         forecast()
+    elif key == "links":
+        linkage()
     else:
         one(key)

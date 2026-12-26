@@ -171,10 +171,7 @@ def check_observed(row, pos, sets, masks=()):
 def multiply(poly, pair):
     """Add one site's factor (denominator - numerator) + numerator z."""
     x, d = pair
-    ones = [x * v for v in poly]
-    return [
-        ((v << (d.bit_length() - 1)) - u) + w for v, u, w in zip(poly, ones, [0] + ones)
-    ] + [ones[-1]]
+    return [(d - x) * u + x * v for u, v in zip(poly + [0], [0] + poly, strict=True)]
 
 
 def divide(poly, pair):
@@ -195,11 +192,11 @@ def divide(poly, pair):
 
 
 def exact_slide(u, a, b):
-    # Every finite binary floating-point input is a dyadic rational. Track
-    # the integer coefficients and a single common power-of-two denominator.
-    vals = [float(v).as_integer_ratio() for v in u]
+    # Input probabilities can be binary floats or exact empirical fractions.
+    vals = [v.as_integer_ratio() for v in u]
     poly = [1]
-    left = right = bits = 0
+    left = right = 0
+    den = 1
     total = Fraction()
     independent = []
     mean = []
@@ -207,7 +204,7 @@ def exact_slide(u, a, b):
         while left < start and left < right:
             pair = vals[left]
             poly = divide(poly, pair)
-            bits -= pair[1].bit_length() - 1
+            den //= pair[1]
             total -= Fraction(*pair)
             left += 1
         if left < start:
@@ -216,10 +213,10 @@ def exact_slide(u, a, b):
             pair = vals[right]
             poly = multiply(poly, pair)
             total += Fraction(*pair)
-            bits += pair[1].bit_length() - 1
+            den *= pair[1]
             right += 1
-        require(len(poly) == stop - start + 1 and sum(poly) == 1 << bits, "Slide mass")
-        independent.append(Fraction(sum(poly[len(poly) // 2 :]), 1 << bits))
+        require(len(poly) == stop - start + 1 and sum(poly) == den, "Slide mass")
+        independent.append(Fraction(sum(poly[len(poly) // 2 :]), den))
         mean.append(total / int(stop - start))
     return independent, mean
 
@@ -237,6 +234,7 @@ def frequencies(pos, p, width):
     return (
         starts,
         lengths,
+        np.asarray([x, y], dtype=float).transpose(1, 0, 2),
         {
             name: np.asarray(
                 [v - u for u, v in zip(x[i], y[i], strict=True)], dtype=object
@@ -246,7 +244,95 @@ def frequencies(pos, p, width):
     )
 
 
+def score_placements(
+    pos, p, groups, start, lengths, width, q, all_scores, calibration, loc
+):
+    """Check measured frequencies, exact shuffles, predictors and errors at every start."""
+
+    def same(value, row, key):
+        require(abs(float(row[key]) - value) < 1e-10, "Placement comparison " + key)
+
+    require(int(loc["spans"]) == len(start), "Missing spans")
+    a = np.searchsorted(pos, start)
+    b = a + lengths
+    measured = []
+    for state in (False, True):
+        stats = []
+        shuffle = []
+        for pair in groups:
+            raw = []
+            shuffled = []
+            for x in pair:
+                mat = x != 0 if state else x == 1
+                grid = np.zeros((len(mat), 1024), dtype=int)
+                grid[:, pos + 512] = mat
+                count = slide(grid, width)[:, start + 512]
+                raw.append((2 * count >= lengths).mean(0))
+                totals = (Fraction(int(n), len(mat)) for n in mat.sum(0))
+                expected = exact_slide(totals, a, b)[0]
+                shuffled.append(list(map(float, expected)))
+            stats.append(raw)
+            shuffle.append(shuffled)
+        val = np.mean(stats, axis=0)
+        measured.append(val)
+        end = "high" if state else "low"
+        same(val.mean(), loc, "observed_" + end)
+        same(np.mean(shuffle), loc, "shuffled_" + end)
+    lo, hi = measured
+    mid = (lo + hi) / 2
+    independent, avg = q
+    same(independent.mean(), loc, "independent")
+    same(np.all(independent > 0.999, axis=0).mean(), loc, "both_certain")
+    same(avg.mean(), loc, "mean")
+    # Select kth largest by partial sort.
+    common = np.column_stack(
+        [
+            np.partition(p[:, i:j], j - i - (j - i + 1) // 2, axis=1)[
+                :, -((j - i + 1) // 2)
+            ]
+            for i, j in zip(a, b, strict=True)
+        ]
+    )
+    shift = common - independent
+    for key, matrix in (
+        ("mean2", avg**2),
+        ("response", mid),
+        ("product", avg * mid),
+        ("slope", shift * (mid - independent)),
+        ("curve", shift**2),
+    ):
+        same(matrix.mean(), loc, key)
+    models = {
+        "common": common,
+        "independent": independent,
+        "mean": avg,
+        "constant": np.full_like(avg, float(calibration["constant"])),
+        "calibrated": np.clip(
+            avg * float(calibration["slope"]) + float(calibration["intercept"]), 0, 1
+        ),
+    }
+    interp = independent + shift * float(calibration["weight"])
+    for (goal, baseline), saved in all_scores.items():
+        x, y = models[baseline], interp
+        if goal == "difference":
+            x, y = x[1] - x[0], y[1] - y[0]
+            endpoints = lo[1] - hi[0], hi[1] - lo[0]
+        else:
+            endpoints = lo, hi
+        target = (endpoints[0] + endpoints[1]) / 2
+        same(np.mean((x - target) ** 2), saved, "other")
+        same(np.mean((y - target) ** 2), saved, "mix")
+        gain = np.stack([(x - u) ** 2 - (y - u) ** 2 for u in endpoints])
+        same(gain.min(0).mean(), saved, "low")
+        same(gain.max(0).mean(), saved, "high")
+
+
 def profiles(cache):
+    errors = defaultdict(dict)
+    for r in data(OUT / "losses.csv"):
+        errors[r["region"], r["family"]][r["goal"], r["baseline"]] = r
+    coefficients = {r["family"]: r for r in data(OUT / "coefficients.csv")}
+    locations = {(r["region"], r["family"]): r for r in data(OUT / "placements.csv")}
     records = defaultdict(dict)
     for r in data(OUT / "profiles.csv.gz"):
         records[r["region"]][r["family"], r["rank"], r["target"]] = r
@@ -259,7 +345,19 @@ def profiles(cache):
                 lengths = np.ones(len(pos), dtype=int)
                 scores = {"independent": p[1] - p[0]}
             else:
-                start, lengths, scores = frequencies(pos, p, width)
+                start, lengths, predicted, scores = frequencies(pos, p, width)
+                score_placements(
+                    pos,
+                    p,
+                    groups,
+                    start,
+                    lengths,
+                    width,
+                    predicted,
+                    errors.pop((key, name)),
+                    coefficients[name],
+                    locations.pop((key, name)),
+                )
             for mode, delta in scores.items():
                 selected = group[name, mode, "selected"]
                 i = (start == int(selected["left"])).nonzero()[0].item()
@@ -293,7 +391,7 @@ def profiles(cache):
                         "Profile score",
                     )
                     check_observed(r, pos, sets)
-    require(not records, "Profile selection incomplete")
+    require(not (records or errors or locations), "Profile selection incomplete")
     print("83 regions checked by independent polynomial evaluation", flush=True)
 
 
