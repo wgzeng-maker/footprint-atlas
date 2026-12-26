@@ -1,6 +1,7 @@
 """Direct audit of the low-dose calibration pair against both GEO references."""
 
 import argparse
+import csv
 import io
 import gzip
 import re
@@ -10,10 +11,12 @@ from activation.extract import require
 from activation.tables import table
 from expression import source
 from . import reads, spike_source, panel_reads, recount
-from .source import library_table
+from .source import ROOT
+from .costa import libraries
 from .run import OUT
 
 METHODS = ("gapped", "converted", "exact_short")
+FILE = ROOT / "short_reads.csv.gz"
 
 
 def layout(data):
@@ -66,6 +69,7 @@ def recount_pair(row, ref, first, second):
     short, long, positions, neutral = layout(ref)
     n = 0
     out = {(j, k): np.zeros(5 + len(positions), int) for j in (0, 1) for k in METHODS}
+    hist = {key: np.zeros(1 << 14, dtype=np.int64) for key in out}
     for lo, hi in reads.batches(io.BytesIO(first), io.BytesIO(second), batch=8192):
         n += len(lo)
         tags, cost, x = projected(lo, hi, short, long)
@@ -88,6 +92,7 @@ def recount_pair(row, ref, first, second):
                 (y[use, :7] == reads.C).sum(),
             ]
             counts[5:] += (y[use] == reads.C).sum(axis=0)
+            np.add.at(hist[j, k], (y[use] == reads.C) @ panel_reads.POWERS, 1)
     require(n == int(row["pairs"]), "Paired count")
     result = []
     for (j, k), values in out.items():
@@ -95,6 +100,9 @@ def recount_pair(row, ref, first, second):
         require(
             marks == values[5:12].sum() and assigned >= kept > 0, "Calibration support"
         )
+        h = hist[j, k]
+        nz = np.flatnonzero(h)
+        require(h.sum() == kept, "Total patterns")
         result.append(
             dict(
                 run=row["run"],
@@ -109,9 +117,29 @@ def recount_pair(row, ref, first, second):
                 residual_calls=support,
                 residual=float(background / support),
                 profile="|".join(map(str, values[5:])),
+                codes="|".join(map(str, nz)),
+                counts="|".join(map(str, h[nz])),
             )
         )
     return result
+
+
+def stored():
+    with gzip.open(FILE, "rt", encoding="ascii", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def finish(rows, write=False):
+    require(len(rows) == 96, "Incomplete run list")
+    # Keep the original pilot verification as an independent check.
+    pilot = [
+        {k: v for k, v in r.items() if k not in ("codes", "counts")} for r in rows[:12]
+    ]
+    table("spike_reads", pilot, directory=OUT)
+    raw = source.content(rows)
+    if write:
+        FILE.write_bytes(gzip.compress(raw, mtime=0))
+    require(gzip.decompress(FILE.read_bytes()) == raw, "Different raw patterns")
 
 
 def main():
@@ -119,6 +147,7 @@ def main():
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--directory", type=Path)
     src.add_argument("--download", action="store_true")
+    p.add_argument("--run", help="Check one run against the stored panel")
     p.add_argument("--write", action="store_true")
     args = p.parse_args()
     ref = source.get_bytes(
@@ -126,21 +155,26 @@ def main():
         source.REF,
     )
     out = []
-    for r in library_table():
-        if r["study"] == "costa":
-            out.extend(recount_pair(r, ref, *recount.pair(r, args.directory)))
-    table("spike_reads", out, args.write, directory=OUT)
-    for k in METHODS:
-        a, b, c, d = [r["down"] for r in out if r["method"] == k]
-        print(
-            k,
-            "reporter",
-            f"{c - a:+.2%}",
-            "control",
-            f"{d - b:+.2%}",
-            "difference",
-            f"{c - a - d + b:+.2%}",
+    inputs = libraries()
+    if args.run:
+        inputs = [r for r in inputs if r["run"] == args.run]
+        require(
+            len(inputs) == 1 and not args.write,
+            "Single run requires a known library without --write",
         )
+    saved = [] if args.write else stored()
+    for r in inputs:
+        part = recount_pair(r, ref, *recount.pair(r, args.directory))
+        if not args.write:
+            require(
+                source.content(part)
+                == source.content([v for v in saved if v["run"] == r["run"]]),
+                "Different raw comparison",
+            )
+        out.extend(part)
+        print(r["run"], "checked", flush=True)
+    if not args.run:
+        finish(out, args.write)
 
 
 if __name__ == "__main__":

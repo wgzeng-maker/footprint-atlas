@@ -90,6 +90,30 @@ def ena(accession):
         return list(csv.DictReader(io.TextIOWrapper(res), delimiter="\t"))
 
 
+def fastq_fields(x, study, group, rep, name):
+    n = int(x["read_count"])
+    require(int(x["base_count"]) == n * 609, "Different read coverage")
+    key = x["run_accession"]
+    record = dict(study=study, group=group, rep=rep, sample=name, run=key, pairs=n)
+    for j, (where, size, md) in enumerate(
+        zip(
+            *(x[k].split(";") for k in ("fastq_ftp", "fastq_bytes", "fastq_md5")),
+            strict=True,
+        ),
+        1,
+    ):
+        require(
+            where.startswith("ftp.sra.ebi.ac.uk/vol1/fastq/")
+            and where.endswith(f"/{key}_{j}.fastq.gz"),
+            "Filename mismatch",
+        )
+        record[f"url{j}"] = "https://" + where
+        record[f"bytes{j}"] = int(size)
+        record[f"md5_{j}"] = md
+    require(j == 2, "Paired reads required")
+    return record
+
+
 def make_inputs(metadata, runs, *, calibration=True):
     out = []
     pilot = [(v, 1, k) for k, v in COSTA.items()] if calibration else []
@@ -109,26 +133,7 @@ def make_inputs(metadata, runs, *, calibration=True):
             )
         else:
             require(x["library_strategy"] == "AMPLICON", "Wrong assay")
-        n = int(x["read_count"])
-        require(int(x["base_count"]) == n * 609, "Different read coverage")
-        key = x["run_accession"]
-        record = dict(study=study, group=group, rep=rep, sample=name, run=key, pairs=n)
-        for j, (where, size, md) in enumerate(
-            zip(
-                *(x[k].split(";") for k in ("fastq_ftp", "fastq_bytes", "fastq_md5")),
-                strict=True,
-            ),
-            1,
-        ):
-            require(
-                where.startswith("ftp.sra.ebi.ac.uk/vol1/fastq/")
-                and where.endswith(f"/{key}_{j}.fastq.gz"),
-                "Filename mismatch",
-            )
-            record[f"url{j}"] = "https://" + where
-            record[f"bytes{j}"] = int(size)
-            record[f"md5_{j}"] = md
-        require(j == 2, "Paired reads required")
+        record = fastq_fields(x, study, group, rep, name)
         out.append(record)
     require(len({r["run"] for r in out}) == len(out), "Duplicate public runs")
     if calibration:
