@@ -9,8 +9,11 @@ PYTHON ?= python3
 .PHONY: ordering ordering-check ordering-edits ordering-reporters
 .PHONY: patches patches-sources
 .PHONY: combinations-check combinations combinations-recount
+.PHONY: evidence-check evidence-reporters evidence-mouse evidence
 
 demo:
+	$(PYTHON) -S review.py swaps
+	$(PYTHON) -S review.py recheck measured
 	$(PYTHON) -S review.py combinations W04-C1211G+G1216A
 	$(PYTHON) -S review.py patches links
 	$(PYTHON) -S review.py order
@@ -29,7 +32,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -51,6 +54,54 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+evidence-check:
+	$(PYTHON) -S review.py recheck
+	$(PYTHON) -S review.py recheck measured
+	$(PYTHON) -S review.py recheck R01-A976T
+	$(PYTHON) -S review.py swaps
+	$(PYTHON) -S review.py swaps time
+	$(PYTHON) -S review.py swaps links
+	$(PYTHON) -S review.py reuse
+	$(PYTHON) -S scripts/swap_figures.py
+	$(PYTHON) -S -m swaps.audit
+	$(PYTHON) -S -m swaps.scores
+	$(PYTHON) -S -m swaps.inside
+	$(PYTHON) -S -m swaps.application --rebuild
+	$(PYTHON) -S -m reuse.audit
+	$(PYTHON) -S -m reuse.scores
+	$(PYTHON) -S -m recheck.audit
+	$(PYTHON) -S -m recheck.predict
+	$(PYTHON) -S -m recheck.separate
+	$(PYTHON) -S -m recheck.extra
+
+evidence-reporters evidence-mouse: export OPENBLAS_NUM_THREADS=1
+evidence-reporters evidence-mouse: export MKL_NUM_THREADS=1
+evidence-reporters evidence-mouse: export OMP_NUM_THREADS=1
+evidence-reporters:
+	$(PYTHON) -m unittest -q swaps.test_study reuse.test_reuse
+	$(PYTHON) -m reuse.analysis
+	$(PYTHON) -m reuse.size
+	$(PYTHON) -m swaps.forecast
+	$(PYTHON) -m swaps.limits
+	$(PYTHON) -m swaps.holdout
+	$(PYTHON) -m swaps.course
+	$(PYTHON) -S -m swaps.links
+	$(PYTHON) -S -m swaps.depth
+	$(PYTHON) -S -m swaps.baseline
+	$(PYTHON) -S -m swaps.neighbors
+	$(PYTHON) -m swaps.mix
+
+evidence-mouse:
+	$(PYTHON) -m unittest -q recheck.test_reference
+	$(PYTHON) -m recheck.screen
+	$(PYTHON) -m recheck.reference
+	$(PYTHON) -m recheck.coverage
+	$(PYTHON) -m recheck.witness
+	$(PYTHON) -m recheck.same
+	$(PYTHON) -m recheck.span
+
+evidence: evidence-check evidence-mouse evidence-reporters
 
 combinations-check:
 	$(PYTHON) -S -m combinations.study
@@ -250,7 +301,7 @@ reporter-check:
 reporters: export OPENBLAS_NUM_THREADS=1
 reporters: export MKL_NUM_THREADS=1
 reporters: export OMP_NUM_THREADS=1
-reporters: reporter-check
+reporters: reporter-check evidence-mouse evidence-reporters
 	$(PYTHON) -m unittest -q activation.test_activation expression.test_expression
 	$(PYTHON) -m unittest -q exposure.test_exposure mixtures.test_geometry mixtures.test_spatial mixtures.test_response mixtures.test_matching mixtures.test_stability
 	$(PYTHON) -m activation.run
@@ -330,6 +381,7 @@ reproduce: audit replication human variants transfer hidden field reference work
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/swap_figures.py --write
 	$(PYTHON) -S scripts/patch_figures.py --write
 	$(PYTHON) -S scripts/order_figures.py --write
 	$(PYTHON) -m ordering.application --write
