@@ -1,0 +1,9 @@
+# Which changes could enter the historical comparison?
+
+A comparison between a prediction and a simple CTCF score is difficult to interpret if we omit strong motif changes by construction. The [ten-window measurement audit](../visibility/SELECTION.md) established that all 66 substitutions at directly recorded cytosines were excluded from that screen. Here we extend the design audit to the 68 central and 49 paired windows, counting motif *placements*, including the 49 second matches. These differ from the ten R windows.
+
+* Verify the original score, strand, lead, bit loss and upstream rule against the archived reference crop and the corresponding JASPAR matrices. For the upstream scan only, distinguish changes for which the original crop cannot verify the full search. Preserve the historical assignments.
+* For each supplied placement, enumerate the possible single substitutions within the match. Count how many preserve the entire readout grid, add sites only, lose sites only or do both. Show which positions are directly measurable in the original. Record each placement's size of the opportunity set and how often the eligibility restriction excludes **all** substitutions tied for the largest score loss. For a sensitivity check also tally positive score losses and losses of at least three bits. Keep repeated placements separate when summarizing by panel, then offer a unique-placement check.
+* Compute the difference between the largest score loss and the largest among assay-compatible substitutions. Use the same placement on both DNA versions. This is about the design and a rough motif score. It cannot recover unmeasured effects. Do not infer the sign of any omitted change in accessibility, or use a score loss as proof of binding loss.
+
+The assignment sheet and score summaries use local positions only. No new inference or genome-wide search is part of this check.
