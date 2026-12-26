@@ -2,7 +2,25 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · How should we label a molecule?
+## Current review · 26 December 2026 · When do the links matter?
+
+**Keep the molecules and use a simple first screen.** Across the additional 39 measured regions, the less protected group averaged 13.5% in 15-base stretches. Shuffling marks among molecules with every position total fixed gave 6.0%. A correction for dependence helped predict group size. It gave little advantage over a calibrated average for predicting changes between DNA versions.
+
+![A single call gave the same answer as the whole four-position label on 61 of 62 check molecules.](patches/anchor.svg)
+
+* **236 measured regions.** Seven rules passed, all at the three regions already found by one position. In 7-14 the position totals alone allow the direction of the 15-base change to reverse. In 14-11 they force an increase. The full molecules tell us different amounts in these two cases.
+* **44 and 39 regions with saved SMFNet profiles.** The initial advantage of the independent threshold ranking over a position across the variant disappeared on the other 39 regions. We caught numerical cancellation in the long-span calculation and corrected 13 choices. All rankings now agree with exact integer polynomial calculations for the stored inputs.
+* **Evidence limit.** Only 31 of 319 selected short spans could reach the all-site follow-up threshold at the observed complete-case constraints. None passed. Changing every missing call in the most favorable or adverse way left the panel decisions intact. This does not establish that site averages explain every biological change.
+
+```sh
+python3 -S review.py patches links
+python3 -S review.py patches 7-14
+python3 -S review.py patches model
+```
+
+[Interpretation](patches/README.md) · [Plans and proofs](patches/METHODS.md) · [Your own counts](footprint_atlas/USAGE.md#inspect-a-stretch) · [Recount](docs/reproduce.md#protected-stretches)
+
+## 26 December 2026 · How should we label a molecule?
 
 **Keep the simple screen. Hold new inference.** An automatic search across all eligible positions found 19 repeatable predicted increases when allowed to choose one or two sites. One site alone flagged 17 of those. Both additional hits and the largest apparent effects need a measurement check.
 

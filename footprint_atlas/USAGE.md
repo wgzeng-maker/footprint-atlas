@@ -44,6 +44,37 @@ In that example only 87 of 122 measured original molecules have both calls. Amon
 
 The [pairing benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/pairing/README.md) uses this summary to score forecasts on original DNA. The standard pilot and confirmation thresholds are unchanged.
 
+## Inspect a stretch
+
+Use `patch` to ask how many molecules reach a threshold and how much of that answer could be inferred if only the separate position counts survived. A molecule is high when at least half the selected positions are protected by default. Set `--threshold` to choose the minimum **number** of protected positions.
+
+```sh
+footprint-atlas patch --demo --witness
+footprint-atlas patch --totals 4 2 2 2 --threshold 2 --witness
+footprint-atlas patch --table counts.csv --sites 10 14 21 --anchor 14 --exact
+```
+
+The second command describes four molecules with protection counts of two at each of three positions. Between one and three molecules can satisfy the label. Both endpoints are attainable. The example arrangements constructed by `--witness` serve as mathematical checks. They do not recover the missing observations.
+
+For the last command, a file named `counts.csv` could contain
+
+```csv
+pattern,first,second
+110,3,4
+010,2,1
+?01,2,0
+111,1,2
+000,2,3
+```
+
+Use `1` for protected, `0` for accessible and `?` for unknown. Supply counts from the same aligned positions and do not encode missing calls as zero. The recorded-row range allows either interpretation of missing marks on those molecules. The wider position-only range also discards which readings were linked. Neither is a sampling interval. The change is second minus first. Add `--json` for machine-readable output with the independent-shuffle expectation.
+
+`--input` with `--edit` and optional `--sites` accepts the measured JSON or HDF5 inputs supported by `order`. Verify which sites are shared and outside the guard. Without `--sites` the measured adapter uses all shared retained positions, potentially spanning gaps. For CSV tables the default position names run from 1 to the width. The calculator never infers a protein or a continuous protected interval from the label.
+
+**Optional tests use complete rows only** and assume independent samples in a single stratum. `--anchor` fixes the selected position's totals. `--exact` fixes every position total and the pooled histogram of patterns under the [additive version model](https://github.com/wgzeng-maker/footprint-atlas/blob/main/patches/METHODS.md#what-would-count-as-extra-evidence). Both give unadjusted two-sided p-values, twice the smaller inclusive tail capped at one. Pick sites and thresholds before looking at the test rows. For a complex design keep batches and orientations separate as in the research example.
+
+The exact allocation problem can grow exponentially. The small-table CLI limits a nontrivial search to 96 encoded bits, 400 patterns and 4,096 complete rows in total. `--max-states` changes the default budget of two million visited states. Omit `--exact` for the threshold bounds alone. The [measured study](https://github.com/wgzeng-maker/footprint-atlas/blob/main/patches/README.md) uses separate checks, one-sided directions chosen earlier and an explicit missing-call analysis.
+
 ## Compare protection rules
 
 **For saved predictions**, use `labels`. It checks every common eligible position for each single substitution. You can compare the best one-site definition, a minimum number of protected positions, a definition using up to two sites and any increasing rule. An increasing rule that is true stays true when more positions become protected. The last family can contain many alternative groups of positions. A close fit on the first draws is common. Use the later checks and the range across equally good definitions.

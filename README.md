@@ -2,9 +2,25 @@
 
 **When a DNA letter changes, which patterns become more common on single molecules? Which parts of that prediction could the experiment actually see?**
 
-Footprint Atlas compares saved single-molecule footprint predictions or measured reads. It scans eligible sites, pairs and triples. Its networks show how common each protection pattern is and what changes inside each group. The maps keep missing measurements visible.
+Footprint Atlas compares saved single-molecule footprint predictions or measured reads. It scans positions, pairs, triples and stretches of DNA. Its networks show how common each protection pattern is and what changes inside each group. The maps keep missing measurements visible.
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
+
+## What would we lose by keeping only position averages?
+
+In 39 measured human regions, **13.5%** of molecules on average had low protection in a 15-base stretch. Redistributing the marks among molecules while preserving every position count gives **6.0%**. A lab that saves only the averages loses the information needed to count that group.
+
+![A diagram of two ways to distribute identical totals across four molecules, followed by the measured 13.5 percent and shuffled 6.0 percent comparison.](patches/marks.svg)
+
+**[Read the measured result](patches/README.md)** · [What the calculator proves](patches/METHODS.md) · [Check the two model panels](patches/README.md#can-smfnet-tell-us-where-to-look)
+
+Keeping the links matters for counting patterns. **Screening for differences between DNA versions is a separate question.** Across 236 other human regions, all seven adjusted flags came from the same three regions found by reading one position at a time. These are naturally occurring DNA differences. The mouse edits below are model predictions.
+
+```sh
+python3 -S review.py patches links
+python3 -S review.py patches 14-11
+python3 -S -m footprint_atlas patch --demo --witness
+```
 
 ## When does one position tell us about another?
 

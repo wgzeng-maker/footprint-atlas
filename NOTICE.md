@@ -10,6 +10,8 @@
 
 ## Data
 
+The [protected stretch study](patches/README.md) uses the same [GM12878 Fiber-seq measurements and archived masked SMFNet profiles](fiber/DATA.md) and the [other measured chromosomes](field/DATA.md). The position shuffles, threshold approximations, conditional counts and fixed-margin correction are analyses by this project. The profile comparisons use no newly generated SMFNet molecules.
+
 The [protection rules](ordering/README.md) use the [archived mouse predictions](hidden/DATA.md) and [original measurements](reference/README.md). The [reporter application](ordering/REPORTERS.md) uses 96 selected reporter samples from Doughty et al. and the two-hour and eight-hour entries of the [paired library ledger](mixtures/time_libraries.csv). Derived files contain [counts of inferred joint states](ordering/joint.csv.gz) and [four-probe histograms](ordering/four.csv.gz). Their measurement and reuse conditions are the same as those of the corresponding reporter inputs below. A comparison to the published labels evaluates agreement with an annotation method.
 
 The [resolution study](resolution/README.md) reuses the [selected mouse fragments and four-site forecasts](visibility/DATA.md), [simulated mouse edit tables](hidden/DATA.md) and [GM12878 measurements](field/DATA.md) credited below. The human outputs give aggregate counts and positions relative to the focal variant. They do not include sequences, absolute genomic coordinates or per-read identifiers. The study measures conditional test resolution on these data.

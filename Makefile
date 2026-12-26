@@ -7,8 +7,10 @@ PYTHON ?= python3
 .PHONY: quartets-check quartets quartets-six triples-check triples triples-trees
 .PHONY: resolution resolution-check resolution-kernel
 .PHONY: ordering ordering-check ordering-edits ordering-reporters
+.PHONY: patches patches-sources
 
 demo:
+	$(PYTHON) -S review.py patches links
 	$(PYTHON) -S review.py order
 	$(PYTHON) -S review.py resolution
 	$(PYTHON) -S review.py triples
@@ -25,7 +27,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -47,6 +49,23 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+patches:
+	$(PYTHON) -S -m patches.evaluate
+	$(PYTHON) -S -m patches.within
+	$(PYTHON) -S -m patches.compare
+	$(PYTHON) -S scripts/check_patches.py
+	$(PYTHON) -S scripts/patch_figures.py
+	$(PYTHON) -S review.py patches 7-14
+	$(PYTHON) -S review.py patches links
+	$(PYTHON) -S -m footprint_atlas patch --demo --anchor 1 --exact --witness
+
+patches-sources:
+	@test -n "$(FIELD_CACHE)" -a -n "$(PROFILE_CACHE)" || { echo "Supply FIELD_CACHE and PROFILE_CACHE. See docs/reproduce.md"; exit 2; }
+	$(PYTHON) -m patches.gather --field "$(FIELD_CACHE)" --profiles "$(PROFILE_CACHE)"
+	$(PYTHON) -m patches.links --field "$(FIELD_CACHE)" --profiles "$(PROFILE_CACHE)"
+	$(PYTHON) -m patches.proxy --profiles "$(PROFILE_CACHE)"
+	$(PYTHON) scripts/audit_patches.py --field "$(FIELD_CACHE)" --profiles "$(PROFILE_CACHE)"
 
 ordering ordering-edits ordering-reporters: export OPENBLAS_NUM_THREADS=1
 ordering ordering-edits ordering-reporters: export MKL_NUM_THREADS=1
@@ -291,10 +310,11 @@ reference:
 	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
-reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes quartets triples resolution ordering-edits
+reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes quartets triples resolution ordering-edits patches
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/patch_figures.py --write
 	$(PYTHON) -S scripts/order_figures.py --write
 	$(PYTHON) -m ordering.application --write
 	$(PYTHON) -S scripts/resolution_figures.py --write

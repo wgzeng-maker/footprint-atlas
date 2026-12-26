@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="688" viewBox="0 0 1120 688" role="img">
+<title>What disappears when we separate the marks?</title><desc>Two groups of four illustrative reads have identical totals at all three sites. A separate comparison of measured human molecules shows that shuffling more than halves the low-protection fraction.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="688.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">SINGLE MOLECULES     /     A THREE-POSITION EXAMPLE</text>
+<text x="42.0" y="94.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">What disappears when we separate the marks?</text>
+<text x="42.0" y="128.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">A filled circle means protection. A row is one molecule. It counts as low if fewer than half are filled.</text>
+<rect x="43.0" y="157.0" width="1034.0" height="247.0" fill="#F4F7F8" rx="14"/>
+<text x="92.0" y="190.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="middle">A</text>
+<text x="167.0" y="190.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="middle">B</text>
+<text x="242.0" y="190.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="middle">C</text>
+<line x1="70.0" y1="219.0" x2="264.0" y2="219.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="92.0" cy="219.0" r="10.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="167.0" cy="219.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="242.0" cy="219.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="288.0" y="225.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">LOW</text>
+<line x1="70.0" y1="255.0" x2="264.0" y2="255.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="92.0" cy="255.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="167.0" cy="255.0" r="10.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="242.0" cy="255.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="288.0" y="261.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">LOW</text>
+<line x1="70.0" y1="291.0" x2="264.0" y2="291.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="92.0" cy="291.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="167.0" cy="291.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="242.0" cy="291.0" r="10.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<text x="288.0" y="297.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">LOW</text>
+<line x1="70.0" y1="327.0" x2="264.0" y2="327.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="92.0" cy="327.0" r="10.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="167.0" cy="327.0" r="10.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="242.0" cy="327.0" r="10.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<text x="288.0" y="333.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">high</text>
+<text x="394.0" y="275.0" fill="#00766C" font-size="31" font-weight="700" text-anchor="start">3 of 4</text>
+<text x="394.0" y="308.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">count as low</text>
+<text x="618.0" y="190.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="middle">A</text>
+<text x="693.0" y="190.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="middle">B</text>
+<text x="768.0" y="190.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="middle">C</text>
+<line x1="596.0" y1="219.0" x2="790.0" y2="219.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="618.0" cy="219.0" r="10.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="693.0" cy="219.0" r="10.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="768.0" cy="219.0" r="10.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<text x="814.0" y="225.0" fill="#2858A3" font-size="16" font-weight="700" text-anchor="start">LOW</text>
+<line x1="596.0" y1="255.0" x2="790.0" y2="255.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="618.0" cy="255.0" r="10.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="693.0" cy="255.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="768.0" cy="255.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<text x="814.0" y="261.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">high</text>
+<line x1="596.0" y1="291.0" x2="790.0" y2="291.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="618.0" cy="291.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="693.0" cy="291.0" r="10.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="768.0" cy="291.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<text x="814.0" y="297.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">high</text>
+<line x1="596.0" y1="327.0" x2="790.0" y2="327.0" stroke="#D7E1E6" stroke-width="2"/>
+<circle cx="618.0" cy="327.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="693.0" cy="327.0" r="10.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="768.0" cy="327.0" r="10.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<text x="814.0" y="333.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">high</text>
+<text x="920.0" y="275.0" fill="#2858A3" font-size="31" font-weight="700" text-anchor="start">1 of 4</text>
+<text x="920.0" y="308.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">count as low</text>
+<line x1="560.0" y1="182.0" x2="560.0" y2="352.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="560.0" y="383.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="middle">Each column still has two filled circles. The marks occur together differently.</text>
+<text x="42.0" y="452.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MEASURED HUMAN DNA     /     15-BASE STRETCHES</text>
+<text x="42.0" y="490.0" fill="#152D42" font-size="26" font-weight="700" text-anchor="start">Average fraction with low protection across 39 regions</text>
+<text x="44.0" y="541.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">On the original molecules</text>
+<rect x="374.0" y="517.0" width="555.0" height="31.0" fill="#F4F7F8" rx="5"/>
+<rect x="374.0" y="517.0" width="498.0" height="31.0" fill="#00766C" rx="5"/>
+<text x="1035.0" y="542.0" fill="#00766C" font-size="25" font-weight="700" text-anchor="end">13.5%</text>
+<text x="44.0" y="596.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">After shuffling each position</text>
+<rect x="374.0" y="572.0" width="555.0" height="31.0" fill="#F4F7F8" rx="5"/>
+<rect x="374.0" y="572.0" width="223.3" height="31.0" fill="#2858A3" rx="5"/>
+<text x="1035.0" y="597.0" fill="#2858A3" font-size="25" font-weight="700" text-anchor="end">6.0%</text>
+<text x="44.0" y="644.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Shuffling keeps every position total. It estimates what we would see if marks occurred independently.</text>
+<text x="44.0" y="670.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">Bars show midpoints. Allowing all missing calls changes either percentage by less than 0.05 points.</text>
+</g>
+</svg>

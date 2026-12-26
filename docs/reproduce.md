@@ -6,6 +6,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Recompute measured patch scores, exact follow-ups, calibration summaries and figures | `make patches` | Python standard library |
+| Recount the 319 human regions and verify all rankings by independent arithmetic | `make patches-sources FIELD_CACHE=../atlas-field PROFILE_CACHE=../atlas-data` | Two original caches, scientific Python |
 | Check the mouse label screen by matching, recount all 397,028 extra pairs and audit reporter projections and fits | `make ordering-check` | Python standard library |
 | Refit the protection rules on all 742 simulated edits and compare the offline gallery | `make ordering-edits` | NumPy |
 | Repeat the reporter tests and check 2,304 optima by linear programming | `make ordering-reporters` | [NumPy and SciPy](../activation/requirements.txt) |
@@ -65,6 +67,21 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Protected stretches
+
+From the project root, `make patches` recalculates the screen on stored aggregate counts, the conditional comparisons from their integer probability laws, the forecast summaries and decisions, and all three figures. No network, third-party dependencies or model are needed. This level cannot reselect from raw traces. Run `python3 -m unittest discover -s tests -p 'test_patch*.py'` with NumPy for exhaustive small examples and CLI tests.
+
+To repeat the selection, follow [field retrieval](../field/DATA.md) and [profile retrieval](../fiber/DATA.md) to create the corresponding external caches. Creating the **profile cache** from scratch includes the upstream inference step. Reusing the completed caches never invokes that step. Supply the directories containing `fresh.json` and `cohort.json` respectively.
+
+```sh
+make patches-sources FIELD_CACHE=../atlas-field PROFILE_CACHE=../atlas-data
+make patches
+```
+
+The first command repeats [pilot selection and model ranking](../patches/gather.py), [every conditional law and binary completion](../patches/links.py), and [all placement scores and training fits](../patches/proxy.py). The [independent audit](../scripts/audit_patches.py) checks the nominations by matching, bit operations and direct sliding sums. It re-evaluates the profile and shuffle probabilities using exact integer polynomials. With the caches already present this takes about two minutes on the development CPU. Human raw records, DNA, model files and genomic coordinates remain outside the release.
+
+The [aggregate files](../patches/results/) encode a label by its number of successes, number of retained positions and whether success requires protection (`P`) or accessibility (`A`). A row tally starts with `n:definite:possible`. Each slash-delimited block contains the threshold, `@` and a histogram of `minimum:maximum:multiplicity` position counts. Columns are unordered inside blocks. The full increasing family keeps just its event counts. The two `within.csv.gz` tables per region contain anchor by high-label counts in 00, 01, 10, 11 order. The centered null laws encode the first possible shift followed by relative integer masses. A vertical bar separates distinct laws obtained over missing values. [Definitions and derivations](../patches/METHODS.md)
 
 ## Protection rules
 
