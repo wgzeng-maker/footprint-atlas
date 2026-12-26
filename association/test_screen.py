@@ -2,10 +2,19 @@
 
 import unittest
 import numpy as np
-from . import cheap, screen, concentration
+from . import cheap, screen, concentration, dense
 
 
 class Selection(unittest.TestCase):
+    def test_probability_at_boundary(self):
+        x = np.array([1, 3, 1, 0, 1, -np.inf])
+        p = dense.selection(x, 3)
+        np.testing.assert_allclose(p, [2 / 3, 1, 2 / 3, 0, 2 / 3, 0])
+        np.testing.assert_equal(dense.selection(x, len(x)), np.ones(len(x)))
+        np.testing.assert_equal(dense.selection(x, 1), [0, 1, 0, 0, 0, 0])
+        with self.assertRaises(ValueError):
+            dense.selection(x, 0)
+
     def test_uint(self):
         x = np.ones((64, 5), dtype=np.uint8)
         y = x.copy()

@@ -188,7 +188,9 @@ def main():
                 r["method"],
                 r["selected"],
                 r["wins"],
-                "%.2f %.3f %.2f" % (r["squared"], r["share"], r["same"]),
+                round(r["squared"], 3),
+                "undefined" if r["share"] is None else round(r["share"], 3),
+                round(r["same"], 2),
                 r["draws"],
             )
 
