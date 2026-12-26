@@ -180,6 +180,26 @@ class Source(unittest.TestCase):
                     p.call_args_list[1].args[0].get_header("Range"), "bytes=4-"
                 )
 
+    def test_rejected_resume_restarts_cleanly(self):
+        url = "https://example.org/sample"
+        partial, full = io.BytesIO(b"bad"), io.BytesIO(b"correct")
+        partial.status = full.status = 200
+        error = recount.HTTPError(url, 416, "Range not satisfiable", {}, None)
+        with (
+            patch("exposure.recount.urlopen", side_effect=[partial, error, full]) as p,
+            patch("exposure.recount.sleep"),
+        ):
+            self.assertEqual(recount.download(url, 7), b"correct")
+            self.assertEqual(
+                [c.args[0].get_header("Range") for c in p.call_args_list],
+                [None, "bytes=3-", None],
+            )
+        with (
+            patch("exposure.recount.urlopen", side_effect=error),
+            self.assertRaises(recount.HTTPError),
+        ):
+            recount.download(url, 7)
+
     def test_bad_range_and_checksum(self):
         f = io.BytesIO(b"test")
         f.status = 206

@@ -108,6 +108,11 @@ def download(url, size=None, attempts=5):
                     return bytes(data)
                 require(len(data) < size, "Long response")
         except HTTPError as exc:
+            if exc.code == 416 and offset and attempt + 1 < attempts:
+                # A mirror can reject the range after a partial transfer.
+                # Discard the prefix and retry the original full-file request.
+                data.clear()
+                continue
             if (
                 exc.code not in (408, 429, 500, 502, 503, 504)
                 or attempt + 1 == attempts

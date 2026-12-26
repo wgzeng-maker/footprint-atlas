@@ -4,7 +4,9 @@ The [first-replicate search](results/selected.csv) selected the 1-minute, 2-hour
 
 ## What would the peak rule out?
 
-A stationary two-component mixture is a much stronger assumption than independent binding. Even sites that bind independently with the same rising probability produce a transient peak at intermediate counts. Test the **unchanged** three read scores on (1) those equal-probability predictions, (2) independent sites with the observed probabilities at each site and (3) the measurements. Check the observed histograms and compare total variation, since reproducing a peak does not mean reproducing the distributions. Show a simple count of 1–3 factors for interpretation on the selected eight-site reporter.
+**Clarification added after scoring.** The original plan incorrectly ordered these assumptions by strength. They are non-nested. Two fixed components allow arbitrary correlations within each component but constrain how samples can differ. Independent binding permits each site's probability to change with sample while restricting correlations within a sample.
+
+Even sites that bind independently with the same rising probability produce a transient peak at intermediate counts. Test the **unchanged** three read scores on (1) those equal-probability predictions, (2) independent sites with the observed probabilities at each site and (3) the measurements. Check the observed histograms and compare total variation, since reproducing a peak does not mean reproducing the distributions. Show a simple count of 1–3 factors for interpretation on the selected eight-site reporter.
 
 * Keep the original result, then replace 24 hours with 48 hours. The public sequencing entry for 24 hours in replicate 2 has 6.42 million pairs, compared with 0.36–0.48 million in the other main runs. We did not resolve the reason. Table 4 molecule totals reconcile to Table 3.
 * Apply the same eight-site score to the other two backgrounds. Also check the other 5–8 site designs using their own first replicate at the same three times, keeping the times fixed. The design search has already seen those libraries.
