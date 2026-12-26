@@ -3,6 +3,18 @@ const $ = id => document.getElementById(id);
 const doc = JSON.parse($('payload').textContent);
 const demo = doc.source === 'demo';
 const win = new Map(doc.windows.map(w => [w.window, w]));
+// The downloaded gallery stores only counts and scores. Expand its table
+// into the same fields used by the full, per-user reports.
+if(doc.gallery){
+  doc.panels=doc.panels.map(row=>{
+    const [window,edit,base,band,triples,tied,sites,rank,direction,repeat,minimum,
+      support,tails,original,edited,table,complete]=row;
+    const observed={table,complete,n:win.get(window).recorded};
+    const example={sites,rank,direction,repeat,minimum,support,tails,original,edited,
+      observed,bound:Math.max(...tails)};
+    return {window,edit,base,band,triples,tied,example};
+  });
+}
 let selected, current, target=1;
 function orient(row) {
   if(!row)return null;
@@ -23,8 +35,9 @@ function orient(row) {
     return r;
   }
   const groups_before=read(sum(row.original)), groups_after=read(sum(row.edited));
-  groups_after[3].low=row.groups_after[3].low;
-  groups_after[3].high=row.groups_after[3].high;
+  const counts=sum(row.edited);
+  groups_after[3].low=counts[7]-Math.min(...[1,2,4,7].map(i=>counts[i]));
+  groups_after[3].high=counts[7]+Math.min(...[0,3,5,6].map(i=>counts[i]));
   let observed=row.observed;
   if(observed){
     const groups=bins.map((g,id)=>{
@@ -117,10 +130,12 @@ function stages() {
     : !primary ? 'These sites have descriptive scores only.'
     : !e.direction ? 'The pilot did not specify a direction.'
     : e.bound <= cutoff ? 'The link passed under the independent-draw assumption. It still needs biological testing.'
+    : Math.min(...e.support)===1 ? 'At least one check has only one possible answer once the pairs and combined total are fixed. It cannot test this difference.'
     : e.minimum > cutoff ? 'Even the best possible counts with these pair tables and combined total could not pass both tests.'
     : 'The link did not pass both tests. Repeating a sign alone gives little evidence.';
   $('tails').textContent = e.direction ?
     'Compare edited and original draws from opposite later batches. The one-sided p values are '+prob(e.tails[0])+' and '+prob(e.tails[1])+'. '+
+    'At fixed pairs and pooled total, the checks allow '+e.support[0]+' and '+e.support[1]+' possible counts. '+
     (primary ? 'Each must reach '+prob(cutoff)+' or lower across '+size(doc.tests)+' eligible edits. ' : '')+
     'These checks reuse batches and assume independent individual draws within each sample.' :
     'There was no pilot direction to test.';
@@ -246,6 +261,11 @@ function sites(r) {
 }
 function update() {
   const term=$('find').value.trim().toLowerCase();
+  const primary=$('band').value==='spaced';
+  for(const name of ['limited','room','both']){
+    $('filter').querySelector('option[value="'+name+'"]').disabled=!primary;
+  }
+  if($('filter').selectedOptions[0].disabled)$('filter').value='all';
   const filter=$('filter').value;
   const list=doc.panels.filter(r=>{
     if(r.band!==$('band').value||!r.edit.toLowerCase().includes(term))return false;
@@ -254,6 +274,10 @@ function update() {
     if(filter==='no')return e && !e.repeat;
     if(filter==='blank')return !e;
     if(filter==='weak')return e && (!e.observed||e.observed.complete<20);
+    if(filter==='fixed')return e?.support.includes(1);
+    if(filter==='limited')return e?.minimum>.05/doc.tests && !e.support.includes(1);
+    if(filter==='room')return e?.direction && e.minimum<=.05/doc.tests;
+    if(filter==='both')return e?.repeat && e.minimum<=.05/doc.tests;
     return true;
   });
   $('n').textContent=list.length+(list.length===1?' edit':' edits');
@@ -271,7 +295,7 @@ function update() {
   selectRow(keep||list[0]);
   if(!keep)$('list').scrollTop=0;
 }
-$('source').textContent=demo?'Constructed example':doc.sample?'Mouse · Six selected edits':doc.source==='archive'?'Mouse · SMFNet predictions':'Supplied predictions';
+$('source').textContent=demo?'Constructed example':doc.gallery?'Mouse · '+doc.tests+' simulated edits':doc.source==='archive'?'Mouse · SMFNet predictions':'Supplied predictions';
 $('listnote').textContent=doc.manual?'Manual choice. No automated ranking.':'First 64 draws select one triple per edit and spacing group. The next two batches check that choice.';
 $('caution').textContent=demo?'Artificial counts test the viewer. They provide no experimental evidence.':
   'Protection is an assay-style call. It cannot identify a protein. This comparison uses different draws and gives no binding order or elapsed time.';

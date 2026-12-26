@@ -41,6 +41,22 @@ def status(r, tests):
     return "signs repeated" if e["repeat"] else "did not repeat"
 
 
+def resolution(r, tests):
+    """Which patterns could have passed? Keep this separate from the outcome."""
+    e = r["example"]
+    if not e:
+        return "no selection"
+    if not e["direction"]:
+        return "pilot tie"
+    if min(e["support"]) == 1:
+        return "fixed in at least one check"
+    if r["band"] != "spaced":
+        return "descriptive"
+    if e["minimum"] > 0.05 / tests:
+        return "cutoff unreachable"
+    return "cutoff attainable"
+
+
 def count(y, n):
     return f"{y}/{n} ({y / n:.1%})" if n else "unresolved"
 
@@ -87,10 +103,17 @@ def details(r, tests, joint=None, response="middle"):
     print("Positive favors the arrangement with a triply protected draw.")
     if e["bound"] is not None:
         print(f"Crossed checks    p = {e['tails'][0]:.4g} and {e['tails'][1]:.4g}")
+        print(
+            f"Possible counts at fixed pairs and pooled total    {e['support'][0]} and {e['support'][1]}"
+        )
+        if min(e["support"]) == 1:
+            print("At least one check has a single possible answer.")
         if r["band"] == "spaced":
             print(
                 f"Both must pass {0.05 / tests:.3g}. Best attainable larger p  {e['minimum']:.3g}"
             )
+            if min(e["support"]) > 1:
+                print("Resolution   " + resolution(r, tests))
         else:
             print("Descriptive checks only for this group of sites.")
         print("Tests assume independent draws. The two checks reuse batches.")
@@ -152,6 +175,12 @@ def display(doc, edit=None, window=None, joint=None, response="middle"):
             )
             for name, n in sorted(counts.items()):
                 print(f" {n:5}    {name}")
+            if band == "spaced":
+                print("  What the later samples could resolve")
+                for name, n in sorted(
+                    Counter(resolution(r, tests) for r in part).items()
+                ):
+                    print(f" {n:5}    {name}")
         if window:
             print("\nEdit                 Spaced sites         Later checks")
             for r in rows:

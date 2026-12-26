@@ -3,6 +3,9 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
+// Compare the compact public gallery with the uncompressed installed report,
+// even for panels that weren't clicked at each viewport.
+let archive;
 async function verify(browser,file) {
   const page = await browser.newPage();
   const errors = [];
@@ -12,6 +15,18 @@ async function verify(browser,file) {
   await page.setContent(fs.readFileSync(file,'utf8'),{waitUntil:'load'});
   assert.deepEqual(errors,[]);
   const size = await page.evaluate(()=>doc.panels.length);
+  if(size===1484){
+    const records=await page.evaluate(()=>{
+      const rounded=x=>Number(x.toFixed(8));
+      return doc.panels.map(({window,edit,base,band,triples,tied,example:e})=>[
+        edit+' '+band,window,base,triples,tied,e.sites,e.direction,e.repeat,e.support,
+        rounded(e.bound),rounded(e.minimum),e.tails.map(rounded),e.rank.map(rounded),
+        e.original,e.edited,e.observed.table,e.observed.complete,e.observed.n
+      ]).sort((a,b)=>a[0].localeCompare(b[0]));
+    });
+    if(archive)assert.deepEqual(records,archive,'Gallery differs from the installed screen');
+    archive=records;
+  }
   const text = id=>page.locator('#'+id).innerText();
   const first = await text('edit');
   for (const width of [320,390,480,720,768,960,980,1160,1350]) {
@@ -41,10 +56,19 @@ async function verify(browser,file) {
     for (const option of $('band').options) {
       choose('band',option.value);
       const part=doc.panels.filter(v=>v.band===option.value);
-      for(const f of ['all','weak','blank','yes','no']){
+      const filters=['all','weak','blank','yes','no','fixed'];
+      if(option.value==='spaced')filters.push('room','limited','both');
+      for(const f of filters){
         choose('filter',f);
         const matches=part.filter(({example:e})=>f==='all'||(f==='weak'&&e&&(!e.observed||e.observed.complete<20))||
-          (f==='blank'&&!e)||(f==='yes'&&e?.repeat)||(f==='no'&&e&&!e.repeat));
+          (f==='blank'&&!e)||(f==='yes'&&e?.repeat)||(f==='no'&&e&&!e.repeat)||
+          (f==='fixed'&&e?.support.includes(1))||
+          (f==='room'&&e?.direction&&e.minimum<=.05/doc.tests)||
+          (f==='both'&&e?.repeat&&e.minimum<=.05/doc.tests)||
+          (f==='limited'&&e?.direction&&Math.min(...e.support)>1&&e.minimum>.05/doc.tests));
+        if(doc.gallery && option.value==='spaced' && ['fixed','limited','room','yes','both'].includes(f)){
+          check(matches.length===({fixed:77,limited:617,room:48,yes:139,both:15})[f],'Incorrect gallery results');
+        }
         check($('list').children.length===matches.length,'Edit filter failed');
         check($('result').hidden===!matches.length,'Wrong empty state');
       }
@@ -59,12 +83,21 @@ async function verify(browser,file) {
         check($('examples').hidden===!e,'Unexpected group panel');
         tested++;
         if(!e)continue;
+        if(e.direction){
+          check($('tails').textContent.includes(e.support.join(' and ')+' possible counts'),'Missing diagnostic');
+        }
         const saved=sum(e.edited);
         const same=pairs(saved);
         for(const which of [0,1,2]){
           choose('response',String(which));
           check($('question').innerText.includes(e.sites[which]),'Wrong response');
           const options=[0,1,2].filter(v=>v!==which);
+          const valid=[];
+          for(let n=0;n<=128;n++){
+            const t=saved.map((v,i)=>v+(i.toString(2).split('1').length%2===0?1:-1)*(n-saved[7]));
+            if(Math.min(...t)>=0)valid.push(n);
+          }
+          check(Number($('joint').min)===valid[0]&&Number($('joint').max)===valid.at(-1),'Incorrect slider range');
           if(e.observed){
             const recorded=Array.from({length:4},()=>[0,0]);
             e.observed.table.forEach((n,k)=>{

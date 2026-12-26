@@ -94,6 +94,56 @@ def gains():
     return one("summary", **f), one("trees", **f)
 
 
+def filtered(filters, window=None):
+    """Filter archived primary nominations in their saved order, never by held p."""
+    records = [r for r in read("links") if r["band"] == "spaced"]
+    if window is not None:
+        records = [r for r in records if r["window"] == window.upper()]
+        if not records:
+            raise ValueError("--filter accepts an optional window such as W22")
+    for r in records:
+        fixed = 1 in split(r, "support")
+        reachable = bool(int(r["minimum_pass"]))
+        repeat = r["repeat"] == "True"
+        state = "fixed" if fixed else "room" if reachable else "limited"
+        flags = {"all", state, "repeated" if repeat else "unrepeated"}
+        if int(r["complete"]) < 20:
+            flags.add("weak")
+        if flags.issuperset(filters):
+            yield r, state
+
+
+def listing(filters, window=None, limit=10):
+    if limit < 1:
+        raise ValueError("Choose a positive --limit")
+    matches = list(filtered(filters, window))
+    print(
+        f"SIMULATED EDITS    Spaced sites    {len(matches)} matches    Showing {min(limit, len(matches))}"
+    )
+    if not matches:
+        return
+    print("Edit          Sites                Original   Choices  Repeat  Resolution")
+    for r, state in matches[:limit]:
+        xyz = "/".join(map(str, split(r, "sites")))
+        choices = r["support"].replace("|", " / ")
+        original = r["complete"] + "/" + r["measured"]
+        repeat = "yes" if r["repeat"] == "True" else "no"
+        print(
+            f"{r['edit']:<13} {xyz:<18} {original:>9} {choices:>9}  {repeat:<7} {state}"
+        )
+    print("Original = measured reads with all three calls / total.")
+    print("Choices = possible counts in each check with pairs and pooled counts fixed.")
+    print(
+        "Fixed = one answer in a check. Limited = several, none can pass both checks."
+    )
+    print(
+        "Room = both cutoffs attainable. No edit passed. Repeat refers to signs only."
+    )
+    print("Inspect  python3 -S review.py triples " + matches[0][0]["edit"])
+    if len(matches) > limit:
+        print(f"Add --limit {len(matches)} to see all matches.")
+
+
 def overview():
     print("DO THREE POSITIONS HELP?")
     print("\nOriginal mouse DNA    100 windows with measured molecules")
@@ -118,6 +168,14 @@ def overview():
     print(
         f" {m['passed']} passed the individual test. Only {m['attainable']} could possibly pass."
     )
+    fixed = [
+        t for t in read("links") if t["band"] == "spaced" and 1 in split(t, "support")
+    ]
+    repeated = sum(t["repeat"] == "True" for t in fixed)
+    print(
+        f" {len(fixed)} had only one possible answer in at least one check, including {repeated} repeaters."
+    )
+    print(" Here we hold all pairs and the combined three-site counts fixed.")
     e = one("sensitivity", source="reserve", subset="repeated")
     print(
         f" Extra draws were available for {e['n']} repeaters. {e['repeat']} repeated twice again."
@@ -130,6 +188,7 @@ def overview():
     )
     print(" These changes are predictions. There are no measured edited molecules.")
     print("\nTry  python3 -S review.py triples W22-C937G --response right")
+    print("Or   python3 -S review.py triples --filter room --filter repeated")
     print("Or   python3 -S review.py quartets W22-G850C")
 
 

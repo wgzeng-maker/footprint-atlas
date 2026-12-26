@@ -36,6 +36,20 @@ def check():
         "Missing selections",
     )
     require(sum(int(x["triples"]) for x in r) == 81376368, "Wrong total")
+    for label, n, repeat in (
+        ("fixed", 77, 19),
+        ("limited", 617, 105),
+        ("room", 48, 15),
+    ):
+        require(len(list(term.filtered([label]))) == n, "Wrong resolution category")
+        require(
+            len(list(term.filtered([label, "repeated"]))) == repeat,
+            "Wrong intersection",
+        )
+    require(
+        all(int(t["complete"]) < 20 for t, _ in term.filtered(["weak"], "W00")),
+        "Wrong coverage filter",
+    )
     counts = Counter()
     for row in r:
         data = term.panel(row)

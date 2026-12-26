@@ -23,7 +23,26 @@ python3 -S review.py triples W00-C620G
 python3 -S review.py triples
 ```
 
-Or [download the six-edit viewer](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/triples/explore.html) and open the saved HTML offline. Pick the spaced example for `W22-C937G` and set the response to the right position. Change the joint count to try other arrangements with the same three pair tables. Switch to `W00-C620G` to see a choice with **zero** original molecules called at all three sites. The six examples were chosen for illustration after the analysis. [W22 network](W22.graphml) · [All choices](results/links.csv)
+Or [download the 742-edit viewer](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/triples/explore.html) and open the saved HTML offline. Pick the spaced example for `W22-C937G` and set the response to the right position. Change the joint count to try other arrangements with the same three pair tables. Switch to `W00-C620G` to see a choice with **zero** original molecules called at all three sites. The first six edits were chosen for illustration after the analysis. All 742 single edits are available, with one selection per spacing class. [W22 network](W22.graphml) · [All choices](results/links.csv)
+
+### Why a repeated direction can still be inconclusive
+
+Use **Later checks** in the viewer, or try the same filters in a terminal.
+
+```sh
+python3 -S review.py triples W22 --filter all
+python3 -S review.py triples --filter fixed --filter repeated
+python3 -S review.py triples --filter room --filter repeated --limit 15
+```
+
+| What was possible in the two checks? | Filter | All spaced choices | Direction repeated twice |
+| --- | --- | ---: | ---: |
+| At least one check allowed only one answer | `fixed` | 77 | 19 |
+| Both allowed several answers but the study cutoff was out of reach in at least one | `limited` | 617 | 105 |
+| Both could reach the cutoff | `room` | 48 | 15 |
+| Total | `all` | 742 | 139 |
+
+In `W13-G913T`, the two checks allow four possible counts and one possible count. In `W22-C937G` they allow four and two. We fix all local pair counts in each version and the combined three-position counts. A real difference in group size can coexist with an unanswered question about what the third site adds. None of the 48 passed both checks. These counts describe statistical resolution **within the saved predictions**. [Measurement study](../resolution/README.md)
 
 ## What did we learn on actual molecules?
 

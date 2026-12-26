@@ -1,4 +1,4 @@
-"""Compare CLI output with independent recounts, and render the two small public reports."""
+"""Compare CLI output with independent recounts and render both public reports."""
 
 import argparse
 from collections import Counter
@@ -21,6 +21,7 @@ from footprint_atlas import (  # noqa: E402
     store,
     triple_report as report,
     triple_scan as scan,
+    resolution,
     shapes,
     triple_view as view,
 )
@@ -53,6 +54,20 @@ def verify(rows):
         require(k not in keys, "Repeated nomination")
         keys.add(k)
         match(row, terminal.panel(known[k]))
+        e = row["example"]
+        if e and e["direction"]:
+            # Rebuild both crosses from pooled binomial weights. The scan
+            # uses independent multinomial coefficients in the two samples.
+            laws = [
+                resolution.law(e["original"][i], e["edited"][j])
+                for i, j in ((1, 2), (2, 1))
+            ]
+            require(
+                [len(t.weights) for t in laws] == e["support"],
+                "Wrong number of possible counts",
+            )
+            match(e["tails"], [float(t.tail(e["direction"])) for t in laws])
+            match(e["minimum"], float(max(t.endpoint(e["direction"]) for t in laws)))
     return keys
 
 
@@ -87,6 +102,25 @@ def from_directory(path):
         "Incomplete panel",
     )
     require(len(verify(d["panels"])) == 1484, "Edit count")
+    expected = {(t["edit"], t["band"]): report.flat(t, 742) for t in d["panels"]}
+    with (path / "screen.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            wanted = expected.pop((row["edit"], row["band"]))
+            for k in ("resolution", "support_1", "support_2"):
+                require(row[k] == str(wanted[k]), "Wrong diagnostic in screen")
+    require(not expected, "Missing comparison in screen")
+    labels = Counter(
+        view.resolution(t, 742) for t in d["panels"] if t["band"] == "spaced"
+    )
+    require(
+        labels
+        == {
+            "fixed in at least one check": 77,
+            "cutoff unreachable": 617,
+            "cutoff attainable": 48,
+        },
+        "Incorrect attainable counts",
+    )
     for w in d["windows"]:
         rows = [r for r in d["panels"] if r["window"] == w["window"]]
         checkgraph(path / "networks" / (w["window"] + ".graphml"), rows)
@@ -110,6 +144,36 @@ def from_directory(path):
     )
 
 
+def gallery(d):
+    """All selected triples in a portable, offline gallery without repeated labels."""
+    by_edit = {v: i for i, v in enumerate(terminal.CASES)}
+    rows = []
+    for r in sorted(d["panels"], key=lambda x: by_edit.get(x["edit"], len(by_edit))):
+        e = r["example"]
+        require(e and e["direction"] and e["observed"], "Missing selection")
+        rows.append(
+            [r[k] for k in ("window", "edit", "base", "band", "triples", "tied")]
+            + [
+                e[k]
+                for k in (
+                    "sites",
+                    "rank",
+                    "direction",
+                    "repeat",
+                    "minimum",
+                    "support",
+                    "tails",
+                    "original",
+                    "edited",
+                )
+            ]
+            + [e["observed"]["table"], e["observed"]["complete"]]
+        )
+    return web.render(
+        store.encode(dict(d, panels=rows, gallery=True)), view="triples"
+    ).encode()
+
+
 def artifacts():
     blocks = data.checked(data.files("archive"), "predicted")
     sample = dict(
@@ -124,7 +188,6 @@ def artifacts():
         windows=[],
         panels=[],
         response="middle",
-        sample=True,
     )
     grids = {w.name: w for w in blocks}
     known = set()
@@ -143,10 +206,15 @@ def artifacts():
         report.graph(path, cases, sample["tests"])
         checkgraph(path, cases)
         yield ROOT / "triples" / "W22.graphml", path.read_bytes()
-    yield (
-        ROOT / "triples" / "explore.html",
-        web.render(store.encode(sample), view="triples").encode(),
+    # Recount from the archived molecules without re-ranking 81 million triples.
+    # Full re-selection with the installed CLI is checked via --directory.
+    sample["windows"] = [scan.region(w, shapes.prepare(w)) for w in blocks]
+    sample["panels"] = [terminal.panel(r) for r in terminal.read("links")]
+    require(
+        len(sample["windows"]) == 110 and len(sample["panels"]) == 1484,
+        "Incomplete gallery",
     )
+    yield ROOT / "triples" / "explore.html", gallery(sample)
     manual = scan.run(blocks, "archive", edit="W22-G850C", sites=[513, 827, 1228])
     manual.update(version=__version__, response="right")
     e = manual["panels"][0]["example"]
@@ -182,7 +250,7 @@ def main():
     if opts.directory:
         from_directory(opts.directory)
     print(
-        "Checked the six-edit gallery, W22 graph and the manually chosen counterexample."
+        "Checked all 742 edits in the gallery, the W22 graph and the manual counterexample."
     )
 
 

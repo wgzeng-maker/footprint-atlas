@@ -66,6 +66,34 @@ In the first example, `11` means protected calls at 918 and 974. The response is
 
 The new output directory contains `report.html`, `triples.json.gz`, `sites.csv`, `draws.csv`, `screen.csv`, `groups.csv`, `counts.csv`, `recorded.csv` and one GraphML per window under `networks/`. Edges connect an edit to a choice and then to the four groups for each of three possible responses. They organize counts. They do not represent molecular transitions. In `recorded.csv`, `x` denotes a missing call.
 
+In `screen.csv` and the GraphML triple nodes, `support_1` and `support_2` count the possible numbers of triply protected edited draws in the two checks. Each check holds all pairs in each version and the combined three-site histogram fixed. A value of one means there is no choice. `resolution` describes what **could** pass, separately from the observed `status`. The study cutoff applies only to the primary spaced category. This diagnostic concerns simulated draws. The original measurement count describes a separate experiment.
+
+From the repository, run `python3 -S review.py triples --filter room --filter repeated --limit 15`. Combine `all`, `fixed`, `limited`, `room`, `repeated`, `unrepeated` or `weak` (under 20 measured original rows with all three calls). For a window use `python3 -S review.py triples W22 --filter all`. The selected filters intersect. This list covers the primary spacing group. The offline HTML includes both groups.
+
+## Can the molecules test this comparison?
+
+Use `resolution` before choosing an experiment, or on an **independently chosen** comparison. A two-position check asks about association beyond each individual site. A three-position check asks about differences beyond all pairs. This check conditions on the combined distribution of complete patterns across the two DNA versions. [Theory, examples and limits](https://github.com/wgzeng-maker/footprint-atlas/blob/main/resolution/METHODS.md)
+
+```sh
+footprint-atlas resolution --depth 12 12 --order 3 --tests 742 --direction up
+footprint-atlas resolution --counts 0,2,2,0,2,0,0,2 2,0,0,2,0,2,2,0
+footprint-atlas resolution --counts 8,4,3,1 4,5,4,6 --counts 5,3,5,2 4,5,4,7 --json
+```
+
+* `--depth` takes counts of complete molecules on the reference and alternative. `--order` is the number of binary positions, 1 to 16, default 3. The minimum balanced depth is the smallest equal count **per version per stratum** that permits the threshold in a best case. Many measurements at that depth will have little power.
+* `--counts` takes two complete histograms in binary order (`000` to `111` for three positions). In the first count example every pair agrees exactly, yet the all-protected count changes from 2 to 0. These are constructed examples. Choose `--direction up` or `down` only from independent information. Up means an excess of the all-protected pattern in the alternative **at fixed margins**. The default `both` doubles the smaller inclusive tail and caps it at one.
+* `--tests` is the total planned family size, including choices with poor coverage. The cutoff is `--alpha` (default 0.05) divided by this number. The pass decision uses exact fractions. It does not account for choosing a pattern after looking at the same counts. Keep discovery and testing reads separate.
+* Repeat the same source option for **independent** strata, for example two libraries with disjoint molecules. The test holds summaries fixed separately, uses the sum of all-protected counts and can miss effects with opposite signs. With `--json`, `observed_excess` is the observed sum minus the conditional expectation. `log_interval_95` is an unadjusted, central 95% interval for a common log odds contrast across strata. Its scale always refers to the alternative minus the reference. A null endpoint is unbounded. The interval remains 95% when the decision threshold changes.
+
+For **measured versions** in the input formats below, substitute your own window label, version and eligible offsets.
+
+```sh
+footprint-atlas resolution --input library1.json --input library2.json --edit example-change --sites 125 186 298
+footprint-atlas resolution --input calls.h5 --map mapping.tsv --edit example-change --sites 125 186 298 --json
+```
+
+Use the same aligned sequences, versions and assay in every file. Choose increasing shared positions outside the edit guard (default 5 bases, use `--guard 0` to exclude just the edited bases). Sites with uncertain eligibility are rejected. Rows with any missing call at these positions are omitted from the comparison and counted in the before/after totals. If a stratum has no complete molecules on one side, it supplies no evidence. Interpret the result for complete measurements only. Version-dependent missing calls or linked changes can distort biological interpretation. The command requires measured calls on **both** versions. The mouse prediction archive has measurements only on the reference.
+
 ## Check changes in pairing
 
 Use this **separate prediction check** to see how the sign and size of a link change across model batches. It scans every retained pair before choosing highlights. It works on the archive, the demo and the aligned JSON or HDF5 predictions described below.

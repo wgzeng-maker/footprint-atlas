@@ -11,6 +11,7 @@ from .triple_groups import orient, ROLES
 def flat(row, tests):
     out = {k: v for k, v in row.items() if k != "example"}
     out["status"] = view.status(row, tests)
+    out["resolution"] = view.resolution(row, tests)
     e = row["example"]
     if e is None:
         return out
@@ -20,6 +21,8 @@ def flat(row, tests):
     out.update(
         direction=e["direction"],
         repeat=e["repeat"],
+        support_1=e["support"][0] if e["support"] else None,
+        support_2=e["support"][1] if e["support"] else None,
         tail_1=e["tails"][0] if e["tails"] else None,
         tail_2=e["tails"][1] if e["tails"] else None,
         bound=e["bound"],
@@ -71,6 +74,9 @@ def graph(path, rows, tests):
             "kind": "string",
             "label": "string",
             "status": "string",
+            "resolution": "string",
+            "support_1": "long",
+            "support_2": "long",
             "base": "long",
             "left": "long",
             "middle": "long",

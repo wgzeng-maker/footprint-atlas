@@ -201,6 +201,23 @@ class TestTripleReport(unittest.TestCase):
         self.assertEqual(self.doc()["tests"], 742)
         self.assertEqual(len(self.doc()["panels"]), 1)
 
+    def test_diagnostic_separate_from_outcome(self):
+        msg = self.call(
+            "triples", "--archive", "--edit", "W13-G913T", "--out", self.dest
+        )
+        self.assertIn("single possible answer", msg)
+        with (self.dest / "screen.csv").open() as f:
+            (row,) = [r for r in csv.DictReader(f) if r["band"] == "spaced"]
+        self.assertEqual((row["support_1"], row["support_2"]), ("4", "1"))
+        self.assertEqual(row["resolution"], "fixed in at least one check")
+        self.assertNotEqual(row["status"], row["resolution"])
+        graph = ElementTree.parse(self.dest / "networks" / "W13.graphml")
+        root = graph.getroot()
+        for k in ("support_1", "support_2", "resolution"):
+            self.assertEqual(
+                root.find(".//{*}node/{*}data[@key='" + k + "']").text, row[k]
+            )
+
     def test_projected_groups_use_correct_measurements(self):
         rng = np.random.default_rng(12019)
         for _ in range(15):

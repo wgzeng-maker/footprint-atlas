@@ -921,6 +921,15 @@ if __name__ == "__main__":
         help="Choose the response in triples",
     )
     ap.add_argument(
+        "--filter",
+        action="append",
+        choices=("all", "fixed", "limited", "room", "weak", "repeated", "unrepeated"),
+        help="List archived spaced triples. Repeat to combine filters, optionally within one window.",
+    )
+    ap.add_argument(
+        "--limit", type=int, help="Rows to display with --filter (default 10)"
+    )
+    ap.add_argument(
         "--results",
         type=Path,
         help="Review an edit or window from a new scan directory",
@@ -939,6 +948,12 @@ if __name__ == "__main__":
         ap.error("Use --joint with within or triples and one edit")
     if args.response and args.view != "triples":
         ap.error("--response applies only to triples")
+    if args.limit is not None and not args.filter:
+        ap.error("--limit requires --filter")
+    if args.filter and (
+        args.view != "triples" or args.response or args.joint is not None
+    ):
+        ap.error("Use --filter with triples, without --response or --joint")
     if args.site is not None and not args.group:
         ap.error("Use --site with --group")
     if args.group and (args.view != "edit" or not args.key or args.results):
@@ -954,10 +969,13 @@ if __name__ == "__main__":
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
     if args.view == "triples":
-        from triples.terminal import show
+        from triples.terminal import listing, show
 
         try:
-            show(args.key, args.joint, args.response)
+            if args.filter:
+                listing(args.filter, args.key, 10 if args.limit is None else args.limit)
+            else:
+                show(args.key, args.joint, args.response)
         except (ValueError, OSError) as exc:
             ap.error(str(exc))
     elif args.view == "quartets":
