@@ -144,6 +144,19 @@ def parser():
         "example", help="Write a small aligned input for local testing."
     )
     p.add_argument("--out", type=Path, required=True)
+    p = commands.add_parser(
+        "mixture",
+        help="Check whether changes in pattern frequencies can explain two means.",
+    )
+    p.add_argument(
+        "table", type=Path, help="CSV of pattern counts and means in the two samples"
+    )
+    p.add_argument(
+        "--min-count", type=int, default=10, help="Sparse-pattern sensitivity cutoff"
+    )
+    p.add_argument(
+        "--json", action="store_true", help="Print the numerical result as JSON"
+    )
     return root
 
 
@@ -203,7 +216,16 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "show":
+        if args.action == "mixture":
+            from . import mixture
+
+            with args.table.open(encoding="utf-8-sig", newline="") as stream:
+                summary = mixture.from_csv(stream, args.min_count)
+            if args.json:
+                print(json.dumps(summary, allow_nan=False, indent=2))
+            else:
+                mixture.show(summary)
+        elif args.action == "show":
             from .review import show
 
             show(
