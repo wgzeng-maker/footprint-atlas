@@ -71,3 +71,20 @@ def law(h, left, right):
     if min(result) != lo or max(result) != hi or sum(result.values()) != total:
         raise ValueError("Fixed-margin mass check failed")
     return {k: Fraction(v, total) for k, v in sorted(result.items())}
+
+
+def fractions(h):
+    """Joint and both conditional ranges under one specified column-count rule.
+
+    The observed proportion is applied to unknown cells in each column, with
+    half-up rounding. This is a sensitivity analysis, never a point estimate.
+    """
+    p, q = budgets(h)
+    lo, hi = joint(h, p, q)
+    n = sum(map(int, h))
+    left = int(h[2] + h[3] + h[5]) + p
+    right = int(h[1] + h[3] + h[7]) + q
+    return tuple(
+        (Fraction(lo, size), Fraction(hi, size)) if size else None
+        for size in (n, left, right)
+    )

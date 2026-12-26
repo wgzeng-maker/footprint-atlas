@@ -39,6 +39,21 @@ async function check(browser, file) {
           const expected=[s.base_wt,s.base_alt,s.wt,s.alt].filter(Boolean).flatMap(v=>[0,1,4,2,3,5,6,7,8].map(i=>v[i]));
           if(JSON.stringify(cells)!==JSON.stringify(expected))throw Error('Cells changed');
           if(s.status==='recorded' && !el('results').textContent.includes('factors of 2'))throw Error('No limits');
+          if((s.status==='recorded')===el('evidence').hidden)throw Error('Unexpected coverage panel');
+          if(s.status==='recorded'){
+            for(const key of ['within','reverse','joint']){
+              el('outcome').value=key;
+              el('outcome').dispatchEvent(new Event('change'));
+              const labels=[...el('ranges').querySelectorAll('.barrow b')].map(b=>b.textContent);
+              const actual=['sites','original','alternative','both','quota'].map(t=>{
+                const v=s[key+'_'+t];
+                if(!v)return 'Unresolved';
+                if(v[0]===v[1])return v[0]!==0&&Math.abs(v[0])<.00005?null:change(v[0],100,2);
+                return v.map(a=>change(a,100,2)).join(' to ');
+              });
+              if(labels.length!==5||actual.some((v,k)=>v!==null&&v!==labels[k]))throw Error('Unexpected '+key+' ranges');
+            }
+          }
           checked++;
         }
       }

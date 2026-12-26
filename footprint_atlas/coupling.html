@@ -44,6 +44,16 @@
   <section id="results" tabindex="-1" aria-live="polite"></section>
   <section id="readout">
     <div class="row"><h2>Count the calls</h2><label>Sample<select id="sample"></select></label></div>
+    <div id="evidence" hidden>
+      <div class="row"><h3>What do paired calls add?</h3>
+        <label>What to count<select id="outcome">
+          <option value="joint">Both read 1</option>
+          <option value="within">Right reads 1 given left reads 1</option>
+          <option value="reverse">Left reads 1 given right reads 1</option>
+        </select></label>
+      </div>
+      <div id="ranges" aria-live="polite"></div>
+    </div>
     <div id="numbers"></div>
     <p class="fine">Rows refer to the left position, columns to the right. A ? is a missing reading. The dark cell counts rows where both sites read 1.</p>
     <details id="audit"><summary>Check uncertainty and errors</summary><div id="limits"></div></details>

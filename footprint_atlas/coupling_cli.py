@@ -194,6 +194,44 @@ def save(base, doc):
         (stage / "index.html").write_text(render(body, "coupling"), encoding="utf-8")
 
 
+def show_ranges(samples):
+    def value(v):
+        return "n/a" if v is None else f"{100 * v:+.2f}"
+
+    def interval(v):
+        if v is None:
+            return "unresolved"
+        return value(v[0]) if v[0] == v[1] else value(v[0]) + " to " + value(v[1])
+
+    for row in samples:
+        if "joint_independent" not in row:
+            continue
+        print(f"\n{row['sample']}   Changes in percentage points")
+        print(
+            "Information retained          Both = 1      Right given left     Left given right"
+        )
+        keys = ("joint", "within", "reverse")
+        for title, key in (("Read together", ""), ("If independent", "_independent")):
+            print(f"{title:18}" + "".join(f"{value(row[k + key]):>20}" for k in keys))
+        for title, key in (
+            ("Totals only", "sites"),
+            ("+ original pairs", "original"),
+            ("+ alt pairs only", "alternative"),
+            ("+ both versions", "both"),
+            ("Fixed totals*", "quota"),
+        ):
+            print(
+                f"{title:18}"
+                + "".join(f"{interval(row[k + '_' + key]):>20}" for k in keys)
+            )
+    if any("joint_independent" in s for s in samples):
+        print(
+            "Top two rows use jointly readable records. Ranges include missing calls."
+        )
+        print("* Assign each site's observed rate to its blanks, rounding the total.")
+        print("Ranges hold known calls fixed and exclude sampling error and miscalls.")
+
+
 def show_one(r, controlled=False):
     print(f"{r['edit']}   {r['left']} / {r['right']}   {r['status']}")
     if "changed_first" in r:
@@ -242,6 +280,7 @@ def show_one(r, controlled=False):
         print(
             f"First failing error allowance   {float(Fraction(r['break_rate'])):.3%} in {r['weakest']}"
         )
+    show_ranges(r["samples"])
     print("Order   00 01 10 11 0x 1x x0 x1 xx    x means missing")
     for z in r["samples"]:
         if "base_wt" in z:

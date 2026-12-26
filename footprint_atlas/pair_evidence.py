@@ -11,6 +11,7 @@ LABELS = (
     "Excess over product",
 )
 STAGES = ("sites", "original", "both")
+ALL_STAGES = ("sites", "original", "alternative", "both")
 
 
 def _upper(n, x, X, y, Y):
@@ -63,7 +64,7 @@ def ranges(cells):
     )
 
 
-def compare(before, after):
+def compare(before, after, *, both_orders=False):
     a, b = ranges(before)
     c, d = ranges(after)
 
@@ -72,6 +73,11 @@ def compare(before, after):
             return None
         return z[0] - w[1], z[1] - w[0]
 
+    if both_orders:
+        return [
+            [difference(v, u), difference(v, x), difference(y, u), difference(y, x)]
+            for u, x, v, y in zip(a, b, c, d, strict=True)
+        ]
     return [
         [difference(v, u), difference(v, x), difference(y, x)]
         for u, x, v, y in zip(a, b, c, d, strict=True)
@@ -112,3 +118,59 @@ def display(before, after):
     )
     print("Excess subtracts the product of the two protected fractions.")
     print("These are ranges for the rows in hand. They exclude sampling uncertainty.")
+
+
+def explain(after, before=None):
+    """Contrast what is needed to count a pattern with simple predictions.
+
+    Input consists of one or two DNA comparisons (reference, alternative).
+    The optional comparison is subtracted from the main one. Site frequencies
+    in the independence forecast concern jointly readable rows. All interval
+    columns concern the complete retained sample, with each known call fixed.
+    """
+    from .fixed_marks import fractions
+
+    def delta(positive, negative):
+        if positive is None or negative is None:
+            return None
+        return positive[0] - negative[1], positive[1] - negative[0]
+
+    def components(pair):
+        if any(sum(h[:4]) == 0 for h in pair):
+            raise ValueError("Expected jointly readable data in each table")
+
+        def independent(h):
+            a, b, c, d = h[:4]
+            n = int(a + b + c + d)
+            left, right = F(int(c + d), n), F(int(b + d), n)
+            return left * right, right if left else None, left if right else None
+
+        x, y = pair
+        effects = compare(x, y, both_orders=True)
+        original, edited = fractions(x), fractions(y)
+        model_a, model_b = independent(x), independent(y)
+        result = {}
+        for j, event in enumerate(EVENTS[:3]):
+            for tag, v in zip(ALL_STAGES, effects[j], strict=True):
+                result[event + "_" + tag] = v
+            result[event + "_quota"] = delta(edited[j], original[j])
+            a, b = model_a[j], model_b[j]
+            result[event + "_independent"] = (
+                None if a is None or b is None else (b - a, b - a)
+            )
+        return result
+
+    h = components(after)
+    if before is not None:
+        ref = components(before)
+        h = {k: delta(z, ref[k]) for k, z in h.items()}
+    return {
+        k: (
+            None
+            if z is None
+            else float(z[0])
+            if k.endswith("_independent")
+            else tuple(map(float, z))
+        )
+        for k, z in h.items()
+    }

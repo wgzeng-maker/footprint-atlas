@@ -11,11 +11,70 @@ from tempfile import TemporaryDirectory
 import unittest
 from xml.etree import ElementTree as ET
 
-from footprint_atlas import cli, coupling, coupling_cli
+from footprint_atlas import cli, coupling, coupling_cli, pair_evidence
 
 DIAG = (24, 2, 1, 23, 1, 0, 0, 0, 0)
 OFF = (1, 22, 25, 2, 0, 1, 0, 0, 0)
 DARK = (0,) * 8 + (35,)
+
+
+class Ranges(unittest.TestCase):
+    def test_independence_and_completions(self):
+        # One unknown right call in each conditioning group. Quotas retain
+        # a single unknown positive on the right. The same margins for
+        # the two versions can still leave different within-group bounds.
+        original = (1, 0, 0, 1, 1, 1, 0, 0, 0)
+        alt = (0, 2, 2, 0, 0, 0, 0, 0, 0)
+        h = pair_evidence.explain((original, alt))
+        self.assertEqual(h["within_sites"], (-1, 1))
+        self.assertEqual(h["within_original"], (-1, 0.5))
+        self.assertEqual(h["within_alternative"], (-1, 0))
+        self.assertEqual(h["within_both"], (-1, -0.5))
+        self.assertEqual(h["within_quota"], (-1, -0.5))
+        self.assertEqual(h["joint_quota"], (-0.5, -0.25))
+        self.assertEqual(h["joint_independent"], 0)
+        self.assertEqual(h["within_independent"], 0)
+        base = pair_evidence.explain((alt, original), (original, alt))
+        self.assertEqual(base["within_both"], (1, 2))
+        self.assertEqual(base["joint_quota"], (0.5, 1))
+
+    def test_unknown_conditioning_group(self):
+        fragment = (0, 0, 1, 1, 0, 2, 0, 0, 0)
+        empty = (2, 2, 0, 0, 0, 0, 0, 0, 0)
+        h = pair_evidence.explain((fragment, empty))
+        for k in (*pair_evidence.ALL_STAGES, "quota", "independent"):
+            self.assertIsNone(h["within_" + k])
+        self.assertEqual(h["joint_quota"], (-0.5, -0.5))
+        self.assertEqual(h["joint_both"], (-0.75, -0.25))
+        with self.assertRaises(ValueError):
+            pair_evidence.explain((fragment, DARK))
+
+    def test_reversibility_and_nesting(self):
+        from itertools import product
+
+        for x, y in product((DIAG, OFF, (0, 1, 1, 0, 3, 0, 4, 1, 3)), repeat=2):
+            a = pair_evidence.explain((x, y))
+            b = pair_evidence.explain((y, x))
+            for event in ("joint", "within", "reverse"):
+
+                def val(k):
+                    return a[event + "_" + k]
+
+                for k, other in (
+                    ("original", "alternative"),
+                    ("alternative", "original"),
+                ):
+                    self.assertEqual(
+                        val(k), tuple(-v for v in reversed(b[event + "_" + other]))
+                    )
+                    for i in (0, 1):
+                        low, high = val("sites")
+                        self.assertLessEqual(low, val(k)[i])
+                        self.assertLessEqual(val(k)[i], high)
+                        self.assertLessEqual(val(k)[0], val("both")[i])
+                        self.assertLessEqual(val("both")[i], val(k)[1])
+                        self.assertLessEqual(val("both")[0], val("quota")[i])
+                        self.assertLessEqual(val("quota")[i], val("both")[1])
 
 
 def row(edit="W-a", sample="A", i=2, j=8, x=DIAG, y=OFF):

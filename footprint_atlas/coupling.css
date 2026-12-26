@@ -68,6 +68,25 @@ td.em {color:var(--aqua);font-weight:740}
 .paging {margin-top:12px;font-size:14px}
 .paging button {min-height:35px;padding:6px 12px;font-size:14px}
 #sample {min-width:167px}
+#evidence {margin:16px 0 23px;padding:18px;background:#f6f9f9;border-radius:10px}
+#evidence h3 {margin:0}
+#ranges .note {margin-top:13px;color:var(--muted);font-size:15px}
+#ranges .conclusion {font-weight:660;margin:14px 0 6px}
+#ranges p:last-child {margin-bottom:0}
+.barrow {display:grid;grid-template-columns:180px 1fr 175px;align-items:center;gap:15px;min-height:42px;font-size:14px}
+.barrow b {text-align:right}
+.scale {position:relative;height:15px;background:#e1eaed;border-radius:4px}
+.scale i {position:absolute;top:0;height:100%;min-width:2px;margin:0;border-radius:3px;background:var(--navy)}
+.scale::after {content:"";position:absolute;left:50%;top:-5px;width:1px;height:25px;background:#4b5d68}
+.barrow.quota {margin-top:6px;border-top:1px solid var(--line)}
+.barrow.quota i {background:var(--muted)}
+@media(max-width:720px){
+  .barrow {grid-template-columns:1fr auto;gap:7px;margin:12px 0;font-size:13px}
+  .barrow .scale {grid-column:1/-1;grid-row:2}
+  .barrow.quota {padding-top:12px}
+  #evidence {padding:12px}
+  #evidence label,#outcome {width:100%;min-width:0}
+}
 .duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin-top:15px}
 .duo h3 {margin-bottom:6px}
 .duo table td,.duo table th {padding:7px 11px}

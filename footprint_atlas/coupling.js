@@ -61,6 +61,7 @@ function overview(){
   };
   el('pair').onchange=()=>choose(+el('pair').value);
   el('sample').onchange=counts;
+  el('outcome').onchange=counts;
   el('first').onclick=()=>choose(passes.find(j=>j>selected)??passes[0]);
   el('prev').onclick=()=>{page--;matrix();};
   el('next').onclick=()=>{page++;matrix();};
@@ -247,9 +248,50 @@ function tables(z,suffix=''){
   }
   return (doc.baseline?line('base_','Baseline'):'')+line('','Comparison');
 }
+function ranges(z){
+  const key=el('outcome').value;
+  el('evidence').hidden=z.status!=='recorded'||!(key+'_sites' in z);
+  if(el('evidence').hidden){el('ranges').textContent='';return;}
+  const options=[['sites','Site totals only'],['original','With original pairs'],['alternative','With alternative pairs'],['both','With both sets of pairs'],['quota','Fixed totals*']];
+  const values=options.map(([k])=>z[key+'_'+k]);
+  const abs=Math.max(1,...values.filter(Boolean).flat().map(x=>Math.abs(100*x)));
+  const cap=abs<=5?Math.ceil(abs):Math.ceil(abs/5)*5;
+  const sign=v=>!v?null:v[0]>0?1:v[1]<0?-1:0;
+  const [totals,orig,alt,both]=values.map(sign);
+  let verdict='Even both pair tables leave the direction unresolved.';
+  if(!values[3]) verdict='The group could be empty. Its frequency is unresolved.';
+  else if(values[3].every(v=>v===0)) verdict='The paired data fix the change at zero.';
+  else if(both){
+    const direction=both>0?'increase':'decrease';
+    const who=totals?'Site totals alone':orig&&alt?'The pairs from either version plus site totals':orig?'Original pairs plus site totals':alt?'Alternative pairs plus site totals':null;
+    verdict=who?`${who} establish the ${direction}.`:`Both versions’ pair counts are needed here to establish the ${direction}.`;
+  }
+  function point(v){
+    if(v==null)return 'unresolved';
+    if(v!==0&&Math.abs(v)<.00005)return v<0?'between −0.005 and 0':'between 0 and +0.005';
+    return change(v,100,2);
+  }
+  const lines=options.map(([k,label],i)=>{
+    const v=values[i];
+    if(!v)return `<div class="barrow ${k}"><span>${label}</span><span></span><b>Unresolved</b></div>`;
+    const [a,b]=v, bound=x=>50+50*100*x/cap;
+    const limits=a===b?point(a):change(a,100,2)+' to '+change(b,100,2);
+    const shade=sign(v)===1?'plus':sign(v)===-1?'minus':'';
+    return `<div class="barrow ${k}"><span>${label}</span><div class="scale" aria-hidden="true"><i style="left:${bound(a)}%;width:${bound(b)-bound(a)}%"></i></div><b class="${shade}">${limits}</b></div>`;
+  }).join('');
+  el('ranges').innerHTML=`<p class="note">${doc.baseline?'Net change relative to baseline':'Change between DNA versions'} in percentage points on jointly readable rows
+    &nbsp; <strong>${point(z[key])}</strong> observed &nbsp; · &nbsp; <strong>${point(z[key+'_independent'])}</strong> if sites were independent.</p>
+    <p class="conclusion">${verdict}</p>
+    <p class="fine">Ranges for all retained records in this sample. The center marks zero. The scale runs from −${cap} to +${cap} points.</p>
+    ${lines}
+    <p class="fine">Each range starts with site totals. The middle rows restore pairs on one or both versions. Every filling of unknown calls is allowed.</p>
+    <p class="fine">* A separate check keeps both pair tables and assigns each site’s observed percentage to its blanks, rounding to whole records. Only their allocation varies.</p>
+    <p class="fine">All ranges take known calls as given. They exclude sampling error and miscalls. An association test asks a separate question.</p>`;
+}
 function counts(){
   const r=rows[selected],z=r.samples.find(q=>q.sample===el('sample').value);
   el('audit').hidden=z.status!=='recorded';
+  ranges(z);
   el('numbers').innerHTML=tables(z);
   if(el('audit').hidden)return;
   const amounts=suffix=>(doc.baseline?['base_wt','base_alt','wt','alt']:['wt','alt']).map(k=>fmt(z[k+suffix])).join(' / ');

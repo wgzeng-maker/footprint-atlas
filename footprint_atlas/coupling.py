@@ -204,7 +204,7 @@ WITH_BASE = ("base_wt", "base_alt", *STANDARD)
 
 def record(sample, after, before, rate, controlled):
     """Keep partial data visible even when the other condition is absent."""
-    from . import interaction, odds_change
+    from . import interaction, odds_change, pair_evidence
 
     row = dict(sample=sample)
     for pair, keys, prefix in [
@@ -241,6 +241,7 @@ def record(sample, after, before, rate, controlled):
     if not all(row[k + "_n"] for k in keys):
         row["status"] = "unreadable"
         return row, None, None
+    row.update(pair_evidence.explain(after, before))
     tables = [row[k] for k in keys]
     budgets = [row[k + "_budget"] for k in keys]
     if controlled:
