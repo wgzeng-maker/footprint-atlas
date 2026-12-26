@@ -44,6 +44,43 @@ In that example only 87 of 122 measured original molecules have both calls. Amon
 
 The [pairing benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/pairing/README.md) uses this summary to score forecasts on original DNA. The standard pilot and confirmation thresholds are unchanged.
 
+### How much of a pair do we need?
+
+Consider all molecules that look protected at the left position. How often does the right position look protected within this group? `show --pair` prints the possible changes in that fraction. First it keeps just the separate position totals, then restores the original pairings, then the pairings from both versions. Each range allows every assignment of missing calls. The ranges concern the rows in hand and exclude sampling uncertainty. A group that might be empty stays unresolved.
+
+`run` compares every eligible pair against `--pair-points` (default 10 percentage points). For each question, `pair_evidence.csv` counts the first step at which the change is certain to reach the cutoff in one direction. Here `both` means the original pairs alone were insufficient. The edited pairs on their own might still suffice. The remaining categories separate small changes, uncertain changes and groups with too little support.
+
+For complete predictions, `pair_repeat.csv` also locks one choice per question in the first 64 draws, then checks that very pair in each later block of 64. The choice must need paired data and meet the support and size thresholds. The `*_keep` fields check **both orders** of restoring paired calls. `sites` means the separate percentages suffice. `original` or `alternative` means only that version suffices on its own. `either` means either version works alone. Here `both` means that **neither version alone** works. `below` misses the cutoff and a blank lacks a choice or enough support. These checks describe reproducibility across saved predictions. [Mouse example and denominators](https://github.com/wgzeng-maker/footprint-atlas/tree/main/recheck)
+
+## Compare links in measured samples
+
+`coupling` asks if the association between two marks changes across DNA versions. A simultaneous rise in both positions can make the pair more common even when the association weakens. The optional baseline asks if the DNA contrast in log odds ratios itself differs between two conditions. From the repository root, try the public reporter tables.
+
+```sh
+python3 -S -m footprint_atlas coupling --table swaps/results/eight_hours.csv \
+  --edit B1-8to9 --pair 570 591
+python3 -S -m footprint_atlas coupling --table swaps/results/main_eight.csv \
+  --baseline-table swaps/results/untreated.csv --out my_analysis/links
+python3 -S -m footprint_atlas show my_analysis/links B1-4to5 --pair 496 517
+python3 -S -m footprint_atlas verify my_analysis/links
+```
+
+Open `index.html` locally. Select an edge to see the counts by sample, changes on jointly readable molecules and ranges allowing missing calls. Compare the site totals, each version's pairs alone and both versions together. The extra fixed-total check allocates missing positives in proportion to each site's observed calls, rounded to the nearest integer. This is a sensitivity assumption. `links.csv` and `network.graphml` carry the decisions. `samples.csv.gz` and `coupling.json.gz` retain the evidence. Look for `omitted.csv` when a report lacks edits or pairs.
+
+**Table input.** Supply one row per edit, sample and increasing position pair in CSV or CSV.gz. Use the following header, with an optional `source` column set to `measured`. Counts are nonnegative integers. Use 1 for the event of interest, 0 for its complement and x for a missing call. Each molecule contributes to exactly one cell per pair in its own version. Include partial readings and double blanks. Only compare positions where the assay can read both sequences.
+
+```text
+edit,sample,left,right,wt00,wt01,wt10,wt11,wt0x,wt1x,wtx0,wtx1,wtxx,alt00,alt01,alt10,alt11,alt0x,alt1x,altx0,altx1,altxx
+```
+
+Use distinct files and matching sample labels for `--baseline-table`. Check sequence identity, coordinate alignment and coding yourself for CSV inputs. Use nonidentifying edit and sample labels. Begin with an ASCII letter or digit and continue with letters, digits, periods, underscores, plus signs or hyphens.
+
+**Report input.** Alternatively supply `--reports run1 run2` with one measured `run` directory per sample. If using `--baseline-reports base1 base2`, match the replicate order. Use distinct directories. Rebuild older reports that lack partial counts or the DNA comparison hash. Matching hashes check sequence identity across reports. They do not anonymize DNA. The mouse archive lacks measured edited samples and cannot serve as a measured comparison.
+
+**Decisions.** The family includes every distinct edit and pair supplied in either condition, even if a sample is missing. Set `--family-size` to include additional planned tests when necessary. Terminal filters `--edit` and `--pair` run after scoring. Use `--json` without filters for the full panel. A missing sample or unreadable table can leave a link unresolved. Inconclusive links can still have important effects.
+
+The conditional tests assume independent reads within each comparison and require agreement across samples. They allow arbitrary blanks. `--error-rate 0.01` additionally allows up to one percent of rows per table to be wrong, rounded down. This affects the tests. The descriptive ranges keep all observed calls fixed. A passing link can be sensitive to very few errors. Results cannot establish protein identity, direction of influence or independence of experimental templates. [Reporter examples](https://github.com/wgzeng-maker/footprint-atlas/tree/main/swaps) · [Test derivation](https://github.com/wgzeng-maker/footprint-atlas/blob/main/swaps/PROOF.md)
+
 ## Combine two edits
 
 Start with a region containing a reference and at least two single substitutions at different bases. A double prediction is optional. The software chooses a pattern from the singles and the original. It checks the pattern on later rows, then compares to a double if one exists.
@@ -433,6 +470,8 @@ Values in CSV files are generally fractions or integer counts. Multiply a differ
 | `sites.csv.gz` | All eligible positions on either version, known counts and an explanation of inclusion or exclusion for each map |
 | `pairs/*.csv.gz` | Every tested pair. Counts in order 00, 01, 10, 11. The first bit refers to the left coordinate. The three prediction delta fields are differences in **counts** per 64 draws. Divide by 64 for proportions. |
 | Partial cells in measured pair files | Each of `wt` and `alt` also has `0x`, `1x`, `x0`, `x1` and `xx` counts. An x indicates an unknown call. Rebuild older measured reports to recover these columns. Predicted tables retain their prior format. |
+| `pair_evidence.csv` | Counts by the first sufficient level of information for each question. [Reading the levels](#how-much-of-a-pair-do-we-need) |
+| `pair_repeat.csv` | Choices made in the first block of complete predictions and follow-up checks. The `*_keep` fields try either version on its own. |
 | Extra fields on agreement edges in per-edit GraphML | `paired_wt_*` and `paired_alt_*` give `same`, `split`, `q` (fraction together), `low`, `high` and `guaranteed` (defined for every completion). Undefined fractions are omitted. A graph only displays selected edges. The pair files retain every comparison. |
 | `groups.csv`, `profiles.csv.gz`, `outside.csv.gz` | Group totals, conditional ranges and site counts among definite members. `can_zero` and `can_one` count additional possible members compatible with each value at that position. |
 | `coverage.csv`, `placements.csv.gz`, `targets.csv` | Sequence opportunities, observed counts for runs of starts `[first_start,stop_start)`, and any named spans |
@@ -445,4 +484,4 @@ In `scores.csv` the prefixes `group_`, `mask_` and `bracketed_` refer to supplie
 
 The overall outside change on complete maps is split into a within-group component and a remainder. Each supported group contributes its change in mean outside protection times the smaller of its two shares. The remainder includes excess shares and groups with insufficient support. It cannot be interpreted as a pure causal change in composition.
 
-**Privacy.** Store sensitive inputs and results outside version control. The report omits raw sequences, read identifiers and native file IDs but retains supplied labels, offsets, count summaries and pilot fingerprints. Counts in small groups may be sensitive. Review all outputs before sharing.
+**Privacy.** Store sensitive inputs and results outside version control. The report omits raw sequences, read identifiers and native file IDs but retains supplied labels, offsets, count summaries, pilot fingerprints and, for measured comparisons, a DNA comparison hash. Counts in small groups may be sensitive. Review all outputs before sharing.

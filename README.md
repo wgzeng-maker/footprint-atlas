@@ -6,6 +6,23 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+## What do we learn by keeping two marks on the same molecule?
+
+Imagine two DNA positions. We know how often each looks protected. **Among molecules protected on the left, how often is the right side also protected?** The individual percentages can leave this question wide open.
+
+![At known position totals the average error on readable mouse molecules falls from 7.32 to 5.71 percentage points with SMFNet pairing. Missing calls can reverse the comparison.](recheck/score.svg)
+
+* **Measured original mouse DNA.** We hid the overlap at 275 pairs in 82 regions. Adding SMFNet's estimate of pairing improved predictions on molecules where both positions could be read. Every method had the real site totals. For the unreadable calls, we found assignments consistent with the same totals that could give **either method the lead**. [Comparison and proof](recheck/README.md)
+* **Predicted mouse edits.** In 42 of 742 edits, a change of at least ten percentage points needed paired information in two later checks. In 19, we needed the pairings from **both** sequences. Eleven of those 19 were in one region. No corresponding edited samples were measured. [Inspect the screen](recheck/README.md#did-predicted-edit-effects-repeat)
+* **Measured human-cell reporters.** Across 72 sequence comparisons, separate site totals settled the direction of this within-group change in only two. Keeping both sets of paired readings settled it in 60, allowing every possible value for missing calls. These are different sequences and experiments. [See a case where the overall and within-group changes disagree](swaps/README.md)
+
+**Explore the evidence.** Download the [eight-hour network](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/swaps/network.html) or [comparison to untreated samples](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/swaps/baseline.html) and open it locally. Each link leads to its counts, missing readings and alternatives. Or [use the terminal](#try-it-in-a-terminal). [Bring your own measured pairs](footprint_atlas/USAGE.md#compare-links-in-measured-samples)
+
+The links describe associations on separate sets of molecules. They cannot establish protein identity or the order of binding events. [Research decision](PROGRESS.md) · [Can we reuse a simpler estimate?](reuse/README.md)
+
+<details>
+<summary>Earlier results on double edits, protection patterns, measurement gaps and the original maps</summary>
+
 ## Can we forecast two DNA edits from the singles?
 
 Take a group of molecules with two accessible positions. In one mouse example, either edit almost wipes out that group in the SMFNet predictions. **Adding the two decreases gives an impossible negative count.** The saved double edit lets us check what happened.
@@ -118,9 +135,21 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 
 **Use the ranking to order a review. Keep the other candidates available.** In a separate test using 28,445 measured human molecules, both ways of ranking regions missed one of three local differences that passed on separate reads. A second assay lacked sufficient coverage at all three positions. [Measured results](field/README.md) · [Second assay](orthogonal/README.md)
 
+</details>
+
 ## Try it in a terminal
 
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
+
+```sh
+python3 -S review.py recheck measured
+python3 -S review.py recheck R01-A976T
+python3 -S review.py swaps
+python3 -S -m footprint_atlas coupling --table swaps/results/eight_hours.csv --edit B1-8to9 --pair 570 591
+```
+
+<details>
+<summary>More examples, including measured reads and the earlier studies</summary>
 
 ```sh
 python3 -S review.py order W29-C918G
@@ -129,12 +158,6 @@ python3 -S review.py resolution
 python3 -S review.py triples
 python3 -S review.py triples W22-C937G --response right
 python3 -S review.py quartets W22-G850C
-```
-
-<details>
-<summary>More examples, including measured reads and the earlier studies</summary>
-
-```sh
 python3 -S review.py within R02-G1404T --joint 1768
 python3 -S review.py versions
 python3 -S review.py shapes

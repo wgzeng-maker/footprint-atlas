@@ -6,6 +6,10 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Check the [molecule-level evidence](#evidence-from-paired-readings), counts, reports and independent recounts | `make evidence-check` | Python standard library |
+| Refit the mouse pairing forecasts and reconstruct worst cases with shared missing calls | `make evidence-mouse` | NumPy and SciPy |
+| Recompute the reporter replacements, held-out scores and baseline comparisons | `make evidence-reporters` | NumPy and SciPy |
+| Repeat all three checks above | `make evidence` | NumPy and SciPy |
 | Rebuild the [two-edit screen](#two-edit-combinations) from saved predictions | `make combinations` | NumPy |
 | Recount every pilot choice, original reading and tail bound independently | `make combinations-recount` | Standard library and C++17 |
 | Recompute measured patch scores, exact follow-ups, calibration summaries and figures | `make patches` | Python standard library |
@@ -69,6 +73,22 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Evidence from paired readings
+
+Run `make evidence-check` with the standard library to verify the archived answers, including both offline reporter networks, the second count of the mouse winners and the later prediction checks. `make check` includes this target. For a quick consistency check alone use `python3 -S scripts/check_evidence.py`. The commands use local files only.
+
+`make evidence-mouse` repeats the screen, fits and optimization over shared missing calls. `make evidence-reporters` reruns the measured comparisons from aggregate counts. `make reporters` includes both of these targets. Use `make evidence` for all three related targets without the older studies. The mouse runs reuse existing predictions. The human reporter runs use actual measurements from another biological system.
+
+* [Mouse selection and scores](../recheck/README.md) · [Missing calls and independent verification](../recheck/PROOF.md)
+* [Human data, source retrieval and raw checks](../swaps/METHODS.md) · [Test definitions](../swaps/PROOF.md) · [Transfer across time points](../reuse/README.md)
+* [Measured table format and commands](../footprint_atlas/USAGE.md#compare-links-in-measured-samples) · [Understanding the pair reports](../footprint_atlas/USAGE.md#how-much-of-a-pair-do-we-need)
+
+For the optional offline browser checks, install Playwright and use the path of your Chromium executable.
+
+```sh
+ATLAS_CHROMIUM=/usr/bin/chromium node scripts/check_coupling.cjs swaps/network.html swaps/baseline.html
+```
 
 ## Two-edit combinations
 

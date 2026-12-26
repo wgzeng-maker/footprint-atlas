@@ -2,7 +2,34 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · Two edits together
+## Current review · 26 December 2026 · Which measurements do we need?
+
+**Keep individual molecules and their missing readings. Hold further model runs.** The useful output is a map that tells us which conclusions depend on keeping the original and edited readings paired within molecules. A large change in a pair's frequency alone gives little evidence that the relationship changed.
+
+| Check | What we learned |
+|---|---|
+| [Original mouse sequences](recheck/README.md) | Supplying the true site totals and adding predicted pairing reduced average error from 7.32 to 5.71 percentage points for 275 pairs with readable measurements. The 110 regions are in the upstream model's validation split. |
+| [Unreadable positions](recheck/PROOF.md) | Even fixing every observed call and the same completed total at each position, the advantage on **all** molecules could range from −4.39 to +4.36 points. Neither extreme estimates what happened. |
+| [742 predicted single edits](recheck/README.md#did-predicted-edit-effects-repeat) | We scanned 2,610,262 eligible pairs across edits. Of 371 choices, 57 passed the same ten-point cutoff twice. Of these, 42 needed pairing twice, 19 needed both versions twice, and 11 of those 19 came from R04. Exact arithmetic corrected preliminary figures of 58 and 43 to 57 and 42. |
+| [Additional predictions](recheck/results/extra.csv) | Only 23 of the 42 had extra draws, all in three regions. Of the 23, 21 repeated. This selective follow-up cannot tell us how many of the other 19 would repeat. |
+| [Human reporter measurements](swaps/README.md) | Among 72 comparisons at eight hours, knowing the individual percentages fixed two within-group directions. Restoring both versions' pairs fixed 60. Twenty-four needed both versions. These counts concern the reads in hand and do not include sampling error. |
+| [Changing association](swaps/README.md) | Two distant links passed the comparison with untreated samples under an independent-read model. Both were sensitive to small error allowances and neither repeated at 24 hours. |
+
+**Why pause new inference?** With later site totals supplied, copying a noisy estimate of each edited association predicted the within-group change less accurately than using the original association for both versions. [Measured reporters](reuse/README.md) also show that simpler estimates can work about as well for nearby positions. Resolving a direction from observed pairs and forecasting an unknown pairing are different tasks.
+
+**What would change the decision?** Measurements on matched original and edited DNA, with shared readable positions, independent samples and enough reads to distinguish competing forecasts. The reporter data establish the value of retaining pairs in a separate system. They cannot validate these mouse edits.
+
+```sh
+python3 -S review.py recheck measured
+python3 -S review.py recheck R01-A976T
+python3 -S review.py swaps
+python3 -S review.py swaps links
+python3 -S review.py reuse
+```
+
+[Run the new measured comparisons](footprint_atlas/USAGE.md#compare-links-in-measured-samples) · [Rebuild all checks](docs/reproduce.md#evidence-from-paired-readings)
+
+## 26 December 2026 · Two edits together
 
 **Keep the molecule-level information. Hold additional SMFNet runs.** We tested whether predictions for two single edits can tell us where a simple sum would fail. Five combinations passed a statistical screen on later predictions. A much simpler ranking by single-edit effect size captured similar cases.
 

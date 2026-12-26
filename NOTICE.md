@@ -10,6 +10,10 @@
 
 ## Data
 
+The [pairing checks](recheck/README.md) reuse the archived mouse calls and SMFNet predictions credited here. The [pinned upstream model card](https://huggingface.co/kundajelab/smfnet-ont-mesc/blob/939917ca46b4cc75b8bd1ce4b13771156fca1219/README.md#L21) identifies chromosomes 8 and 16 as validation chromosomes. The missing-call bounds, prediction comparisons and extra-draw checks are Footprint Atlas analyses.
+
+The [sequence replacement screen](swaps/README.md) and [transfer study](reuse/README.md) use public measurements from [Doughty et al., Nature (2024)](https://doi.org/10.1038/s41586-024-08219-w), [PRJNA1071686](https://www.ebi.ac.uk/ena/browser/view/PRJNA1071686) and [Greenleaf Lab reference constructs](https://github.com/GreenleafLab/amplicon-smf/blob/3f31d39bb1395fb7f9acf047680017836a005a2c/example_files/opJS45.amplicon.fa). The [source inventory and processing notes](swaps/METHODS.md) cover the 48 libraries in the replacement study. The aggregate counts, comparisons and networks are our reanalysis.
+
 The [protected stretch study](patches/README.md) uses the same [GM12878 Fiber-seq measurements and archived masked SMFNet profiles](fiber/DATA.md) and the [other measured chromosomes](field/DATA.md). The position shuffles, threshold approximations, conditional counts and fixed-margin correction are analyses by this project. The profile comparisons use no newly generated SMFNet molecules.
 
 The [protection rules](ordering/README.md) use the [archived mouse predictions](hidden/DATA.md) and [original measurements](reference/README.md). The [reporter application](ordering/REPORTERS.md) uses 96 selected reporter samples from Doughty et al. and the two-hour and eight-hour entries of the [paired library ledger](mixtures/time_libraries.csv). Derived files contain [counts of inferred joint states](ordering/joint.csv.gz) and [four-probe histograms](ordering/four.csv.gz). Their measurement and reuse conditions are the same as those of the corresponding reporter inputs below. A comparison to the published labels evaluates agreement with an annotation method.
