@@ -40,47 +40,65 @@ def weights(tables):
         yield k + 1, u
 
 
-def tails(terms, fold=1):
-    """Test at 1 or exclude ratios >= fold and <= 1/fold, inclusively.
+def grid(terms, factors):
+    """Stream weights in consecutive k order, keeping only four sums per factor.
 
-    For a decrease test use weights tilted by fold**k. For the increase
-    test tilt by fold**(-k). Scale each set to integers before summation.
+    Tilt the lower tail by f**k, rescaled to start at power zero. For the
+    upper tail use Horner's rule so the *last* term has power zero, giving
+    weights proportional to f**(-k) without retaining all the large integers.
     """
-    if type(fold) is not int or fold < 1:
-        raise ValueError("Use a positive integer odds ratio factor")
-    if not terms:
+    fs = tuple(factors)
+    if not fs or any(type(f) is not int or f < 1 for f in fs):
+        raise ValueError("Use positive integer odds ratio factors")
+    values = [[0, 0, 0, 0] for _ in fs]
+    prev = None
+    for n, (k, w) in enumerate(terms):
+        if prev is not None and k != prev + 1:
+            raise ValueError("Nonconsecutive conditional support")
+        prev = k
+        for f, t in zip(fs, values, strict=True):
+            if f == 1:
+                t[1] += w
+                if k <= 0:
+                    t[0] += w
+                if k >= 0:
+                    t[2] += w
+                t[3] = t[1]
+            else:
+                lo = (
+                    (w << ((f.bit_length() - 1) * n)) if not (f & (f - 1)) else w * f**n
+                )
+                t[1] += lo
+                if k <= 0:
+                    t[0] += lo
+                t[3] = t[3] * f + w
+                if k >= 0:
+                    t[2] = t[2] * f + w
+    if prev is None:
         raise ValueError("No possible tables")
-    first, last = terms[0][0], terms[-1][0]
-    if fold == 1:
-        den = sum(w for k, w in terms)
-        return Result(
-            Fraction(sum(w for k, w in terms if k <= 0), den),
-            Fraction(sum(w for k, w in terms if k >= 0), den),
-        )
+    return {
+        f: Result(Fraction(a, b), Fraction(c, d))
+        for f, (a, b, c, d) in zip(fs, values, strict=True)
+    }
 
-    def mass(x, n):
-        return (
-            x << ((fold.bit_length() - 1) * n) if not fold & (fold - 1) else x * fold**n
-        )
 
-    left = right = down = up = 0
-    for k, w in terms:
-        lo = mass(w, k - first)
-        hi = mass(w, last - k)
-        down += lo
-        up += hi
-        if k <= 0:
-            left += lo
-        if k >= 0:
-            right += hi
-    return Result(Fraction(left, down), Fraction(right, up))
+def tails(terms, fold=1):
+    return grid(terms, (fold,))[fold]
+
+
+def conservative(lower, upper, factors):
+    fs = tuple(factors)
+    lo = grid(lower, fs)
+    hi = lo if upper is None else grid(upper, fs)
+    for f in fs:
+        yield f, Result(lo[f].decrease, hi[f].increase)
 
 
 def observed(tables):
     """Descriptive check on rows readable at both positions, within each table."""
     for table in tables:
         limits(table)
-    return tails(tuple(weights([tuple(map(int, t[:4])) for t in tables])))
+    return tails(weights([tuple(map(int, t[:4])) for t in tables]))
 
 
 def completions(tables, budgets=(0, 0, 0, 0)):
@@ -96,12 +114,7 @@ def completions(tables, budgets=(0, 0, 0, 0)):
 def bounds(tables, budgets=(0, 0, 0, 0), factors=(1,)):
     """Largest p per tail over all allowed corrections and all missing calls."""
     a, b = completions(tables, budgets)
-    lo = tuple(weights(a))
-    hi = lo if a == b else tuple(weights(b))
-    for fold in factors:
-        lower = tails(lo, fold)
-        upper = lower if hi is lo else tails(hi, fold)
-        yield fold, Result(lower.decrease, upper.increase)
+    yield from conservative(weights(a), None if a == b else weights(b), factors)
 
 
 def worst(tables, budgets=(0, 0, 0, 0)):
@@ -121,7 +134,7 @@ def witness(tables, sign, rate):
         raise ValueError("Use an exact error fraction and a change direction")
     budgets = tuple(int(sum(map(int, t)) * rate) for t in tables)
     chosen = completions(tables, budgets)[int(sign > 0)]
-    result = tails(tuple(weights(chosen)))
+    result = tails(weights(chosen))
     return Witness(
         rate, budgets, chosen, result.increase if sign > 0 else result.decrease
     )
@@ -146,3 +159,17 @@ def tipping(tables, sign, family):
         else:
             lo = mid
     return witness(tables, sign, Fraction(hi, scale))
+
+
+def single_condition(tables, budgets, factors):
+    """Compute the same exclusion grid for the ordinary two-table comparison."""
+    from .link_evidence import pair_weights
+
+    x, y = tables
+    a, b = budgets
+    x0, x1 = extremes(x, a)
+    y0, y1 = extremes(y, b)
+    same = x0 == x1 and y0 == y1
+    yield from conservative(
+        pair_weights(x0, y1), None if same else pair_weights(x1, y0), factors
+    )

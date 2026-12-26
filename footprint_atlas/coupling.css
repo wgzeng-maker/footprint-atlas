@@ -88,3 +88,13 @@ footer {padding:22px 0;font-size:13px;border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:no-preference) {button {transition:background-color 140ms}}
 @media print {header{background:white;color:var(--navy)}button,.skip,.paging {display:none}.scroll{overflow:visible}section{break-inside:avoid}}
+#location {background:#fbf6e8;border-left:3px solid #945900;padding:10px 14px;font-size:15px}
+#overviewGrid .scroll {max-height:390px;margin-bottom:12px}
+#overviewGrid th {position:sticky;top:0;z-index:1;background:#eff5f6}
+#overviewGrid th:first-child {left:0;text-align:left}
+#overviewGrid thead th:first-child {z-index:2}
+#overviewGrid th,#overviewGrid td {padding:4px;text-align:center}
+#overviewGrid button {border:0;font-size:19px;line-height:1;min-height:34px;min-width:42px;width:100%;padding:6px;font-weight:730}
+#overviewGrid button.none,#overviewGrid button.blank {background:#edf1f2;color:#486074}
+#overviewGrid button.dec {background:var(--copper)}
+#overviewGrid button[aria-current],#overviewGrid button:hover {outline:2px solid var(--navy);outline-offset:1px}

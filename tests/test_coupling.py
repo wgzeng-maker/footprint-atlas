@@ -279,3 +279,76 @@ class TestPanel(unittest.TestCase):
         self.assertTrue((self.out / "omitted.csv").is_file())
         self.assertEqual(coupling_cli.read(self.out)["rows"], [])
         self.assertIn("0 comparisons", invoke("show", self.out))
+
+    def test_controlled_csv(self):
+        later = self.write(row(), row(j=9))
+        base = later.with_name("base.csv")
+        later.rename(base)
+        later = self.write(row(x=OFF, y=DIAG), row(j=10))
+        cmd = ("coupling", "--baseline-table", base, "--table", later)
+        self.assertIn("Family", invoke(*cmd, "--family-size", 2, fail=True))
+        text = invoke(*cmd, "--edit", "W-a", "--pair", 2, 8, "--out", self.out)
+        self.assertIn("baseline original", text)
+        self.assertIn("at baseline", text)
+        self.assertIn("increase", text)
+        self.assertEqual(invoke("show", self.out, "W-a", "--pair", 2, 8), text)
+        q = coupling_cli.read(self.out)
+        self.assertTrue(q["baseline"])
+        self.assertEqual(q["family"], 3)
+        a, b, c = q["rows"]
+        self.assertEqual([s["sign"] for s in (a, b, c)], [1, None, None])
+        self.assertEqual(b["samples"][0]["missing_from"], "comparison")
+        self.assertEqual(c["samples"][0]["missing_from"], "baseline")
+        self.assertIn("base_alt", b["samples"][0])
+        z = a["samples"][0]
+        self.assertAlmostEqual(z["joint"], 42 / 50)
+        self.assertAlmostEqual(z["base_joint"], -21 / 50)
+        self.assertAlmostEqual(z["later_joint"], 21 / 50)
+        self.assertAlmostEqual(z["log_odds"], 2 * z["later_log_odds"])
+        self.assertEqual(sum(z["base_wt_witness"]), sum(DIAG))
+        self.assertEqual(a["exclude_low"], 2)
+        self.assertIsNone(a["exclude_high"])
+        erased = json.loads(invoke(*cmd, "--error-rate", a["break_rate"], "--json"))
+        self.assertEqual(erased["rows"][0]["sign"], 0)
+        self.assertEqual(erased["rows"][1]["status"], "unresolved")
+        self.assertIn(
+            "ratio_relative_to_baseline", (self.out / "network.graphml").read_text()
+        )
+        self.assertIn(
+            "distinct",
+            invoke("coupling", "--table", base, "--baseline-table", base, fail=True),
+        )
+        self.assertIn(
+            "both conditions",
+            invoke(
+                "coupling", "--table", base, "--baseline-reports", self.out, fail=True
+            ),
+        )
+        self.write(row(sample="other"))
+        self.assertIn("same sample", invoke(*cmd, fail=True))
+
+    def test_excluded_grid(self):
+        z = (2500,) * 4 + (0,) * 5
+        p = self.panel(row(x=z, y=z))
+        for ref in (None, p):
+            doc = coupling.run(p, F(0), baseline=ref)
+            a = doc["rows"][0]
+            self.assertEqual(a["sign"], 0)
+            self.assertEqual((a["exclude_high"], a["exclude_low"]), (2, 2))
+            a = coupling.run(p, F(1, 4), baseline=ref)["rows"][0]
+            self.assertEqual((a["exclude_high"], a["exclude_low"]), (None, None))
+
+    def test_controlled_runs(self):
+        x = self.make("x")
+        y = self.make("y", extra=True)
+        z = self.make("z", alt="C")
+        args = ("coupling", "--reports", x, "--baseline-reports")
+        self.assertIn("distinct", invoke(*args, x, fail=True))
+        self.assertIn("DNA differs", invoke(*args, z, fail=True))
+        doc = json.loads(invoke(*args, y, "--json"))
+        self.assertEqual(doc["family"], 56)
+        self.assertEqual(doc["omitted"][0]["condition"], "comparison")
+        self.assertTrue(all(r["changed_bases"] == 1 for r in doc["rows"]))
+        self.assertEqual(doc["rows"][0]["changed_first"], 2)
+        self.assertEqual(doc["rows"][-1]["changed_first"], 6)
+        self.assertNotIn("comparison_hash", json.dumps(doc))

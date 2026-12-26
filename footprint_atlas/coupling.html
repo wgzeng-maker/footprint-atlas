@@ -14,6 +14,7 @@
   <section aria-labelledby="title" class="intro">
     <h1 id="title">Did the two marks change together?</h1>
     <p id="context"></p>
+    <p id="baseline" hidden>We first compare the alternative DNA with the original in each condition. We then subtract the baseline difference. A larger contrast means a more positive signed change in log odds, even if it remains negative.</p>
     <div id="totals"></div>
   </section>
   <details id="method">
@@ -31,9 +32,11 @@
       <button id="first" type="button">Next passing pair</button>
     </div>
     <div id="map"></div>
-    <div class="key"><span><i class="inc"></i>Odds ratio rose</span><span><i class="dec"></i>Odds ratio fell</span><span><i class="none"></i>Inconclusive</span><span><i class="blank"></i>Unresolved</span></div>
+    <p id="location" hidden></p>
+    <div class="key"><span><i class="inc"></i><span id="upKey">Odds ratio rose</span></span><span><i class="dec"></i><span id="downKey">Odds ratio fell</span></span><span><i class="none"></i>Inconclusive</span><span><i class="blank"></i>Unresolved</span></div>
     <p class="fine" id="window"></p>
     <details id="matrix"><summary>Compare all tested pairs</summary>
+      <div id="overviewGrid" hidden></div>
       <div class="scroll" id="matrixBody"></div>
       <div class="paging"><button id="prev" type="button">Previous</button><span id="page"></span><button id="next" type="button">Next</button></div>
     </details>

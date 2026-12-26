@@ -31,6 +31,18 @@ def add(commands):
         type=Path,
         help="One measured run directory per replicate, with matching edit and position IDs",
     )
+    control = p.add_mutually_exclusive_group()
+    control.add_argument(
+        "--baseline-table",
+        type=Path,
+        help="Compare the DNA contrast with this baseline CSV. Match samples by label.",
+    )
+    control.add_argument(
+        "--baseline-reports",
+        type=Path,
+        nargs="+",
+        help="Measured baseline run directories in the same replicate order as --reports",
+    )
     p.add_argument(
         "--error-rate",
         default="0",
@@ -61,7 +73,15 @@ def graph(doc):
     """Individual changes have separate positions. Edges are undirected tests."""
     root = ET.Element("graphml", xmlns="http://graphml.graphdrawing.org/xmlns")
     for scope, fields in [
-        ("graph", [("family", "long"), ("assumption", "string"), ("rate", "string")]),
+        (
+            "graph",
+            [
+                ("family", "long"),
+                ("assumption", "string"),
+                ("rate", "string"),
+                ("contrast", "string"),
+            ],
+        ),
         ("node", [("edit", "string"), ("position", "long")]),
         (
             "edge",
@@ -71,6 +91,14 @@ def graph(doc):
                 ("p_adjusted", "string"),
                 ("break_rate", "string"),
                 ("weakest", "string"),
+                ("exclude_high", "int"),
+                ("exclude_low", "int"),
+                ("changed_first", "long"),
+                ("changed_last", "long"),
+                ("changed_bases", "long"),
+                ("block", "int"),
+                ("target", "int"),
+                ("distance", "int"),
             ],
         ),
     ]:
@@ -88,6 +116,14 @@ def graph(doc):
 
     g = ET.SubElement(root, "graph", id="links", edgedefault="undirected")
     meta(g, {k: doc[k] for k in ("family", "assumption", "rate")})
+    meta(
+        g,
+        dict(
+            contrast="ratio_relative_to_baseline"
+            if doc["baseline"]
+            else "odds_ratio_change"
+        ),
+    )
     nodes = {}
     for r in doc["rows"]:
         for pos in (r["left"], r["right"]):
@@ -106,8 +142,22 @@ def graph(doc):
         meta(
             e,
             {
-                k: r[k]
-                for k in ("status", "sign", "p_adjusted", "break_rate", "weakest")
+                k: r.get(k)
+                for k in (
+                    "status",
+                    "sign",
+                    "p_adjusted",
+                    "break_rate",
+                    "weakest",
+                    "exclude_high",
+                    "exclude_low",
+                    "changed_first",
+                    "changed_last",
+                    "changed_bases",
+                    "block",
+                    "target",
+                    "distance",
+                )
             },
         )
     ET.indent(root)
@@ -144,8 +194,21 @@ def save(base, doc):
         (stage / "index.html").write_text(render(body, "coupling"), encoding="utf-8")
 
 
-def show_one(r):
+def show_one(r, controlled=False):
     print(f"{r['edit']}   {r['left']} / {r['right']}   {r['status']}")
+    if "changed_first" in r:
+        print(
+            f"{r['changed_bases']} changed bases   first {r['changed_first']}   last {r['changed_last']}"
+        )
+    if controlled:
+        print("DNA difference at comparison minus DNA difference at baseline.")
+        print("Sample           Log ratio at baseline   At comparison    Difference")
+        for v in r["samples"]:
+            if v["status"] == "recorded":
+                print(
+                    f"{v['sample']:<16} {v['base_log_odds']:>22.2f} {v['later_log_odds']:>15.2f} {v['log_odds']:>13.2f}"
+                )
+        print("The counts below are for the comparison condition. Changes are net.")
     print(
         "Sample             Both read      Left      Right     Both   R given L  Log OR"
     )
@@ -164,12 +227,26 @@ def show_one(r):
     print("Site and group changes are in points. Log OR uses a half count per cell.")
     if r["p_adjusted"]:
         print(f"Adjusted p allowing gaps and errors   {r['p_adjusted']}")
+    if r.get("sign"):
+        print("Direction   " + ("increase" if r["sign"] == 1 else "decrease"))
+    if r["sign"] is not None:
+        up, down = r.get("exclude_high"), r.get("exclude_low")
+        print("Excluded in every sample under the read model (tested factors 2, 4, 8)")
+        print(
+            "  Increase by at least",
+            f"{up}x" if up else "none of these",
+            "   Decrease by at least",
+            f"{down}x" if down else "none of these",
+        )
     if r["break_rate"]:
         print(
             f"First failing error allowance   {float(Fraction(r['break_rate'])):.3%} in {r['weakest']}"
         )
     print("Order   00 01 10 11 0x 1x x0 x1 xx    x means missing")
     for z in r["samples"]:
+        if "base_wt" in z:
+            print(z["sample"], "  baseline original", *z["base_wt"])
+            print(z["sample"], "  baseline alternative", *z["base_alt"])
         if "wt" in z:
             print(z["sample"], "  original", *z["wt"])
             print(z["sample"], "  alternative", *z["alt"])
@@ -191,6 +268,8 @@ def display(doc, edit=None, pair=None):
     print(
         f"ASSOCIATION   {len(doc['labels'])} samples   {len(rows)} comparisons shown   family {doc['family']}"
     )
+    if doc.get("baseline"):
+        print("Testing the DNA contrast relative to baseline, matched by sample.")
     print(
         f"All missing calls allowed plus errors in {float(Fraction(doc['rate'])):.3%} of rows per version."
     )
@@ -200,9 +279,11 @@ def display(doc, edit=None, pair=None):
     if omit:
         print(f"{len(omit)} edit/sample entries have no pair ledger.")
         for v in omit[:20]:
-            print(f"{v['edit']}  {v['sample']}  {v['reason']}")
+            print(
+                f"{v['edit']}  {v['sample']}  {v.get('condition', '')}  {v['reason']}"
+            )
     if len(rows) == 1:
-        show_one(rows[0])
+        show_one(rows[0], doc.get("baseline", False))
     else:
         picked = [r for r in rows if r["status"] == "passed" or edit]
         for r in picked[:20]:
@@ -238,13 +319,28 @@ def run(args):
         raise ValueError("Supply an error fraction such as 0.01") from None
     if args.json and (args.pair or args.edit):
         raise ValueError("JSON returns all pairs. Omit the terminal filters.")
+    if (args.baseline_table and not args.table) or (
+        args.baseline_reports and not args.reports
+    ):
+        raise ValueError("Use tables in both conditions or reports in both conditions")
+    ref = None
     try:
+        if args.baseline_table:
+            if args.table.samefile(args.baseline_table):
+                raise ValueError("Use distinct inputs for the two conditions")
+            ref = coupling.table(args.baseline_table)
+        if args.baseline_reports:
+            if {p.resolve() for p in args.reports} & {
+                p.resolve() for p in args.baseline_reports
+            }:
+                raise ValueError("Use distinct inputs for the two conditions")
+            ref = coupling.reports(args.baseline_reports)
         src = (
             coupling.table(args.table) if args.table else coupling.reports(args.reports)
         )
     except csv.Error as e:
         raise ValueError("Invalid CSV") from e
-    doc = coupling.run(src, rate, args.family_size)
+    doc = coupling.run(src, rate, args.family_size, baseline=ref)
     if not args.json:
         display(doc, args.edit, args.pair)
     if args.out:

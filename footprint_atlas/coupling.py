@@ -44,6 +44,7 @@ class Panel:
     samples: tuple
     rows: dict
     omitted: tuple
+    identities: dict | None = None
 
 
 def parse(row):
@@ -156,7 +157,7 @@ def reports(roots):
     for name in names:
         for e in sorted(shapes.keys() - present[name]):
             omitted.append(dict(edit=e, sample=name, reason="absent_edit"))
-    return Panel(names, dict(groups), tuple(omitted))
+    return Panel(names, dict(groups), tuple(omitted), shapes)
 
 
 def decimal(q):
@@ -196,43 +197,116 @@ def summarize(x, y):
     )
 
 
-def calculate(group, samples, rate, family):
-    from . import odds_change as exact
+FACTORS = (2, 4, 8)
+STANDARD = ("wt", "alt")
+WITH_BASE = ("base_wt", "base_alt", *STANDARD)
 
-    base = []
-    adjusted = []
-    details = []
-    blank = False
-    for sample in samples:
-        if sample not in group:
-            blank = True
-            details.append(dict(sample=sample, status="absent"))
+
+def record(sample, after, before, rate, controlled):
+    """Keep partial data visible even when the other condition is absent."""
+    from . import interaction, odds_change
+
+    row = dict(sample=sample)
+    for pair, keys, prefix in [
+        (after, STANDARD, "later_" if controlled else ""),
+        (before, WITH_BASE[:2], "base_"),
+    ]:
+        if pair is None:
             continue
-        x, y = group[sample]
-        budgets = tuple(int(sum(h) * rate) for h in (x, y))
-        calls = tuple(sum(h[:4]) for h in (x, y))
-        unknown = not min(calls)
-        blank |= unknown
-        point = exact.observed(x, y)
-        worst = exact.worst(x, y, budgets)
-        base.append(point)
-        adjusted.append(worst)
-        details.append(
-            dict(
-                sample=sample,
-                status="unreadable" if unknown else "recorded",
-                wt=x,
-                alt=y,
-                wt_n=calls[0],
-                alt_n=calls[1],
-                wt_budget=budgets[0],
-                alt_budget=budgets[1],
-                lower_p=decimal(worst.decrease),
-                upper_p=decimal(worst.increase),
-                **summarize(x, y),
-            )
+        for k, h in zip(keys, pair, strict=True):
+            row[k] = h
+            row[k + "_n"] = sum(h[:4])
+            row[k + "_budget"] = int(sum(h) * rate)
+        row.update({prefix + k: v for k, v in summarize(*pair).items()})
+    if after is None or (controlled and before is None):
+        row["status"] = "absent"
+        row["missing_from"] = (
+            "both"
+            if controlled and before is None and after is None
+            else ("baseline" if after is not None else "comparison")
         )
-    if blank:
+        return row, None, None
+    if controlled:
+        for k in (
+            "left_shift",
+            "right_shift",
+            "joint",
+            "within",
+            "reverse",
+            "log_odds",
+        ):
+            x, y = row["base_" + k], row["later_" + k]
+            row[k] = y - x if x is not None and y is not None else None
+    keys = WITH_BASE if controlled else STANDARD
+    if not all(row[k + "_n"] for k in keys):
+        row["status"] = "unreadable"
+        return row, None, None
+    tables = [row[k] for k in keys]
+    budgets = [row[k + "_budget"] for k in keys]
+    if controlled:
+        point = interaction.observed(tables)
+        results = dict(interaction.bounds(tables, budgets, (1, *FACTORS)))
+    else:
+        point = odds_change.observed(*tables)
+        results = dict(interaction.single_condition(tables, budgets, (1, *FACTORS)))
+    row.update(
+        status="recorded",
+        lower_p=decimal(results[1].decrease),
+        upper_p=decimal(results[1].increase),
+    )
+    return row, point, results
+
+
+def exclusions(tests, family):
+    """Simultaneous factors across both tails, all samples and all comparisons."""
+    from .odds_change import conjunction
+
+    cutoff = 40 * family * len(tests)
+    high = low = None
+    for f in FACTORS:
+        r = conjunction(values[f] for values in tests)
+        if high is None and r.decrease * cutoff <= 1:
+            high = f
+        if low is None and r.increase * cutoff <= 1:
+            low = f
+    return high, low
+
+
+def failure(rows, sign, family, controlled):
+    from . import odds_change, interaction
+
+    evidence = []
+    for row in rows:
+        if controlled:
+            keys = WITH_BASE
+            t = interaction.tipping(tuple(row[k] for k in keys), sign, family)
+            witness = t.tables
+        else:
+            keys = STANDARD
+            t = odds_change.tipping(row["wt"], row["alt"], sign, family)
+            witness = (t.before, t.after)
+        row["break_rate"] = str(t.rate)
+        for k, n, h in zip(keys, t.budgets, witness, strict=True):
+            row[k + "_errors"] = n
+            row[k + "_witness"] = h
+        row["failure_p"] = decimal(t.p)
+        evidence.append((t.rate, row["sample"]))
+    cut, weakest = min(evidence)
+    return str(cut), weakest
+
+
+def calculate(group, samples, rate, family, baseline=None):
+    from .odds_change import conjunction
+
+    controlled = baseline is not None
+    records = [
+        record(
+            s, group.get(s), baseline.get(s) if controlled else None, rate, controlled
+        )
+        for s in samples
+    ]
+    details, base, tests = zip(*records, strict=True)
+    if any(t is None for t in tests):
         return dict(
             status="unresolved",
             called=None,
@@ -242,23 +316,17 @@ def calculate(group, samples, rate, family):
             p_adjusted=None,
             break_rate=None,
             weakest=None,
+            exclude_high=None,
+            exclude_low=None,
             samples=details,
         )
-    known = exact.conjunction(base)
-    bound = exact.conjunction(adjusted)
+    known = conjunction(base)
+    bound = conjunction(v[1] for v in tests)
     selected = bound.passes(family)
-    start = weakest = None
-    if selected:
-        evidence = []
-        for row in details:
-            t = exact.tipping(row["wt"], row["alt"], bound.sign, family)
-            row["break_rate"] = str(t.rate)
-            row["wt_errors"], row["alt_errors"] = t.budgets
-            row["wt_witness"], row["alt_witness"] = t.before, t.after
-            row["failure_p"] = decimal(t.p)
-            evidence.append((t.rate, row["sample"]))
-        cut, weakest = min(evidence)
-        start = str(cut)
+    start, weakest = (
+        failure(details, bound.sign, family, controlled) if selected else (None, None)
+    )
+    high, low = exclusions(tests, family)
     return dict(
         status="passed" if selected else "inconclusive",
         called=known.sign if known.passes(family) else 0,
@@ -268,32 +336,81 @@ def calculate(group, samples, rate, family):
         p_adjusted=decimal(bound.adjusted(family)),
         break_rate=start,
         weakest=weakest,
+        exclude_high=high,
+        exclude_low=low,
         samples=details,
     )
 
 
-def run(panel, rate, family=None):
+def run(panel, rate, family=None, *, baseline=None):
     from fractions import Fraction
     from . import __version__
 
     if not isinstance(rate, Fraction) or not 0 <= rate <= 1:
         raise ValueError("Use an error fraction between zero and one")
+    keys = set(panel.rows)
+    omitted = panel.omitted
+    if baseline is not None:
+        if set(panel.samples) != set(baseline.samples):
+            raise ValueError(
+                "Supply the same sample labels or replicate order at baseline"
+            )
+        if (panel.identities is None) != (baseline.identities is None):
+            raise ValueError("Use the same type of input for both conditions")
+        if panel.identities is not None:
+            for e in panel.identities.keys() & baseline.identities.keys():
+                if panel.identities[e] != baseline.identities[e]:
+                    raise ValueError(
+                        "DNA differs between baseline and comparison for " + e
+                    )
+        keys.update(baseline.rows)
+        omitted = tuple(
+            dict(z, condition=k)
+            for k, records in (
+                ("comparison", panel.omitted),
+                ("baseline", baseline.omitted),
+            )
+            for z in records
+        )
+        if panel.identities is not None:
+            omitted += tuple(
+                dict(edit=e, sample=sample, reason="absent_edit", condition=name)
+                for name, p, q in (
+                    ("comparison", panel, baseline),
+                    ("baseline", baseline, panel),
+                )
+                for e in sorted(q.identities.keys() - p.identities.keys())
+                for sample in p.samples
+            )
     if family is None:
-        family = max(len(panel.rows), 1)
-    if type(family) is not int or not max(len(panel.rows), 1) <= family <= SAFE_INT:
+        family = max(len(keys), 1)
+    if type(family) is not int or not max(len(keys), 1) <= family <= SAFE_INT:
         raise ValueError("Family must include all supplied pairs across edits")
     results = []
-    for (e, i, j), group in sorted(panel.rows.items()):
-        z = calculate(group, panel.samples, rate, family)
-        results.append(dict(edit=e, left=i, right=j, **z))
+    for key in sorted(keys):
+        e, i, j = key
+        ref = baseline.rows.get(key, {}) if baseline is not None else None
+        z = calculate(panel.rows.get(key, {}), panel.samples, rate, family, ref)
+        position = {}
+        identity = (panel.identities or {}).get(e)
+        if identity is None and baseline is not None:
+            identity = (baseline.identities or {}).get(e)
+        if identity and identity[-1]:
+            position = dict(
+                changed_first=min(identity[-1]),
+                changed_last=max(identity[-1]),
+                changed_bases=len(identity[-1]),
+            )
+        results.append(dict(edit=e, left=i, right=j, **position, **z))
     return dict(
         format=store.FORMAT,
         version=__version__,
         kind="coupling",
+        baseline=baseline is not None,
         rate=str(rate),
         family=family,
         labels=panel.samples,
-        omitted=panel.omitted,
+        omitted=omitted,
         rows=results,
-        assumption="Independent categorical reads per version with fixed sample membership. Two directions, all samples in the same direction, family error target 5%.",
+        assumption="Independent categorical reads within and across the compared groups, fixed sample membership. Two directions, all samples in the same direction, family error target 5%.",
     )

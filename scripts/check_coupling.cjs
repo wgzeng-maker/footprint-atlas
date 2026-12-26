@@ -35,13 +35,10 @@ async function check(browser, file) {
         for(const s of r.samples){
           el('sample').value=s.sample;
           counts();
-          if(s.status==='absent'){
-            if(el('numbers').querySelector('table'))throw Error('Invented table');
-            continue;
-          }
           const cells=[...el('numbers').querySelectorAll('td')].map(q=>Number(q.textContent.replaceAll(',','')));
-          const expected=[s.wt,s.alt].flatMap(v=>[0,1,4,2,3,5,6,7,8].map(i=>v[i]));
+          const expected=[s.base_wt,s.base_alt,s.wt,s.alt].filter(Boolean).flatMap(v=>[0,1,4,2,3,5,6,7,8].map(i=>v[i]));
           if(JSON.stringify(cells)!==JSON.stringify(expected))throw Error('Cells changed');
+          if(s.status==='recorded' && !el('results').textContent.includes('factors of 2'))throw Error('No limits');
           checked++;
         }
       }
@@ -51,10 +48,18 @@ async function check(browser, file) {
     });
     assert.equal(n>0,true);
     if(n===162 && (await loc('context').innerText()).includes('Doughty')){
-      assert.equal(changed,648);
-      assert.equal(await loc('edit').inputValue(),'B1-8to9');
-      assert((await loc('results').innerText()).includes('1.210%'));
+      const controlled=await page.evaluate(()=>doc.baseline);
+      assert.equal(changed,controlled?324:648);
+      assert.equal(await loc('edit').inputValue(),controlled?'B1-3to4':'B1-8to9');
+      assert((await loc('results').innerText()).includes(controlled?'0.041%':'1.210%'));
       assert((await loc('results').innerText()).includes('570 / 591'));
+      assert.equal(await loc('baseline').isVisible(),controlled);
+      if(controlled){
+        await loc('first').click();
+        assert.equal(await loc('edit').inputValue(),'B1-4to5');
+        assert((await loc('results').innerText()).includes('496 / 517'));
+        assert((await loc('results').innerText()).includes('0.083%'));
+      }
       if(process.env.ATLAS_PAIR_SHOT){
         assert(!fs.existsSync(process.env.ATLAS_PAIR_SHOT));
         await page.screenshot({path:process.env.ATLAS_PAIR_SHOT,fullPage:true});
@@ -64,6 +69,17 @@ async function check(browser, file) {
     if (await loc('audit').isVisible())await page.locator('#audit summary').click();
     await page.locator('#matrix summary').click();
     for(const width of [320,390,520,768,1000,1440])await size(width);
+    if(await loc('overviewGrid').isVisible()){
+      assert.equal(await loc('overviewGrid').locator('button').count(),n);
+      const last=loc('overviewGrid').locator('button').last();
+      const key=await last.getAttribute('data-key');
+      await last.click();
+      assert.equal(await loc('pair').inputValue(),key);
+      assert.equal(await last.getAttribute('aria-current'),'true');
+      if(n===162 && (await loc('context').innerText()).includes('Doughty')){
+        assert((await loc('location').innerText()).includes('Block 9 changed'));
+      }
+    }
     if(n>12){
       await loc('prev').evaluate(b=>{if(!b.disabled)b.click()});
       await loc('next').evaluate(b=>{if(!b.disabled)b.click()});

@@ -14,7 +14,7 @@ const prob = p => {
   return Number(p) < 1e-4 ? p.replace(/^(.*?)(e.*)$/,(_,a,b)=>Number(a).toFixed(3)+b) : String(Number(p).toPrecision(4));
 };
 const type = r => r.sign===1 ? 'inc' : r.sign===-1 ? 'dec' : r.sign===0 ? 'none' : 'blank';
-const status = r => ({inc:'Odds ratio rose', dec:'Odds ratio fell', none:'Inconclusive', blank:'Unresolved'})[type(r)];
+const status = r => ({inc:doc.baseline?'Larger DNA contrast':'Odds ratio rose', dec:doc.baseline?'Smaller DNA contrast':'Odds ratio fell', none:'Inconclusive', blank:'Unresolved'})[type(r)];
 const color = r => ({inc:'#006b61',dec:'#aa4626',none:'#94a8b1',blank:'#7d8995'})[type(r)];
 const change = (v,mul=100,places=1) => v==null?'—':(v>0?'+':'')+(mul*v).toFixed(places);
 const shift = (v,mul=100,places=1) =>
@@ -32,11 +32,18 @@ const rowSize=12;
 const summary = rows.filter(r=>r.status==='unresolved').length;
 
 function overview(){
+  if(doc.baseline){
+    document.title='Measured pairs with baseline · Footprint Atlas';
+    el('title').textContent='Did the DNA contrast change from baseline?';
+    el('baseline').hidden=false;
+    el('upKey').textContent='Larger contrast';
+    el('downKey').textContent='Smaller contrast';
+  }
   el('context').textContent = doc.context || 'Each sample compares two DNA versions. A 1 is the event being counted, such as protection. A missing call stays unknown.';
   el('totals').innerHTML = `<b>${fmt(passes.length)} of ${fmt(rows.length)} pairs</b> passed across all ${labels.length} sample${labels.length!==1?'s':''}. ${fmt(summary)} unresolved. Allowance for incorrect records per version &nbsp; ${rate(doc.rate)}.`;
   el('model').textContent = doc.assumption + ' The correction covers '+fmt(doc.family)+' comparisons.';
   if (doc.omitted.length)
-    el('excluded').innerHTML = `<details><summary>${doc.omitted.length} comparisons without a pair ledger</summary>${doc.omitted.map(z=>`<div>${safe(z.edit)} · ${safe(z.sample)} · ${safe(z.reason)}</div>`).join('')}</details>`;
+    el('excluded').innerHTML = `<details><summary>${doc.omitted.length} comparisons without a pair ledger</summary>${doc.omitted.map(z=>`<div>${safe(z.edit)} · ${safe(z.sample)} · ${z.condition?safe(z.condition)+' · ':''}${safe(z.reason)}</div>`).join('')}</details>`;
   if(!rows.length){
     for (const k of ['explore','results','readout']) el(k).hidden=true;
     el('noPairs').hidden=false;
@@ -44,6 +51,7 @@ function overview(){
   }
   for(const k of byEdit.keys()) el('edit').add(new Option(k,k));
   for(const id of labels) el('sample').add(new Option(id,id));
+  overviewGrid();
   el('first').disabled=!passes.length;
   el('first').hidden=!passes.length;
   el('first').textContent=passes.length===1?'Show passing pair':'Next passing pair';
@@ -72,13 +80,40 @@ function choose(i){
   }
   select.value=String(i);
   page=Math.floor(i/rowSize);
+  el('overviewGrid').querySelector('[aria-current]')?.removeAttribute('aria-current');
+  el('overviewGrid').querySelector(`[data-key="${i}"]`)?.setAttribute('aria-current','true');
   network();matrix();result();counts();
+}
+
+function overviewGrid(){
+  if(byEdit.size<2||byEdit.size>36||rows.length>500)return;
+  const groups=[...new Map(rows.map(r=>[r.left+'-'+r.right,r])).values()].sort((a,b)=>a.left-b.left||a.right-b.right);
+  if(groups.length>20||groups.length*byEdit.size>500)return;
+  const blocks=rows.every(r=>r.block);
+  const labels=groups.map(r=>blocks?'Block '+r.target:r.left+' / '+r.right);
+  const lines=[];
+  for(const [edit,items] of byEdit){
+    const byPair=new Map(items.map(i=>[rows[i].left+'-'+rows[i].right,i]));
+    const cells=groups.map(t=>{
+      const i=byPair.get(t.left+'-'+t.right);
+      if(i===undefined)return '<td aria-label="Pair absent">–</td>';
+      const z=rows[i],flag=['−','·','+'][z.sign===null?-1:z.sign+1]||'?';
+      const label=`${safe(edit)} · ${t.left} / ${t.right} · ${status(z)}`;
+      return `<td><button class="${type(z)}" data-key="${i}" aria-label="${label}" title="${label}">${flag}</button></td>`;
+    });
+    lines.push(`<th scope="row">${safe(edit)}</th>`+cells.join(''));
+  }
+  const div=el('overviewGrid');
+  div.hidden=false;
+  div.innerHTML=`<p class="fine">Rows are DNA comparisons. Columns identify ${blocks?'the block containing the two probes':'position pairs'}. Select a cell to see its counts. Plus and minus indicate the direction of a passing contrast. A dot is inconclusive and a question mark is unresolved.</p>
+    <div class="scroll">${table(['DNA',...labels],lines)}</div>`;
+  div.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{choose(+btn.dataset.key);el('results').focus();});
 }
 
 function network(){
   const r=rows[selected];
   const choices=byEdit.get(r.edit);
-  const limit=el('map').clientWidth<490?6:14;
+  const limit=r.block?9:el('map').clientWidth<490?6:14;
   const start=Math.min(Math.max(0,choices.length-limit),Math.max(0,choices.indexOf(selected)-Math.floor(limit/2)));
   const group=choices.slice(start,start+limit);
   const positions=[...new Set(group.flatMap(i=>[rows[i].left,rows[i].right]))].sort((a,b)=>a-b);
@@ -90,6 +125,19 @@ function network(){
   const tags=[];
   let svg=`<svg role="group" aria-label="Tested links for ${safe(r.edit)}" viewBox="0 0 ${width} ${crowded?150:140}">
     <path d="M10 ${base}H${width-10}" stroke="#aebec3" stroke-width="2" fill="none"/>`;
+  const marker=el('location');
+  marker.hidden=r.changed_first==null;
+  if(!marker.hidden){
+    const info=r.block?`<strong>Block ${r.block} changed.</strong> ${r.target===r.block?'Both probes flank the replacement.':`Both probes are in unchanged block ${r.target}, ${r.distance} bases away from block ${r.block} (center to center).`} `:'';
+    marker.innerHTML=info+`${fmt(r.changed_bases)} changed ${r.changed_bases===1?'base at '+fmt(r.changed_first):'bases between '+fmt(r.changed_first)+' and '+fmt(r.changed_last)+' inclusive'}.`;
+    const mid=(r.changed_first+r.changed_last)/2;
+    const hi=positions.findIndex(p=>p>=mid);
+    const x=hi===-1?width-9:hi===0?mid<positions[0]?9:center(mid):
+      center(positions[hi-1])+(mid-positions[hi-1])/(positions[hi]-positions[hi-1])*(center(positions[hi])-center(positions[hi-1]));
+    const labelX=Math.max(47,Math.min(width-47,x));
+    svg+=`<path fill="none" stroke="#945900" stroke-width="2" d="M${labelX} 26L${x} 40V52"/>
+      <path d="M${x-5} 49h10l-5 9z" fill="#945900"/><text x="${labelX}" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#844500">Edit${r.block?' · '+r.block:''}</text>`;
+  }
   const order=group.filter(i=>i!==selected).concat(selected);
   for (const i of order){
     const p=rows[i],a=center(p.left),b=center(p.right),active=i===selected;
@@ -146,10 +194,15 @@ function result(){
   if (r.sign===null) description='A sample lacks the pair or has no joint reading. This comparison cannot resolve a common change.';
   else if (valid.length) {
     const more=valid.filter(z=>z.joint>1e-12).length, less=valid.filter(z=>z.joint< -1e-12).length;
-    if(more===valid.length||less===valid.length)
+    if(doc.baseline){
+      description=`For the fraction with two 1s, the DNA contrast was higher than at baseline in ${more} and lower in ${less} of ${valid.length} samples.`;
+    }else if(more===valid.length||less===valid.length)
       description=`The fraction with two 1s ${more?'increased':'decreased'} in ${valid.length===1?'this sample':'all '+valid.length+' samples'}.`;
     else description=`The fraction with two 1s increased in ${more} and decreased in ${less} of ${valid.length} samples.`;
-    if (r.sign===0) description+=' The data do not establish a consistent change in the odds ratio under this rule.';
+    if(doc.baseline)
+      description+=r.sign===0?' There is insufficient evidence of a consistent change in the log odds contrast.':
+        ` The log odds contrast was ${r.sign===1?'larger':'smaller'} across samples.`;
+    else if (r.sign===0) description+=' The data do not establish a consistent change in the odds ratio under this rule.';
     else description+=` After accounting for both site totals, the odds ratio ${r.sign===1?'rose':'fell'} across samples.`;
   }
   const body=samples.map(z=>{
@@ -157,12 +210,25 @@ function result(){
     if (z.status!=='recorded') return name+`<td colspan="6">${z.status==='absent'?'Pair absent':'No joint reading'}</td>`;
     return name+shift(z.left_shift)+shift(z.right_shift)+shift(z.joint)+shift(z.within)+shift(z.reverse)+shift(z.log_odds,1,2);
   });
+  let baseline='';
+  if(doc.baseline){
+    const lines=samples.map(z=>`<th scope="row">${safe(z.sample)}</th>`+
+      ['base_joint','later_joint','joint','base_log_odds','later_log_odds','log_odds']
+      .map((key,i)=>shift(z[key],i<3?100:1,i<3?1:2)).join(''));
+    baseline=`<div class="scroll">${table(['Sample','Both · base','Both · later','Net points','Log · base','Log · later','Net log'],lines)}</div>
+    <p class="fine">Each entry compares alternative with original DNA. Net subtracts the baseline change from the later one. The first three columns of numbers show both 1s in percentage points. The last three show the log odds contrast.</p>
+    <h3>Net changes at each position and inside groups</h3>`;
+  }
+  const noBound=!r.exclude_high&&!r.exclude_low;
+  const limits=`<p class="fine">Under the read model, we tested factors of 2, 4 and 8 in each direction, with simultaneous limits across all ${fmt(doc.family)} comparisons and ${labels.length} samples.
+    ${noBound?'None could be excluded in every sample.':`In every sample, the data exclude ${[r.exclude_high?'an increase by a factor of '+r.exclude_high+' or more':'',r.exclude_low?'a decrease by a factor of '+r.exclude_low+' or more':''].filter(Boolean).join(' and ')}.`}
+    These factors apply to the ${doc.baseline?'ratio of DNA odds contrasts between conditions':'ratio of odds ratios between DNA versions'}.</p>`;
   el('results').innerHTML=`<div class="row"><h2>${safe(r.edit)} · ${r.left} / ${r.right}</h2>
-    <span class="tag ${type(r)}">${status(r)}</span></div><p>${description}</p>
+    <span class="tag ${type(r)}">${status(r)}</span></div><p>${description}</p>${baseline}
     <div class="scroll">${table(['Sample','Left','Right','Both','Right given left','Left given right','Log odds ratio'],body)}</div>
-    <p class="fine">Changes from original to alternative among records read at both positions. The first five columns of numbers are percentage points. “Right given left” restricts the group to rows with a 1 on the left. The final column shows the change in log odds ratio.</p>
+    <p class="fine">${doc.baseline?'Changes relative to baseline':'Changes from original to alternative'} among records read at both positions. The first five columns of numbers are percentage points. “Right given left” restricts the group to rows with a 1 on the left. The final column shows the change in log odds ratio.</p>
     ${r.sign===null?'':`<div class="box">Adjusted p &nbsp; <strong>${prob(r.p_adjusted)}</strong>
-    ${r.break_rate?` &nbsp; · &nbsp; First failing allowance &nbsp; <strong>${rate(r.break_rate)}</strong> in ${safe(r.weakest)}. This is a worst case. The true assay error rate is unknown.`:''}</div>`}`;
+    ${r.break_rate?` &nbsp; · &nbsp; First failing allowance &nbsp; <strong>${rate(r.break_rate)}</strong> in ${safe(r.weakest)}. This is a worst case. The true assay error rate is unknown.`:''}</div>${limits}`}`;
 }
 function grid(label,v) {
   const indices=[[0,1,4],[2,3,5],[6,7,8]];
@@ -172,15 +238,26 @@ function grid(label,v) {
   const mean=n?(100*v[3]/n).toFixed(1)+'% with two 1s':'No joint readings';
   return `<div><h3>${label}</h3><div class="scroll">${table(['L / R','0','1','?'],a)}</div><p class="fine">${fmt(n)} of ${fmt(total)} read at both sites · ${mean}</p></div>`;
 }
+function tables(z,suffix=''){
+  function line(prefix,label){
+    const x=z[prefix+'wt'+suffix], y=z[prefix+'alt'+suffix];
+    return (doc.baseline?`<h3>${label}</h3>`:'')+(x?
+      `<div class="duo">${grid('Original',x)}${grid('Alternative',y)}</div>`:
+      '<p>No counts available for this pair.</p>');
+  }
+  return (doc.baseline?line('base_','Baseline'):'')+line('','Comparison');
+}
 function counts(){
   const r=rows[selected],z=r.samples.find(q=>q.sample===el('sample').value);
   el('audit').hidden=z.status!=='recorded';
-  el('numbers').innerHTML=z.wt?`<div class="duo">${grid('Original',z.wt)}${grid('Alternative',z.alt)}</div>`:'<p>No counts available in this sample.</p>';
+  el('numbers').innerHTML=tables(z);
   if(el('audit').hidden)return;
-  el('limits').innerHTML=`<p>At the chosen allowance up to ${fmt(z.wt_budget)} original and ${fmt(z.alt_budget)} alternative rows can have incorrect calls. All missing calls are already allowed.</p>
+  const amounts=suffix=>(doc.baseline?['base_wt','base_alt','wt','alt']:['wt','alt']).map(k=>fmt(z[k+suffix])).join(' / ');
+  const order=doc.baseline?'baseline original / baseline alternative / comparison original / comparison alternative':'original / alternative';
+  el('limits').innerHTML=`<p>Allowed wrong records in table order (${order}) &nbsp; ${amounts('_budget')}. We already allow every assignment of missing calls.</p>
     <p>Largest one-sided p for a fall &nbsp; ${prob(z.lower_p)}. For a rise &nbsp; ${prob(z.upper_p)}. The panel takes the largest p across samples in each direction and adjusts for both directions and all comparisons.</p>
-    ${z.break_rate?`<p>In this sample the first potentially failing allowance is ${rate(z.break_rate)}. Up to ${z.wt_errors} and ${z.alt_errors} wrong records in the two versions could suffice. One possible filled and altered table in the order 00, 01, 10, 11 is shown below.</p>
-      <div class="duo">${grid('Original example',z.wt_witness)}${grid('Alternative example',z.alt_witness)}</div>`:''}`;
+    ${z.break_rate?`<p>In this sample the first potentially failing allowance is ${rate(z.break_rate)}. Budgets of ${amounts('_errors')} records could suffice. Below is one possible completion and reassignment that breaks this sample's cutoff.</p>
+      ${tables(z,'_witness')}`:''}`;
 }
 overview();
 if(rows.length) window.addEventListener('resize',network);
