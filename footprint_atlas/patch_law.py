@@ -263,3 +263,71 @@ def overall(families, precision=10**16):
         lo = envelope((lo.add(envelope(choices, False, precision)),), False, precision)
         hi = envelope((hi.add(envelope(choices, True, precision)),), True, precision)
     return lo.p, hi.p
+
+
+def dominates(q, r):
+    """True if q has at least as much upper-tail mass as r at every cut."""
+    if q.low < r.low or q.high < r.high:
+        return False
+    a = b = 0
+    u, v = q.scale, r.scale
+    for j in range(r.low, q.high + 1):
+        if j >= q.low:
+            a += q.weights[j - q.low]
+        if j <= r.high:
+            b += r.weights[j - r.low]
+        if a * v > b * u:
+            return False
+    return True
+
+
+def frontier(options, upper):
+    """Discard choices that cannot improve this endpoint, even after convolution."""
+    result = []
+    for q in options:
+        if any(dominates(r, q) if upper else dominates(q, r) for r in result):
+            continue
+        result = [
+            r for r in result if not (dominates(q, r) if upper else dominates(r, q))
+        ]
+        result.append(q)
+    if not result:
+        raise ValueError("No admissible completion in a stratum")
+    return result
+
+
+def exact_endpoint(families, upper):
+    """Attained panel endpoint. Enumerate only combinations of crossing CDFs.
+
+    Work is exponential in the number of incomparable choices. Use overall()
+    when a conservative enclosure is sufficient for a larger study.
+    """
+    from itertools import product
+    from functools import reduce
+
+    fixed = FIXED
+    uncertain = []
+    for options in families:
+        retained = frontier(options, upper)
+        if len(retained) == 1:
+            fixed = fixed.add(retained[0])
+        else:
+            uncertain.append(retained)
+    if not uncertain:
+        return fixed.p, 1
+    # Given a particular residual shift, the other groups enter only by
+    # their upper tail at its negative. This avoids repeated long convolutions.
+    tail = [0] * (1 + len(fixed.weights))
+    for j in range(len(fixed.weights) - 1, -1, -1):
+        tail[j] = tail[j + 1] + fixed.weights[j]
+    size = fixed.scale
+    best = Fraction(0 if upper else 1)
+    for combination in product(*uncertain):
+        q = reduce(Shift.add, combination)
+        value = sum(
+            w * tail[max(0, min(len(tail) - 1, -j - fixed.low))]
+            for j, w in enumerate(q.weights, q.low)
+        )
+        p = Fraction(value, size * q.scale)
+        best = max(best, p) if upper else min(best, p)
+    return best, prod(map(len, uncertain))

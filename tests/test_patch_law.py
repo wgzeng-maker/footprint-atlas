@@ -96,6 +96,8 @@ class ExactPatchTests(TestCase):
                 for _ in range(4)
             ]
             outcomes = [reduce(pl.Shift.add, row).p for row in product(*groups)]
+            self.assertEqual(pl.exact_endpoint(groups, False)[0], min(outcomes))
+            self.assertEqual(pl.exact_endpoint(groups, True)[0], max(outcomes))
             for precision in (13, 10**10):
                 a, b = pl.overall(groups, precision)
                 self.assertLessEqual(a, min(outcomes))
@@ -112,6 +114,21 @@ class ExactPatchTests(TestCase):
             self.assertLessEqual(fixed[0], outcomes[0])
             self.assertGreaterEqual(fixed[1], outcomes[0])
             self.assertLess(float(fixed[1] - fixed[0]), 1e-13)
+
+    def test_support_origin_and_outside_cutoffs(self):
+        x = pl.Shift(-2, (1, 0, 0, 2))
+        y = pl.Shift(0, (1,))
+        self.assertFalse(pl.dominates(x, y))
+        self.assertFalse(pl.dominates(y, x))
+        for origin in (-3, -1, 0, 2, 5):
+            fixed = pl.Shift(origin, (1, 3))
+            tails = [fixed.add(r).p for r in (x, y)]
+            for upper, expected in ((False, min(tails)), (True, max(tails))):
+                self.assertEqual(
+                    pl.exact_endpoint([[fixed], [x, y, y]], upper), (expected, 2)
+                )
+        with self.assertRaises(ValueError):
+            pl.exact_endpoint([[]], True)
 
     def test_failures(self):
         for f in (
