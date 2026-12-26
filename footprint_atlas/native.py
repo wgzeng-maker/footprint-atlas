@@ -211,4 +211,8 @@ def read(path, map_path, mode):
                 "SMFNet v2 · " + assay_type,
                 fingerprint([assay_type, sequences, sorted(origins)]),
                 tuple(sorted(uncertain)),
+                alleles={
+                    t: tuple((p, sequences[t][p - offset]) for p in ps)
+                    for t, ps in edits.items()
+                },
             )

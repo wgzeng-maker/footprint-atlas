@@ -25,6 +25,9 @@ class Block:
     uncertain: tuple = ()
     regions: dict = field(default_factory=dict)
     archive_original: bool = False
+    # Match multibase alternatives by the actual substitutions. Never export
+    # the sequence or infer the alternate allele from an external sample ID.
+    alleles: dict = field(default_factory=dict, repr=False)
 
     @property
     def changes(self):
@@ -47,6 +50,7 @@ def fingerprint(strings):
 
 def from_records(doc, label):
     for r in from_json(doc):
+        edits = {t: tuple(map(int, r.edits(t))) for t in r.samples if t != "WT"}
         yield Block(
             r.name,
             r.lo,
@@ -54,9 +58,13 @@ def from_records(doc, label):
             {t: s.sites for t, s in r.samples.items()},
             {t: s.model for t, s in r.samples.items()},
             {t: s.observed for t, s in r.samples.items()},
-            {t: tuple(map(int, r.edits(t))) for t in r.samples if t != "WT"},
+            edits,
             label,
             fingerprint({t: s.dna for t, s in r.samples.items()}),
+            alleles={
+                t: tuple((p, r.samples[t].dna[p]) for p in ps)
+                for t, ps in edits.items()
+            },
         )
 
 

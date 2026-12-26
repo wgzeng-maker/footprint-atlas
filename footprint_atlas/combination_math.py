@@ -60,7 +60,12 @@ def tail(m, s):
     variables. Maximize over allocations, not over realized outcomes.
     Starting from m positive signs, a fair failure costs 2, a biased one 3.
     """
-    if type(m) is not int or type(s) is not int or not 0 <= m <= 128 or not -2 * m <= s <= m:
+    if (
+        type(m) is not int
+        or type(s) is not int
+        or not 0 <= m <= 128
+        or not -2 * m <= s <= m
+    ):
         raise ValueError("Expected 0 to 128 nonzero rows and a valid score range")
     if s <= 0:
         return Fraction(1)

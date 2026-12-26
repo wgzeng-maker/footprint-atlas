@@ -36,6 +36,7 @@ packages = ["footprint_atlas"]
 "hidden/pairs.py" = "footprint_atlas/_engine/hidden/pairs.py"
 "hidden/limits.py" = "footprint_atlas/_engine/hidden/limits.py"
 "hidden/extra.csv.gz" = "footprint_atlas/_engine/hidden/extra.csv.gz"
+"hidden/results/primary.csv" = "footprint_atlas/_engine/hidden/results/primary.csv"
 "fiber/group_stats.py" = "footprint_atlas/_engine/fiber/group_stats.py"
 "NOTICE.md" = "footprint_atlas/NOTICE.md"
 "support/vendor/LICENSE-SMFNet" = "footprint_atlas/LICENSE-SMFNet"
@@ -44,6 +45,6 @@ packages = ["footprint_atlas"]
 include = [
   "/footprint_atlas", "/whole/panel.py", "/variants/eligibility.py", "/variants/predictions.py",
   "/variants/draws.csv.gz", "/visibility/results/screen.csv.gz", "/reliability/inputs/candidates.csv.gz",
-  "/hidden/pairs.py", "/hidden/limits.py", "/hidden/extra.csv.gz", "/replication/conditional.py", "/fiber/group_stats.py",
+  "/hidden/pairs.py", "/hidden/limits.py", "/hidden/extra.csv.gz", "/hidden/results/primary.csv", "/replication/conditional.py", "/fiber/group_stats.py",
   "/NOTICE.md", "/support/vendor/LICENSE-SMFNet", "/README.md", "/pyproject.toml"
 ]
