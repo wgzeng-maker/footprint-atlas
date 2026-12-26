@@ -30,13 +30,17 @@ class Section:
         return self.alt - self.ref
 
 
-def tables(x, ij):
-    """Counts for each of four 16-draw blocks at each pair. 00,01,10,11."""
+def tables(x, ij, blocks=4):
+    """Counts for each 16-draw block at each pair. 00,01,10,11."""
     check(
-        x.ndim == 2 and len(x) == BATCH and np.isin(x, (0, 1)).all(),
-        "A section must have 64 complete binary rows per sequence",
+        blocks in (4, 6)
+        and x.ndim == 2
+        and len(x) == blocks * BLOCK
+        and x.shape[1] > 0
+        and np.isin(x, (0, 1)).all(),
+        f"A section must have {blocks * BLOCK} complete binary rows per sequence",
     )
-    z = x.astype(float).reshape(4, BLOCK, -1)
+    z = x.astype(float).reshape(blocks, BLOCK, -1)
     marg = z.sum(1)
     joint = (z.transpose(0, 2, 1) @ z)[:, ij[0], ij[1]]
     first = marg[:, ij[0]]
@@ -47,12 +51,10 @@ def tables(x, ij):
     )
 
 
-def together(c):
+def together(c, i=FIRST, j=SECOND):
     """Two draws from distinct seed blocks. Sum over their two possible orders."""
     a, b, e, d = c
-    return a[FIRST] * d[SECOND] + a[SECOND] * d[FIRST], b[FIRST] * e[SECOND] + b[
-        SECOND
-    ] * e[FIRST]
+    return a[i] * d[j] + a[j] * d[i], b[i] * e[j] + b[j] * e[i]
 
 
 def direct(c):
