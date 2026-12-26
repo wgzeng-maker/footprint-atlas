@@ -1,0 +1,7 @@
+role,model,primary_wins,total,smallest_gain,smallest_leave_one_gain,passed
+changed,transfer,1,4,-2.3578567,-3.1964803,False
+changed,update,1,4,-3.710718,-4.3605882,False
+other,transfer,0,4,-3.8094846,-4.1055821,False
+other,update,0,4,-3.1765811,-3.4291504,False
+promoter,transfer,0,4,-1.7164557,-2.0190715,False
+promoter,update,0,4,-0.9846807,-1.2767968,False
