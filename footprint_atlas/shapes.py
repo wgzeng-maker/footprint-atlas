@@ -18,7 +18,7 @@ class Grid:
     original: np.ndarray | None
 
 
-def prepare(w, guard=5, intersect=False):
+def prepare(w, guard=5, intersect=False, *, minimum=2, depth=d.DEPTH):
     """One version per single substitution. WT first, followed by sorted tag."""
     check(
         isinstance(guard, int) and guard >= 0,
@@ -26,8 +26,10 @@ def prepare(w, guard=5, intersect=False):
     )
     tags = ("WT", *sorted(k for k, v in w.edits.items() if len(v) == 1))
     check(
-        len(tags) >= 3, f"{w.name} needs two or more single edits to compare directions"
+        minimum in (1, 2) and len(tags) > minimum,
+        f"{w.name} needs at least {minimum} single edits",
     )
+    check(isinstance(depth, int) and depth >= d.DEPTH, "Expected at least 192 rows")
     pos = w.positions["WT"]
     common = pos
     for tag in tags[1:]:
@@ -38,19 +40,19 @@ def prepare(w, guard=5, intersect=False):
         common = np.intersect1d(common, w.positions[tag], assume_unique=True)
     delta = np.array([w.edits[t][0] for t in tags[1:]])
     far = np.all(abs(common[:, None].astype(np.int64) - delta) > guard, axis=1)
-    sites = common[far]
+    sites = common[far & ~np.isin(common, w.uncertain)]
     check(
-        len(sites) >= 3,
-        f"{w.name} has fewer than three common sites beyond the exclusion radius",
+        len(sites) > minimum,
+        f"{w.name} needs at least {minimum + 1} common verified sites beyond the exclusion radius",
     )
     arrays = []
     for t in tags:
         pred = w.predictions[t]
         check(
-            len(pred) >= d.DEPTH,
-            f"{w.key(t)} needs at least 192 ordered prediction rows",
+            len(pred) >= depth,
+            f"{w.key(t)} needs at least {depth} ordered prediction rows",
         )
-        x = pred[: d.DEPTH, np.searchsorted(w.positions[t], sites)]
+        x = pred[:depth, np.searchsorted(w.positions[t], sites)]
         check(
             np.all((x == 0) | (x == 1)),
             f"{w.key(t)} has incomplete predictions at retained sites",

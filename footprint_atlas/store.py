@@ -47,7 +47,7 @@ def verify(base):
     if (
         not isinstance(entries, dict)
         or not set(entries).intersection(
-            {"report.json.gz", "plan.json", "association.json.gz"}
+            {"report.json.gz", "plan.json", "association.json.gz", "within.json.gz"}
         )
         or not all(
             isinstance(k, str) and isinstance(v, str) and len(v) == 64

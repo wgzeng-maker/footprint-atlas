@@ -87,6 +87,40 @@ class H5(unittest.TestCase):
             store.read_report(out)["records"][1]["pairs"]["status"], "few_joint_reads"
         )
 
+    def test_within_replays_native_wt_without_edit_observations(self):
+        from contextlib import redirect_stdout
+        import io
+        from footprint_atlas import cli, within_scan
+
+        self.sample("CAGCAAGCTC", "CTGCAAGCTC", [0, 3, 7, 9])
+        demo = within_scan.example()
+        with h5py.File(self.path, "a") as f:
+            for idx, tag in enumerate(("G47T", "WT")):
+                rec = f[f"regions/{idx:08d}"]
+                rec["predicted/smf"][:] = demo.predictions[tag]
+                if idx == 0:
+                    del rec["observed"]
+        out = self.root / "new"
+        txt = io.StringIO()
+        with redirect_stdout(txt):
+            cli.main(
+                [
+                    "within",
+                    "--input",
+                    str(self.path),
+                    "--map",
+                    str(self.mapping),
+                    "--guard",
+                    "0",
+                    "--out",
+                    str(out),
+                ]
+            )
+        self.assertIn("2 retained positions", txt.getvalue())
+        self.assertIn("of 14 have both calls", txt.getvalue())
+        self.assertNotIn("private", (out / "report.html").read_text())
+        self.assertIn("13|17", (out / "windows.csv").read_text())
+
     def test_gch_both_strands(self):
         dna = "".join(map("".join, itertools.product("ACGT", repeat=4))) + "A"
         positions = [

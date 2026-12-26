@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Within groups · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap titlebar">
+  <svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true">
+    <path d="M1 7H35M1 21H35" stroke="currentColor" stroke-width="2"/>
+    <g stroke="currentColor" stroke-width="2" fill="#132f41"><circle cx="9" cy="7" r="4"/><circle cx="26" cy="21" r="4"/></g>
+    <g fill="#6ad6c4"><circle cx="9" cy="21" r="5"/><circle cx="26" cy="7" r="5"/></g>
+  </svg>
+  <strong>Footprint Atlas</strong><span class="sub">Within groups</span><span id="source"></span>
+</div></header>
+<div class="wrap dashboard">
+  <aside>
+    <h2>Single edits</h2>
+    <label>Find a window or edit<input type="search" id="search" placeholder="Search by name"></label>
+    <label>Which edits to show<select id="filter">
+      <option value="any">All results</option>
+      <option value="row candidate">Row-based candidates</option>
+      <option value="signs only">Signs only</option>
+      <option value="did not repeat">Did not repeat</option>
+      <option value="no selection">No pair selected</option>
+    </select></label>
+    <div id="total" role="status"></div>
+    <nav id="list" aria-label="Select an edit"></nav>
+    <p class="fine">Ordered by the first 64 predictions. More draws were available for some edits. A highlighted result still needs experimental testing.</p>
+  </aside>
+  <main>
+    <p id="empty" hidden>No matching edit. Change the search or result filter.</p>
+    <section id="case">
+      <div class="headline"><h1 id="edit"></h1><span id="badge"></span></div>
+      <p id="scope"></p>
+      <p id="absent" hidden>No ordered pair met the early sign, frequency and support criteria. Other effects can still be present.</p>
+      <div id="analysis">
+        <section class="panel">
+          <h2 id="question"></h2>
+          <p class="intro" id="subtitle"></p>
+          <div class="summary">
+            <div><div>Group sizes alone</div><strong id="composition"></strong></div>
+            <span>+</span>
+            <div><div>Inside groups</div><strong id="inside"></strong></div>
+            <span>=</span>
+            <div><div>Overall change</div><strong id="net"></strong></div>
+          </div>
+          <p id="explain"></p>
+          <div id="branches"></div>
+          <p id="guide" class="fine">Arrows compare proportions in separate sets of predictions. Nothing here tracks a molecule over time.</p>
+        </section>
+        <section class="panel sandbox">
+          <div class="heading"><h2>Keep the averages, change the pairing</h2><button id="reset">Use predicted counts</button></div>
+          <p id="constraint"></p>
+          <label for="slider" id="slider-label">Edited molecules with both events</label>
+          <output id="joint" for="slider"></output>
+          <input type="range" id="slider" step="1" min="0" max="1" value="0">
+          <div class="limits"><button id="few"></button><span id="actual"></span><button id="many"></button></div>
+          <div id="alternative" role="status"></div>
+          <p class="fine" id="fixed"></p>
+        </section>
+        <section class="panel">
+          <h2>What did the experiment see?</h2>
+          <p id="coverage"></p><p id="support"></p>
+          <details><summary>Counts behind this comparison</summary><div id="counts"></div></details>
+          <details><summary>Evidence and assumptions</summary><div id="quality"></div></details>
+        </section>
+      </div>
+    </section>
+    <details class="panel" id="help">
+      <summary>How to read this screen</summary>
+      <p>Each site is a measurable DNA position. Protected and accessible are operational labels for the predicted marks. Neither proves a specific protein was bound.</p>
+      <p>The first 64 draws select one ordered pair per single edit. We choose which call to track at each position. The screen looks for an increase in the first event, a decrease in the second, and positive association between them on the original sequence. If only group sizes changed, the second event would have increased.</p>
+      <p>Later draws check the same directions. “Signs only” means the three signs recurred but the full rule did not pass. A row-based candidate passes the adjusted directional test assuming independent paired draws. Its two sample averages also admit a fixed response if the joint readings are discarded. Neither condition establishes a change in molecular interaction.</p>
+      <p>One group can gain members while the rate inside it falls. The first contribution uses the original rates at the edited group sizes. The second weights changes in those rates by the edited group sizes. The two add to the overall change.</p>
+      <p>Original means unedited DNA. All edit effects in this report are simulations. Pairing draws by their random seed reduces noise. These are separate samples, with no biological time axis.</p>
+    </details>
+  </main>
+</div>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

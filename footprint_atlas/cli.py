@@ -77,6 +77,69 @@ def association_parser(commands):
     return p
 
 
+def within_parser(commands):
+    p = commands.add_parser(
+        "within",
+        allow_abbrev=False,
+        help="Screen single edits for changes inside groups of molecules.",
+        description="Choose one ordered position pair per edit from 64 pilot draws, then test on separate ordered predictions. Keep the pairing of draws across versions. Filters select the display only.",
+    )
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument(
+        "--archive",
+        action="store_true",
+        help="Use the mouse archive and available follow-up draws",
+    )
+    src.add_argument(
+        "--demo", action="store_true", help="Use an artificial two-position example"
+    )
+    src.add_argument(
+        "--input", type=Path, help="Aligned JSON or SMFNet v2 HDF5 predictions"
+    )
+    p.add_argument("--map", type=Path, help="Native HDF5 mapping TSV")
+    p.add_argument(
+        "--guard",
+        type=int,
+        default=5,
+        help="Exclude positions within this radius of any single edit",
+    )
+    p.add_argument(
+        "--min-group",
+        type=int,
+        default=5,
+        help="Minimum size of each group in each 64-row pilot",
+    )
+    p.add_argument(
+        "--shared",
+        action="store_true",
+        help="Compare the intersection when assay grids differ",
+    )
+    p.add_argument(
+        "--rows",
+        type=int,
+        default=192,
+        help="For external predictions, number of rows per version including pilot. Multiple of 32, at least 192",
+    )
+    p.add_argument(
+        "--base-only",
+        action="store_true",
+        help="Use the first 192 rows for each archived version",
+    )
+    p.add_argument("--window", help="List one window in the terminal")
+    p.add_argument("--edit", help="Inspect one window-edit ID")
+    p.add_argument(
+        "--joint",
+        type=int,
+        help="With --edit, try another number of edited rows with both events, holding site totals fixed",
+    )
+    p.add_argument(
+        "--out",
+        type=Path,
+        help="Save the entire run as offline HTML, GraphML and tables in a new directory",
+    )
+    return p
+
+
 def parser():
     root = argparse.ArgumentParser(
         prog="footprint-atlas", description=__doc__, allow_abbrev=False
@@ -206,6 +269,11 @@ def parser():
         help="Inspect a footprint placement [start, stop)",
     )
     p.add_argument("--window", help="List every edit in a window")
+    p.add_argument(
+        "--joint",
+        type=int,
+        help="For within reports, rearrange the edited pairing while preserving totals",
+    )
     p = commands.add_parser(
         "verify", help="Check for changed, missing or extra result files."
     )
@@ -250,6 +318,7 @@ def parser():
     )
     p.add_argument("--json", action="store_true", help="Print the result as JSON")
     association_parser(commands)
+    within_parser(commands)
     return root
 
 
@@ -309,7 +378,27 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "association":
+        if args.action == "within":
+            from . import within_report
+
+            within_report.run(args)
+        elif args.action == "show" and (args.directory / "within.json.gz").is_file():
+            from . import within_view
+
+            if (
+                args.pair
+                or args.source
+                or args.site is not None
+                or args.group
+                or args.span
+            ):
+                raise ValueError(
+                    "Within reports support an edit, --window or --joint with an edit"
+                )
+            within_view.show(args.directory, args.edit, args.window, args.joint)
+        elif args.action == "show" and args.joint is not None:
+            raise ValueError("--joint requires a within report")
+        elif args.action == "association":
             from . import association_report
 
             association_report.run(args)
