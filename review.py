@@ -900,6 +900,7 @@ if __name__ == "__main__":
             "quartets",
             "resolution",
             "order",
+            "patches",
             "triples",
             "shapes",
             "within",
@@ -1001,7 +1002,14 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "order":
+    if args.view == "patches":
+        from patches.terminal import show
+
+        try:
+            show(args.key)
+        except ValueError as e:
+            ap.error(str(e))
+    elif args.view == "order":
         from ordering.terminal import show
 
         try:
