@@ -82,20 +82,86 @@ def summarize(row, n, results):
     return quality, counts
 
 
+_TEMPORARY = (408, 429, 500, 502, 503, 504)
+_INTERRUPTED = (
+    IncompleteRead,
+    RemoteDisconnected,
+    TimeoutError,
+    ConnectionError,
+    URLError,
+)
+
+
+def download_ranges(url, size, data, attempts=12, block=8 << 20):
+    """Recover a short public FASTQ in bounded ranges, one request at a time.
+
+    Advance only by bytes received with the requested offsets. A full reply
+    to a range is a restart. The caller still checks the entire file MD5.
+    """
+    require(
+        url.startswith("https://ftp.sra.ebi.ac.uk/vol1/fastq/")
+        and url.endswith(".fastq.gz")
+        and 0 <= len(data) <= size
+        and min(block, attempts) > 0,
+        "Invalid archive recovery request",
+    )
+    failures = 0
+    while len(data) < size:
+        start = len(data)
+        step = block if failures < 3 else max(1, block // 4)
+        stop = min(size, start + step) - 1
+        location = url + ("?download=1" if failures % 2 == 0 else "")
+        request = Request(location, headers={"Range": f"bytes={start}-{stop}"})
+        received = data
+        try:
+            with urlopen(request, timeout=120) as f:
+                if f.status == 206:
+                    require(
+                        f.headers.get("Content-Range")
+                        == f"bytes {start}-{stop}/{size}",
+                        "Unexpected partial response",
+                    )
+                else:
+                    require(f.status == 200, "Unexpected HTTP response")
+                    received = bytearray()
+                    stop = size - 1
+                while chunk := f.read(1 << 17):
+                    received.extend(chunk)
+                    require(len(received) <= stop + 1, "Long partial response")
+        except HTTPError as error:
+            if error.code not in _TEMPORARY + (416,):
+                raise
+        except _INTERRUPTED:
+            pass
+        if len(received) > len(data):
+            data = received
+        if len(data) <= start:
+            failures += 1
+            if failures >= attempts:
+                raise OSError(
+                    f"Interrupted ENA download at {len(data)} of {size} bytes"
+                )
+            sleep(min(30, 2**failures))
+        else:
+            failures = 0
+    return bytes(data)
+
+
 def download(url, size=None, attempts=5):
     """Keep partial mates in memory. A server ignoring Range must start over."""
     data = bytearray()
-    explicit = False
+    public = (
+        bool(size)
+        and url.startswith("https://ftp.sra.ebi.ac.uk/vol1/fastq/")
+        and url.endswith(".fastq.gz")
+    )
     for attempt in range(attempts):
         if attempt:
             sleep(2**attempt)
         offset = len(data) if size else 0
         headers = {"Range": f"bytes={offset}-"} if offset else {}
-        if explicit:
-            headers = {"Range": f"bytes={offset}-{size - 1}"}
-        location = url + "?download=1" if explicit else url
         try:
-            with urlopen(Request(location, headers=headers), timeout=120) as f:
+            with urlopen(Request(url, headers=headers), timeout=120) as f:
                 if f.status == 206:
                     require(
                         size is not None
@@ -115,25 +181,17 @@ def download(url, size=None, attempts=5):
             if exc.code == 416 and offset and attempt + 1 < attempts:
                 # A mirror can keep returning the same short prefix. Ask
                 # ENA for the explicit full range and still verify the MD5.
-                explicit = url.startswith(
-                    "https://ftp.sra.ebi.ac.uk/vol1/fastq/"
-                ) and url.endswith(".fastq.gz")
                 data.clear()
+                if public:
+                    return download_ranges(url, size, data)
                 continue
-            if (
-                exc.code not in (408, 429, 500, 502, 503, 504)
-                or attempt + 1 == attempts
-            ):
+            if exc.code not in _TEMPORARY or (attempt + 1 == attempts and not public):
                 raise
-        except (
-            IncompleteRead,
-            RemoteDisconnected,
-            TimeoutError,
-            ConnectionError,
-            URLError,
-        ):
-            if attempt + 1 == attempts:
+        except _INTERRUPTED:
+            if attempt + 1 == attempts and not public:
                 raise
+    if public and attempts > 1:
+        return download_ranges(url, size, data)
     raise OSError("Truncated file")
 
 

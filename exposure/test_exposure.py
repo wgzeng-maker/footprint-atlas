@@ -216,6 +216,56 @@ class Source(unittest.TestCase):
             self.assertEqual(req.full_url, url + "?download=1")
             self.assertEqual(req.get_header("Range"), "bytes=0-6")
 
+    def test_range_recovery(self):
+        url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/x/SRR0_1.fastq.gz"
+
+        def part(body, span=None):
+            z = io.BytesIO(body)
+            z.status = 206 if span else 200
+            z.headers = {"Content-Range": span}
+            return z
+
+        error = recount.HTTPError(url, 503, "Unavailable", {}, None)
+        responses = [
+            part(b"abc", "bytes 0-3/8"),
+            error,
+            part(b"ab"),
+            part(b"defg", "bytes 3-6/8"),
+            part(b"h", "bytes 7-7/8"),
+        ]
+        with (
+            patch("exposure.recount.urlopen", side_effect=responses) as get,
+            patch("exposure.recount.sleep"),
+        ):
+            self.assertEqual(
+                recount.download_ranges(url, 8, bytearray(), block=4), b"abcdefgh"
+            )
+            self.assertEqual(
+                [x.args[0].get_header("Range") for x in get.call_args_list],
+                ["bytes=0-3", "bytes=3-6", "bytes=3-6", "bytes=3-6", "bytes=7-7"],
+            )
+        with (
+            patch(
+                "exposure.recount.urlopen", side_effect=[error, error, part(b"full")]
+            ),
+            patch("exposure.recount.sleep"),
+        ):
+            self.assertEqual(recount.download(url, 4, attempts=2), b"full")
+        with (
+            patch("exposure.recount.urlopen", side_effect=error),
+            patch("exposure.recount.sleep"),
+            self.assertRaisesRegex(OSError, "Interrupted ENA"),
+        ):
+            recount.download_ranges(url, 8, bytearray(), attempts=2)
+        for response in [part(b"xyz", "bytes 2-4/8"), part(b"abcde", "bytes 0-3/8")]:
+            with (
+                patch("exposure.recount.urlopen", return_value=response),
+                self.assertRaisesRegex(ValueError, "partial response"),
+            ):
+                recount.download_ranges(url, 8, bytearray(), block=4)
+        with self.assertRaisesRegex(ValueError, "recovery request"):
+            recount.download_ranges("https://example.org/sample", 8, bytearray())
+
     def test_bad_range_and_checksum(self):
         f = io.BytesIO(b"test")
         f.status = 206
