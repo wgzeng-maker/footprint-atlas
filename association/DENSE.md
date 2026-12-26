@@ -10,3 +10,11 @@ Most W windows have a short menu. A 16-draw site screen nearly matched the avera
 * A useful cheap strategy should be competitive on both menus, should improve on uniform selection and should have genuine cost savings. Similar numbers do not establish equivalence. A model-only success would still need experimental testing.
 
 These windows do not represent random edits, whole-genome screens or the excluded assay-grid-changing substitutions.
+
+## Can the arbitrary division of later draws drive this comparison?
+
+On the initial split, omitting R01 reduced the common-grid signal for the top tenth selected by sites from 5.06 to −0.01 squared points. A negative estimate is possible through sampling error. Before using that finding, repeat the common-grid comparison with **all** divisions of the same eight later blocks into two sets of four. The pilot and its selection probabilities stay fixed. Apply this also to W and the additional archived R draws used in the [original comparison](PLAN.md), retaining its original edit-specific guard for the latter.
+
+There are 35 unordered divisions. For each one calculate each of the two unbiased products as in the initial study. Then average numerators and denominators separately before taking the ratio. For exchangeable independent blocks this is the conditional expectation of the original estimates given their unordered input. By total variance it cannot increase the variance of either component. This argument concerns the components and fixed linear combinations, without guaranteeing lower error for their ratio. Variation over divisions measures sensitivity to an arbitrary choice. Treating them as 35 new experiments would be incorrect.
+
+Show how many divisions yield positive estimates, the full range, and the averages with each region omitted. For R specifically show the effect of excluding R01 alone and of excluding both R00 and R01. Recheck R using only pilot rows 49–64 for the 16-draw site screen to avoid the earlier numerical path. Report otherwise undefined fractions as unavailable. Both selection and evaluation remain exploratory and model-only.
