@@ -684,17 +684,108 @@ def challenge():
     print("   alone cannot tell us why a cell expressed the gene.")
 
 
+def study_rows(table, folder="mixtures", **criteria):
+    return [
+        r
+        for r in read(table, folder)
+        if all(r[k] == str(v) for k, v in criteria.items())
+    ]
+
+
+def timing():
+    print("MEASURED    Can we tell a 2-hour sample from a 48-hour sample?")
+    print("One selected seven-site reporter. Each time has equal odds.")
+    print("The TF column uses the best possible lookup in these tables.")
+    print("The promoter column guesses late if the promoter looks active.\n")
+    print("  Replicate    TF layout    Promoter     Lead in points")
+    key = dict(series="main", design="b1_7sites", early=120, late=2880)
+    for r in study_rows("guess", view="layout", **key):
+        print(
+            f"      {r['test']}          {float(r['pattern']):5.1%}       "
+            f"{float(r['promoter']):5.1%}       {100 * float(r['advantage']):+5.1f}"
+        )
+    (r,) = study_rows("response_means", series="main", view="layout", train=1, test=2)
+    (omit,) = study_rows(
+        "sensitivity", view="layout", mode="omit_background", value="b1"
+    )
+    print("\nAcross 12 designs and 7 times we allowed a separate, fixed activity")
+    print("probability for every TF layout on each design. The average worst")
+    print(
+        f"error is at least {100 * float(r['held']):.1f} points in replicate 2. Leaving out this"
+    )
+    print(
+        f"background reduces that bound to {100 * float(omit['held']):.1f} points. Both labels are inferred.\n"
+    )
+    print("Direct marks on the same design, using the main read mapping")
+    print("  Replicate   Motif edges   Promoter     Lead in points")
+    for r in study_rows("time_edges", method="gapped", cut=2, view="both", **key):
+        print(
+            f"      {r['rep']}          {float(r['edges']):5.1%}       "
+            f"{float(r['core']):5.1%}       {100 * float(r['advantage']):+5.1f}"
+        )
+    print("\nA different test using seven pairs of edge marks and three promoter")
+    print("marks on complete reads lost that lead. The promoter marks still")
+    print("changed. These snapshots cannot tell us when a molecule switched.")
+
+
+def spacing():
+    print("MEASURED    Why do two TFs look like neighbors?")
+    print("Six-site reporter, background 0, 24 hours, two sites called bound.")
+    print("Of the 15 possible pairs, 5 are neighbors. Nucleosome calls can")
+    print("exclude some placements on each molecule.\n")
+    rows = study_rows(
+        "available",
+        series="main",
+        design="b0_6sites",
+        level=1440,
+        rule="flank",
+        subset="two_bound",
+    )
+    print("  Fraction next to each other            Rep 1    Rep 2")
+    for label, field in (
+        ("Random among all six sites", "uniform"),
+        ("Random among available sites", "available"),
+        ("In the authors' TF calls", "observed"),
+    ):
+        values = [float(r[field]) for r in sorted(rows, key=lambda r: r["name_rep"])]
+        print(f"  {label:<37} {values[0]:6.1%}   {values[1]:6.1%}")
+    print("\nOne program assigned both TFs and nucleosomes. The apparent")
+    print("clustering is sensitive to that assignment. Attraction is unresolved.")
+
+
+def exposure():
+    print("MEASURED    Which part of the molecule distinguishes the samples?")
+    print("Seven-site reporter, background 0. Chance that the first sample")
+    print("has more marks than the second. Ties count half.\n")
+    print("  Comparison                         Downstream   Between motifs")
+    for key, label in (
+        ("dose", "High vs low inducing dose"),
+        ("alpha6", "Control vs alpha-amanitin, 6 h"),
+        ("flavo90", "Control vs flavopiridol, 90 min"),
+    ):
+        (r,) = study_rows(
+            "decision", "exposure", contrast=key, method="gapped", mode="full"
+        )
+        print(
+            f"  {label:<35} {float(r['down_rank']):7.1%}       {float(r['gap_rank']):7.1%}"
+        )
+    print("\nThe dose comparison failed our prediction. Flavopiridol put the")
+    print("two regions on opposite sides of 50%. Marks alone do not identify")
+    print("the protein involved.")
+
+
 def reporters():
-    activation()
-    print()
-    expression()
-    print()
-    challenge()
+    for view in (timing, spacing, exposure, activation, expression, dose, challenge):
+        view()
+        print()
 
 
 if __name__ == "__main__":
     choices = {
         "reporters": reporters,
+        "time": timing,
+        "spacing": spacing,
+        "exposure": exposure,
         "challenge": challenge,
         "dose": dose,
         "activation": activation,

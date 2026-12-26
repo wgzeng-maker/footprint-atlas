@@ -36,9 +36,12 @@ check: field reference reporter-check
 
 reporter-check:
 	$(PYTHON) -S scripts/check_reporters.py
+	$(PYTHON) -S scripts/check_exposure.py
+	$(PYTHON) -S scripts/check_mixtures.py
 	$(PYTHON) -S -m expression.bounds
 	$(PYTHON) -S -m expression.check_transfer
 	$(PYTHON) -S scripts/reporter_figures.py
+	$(PYTHON) -S scripts/measurement_figures.py
 	$(PYTHON) -S review.py reporters
 
 # Keep SciPy optional for users of the main software. See activation/requirements.txt.
@@ -47,6 +50,7 @@ reporters: export MKL_NUM_THREADS=1
 reporters: export OMP_NUM_THREADS=1
 reporters: reporter-check
 	$(PYTHON) -m unittest -q activation.test_activation expression.test_expression
+	$(PYTHON) -m unittest -q exposure.test_exposure mixtures.test_geometry mixtures.test_spatial mixtures.test_response
 	$(PYTHON) -m activation.run
 	$(PYTHON) -m expression.polarity
 	$(PYTHON) -m expression.run
@@ -54,6 +58,21 @@ reporters: reporter-check
 	$(PYTHON) -m expression.regions
 	$(PYTHON) -m expression.information
 	$(PYTHON) -m expression.location
+	$(PYTHON) -m exposure.run
+	$(PYTHON) -m exposure.controls
+	$(PYTHON) -m exposure.within
+	$(PYTHON) -m exposure.spike
+	$(PYTHON) -m exposure.local
+	$(PYTHON) -m mixtures.select
+	$(PYTHON) -m mixtures.validate
+	$(PYTHON) -m mixtures.alternate
+	$(PYTHON) -m mixtures.responses
+	$(PYTHON) -m mixtures.placement
+	$(PYTHON) -m mixtures.availability
+	$(PYTHON) -m mixtures.probes
+	$(PYTHON) -m mixtures.promoter
+	$(PYTHON) -m mixtures.challenge
+	$(PYTHON) -m mixtures.chemical
 
 audit:
 	$(PYTHON) visibility/run.py --crosscheck --replay
@@ -107,6 +126,7 @@ reproduce: audit replication human variants transfer hidden field reference work
 
 figures:
 	$(PYTHON) -S scripts/reporter_figures.py --write
+	$(PYTHON) -S scripts/measurement_figures.py --write
 	$(PYTHON) -S field/figure.py
 	$(PYTHON) scripts/example.py
 	$(PYTHON) scripts/figures.py

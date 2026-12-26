@@ -520,6 +520,8 @@ def documents():
         ROOT / "docs",
         ROOT / "activation",
         ROOT / "expression",
+        ROOT / "exposure",
+        ROOT / "mixtures",
         ROOT / "field",
         ROOT / "orthogonal",
         ROOT / "reference",

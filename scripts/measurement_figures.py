@@ -43,15 +43,15 @@ def timing():
     )
     p = Plot(
         "Can a molecule reveal when it was collected?",
-        "A selected seven-site K562 reporter. The promoter label distinguishes 2 and 48 hour molecules better than any rule using the TF calls. Each time gets equal weight.",
-        660,
+        "A selected seven-site K562 reporter. The promoter label distinguishes 2 and 48 hour molecules better than any rule using the TF calls. The direct chemical comparison loses this advantage. Each time gets equal weight.",
+        955,
     )
     p.section(46, 44, "01    /    DOUGHTY ET AL.      •      SEVEN SITES, BACKGROUND 1")
     p.text(46, 97, "Which sample did this molecule come from?", 35, INK, True)
     p.text(
         46,
         134,
-        "Pick a time with equal odds, then take a random molecule from that sample.",
+        "Percent correct if each time has equal odds and we draw one molecule.",
         22,
         MUTED,
     )
@@ -59,43 +59,71 @@ def timing():
     p.rect(564, 164, 509, 147, LIGHT, 11)
     diagram(p, 87, 208, [BLUE, BLUE, WHITE, WHITE, BLUE, WHITE, BLUE], 38)
     p.text(509, 214, "128 layouts", 19, BLUE, True, "end")
-    p.text(67, 257, "TF occupancy", 22, INK, True)
+    p.text(67, 257, "TF occupancy", 22, BLUE, True)
     p.text(67, 287, "Best lookup using all seven inferred calls", 18, MUTED)
     p.rect(587, 189, 105, 38, TEAL, 9)
     p.text(639, 215, "Active", 18, WHITE, True, "middle")
     p.rect(705, 189, 124, 38, WHITE, 9)
     p.text(767, 215, "Inactive", 18, TEAL, True, "middle")
     p.text(1040, 214, "2 labels", 19, TEAL, True, "end")
-    p.text(587, 257, "Promoter state", 22, INK, True)
+    p.text(587, 257, "Promoter state", 22, TEAL, True)
     p.text(587, 287, "Guess 48 h if active, otherwise 2 h", 18, MUTED)
-    p.section(46, 361, "CORRECT GUESSES")
+    direct = subset(
+        "time_edges",
+        series="main",
+        design="b1_7sites",
+        method="gapped",
+        cut=2,
+        view="both",
+        early=120,
+        late=2880,
+    )
 
     def at(s):
         return 288 + 3400 * (s - 0.5)
 
-    for t in (50, 55, 60, 65, 70):
-        x = at(t / 100)
-        p.line(x, 379, x, 546, RULE, 1.5)
-        p.text(x, 360, "50% chance" if t == 50 else f"{t}%", 16, MUTED, False, "middle")
-    for i, r in enumerate(rows):
-        y = 412 + 91 * i
-        p.text(48, y + 7, "Replicate " + r["test"], 21, INK, True)
-        for off, field, color in ((-17, "pattern", BLUE), (17, "promoter", TEAL)):
-            xx = at(float(r[field]))
-            p.rect(288, y + off - 8, xx - 288, 16, color, 4)
-            p.text(xx + 11, y + off + 7, f"{float(r[field]):.1%}", 19, color, True)
-    p.line(46, 568, 1073, 568)
+    def panel(offset, title, records, rep, first, second):
+        p.section(46, 361 + offset, title)
+        for t in (50, 55, 60, 65, 70):
+            x = at(t / 100)
+            p.line(x, 379 + offset, x, 546 + offset, RULE, 1.5)
+            p.text(
+                x,
+                360 + offset,
+                "50% chance" if t == 50 else f"{t}%",
+                16,
+                MUTED,
+                False,
+                "middle",
+            )
+        for i, r in enumerate(sorted(records, key=lambda r: r[rep])):
+            y = 412 + 91 * i + offset
+            p.text(48, y + 7, "Replicate " + r[rep], 21, INK, True)
+            for off, field, color in ((-17, first, BLUE), (17, second, TEAL)):
+                xx = at(float(r[field]))
+                p.rect(288, y + off - 8, xx - 288, 16, color, 4)
+                p.text(xx + 11, y + off + 7, f"{float(r[field]):.1%}", 19, color, True)
+
+    panel(0, "INFERRED LABELS", rows, "test", "pattern", "promoter")
+    p.line(46, 564, 1073, 564)
+    p.text(46, 605, "Repeat with direct marks on complete reads", 24, INK, True)
+    p.dot(57, 644, 10, BLUE)
+    p.text(81, 650, "Both edges unmarked, per motif", 19, BLUE, True)
+    p.dot(579, 644, 10, TEAL)
+    p.text(603, 650, "At least two of three promoter marks", 19, TEAL, True)
+    panel(334, "DIRECT MARKS", direct, "rep", "edges", "core")
+    p.line(46, 891, 1073, 891)
     p.text(
         46,
-        602,
-        "Each sample contains different molecules. Both labels come from footprint interpretation.",
-        18,
+        919,
+        "Each time has different molecules. The promoter lead in both replicates disappears with direct marks.",
+        17,
         MUTED,
     )
     p.text(
         46,
-        632,
-        "This example was selected after looking at the data. Other DNA backgrounds gave weaker results.",
+        943,
+        "We picked this example after looking at the data. Other DNA backgrounds gave weaker results.",
         17,
         MUTED,
     )
