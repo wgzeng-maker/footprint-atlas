@@ -85,13 +85,17 @@ def summarize(row, n, results):
 def download(url, size=None, attempts=5):
     """Keep partial mates in memory. A server ignoring Range must start over."""
     data = bytearray()
+    explicit = False
     for attempt in range(attempts):
         if attempt:
             sleep(2**attempt)
         offset = len(data) if size else 0
         headers = {"Range": f"bytes={offset}-"} if offset else {}
+        if explicit:
+            headers = {"Range": f"bytes={offset}-{size - 1}"}
+        location = url + "?download=1" if explicit else url
         try:
-            with urlopen(Request(url, headers=headers), timeout=120) as f:
+            with urlopen(Request(location, headers=headers), timeout=120) as f:
                 if f.status == 206:
                     require(
                         size is not None
@@ -109,8 +113,11 @@ def download(url, size=None, attempts=5):
                 require(len(data) < size, "Long response")
         except HTTPError as exc:
             if exc.code == 416 and offset and attempt + 1 < attempts:
-                # A mirror can reject the range after a partial transfer.
-                # Discard the prefix and retry the original full-file request.
+                # A mirror can keep returning the same short prefix. Ask
+                # ENA for the explicit full range and still verify the MD5.
+                explicit = url.startswith(
+                    "https://ftp.sra.ebi.ac.uk/vol1/fastq/"
+                ) and url.endswith(".fastq.gz")
                 data.clear()
                 continue
             if (

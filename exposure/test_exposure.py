@@ -200,6 +200,22 @@ class Source(unittest.TestCase):
         ):
             recount.download(url, 7)
 
+    def test_ena_prefix(self):
+        url = "https://ftp.sra.ebi.ac.uk/vol1/fastq/x/SRR0_1.fastq.gz"
+        prefix, full = io.BytesIO(b"pre"), io.BytesIO(b"checked")
+        prefix.status = 200
+        full.status = 206
+        full.headers = {"Content-Range": "bytes 0-6/7"}
+        refused = recount.HTTPError(url, 416, "Range not satisfiable", {}, None)
+        with (
+            patch("exposure.recount.urlopen", side_effect=[prefix, refused, full]) as p,
+            patch("exposure.recount.sleep"),
+        ):
+            self.assertEqual(recount.download(url, 7), b"checked")
+            req = p.call_args_list[-1].args[0]
+            self.assertEqual(req.full_url, url + "?download=1")
+            self.assertEqual(req.get_header("Range"), "bytes=0-6")
+
     def test_bad_range_and_checksum(self):
         f = io.BytesIO(b"test")
         f.status = 206
