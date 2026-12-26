@@ -36,7 +36,7 @@ def info(rows):
         weighted=mean(mean(r["later"] for r in block) for block in groups.values()),
         width=mean(r["high"] - r["low"] for r in rows),
         no_measurement=sum(
-            not r["original_yes"] + r["original_no"] + r["original_unknown"]
+            (r["original_yes"] + r["original_no"] + r["original_unknown"]) == 0
             for r in rows
         ),
         unknown_rate=unknown / (yes + no + unknown),
