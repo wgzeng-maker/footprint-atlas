@@ -18,7 +18,9 @@ class Grid:
     original: np.ndarray | None
 
 
-def prepare(w, guard=5, intersect=False, *, minimum=2, depth=d.DEPTH):
+def prepare(
+    w, guard=5, intersect=False, *, minimum=2, depth=d.DEPTH, keep_sparse=False
+):
     """One version per single substitution. WT first, followed by sorted tag."""
     check(
         isinstance(guard, int) and guard >= 0,
@@ -42,7 +44,7 @@ def prepare(w, guard=5, intersect=False, *, minimum=2, depth=d.DEPTH):
     far = np.all(abs(common[:, None].astype(np.int64) - delta) > guard, axis=1)
     sites = common[far & ~np.isin(common, w.uncertain)]
     check(
-        len(sites) > minimum,
+        keep_sparse or len(sites) > minimum,
         f"{w.name} needs at least {minimum + 1} common verified sites beyond the exclusion radius",
     )
     arrays = []

@@ -882,6 +882,7 @@ if __name__ == "__main__":
             *choices,
             "association",
             "quartets",
+            "triples",
             "shapes",
             "within",
             "hidden",
@@ -908,7 +909,12 @@ if __name__ == "__main__":
     ap.add_argument(
         "--joint",
         type=int,
-        help="Try a different count with both events at fixed averages for one within edit",
+        help="Try another joint count with one within or triples edit",
+    )
+    ap.add_argument(
+        "--response",
+        choices=("left", "middle", "right"),
+        help="Choose the response in triples",
     )
     ap.add_argument(
         "--results",
@@ -923,8 +929,12 @@ if __name__ == "__main__":
         help="Inspect a retained pair for an archived edit or a shortlisted original pair",
     )
     args = ap.parse_args()
-    if args.joint is not None and (args.view != "within" or not args.key):
-        ap.error("Use --joint with within and one edit")
+    if args.joint is not None and (
+        args.view not in ("within", "triples") or not args.key
+    ):
+        ap.error("Use --joint with within or triples and one edit")
+    if args.response and args.view != "triples":
+        ap.error("--response applies only to triples")
     if args.site is not None and not args.group:
         ap.error("Use --site with --group")
     if args.group and (args.view != "edit" or not args.key or args.results):
@@ -939,7 +949,14 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "quartets":
+    if args.view == "triples":
+        from triples.terminal import show
+
+        try:
+            show(args.key, args.joint, args.response)
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
+    elif args.view == "quartets":
         from quartets.terminal import show
 
         try:

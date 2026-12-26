@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4iBT5E4/ZACgiNjANM71HT1CXt9N7z170Q+82Iwk5jk='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Three positions · Footprint Atlas</title>
+<style>:root{--ink:#122f42;--blue:#315c86;--teal:#00685f;--mint:#dff5ec;--sand:#fff2db;--gold:#915112;--mute:#526875;--rule:#cfdddf;--pale:#f1f6f6;--white:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.43 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1310px,100%);padding-inline:24px;margin:auto}
+header{background:var(--ink);color:white}.head,.top,.ends,.legend,.legend span,.slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head{padding-block:16px}.head strong{font-size:20px;letter-spacing:-.4px}.title{border-left:1px solid #67808d;padding-left:14px;color:#d4e6ef}
+#source{margin-left:auto;color:#9ce8d4;font-size:14px;font-weight:600}
+.frame{display:grid;grid-template-columns:247px minmax(0,1fr);gap:30px;padding-block:25px 50px;align-items:start}
+main,aside,.panel,.stage,.branch{min-width:0}
+aside{position:sticky;top:14px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.21;letter-spacing:-.47px}h1{font-size:31px}h2{font-size:23px}h3{font-size:18px}
+p{margin-top:9px}.note,.foot,details p{font-size:14px;color:var(--mute)}
+button,select,input{font:inherit;color:inherit;background:white;max-width:100%;border-radius:7px;border:1px solid #a8bdc3;min-height:40px}
+button,select,input[type=range],summary{cursor:pointer}
+button{padding:6px 12px;font-size:14px;font-weight:650}button:hover{background:#f0fbf8;border-color:var(--teal)}
+:focus-visible{outline:3px solid #d48124;outline-offset:2px}
+label{display:block;color:var(--mute);font-size:14px;font-weight:650;margin-top:13px}
+select,input{display:block;color:var(--ink);font-weight:400;width:100%;margin-top:5px;padding:7px}
+nav{margin-top:10px;overflow:auto;max-height:clamp(180px,calc(100vh - 412px),700px);padding:3px;scrollbar-width:thin}
+nav button{display:block;width:100%;padding:10px 13px;text-align:left;font-size:15px;margin-bottom:7px;min-height:54px;overflow-wrap:anywhere;border-color:var(--rule)}
+nav button span{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:3px}
+nav [aria-current=true]{color:white;background:var(--teal);border-color:var(--teal)}
+nav [aria-current=true] span{color:#d6f5ec}
+#outcome{font-size:14px;font-weight:650;border-radius:6px;padding:5px 10px;color:var(--gold);background:var(--sand)}
+#selection{color:var(--mute)}
+.panel{margin-top:18px;background:white;border:1px solid var(--rule);border-radius:13px;padding:23px 25px}
+.eyebrow{font-size:13px;font-weight:730;letter-spacing:.85px;color:var(--teal);text-transform:uppercase;margin-bottom:7px}
+#stages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stage{position:relative;background:var(--pale);padding:12px 15px;border-radius:8px}
+.stage span,.minor{color:var(--mute);font-size:14px}.stage b{font-size:23px;display:block}
+.track{height:7px;border-radius:4px;overflow:hidden;position:relative;background:#d9e5ea;margin:8px 0 3px}
+.track::after{content:"";position:absolute;background:var(--mute);height:100%;width:1px;left:50%}
+.track i{display:block;position:absolute;height:100%;background:var(--teal);border-radius:4px}
+.track .negative{background:#b66524}
+#decision{font-weight:600;margin-top:15px}
+details{margin-top:15px;border-top:1px solid var(--rule);padding-top:12px}
+summary{font-weight:650;color:var(--teal);font-size:15px}
+.legend{font-size:14px;color:var(--mute);gap:19px;margin:12px 0 16px}.legend span{gap:6px}.legend b{color:var(--gold)}
+.mark{display:inline-block;flex-shrink:0;width:14px;height:14px;border:2px solid var(--teal);background:white;border-radius:50%}.filled{background:var(--teal)}
+.network{text-align:center}
+#root{display:inline-block;background:var(--ink);color:white;font-size:15px;font-weight:600;padding:8px 21px;border-radius:7px;position:relative}
+#root::after,.branch::before{content:"";position:absolute;left:50%;border-left:2px solid #91adb5;height:15px}
+#root::after{bottom:-15px}.branch::before{top:-16px}
+#groups{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;padding-top:29px}
+#groups::before{content:"";position:absolute;left:calc(12.5% - 4.5px);right:calc(12.5% - 4.5px);top:14px;border-top:2px solid #91adb5}
+.branch{position:relative;border:1px solid var(--rule);border-radius:8px;padding:13px 6px}
+.helix{display:flex;justify-content:center;align-items:center;gap:12px;position:relative;isolation:isolate;margin-bottom:9px}
+.helix::before{content:"";position:absolute;width:80px;border-top:2px solid #94a9b2;z-index:-1}
+.helix b{color:var(--gold);border-radius:50%;background:var(--sand);line-height:26px;width:26px}
+.branch strong{font-size:17px;display:block;overflow-wrap:break-word}.branch div:nth-child(4){padding-top:9px;border-top:1px solid var(--rule);margin-top:9px}
+.branch .trial{background:var(--mint);color:var(--teal);margin:8px 3px 0;font-weight:650;font-size:15px;border-radius:5px;padding:6px 1px}
+.branch .trial.changed{background:var(--sand);color:var(--gold)}
+.experiment{margin-top:17px;background:var(--pale);padding:17px 19px;border-radius:9px}
+.top,.ends,.slider{justify-content:space-between}
+.experiment p{font-size:15px}output{font-size:20px;color:var(--teal);font-weight:700}
+input[type=range]{background:none;accent-color:var(--teal);margin:0;min-height:30px;padding:0}
+.ends{font-size:14px;color:var(--mute);gap:5px}.ends button{padding:3px 10px;min-height:34px}
+#reason{font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:8px}td:first-child,th:first-child{text-align:left}th{background:var(--pale)}
+td.changed{background:var(--sand);color:var(--gold);font-weight:700}td{overflow-wrap:anywhere}
+.inventory{max-height:290px;overflow:auto}#strip{display:block;width:100%;margin:13px 0 3px}
+.foot{margin:18px 0 8px}
+@media(max-width:1150px){.wrap{padding-inline:18px}.frame{grid-template-columns:209px minmax(0,1fr);gap:18px}.panel{padding:19px}.branch strong{font-size:15px}.branch .minor{font-size:13px}}
+@media(max-width:960px){#groups{grid-template-columns:repeat(2,1fr);padding-top:14px}#groups::before,.branch::before,#root::after{display:none}.branch strong{font-size:18px}.branch .minor{font-size:14px}.stage{padding:10px}.stage span{font-size:13px}}
+@media(max-width:760px){.frame{display:block;padding-top:19px}aside{position:static;margin-bottom:19px;display:grid;grid-template-columns:1fr 1fr;gap:0 8px}aside h2,aside label:first-of-type,nav,#n,#listnote{grid-column:1/-1}nav{max-height:138px}nav button{min-height:53px;padding:7px 10px}.title{display:none}.panel{padding:17px}.wrap{padding-inline:13px}h1{font-size:26px}h2{font-size:21px}.legend{font-size:13px;gap:10px}#stages,#groups{gap:7px}#outcome{font-size:13px}.head{padding-block:13px;gap:8px}.head strong{font-size:18px}#source{font-size:12px}td,th{font-size:14px;padding:6px}.experiment{padding:13px}.branch strong{font-size:16px}.minor{font-size:13px}}
+@media(max-width:480px){#source{margin:0;flex-basis:100%}.stage span{display:block;font-size:12px}.stage b{font-size:17px}.stage{padding:9px 6px}.stage .minor{font-size:12px}.branch strong,.branch .trial{font-size:14px}.branch .minor{font-size:12px}.branch{padding:10px 1px}.panel{padding:13px}.top{gap:8px}.ends{font-size:12px}.ends button{font-size:13px;padding-inline:7px}.head{gap:5px}td,th{font-size:12px;padding:7px 3px}.experiment{padding:12px 10px}.slider{gap:3px}.legend{gap:5px 10px}.frame{padding-top:15px}.wrap{padding-inline:10px}}
+@media print{aside,.ends,#reset,input{display:none}.frame{display:block}.panel{break-inside:avoid}.head{color:var(--ink)}}
+.response{display:flex;align-items:center;gap:9px;margin:0}.response select{width:auto;margin:0;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true">
+<path d="M2 8H33M2 20H33" fill="none" stroke="white" stroke-width="2"/>
+<g stroke="white" stroke-width="1.8" fill="#122f42"><circle cx="9" cy="8" r="4"/><circle cx="26" cy="20" r="4"/></g>
+<g fill="#83dfcc"><circle cx="9" cy="20" r="5"/><circle cx="26" cy="8" r="5"/></g></svg>
+<strong>Footprint Atlas</strong><span class="title">Three positions</span><span id="source"></span>
+</div></header>
+<div class="wrap frame">
+<aside>
+<h2>Single edits</h2>
+<label>Search<input id="find" type="search" placeholder="Edit or window"></label>
+<label>Spacing<select id="band"></select></label>
+<label>Later checks<select id="filter">
+<option value="all">All outcomes</option>
+<option value="yes">Direction repeated twice</option>
+<option value="no">Direction failed to repeat</option>
+<option value="weak">Too few complete reads</option>
+<option value="blank">No selection</option></select></label>
+<p class="note" id="n" role="status"></p>
+<nav id="list" aria-label="Edit results"></nav>
+<p class="note" id="listnote"></p>
+</aside>
+<main>
+<p hidden id="empty">No matching edits. Change your search or filters.</p>
+<div id="result">
+<div class="top"><h1 id="edit"></h1><span id="outcome"></span></div>
+<p id="selection"></p>
+<section class="panel" id="checking">
+<div class="eyebrow">01 &nbsp; · &nbsp; Reproducibility</div>
+<h2>Did the change repeat?</h2>
+<div id="stages"></div>
+<p id="decision"></p>
+<details><summary>What does the score measure?</summary>
+<p>Imagine four molecules. At each pair of sites the four possibilities occur once each. Either one molecule has all three sites protected or none does. Positive scores favor the first arrangement more on edited DNA than on original DNA. This ranking uses smoothed counts. Its magnitude is not a percentage.</p>
+<p id="tails"></p></details>
+</section>
+<section class="panel" id="examples">
+<div class="eyebrow">02 &nbsp; · &nbsp; Same-molecule groups</div>
+<div class="top"><h2 id="question"></h2><label class="response">Read out<select id="response"><option value="0">Left</option><option value="1">Middle</option><option value="2">Right</option></select></label></div>
+<p id="labels"></p>
+<div class="legend"><span><i class="mark filled"></i> Protected</span><span><i class="mark"></i> Accessible</span><span><b>?</b> Response site</span></div>
+<div class="network">
+<div id="root"></div>
+<div id="groups"></div>
+</div>
+<div class="experiment">
+<div class="top"><h3>Try another arrangement</h3><button id="reset" type="button">Restore prediction</button></div>
+<p>Keep all three local pair tables fixed. Change how many edited draws have all three marks. All four groups move together. Other pairs in the window can change.</p>
+<label class="slider" for="joint">All three protected <output id="value" for="joint"></output></label>
+<input id="joint" type="range" step="1">
+<div class="ends"><button id="low" type="button"></button><span id="actual"></span><button id="high" type="button"></button></div>
+<p id="reason" role="status"></p>
+</div>
+<details><summary>See every three-site pattern and count</summary>
+<p>The order is left, middle, right. A one denotes protection. Each column uses 128 later draws. Only the last column changes.</p>
+<table><thead><tr><th>Calls</th><th>Original</th><th>Edited</th><th>Trial</th></tr></thead><tbody id="cells"></tbody></table>
+</details>
+</section>
+<section class="panel" id="measured">
+<div class="eyebrow">03 &nbsp; · &nbsp; Coverage</div>
+<h2>What could the assay see?</h2>
+<p id="coverage"></p>
+<div id="observed"></div>
+<p class="note" id="limits"></p>
+</section>
+<section class="panel">
+<h2>Which sites entered the search?</h2>
+<p id="grid"></p>
+<svg id="strip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 88" role="img" aria-label="Retained sites and excluded positions across this window"></svg>
+<p class="note">Green shows retained sites, gray shows exclusions. Tall blue lines mark this triple. The orange triangle marks the edited base. Blank DNA carries no reported call here.</p>
+<details><summary>Readout inventory</summary>
+<div class="inventory"><table><thead><tr><th>Position</th><th>Selection</th><th>Calls on original</th></tr></thead><tbody id="inventory"></tbody></table></div></details>
+</section>
+<p class="foot" id="caution"></p>
+</div></main></div>
+<script id="payload" type="application/json">{"format":"footprint-atlas/triples/1","guard":5,"manual":true,"panels":[{"band":"manual","base":850,"edit":"W22-G850C","example":{"bound":1.0,"delta":[0.31880688428238924,-0.13465598364852008,0.0755075525081451],"direction":1,"edited":[[3,6,3,7,2,16,1,26],[2,6,2,11,5,13,4,21],[4,5,2,8,0,14,1,30]],"groups_after":[{"high":9,"low":0,"marked":4,"n":10},{"high":23,"low":14,"marked":19,"n":30},{"high":9,"low":0,"marked":5,"n":10},{"high":56,"low":47,"marked":51,"n":78}],"groups_before":[{"high":11,"low":2,"marked":6,"n":11},{"high":25,"low":16,"marked":21,"n":29},{"high":9,"low":0,"marked":5,"n":9},{"high":58,"low":49,"marked":53,"n":79}],"minimum":0.7025495750708215,"observed":{"complete":65,"groups":[{"high":0.9444444444444444,"low":0.0625,"marked":2,"maximum":37,"minimum":6,"n":4},{"high":0.9365079365079365,"low":0.19230769230769232,"marked":10,"maximum":64,"minimum":17,"n":14},{"high":0.9574468085106383,"low":0.18604651162790697,"marked":8,"maximum":49,"minimum":13,"n":10},{"high":0.9042553191489362,"low":0.3373493975903614,"marked":28,"maximum":96,"minimum":44,"n":37}],"n":140,"table":[2,4,1,2,10,2,2,3,1,2,9,2,8,28,3,3,7,4,0,0,0,3,10,0,1,10,23]},"original":[[4,5,3,7,2,15,1,27],[2,5,3,11,4,12,4,23],[3,3,3,10,0,14,1,30]],"rank":[0.1591202395549281,-0.0766413758604733,0.027736695883400286],"raw":[0.15806690643581356,-0.06722644204455955,0.03773584905660377],"repeat":false,"sites":[513,827,1228],"support":[2,2],"tails":[1.0,0.7025495750708215]},"tied":null,"triples":1,"window":"W22"}],"response":"right","separation":50,"shared":false,"source":"archive","tests":742,"version":"0.1.0","windows":[{"positions":[{"calls":93,"site":513,"why":"retained"},{"calls":87,"site":517,"why":"retained"},{"calls":77,"site":617,"why":"retained"},{"calls":86,"site":827,"why":"retained"},{"calls":92,"site":860,"why":"retained"},{"calls":92,"site":918,"why":"retained"},{"calls":106,"site":936,"why":"guard"},{"calls":101,"site":950,"why":"retained"},{"calls":96,"site":955,"why":"retained"},{"calls":100,"site":960,"why":"retained"},{"calls":101,"site":974,"why":"retained"},{"calls":102,"site":983,"why":"retained"},{"calls":100,"site":993,"why":"retained"},{"calls":92,"site":1000,"why":"retained"},{"calls":99,"site":1008,"why":"retained"},{"calls":106,"site":1034,"why":"retained"},{"calls":101,"site":1046,"why":"retained"},{"calls":99,"site":1087,"why":"retained"},{"calls":100,"site":1091,"why":"retained"},{"calls":98,"site":1111,"why":"retained"},{"calls":102,"site":1140,"why":"retained"},{"calls":100,"site":1145,"why":"retained"},{"calls":98,"site":1176,"why":"retained"},{"calls":100,"site":1188,"why":"retained"},{"calls":104,"site":1228,"why":"retained"},{"calls":92,"site":1279,"why":"retained"},{"calls":96,"site":1297,"why":"retained"},{"calls":84,"site":1326,"why":"retained"},{"calls":96,"site":1359,"why":"retained"},{"calls":81,"site":1366,"why":"retained"},{"calls":90,"site":1492,"why":"retained"},{"calls":102,"site":1506,"why":"retained"},{"calls":100,"site":1516,"why":"retained"},{"calls":95,"site":1529,"why":"retained"}],"recorded":140,"retained":33,"rows":{"C937G":192,"G850C":192,"G942C":192,"WT":192},"versions":3,"window":"W22"}]}</script>
+<script>'use strict';
+const $ = id => document.getElementById(id);
+const doc = JSON.parse($('payload').textContent);
+const demo = doc.source === 'demo';
+const win = new Map(doc.windows.map(w => [w.window, w]));
+let selected, current, target=1;
+function orient(row) {
+  if(!row)return null;
+  const roles=['Left','Middle','Right'];
+  for (let i=0;i<3;i++) $('response').options[i].textContent=roles[i]+' · '+row.sites[i];
+  const other=[0,1,2].filter(i=>i!==target);
+  const indices=[other[0],target,other[1]];
+  const sites=indices.map(i=>row.sites[i]);
+  const bins=Array.from({length:4},()=>({n:0,marked:0}));
+  function digit(x,i,radix){return Math.floor(x/(radix**(2-i)))%radix;}
+  function read(values){
+    const r=bins.map(()=>({n:0,marked:0}));
+    values.forEach((n,x)=>{
+      const [a,y,b]=indices.map(i=>digit(x,i,2));
+      r[a*2+b].n+=n;
+      r[a*2+b].marked+=n*y;
+    });
+    return r;
+  }
+  const groups_before=read(sum(row.original)), groups_after=read(sum(row.edited));
+  groups_after[3].low=row.groups_after[3].low;
+  groups_after[3].high=row.groups_after[3].high;
+  let observed=row.observed;
+  if(observed){
+    const groups=bins.map((g,id)=>{
+      const fixed=[0,0,0],optional=[0,0,0];
+      observed.table.forEach((n,x)=>{
+        const [a,y,b]=indices.map(i=>digit(x,i,3));
+        if ((a===2||a===(id>>1)) && (b===2||b===(id%2))){
+          (a===2||b===2?optional:fixed)[y]+=n;
+        }
+      });
+      const n=fixed[0]+fixed[1], k=n+fixed[2];
+      const lo=k+optional[0]+optional[2], hi=k+optional[1]+optional[2];
+      const possible=lo+optional[1];
+      return {n,marked:fixed[1],low:lo?fixed[1]/lo:possible?1:null,high:hi?1-fixed[0]/hi:possible?0:null};
+    });
+    observed={...observed,groups};
+  }
+  return {...row,sites,groups_before,groups_after,observed};
+}
+const percent = (n,d) => d ? (100*n/d).toFixed(1)+'%' : 'unknown';
+const count = (n,d) => d ? n+'/'+d+' ('+percent(n,d)+')' : 'unknown';
+const size = n => n.toLocaleString('en-US');
+const prob = n => n === null ? 'undefined' : Number(n.toPrecision(3)).toString();
+const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toFixed(2);
+const code = (i,len=2) => i.toString(2).padStart(len,'0');
+const sum = a => a[1].map((n,i) => n+a[2][i]);
+function put(el,tag,value,cls='') {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (value !== null) e.textContent = value;
+  el.append(e);
+  return e;
+}
+function gridRow(parent,items) {
+  const tr = put(parent,'tr',null);
+  for (const value of items) put(tr,'td',value);
+  return tr;
+}
+function status(r) {
+  const e = r.example;
+  if (!e) return 'No selection';
+  if (r.band === 'manual') return 'Manually chosen sites';
+  if (!e.direction) return 'Tied pilot estimates';
+  if (r.band === 'spaced' && e.bound <= 0.05/doc.tests) return 'Row test passed';
+  return e.repeat ? 'Direction repeated' : 'Direction did not repeat';
+}
+function selectRow(r) {
+  selected = r;
+  current = orient(r.example);
+  for (const el of $('list').children) {
+    el.setAttribute('aria-current',String(el.dataset.edit === r.edit));
+  }
+  $('edit').textContent = r.edit;
+  $('outcome').textContent = status(r);
+  $('selection').textContent = doc.manual ? 'These coordinates were supplied manually. No screening test applies.'
+    : size(r.triples)+' triples checked in this spacing group. '+size(r.tied)+' with a tied early score.';
+  if (!current) $('selection').textContent += r.triples ? ' No nonzero score was available.' : ' No sites met this spacing rule.';
+  for (const id of ['checking','examples','measured']) $(id).hidden = !current;
+  if (current) {
+    stages();
+    groups();
+    original();
+  }
+  sites(r);
+}
+function stages() {
+  const root = $('stages');
+  root.replaceChildren();
+  const scores = current.rank;
+  const names = ['First 64','Next 64','Last 64'];
+  const cap = Math.max(0.1,...scores.map(Math.abs));
+  scores.forEach((v,i) => {
+    const el = put(root,'div',null,'stage');
+    put(el,'span', names[i]);
+    put(el,'b',sign(v));
+    const axis = put(el,'div',null,'track');
+    axis.setAttribute('aria-hidden','true');
+    const bar = put(axis,'i',null,v<0 ? 'negative' : '');
+    const length = 50*Math.abs(v)/cap;
+    bar.style.left = (v<0?50-length:50)+'%';
+    bar.style.width = length+'%';
+    const text = i===0 ? (doc.manual?'Reference':'Selection') :
+      !v || !scores[0] ? 'Tied' : v*scores[0]>0 ? 'Same sign' : 'Reversed';
+    put(el,'span',text,'minor');
+  });
+  const e = current;
+  const cutoff = .05/doc.tests;
+  const primary = selected.band==='spaced';
+  $('decision').textContent = demo ? 'This artificial example changes the three-site pattern while every pair stays fixed.'
+    : !primary ? 'These sites have descriptive scores only.'
+    : !e.direction ? 'The pilot did not specify a direction.'
+    : e.bound <= cutoff ? 'The link passed under the independent-draw assumption. It still needs biological testing.'
+    : e.minimum > cutoff ? 'Even the best possible counts with these pair tables and combined total could not pass both tests.'
+    : 'The link did not pass both tests. Repeating a sign alone gives little evidence.';
+  $('tails').textContent = e.direction ?
+    'Compare edited and original draws from opposite later batches. The one-sided p values are '+prob(e.tails[0])+' and '+prob(e.tails[1])+'. '+
+    (primary ? 'Each must reach '+prob(cutoff)+' or lower across '+size(doc.tests)+' eligible edits. ' : '')+
+    'These checks reuse batches and assume independent individual draws within each sample.' :
+    'There was no pilot direction to test.';
+}
+function original() {
+  const obs = current.observed;
+  const root = $('observed');
+  root.replaceChildren();
+  $('limits').textContent = '';
+  if (!obs) {
+    $('coverage').textContent = 'No measurements for the original DNA were supplied. All coverage estimates are unresolved.';
+    return;
+  }
+  $('coverage').textContent = count(obs.complete,obs.n)+' of the '+(demo?'artificial':'original')+' molecules have readings at all three sites.'+
+    (obs.complete<20 ? ' Very few complete readings are available.' : '');
+  const table = put(root,'table',null);
+  const head = put(put(table,'thead',null),'tr',null);
+  for (const col of ['Group','Protected at '+current.sites[1],'Allowing gaps']) put(head,'th',col);
+  const body = put(table,'tbody',null);
+  obs.groups.forEach((g,i) => {
+    const range = g.low === null ? 'unresolved' : percent(g.low,1)+' – '+percent(g.high,1);
+    gridRow(body,[code(i),count(g.marked,g.n),range]);
+  });
+  $('limits').textContent = '1 means protected and 0 means accessible. Each range lets missing calls take either value. These are separate limits on the original sample. The edited calls remain predictions.';
+}
+function molecule(node,i) {
+  const diagram = put(node,'div',null,'helix');
+  const dot = b => put(diagram,'i',null,b?'mark filled':'mark');
+  let n=0;
+  for(let h=0;h<3;h++) {
+    if(h===target)put(diagram,'b','?');
+    else dot(n++===0?i>=2:i%2);
+  }
+  diagram.setAttribute('aria-label','Site '+current.sites[0]+' '+(i>=2?'protected':'accessible')+', site '+current.sites[2]+' '+(i%2?'protected':'accessible'));
+}
+function groups() {
+  const [a,b,c] = current.sites;
+  $('question').textContent = 'How often is site '+b+' protected?';
+  $('labels').textContent = 'Group molecules by the calls at '+a+' and '+c+'. Compare the 128 later draws for each sequence.';
+  $('root').textContent = 'Original → edited DNA';
+  const hub = $('groups');
+  hub.replaceChildren();
+  current.groups_before.forEach((g,i) => {
+    const h = current.groups_after[i];
+    const node = put(hub,'div',null,'branch');
+    molecule(node,i);
+    put(node,'div','Group '+code(i)+' · group size','minor');
+    put(node,'strong',g.n+' → '+h.n);
+    put(node,'div','Site '+b+' protected','minor');
+    put(node,'strong',percent(g.marked,g.n)+' → '+percent(h.marked,h.n));
+    put(node,'div',g.marked+'/'+g.n+' → '+h.marked+'/'+h.n,'minor');
+    put(node,'div',null,'trial').id = 'trial'+i;
+  });
+  const last = current.groups_after[3];
+  const slider = $('joint');
+  slider.min = last.low;
+  slider.max = last.high;
+  slider.disabled = last.high===last.low;
+  $('low').textContent='Min '+last.low;
+  $('high').textContent='Max '+last.high;
+  $('actual').textContent='Saved '+last.marked;
+  for (const id of ['low','high','reset']) $(id).disabled = slider.disabled;
+  move(last.marked);
+}
+function move(n) {
+  const slider=$('joint');
+  slider.value=n;
+  n=Number(slider.value);
+  const before=sum(current.original);
+  const after=sum(current.edited);
+  const change=n-after[7];
+  const trial=after.map((v,i)=>v+([1,2,4,7].includes(i)?change:-change));
+  $('value').textContent=n+' / 128';
+  let flips=0;
+  [1,-1,-1,1].forEach((direction,i) => {
+    const x=current.groups_before[i], y=current.groups_after[i];
+    const el=$('trial'+i);
+    el.textContent=(change?'Trial ':'Saved ')+percent((y.marked+direction*change),y.n);
+    el.classList.toggle('changed',Boolean(change));
+    const old=y.marked*x.n-x.marked*y.n;
+    const alt=(y.marked+direction*change)*x.n-x.marked*y.n;
+    if (x.n && y.n && old*alt<0) flips++;
+  });
+  $('reason').textContent=slider.disabled ? 'These three local pair counts force a unique table.' :
+    change ? flips ? flips+' of 4 groups reverse direction relative to the original prediction.' :
+    'The counts changed. No group crossed its original rate.' :
+    'The four groups show the saved prediction. Move the slider to explore compatible tables.';
+  $('cells').replaceChildren();
+  for(let i=0;i<8;i++) {
+    const row=gridRow($('cells'),[code(i,3),before[i],after[i],trial[i]]);
+    if(change) row.lastChild.classList.add('changed');
+  }
+}
+function sites(r) {
+  const w=win.get(r.window);
+  const list=w.positions;
+  const coords=current ? current.sites : [];
+  $('grid').textContent=w.retained+' of '+list.length+' candidate positions retained. The guard excludes sites up to '+doc.guard+' bases from any single edit in the window.';
+  const svg=$('strip');
+  svg.replaceChildren();
+  const lo=Math.min(r.base,list[0]?.site??r.base),hi=Math.max(r.base,list.at(-1)?.site??r.base);
+  const px=t=>28+(t-lo)/Math.max(1,hi-lo)*844;
+  function add(kind,values,text) {
+    const x=document.createElementNS('http://www.w3.org/2000/svg',kind);
+    for(const [k,v] of Object.entries(values)) x.setAttribute(k,v);
+    if(text!==undefined)x.textContent=text;
+    svg.append(x);
+    return x;
+  }
+  add('line',{x1:28,x2:872,y1:46,y2:46,stroke:'#7d929f','stroke-width':2});
+  $('inventory').replaceChildren();
+  for(const p of list) {
+    const keep=coords.includes(p.site);
+    const color=keep?'#315c86':p.why==='retained'?'#00806d':'#9eabb4';
+    add('line',{x1:px(p.site),x2:px(p.site),y1:keep?7:26,y2:keep?61:48,stroke:color,'stroke-width':keep?6:3});
+    const row=gridRow($('inventory'),[p.site,keep?'Shown here':p.why,p.calls===null?'unknown':p.calls+' / '+w.recorded]);
+    if(keep)row.firstChild.classList.add('changed');
+  }
+  const x=px(r.base);
+  add('path',{d:'M'+(x-9)+' 4h18l-9 14z',fill:'#ad5321'});
+  const endLabels=lo===hi?[[lo,'start']]:[[lo,'start'],[hi,'end']];
+  for(const [v,anchor] of endLabels)add('text',{x:px(v),y:84,'text-anchor':anchor,fill:'#526875','font-size':21},v);
+}
+function update() {
+  const term=$('find').value.trim().toLowerCase();
+  const filter=$('filter').value;
+  const list=doc.panels.filter(r=>{
+    if(r.band!==$('band').value||!r.edit.toLowerCase().includes(term))return false;
+    const e=r.example;
+    if(filter==='yes')return e?.repeat;
+    if(filter==='no')return e && !e.repeat;
+    if(filter==='blank')return !e;
+    if(filter==='weak')return e && (!e.observed||e.observed.complete<20);
+    return true;
+  });
+  $('n').textContent=list.length+(list.length===1?' edit':' edits');
+  $('list').replaceChildren();
+  $('empty').hidden=Boolean(list.length);
+  $('result').hidden=!list.length;
+  if(!list.length)return;
+  for(const r of list){
+    const b=put($('list'),'button',r.edit);
+    b.type='button';b.dataset.edit=r.edit;
+    put(b,'span',status(r));
+    b.addEventListener('click',()=>selectRow(r));
+  }
+  const keep=list.find(r=>r.edit===selected?.edit);
+  selectRow(keep||list[0]);
+  if(!keep)$('list').scrollTop=0;
+}
+$('source').textContent=demo?'Constructed example':doc.sample?'Mouse · Six selected edits':doc.source==='archive'?'Mouse · SMFNet predictions':'Supplied predictions';
+$('listnote').textContent=doc.manual?'Manual choice. No automated ranking.':'First 64 draws select one triple per edit and spacing group. The next two batches check that choice.';
+$('caution').textContent=demo?'Artificial counts test the viewer. They provide no experimental evidence.':
+  'Protection is an assay-style call. It cannot identify a protein. This comparison uses different draws and gives no binding order or elapsed time.';
+for(const group of [...new Set(doc.panels.map(r=>r.band))]){
+  const label=group==='manual'?'Chosen sites':group==='nearby'?'One gap below '+doc.separation:'Gaps of '+doc.separation+'+ bases';
+  put($('band'),'option',label).value=group;
+}
+target=Math.max(0,['left','middle','right'].indexOf(doc.response||'middle'));
+$('response').value=target;
+$('response').addEventListener('change',()=>{
+  target=Number($('response').value);
+  const trial=$('joint').value;
+  current=orient(selected.example);
+  groups();original();move(trial);
+});
+$('band').disabled=doc.manual;
+$('band').addEventListener('change',update);
+$('filter').addEventListener('change',update);
+$('find').addEventListener('input',update);
+$('joint').addEventListener('input',event=>move(event.target.value));
+$('low').addEventListener('click',()=>move($('joint').min));
+$('high').addEventListener('click',()=>move($('joint').max));
+$('reset').addEventListener('click',()=>move(current.groups_after[3].marked));
+update();
+</script>
+</body></html>

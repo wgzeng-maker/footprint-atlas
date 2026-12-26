@@ -121,6 +121,43 @@ class H5(unittest.TestCase):
         self.assertNotIn("private", (out / "report.html").read_text())
         self.assertIn("13|17", (out / "windows.csv").read_text())
 
+    def test_triple_screen_keeps_native_original_only(self):
+        from contextlib import redirect_stdout
+        import io
+        from footprint_atlas import cli, triple_scan
+
+        dna = "AGCAAGCAAGCAAA"
+        self.sample(dna, dna[:-1] + "T", [2, 6, 10])
+        demo = triple_scan.demo()
+        with h5py.File(self.path, "a") as f:
+            for idx, tag in enumerate(("A40T", "WT")):
+                rec = f[f"regions/{idx:08d}"]
+                rec["predicted/smf"][:] = demo.predictions[tag]
+                if idx == 0:
+                    del rec["observed"]
+        out = self.root / "saved"
+        txt = io.StringIO()
+        with redirect_stdout(txt):
+            cli.main(
+                [
+                    "triples",
+                    "--input",
+                    str(self.path),
+                    "--map",
+                    str(self.mapping),
+                    "--guard",
+                    "0",
+                    "--separation",
+                    "4",
+                    "--out",
+                    str(out),
+                ]
+            )
+        self.assertIn("Group by 12 and 20", txt.getvalue())
+        self.assertIn("13 / 14", txt.getvalue())
+        self.assertNotIn("private", (out / "report.html").read_text())
+        self.assertIn("groups.csv", store.verify(out)["files"])
+
     def test_gch_both_strands(self):
         dna = "".join(map("".join, itertools.product("ACGT", repeat=4))) + "A"
         positions = [

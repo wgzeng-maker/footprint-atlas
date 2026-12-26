@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Three positions · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap head">
+<svg width="35" height="28" viewBox="0 0 35 28" aria-hidden="true">
+<path d="M2 8H33M2 20H33" fill="none" stroke="white" stroke-width="2"/>
+<g stroke="white" stroke-width="1.8" fill="#122f42"><circle cx="9" cy="8" r="4"/><circle cx="26" cy="20" r="4"/></g>
+<g fill="#83dfcc"><circle cx="9" cy="20" r="5"/><circle cx="26" cy="8" r="5"/></g></svg>
+<strong>Footprint Atlas</strong><span class="title">Three positions</span><span id="source"></span>
+</div></header>
+<div class="wrap frame">
+<aside>
+<h2>Single edits</h2>
+<label>Search<input id="find" type="search" placeholder="Edit or window"></label>
+<label>Spacing<select id="band"></select></label>
+<label>Later checks<select id="filter">
+<option value="all">All outcomes</option>
+<option value="yes">Direction repeated twice</option>
+<option value="no">Direction failed to repeat</option>
+<option value="weak">Too few complete reads</option>
+<option value="blank">No selection</option></select></label>
+<p class="note" id="n" role="status"></p>
+<nav id="list" aria-label="Edit results"></nav>
+<p class="note" id="listnote"></p>
+</aside>
+<main>
+<p hidden id="empty">No matching edits. Change your search or filters.</p>
+<div id="result">
+<div class="top"><h1 id="edit"></h1><span id="outcome"></span></div>
+<p id="selection"></p>
+<section class="panel" id="checking">
+<div class="eyebrow">01 &nbsp; · &nbsp; Reproducibility</div>
+<h2>Did the change repeat?</h2>
+<div id="stages"></div>
+<p id="decision"></p>
+<details><summary>What does the score measure?</summary>
+<p>Imagine four molecules. At each pair of sites the four possibilities occur once each. Either one molecule has all three sites protected or none does. Positive scores favor the first arrangement more on edited DNA than on original DNA. This ranking uses smoothed counts. Its magnitude is not a percentage.</p>
+<p id="tails"></p></details>
+</section>
+<section class="panel" id="examples">
+<div class="eyebrow">02 &nbsp; · &nbsp; Same-molecule groups</div>
+<div class="top"><h2 id="question"></h2><label class="response">Read out<select id="response"><option value="0">Left</option><option value="1">Middle</option><option value="2">Right</option></select></label></div>
+<p id="labels"></p>
+<div class="legend"><span><i class="mark filled"></i> Protected</span><span><i class="mark"></i> Accessible</span><span><b>?</b> Response site</span></div>
+<div class="network">
+<div id="root"></div>
+<div id="groups"></div>
+</div>
+<div class="experiment">
+<div class="top"><h3>Try another arrangement</h3><button id="reset" type="button">Restore prediction</button></div>
+<p>Keep all three local pair tables fixed. Change how many edited draws have all three marks. All four groups move together. Other pairs in the window can change.</p>
+<label class="slider" for="joint">All three protected <output id="value" for="joint"></output></label>
+<input id="joint" type="range" step="1">
+<div class="ends"><button id="low" type="button"></button><span id="actual"></span><button id="high" type="button"></button></div>
+<p id="reason" role="status"></p>
+</div>
+<details><summary>See every three-site pattern and count</summary>
+<p>The order is left, middle, right. A one denotes protection. Each column uses 128 later draws. Only the last column changes.</p>
+<table><thead><tr><th>Calls</th><th>Original</th><th>Edited</th><th>Trial</th></tr></thead><tbody id="cells"></tbody></table>
+</details>
+</section>
+<section class="panel" id="measured">
+<div class="eyebrow">03 &nbsp; · &nbsp; Coverage</div>
+<h2>What could the assay see?</h2>
+<p id="coverage"></p>
+<div id="observed"></div>
+<p class="note" id="limits"></p>
+</section>
+<section class="panel">
+<h2>Which sites entered the search?</h2>
+<p id="grid"></p>
+<svg id="strip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 88" role="img" aria-label="Retained sites and excluded positions across this window"></svg>
+<p class="note">Green shows retained sites, gray shows exclusions. Tall blue lines mark this triple. The orange triangle marks the edited base. Blank DNA carries no reported call here.</p>
+<details><summary>Readout inventory</summary>
+<div class="inventory"><table><thead><tr><th>Position</th><th>Selection</th><th>Calls on original</th></tr></thead><tbody id="inventory"></tbody></table></div></details>
+</section>
+<p class="foot" id="caution"></p>
+</div></main></div>
+<script id="payload" type="application/json">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

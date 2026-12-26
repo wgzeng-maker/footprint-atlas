@@ -5,6 +5,7 @@ from itertools import combinations
 from math import factorial, prod
 import numpy as np
 from . import triples as tr
+from .triple_groups import missing, shelves
 
 WIDTH = 64
 BLOCK = 16
@@ -103,54 +104,19 @@ def conditional_tail(wt, edit, direction):
     return Fraction(num, z), Fraction(weights[extreme], z), len(weights)
 
 
-def shelves(counts):
-    """Group by the two outer sites and ask about the middle one."""
-    if len(counts) != 8 or min(counts) < 0:
-        raise ValueError("Need all eight binary counts")
-    down = min(counts[k] for k in tr.ODD)
-    up = min(counts[k] for k in tr.EVEN)
-    out = []
-    for i in (0, 1, 4, 5):
-        n = int(counts[i] + counts[i + 2])
-        y = int(counts[i + 2])
-        lo, hi = (y - down, y + up) if i + 2 in tr.ODD else (y - up, y + down)
-        out.append(dict(n=n, marked=y, low=int(lo), high=int(hi)))
-    return out
-
-
 def observed(calls):
     """All 27 recorded patterns and sharp original bounds with arbitrary gaps."""
     if calls.ndim != 2 or calls.shape[1] != 3 or not np.isin(calls, [-1, 0, 1]).all():
         raise ValueError(
             "Expected three columns of protected, accessible or missing calls"
         )
-    x, y, z = calls.T
     code = np.where(calls < 0, 2, calls).astype(int) @ np.array([9, 3, 1])
-    groups = []
-    for a, b in ((0, 0), (0, 1), (1, 0), (1, 1)):
-        fixed = (x == a) & (z == b)
-        possible = ((x == a) | (x < 0)) & ((z == b) | (z < 0))
-        optional = possible & ~fixed
-        known = int(fixed.sum())
-        upper_n = int(possible.sum())
-        pos = int((fixed & (y == 1)).sum())
-        neg = int((fixed & (y == 0)).sum())
-        optional_neg = int((optional & (y != 1)).sum())
-        optional_pos = int((optional & (y != 0)).sum())
-        lo = hi = None
-        if upper_n:
-            lo = pos / (known + optional_neg) if known + optional_neg else 1.0
-            hi = 1 - neg / (known + optional_pos) if known + optional_pos else 0.0
-        groups.append(
-            dict(
-                n=pos + neg, marked=pos, minimum=known, maximum=upper_n, low=lo, high=hi
-            )
-        )
+    table = np.bincount(code, minlength=27).tolist()
     return dict(
-        n=len(x),
+        n=len(calls),
         complete=int(np.all(calls >= 0, axis=1).sum()),
-        table=np.bincount(code, minlength=27).tolist(),
-        groups=groups,
+        table=table,
+        groups=missing(table),
     )
 
 

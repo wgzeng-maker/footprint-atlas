@@ -6,9 +6,9 @@ import numpy as np
 
 from . import data, shapes, triples as tr, triple_change as effect
 from .core import check
+from .triple_view import FORMAT
 
 BANDS = ("spaced", "nearby")
-FORMAT = "footprint-atlas/triples/1"
 
 
 def demo():
@@ -159,7 +159,7 @@ def region(w, grid):
     all_sites = np.unique(np.concatenate([w.positions[k] for k in grid.tags]))
     original = w.measured.get("WT")
     evidence = {}
-    if original is not None:
+    if original is not None and len(original):
         evidence = {
             int(p): int(n)
             for p, n in zip(w.positions["WT"], (original >= 0).sum(axis=0), strict=True)
@@ -184,7 +184,7 @@ def region(w, grid):
         versions=len(grid.tags) - 1,
         retained=len(retained),
         positions=items,
-        recorded=None if original is None else len(original),
+        recorded=None if original is None or not len(original) else len(original),
         rows={t: len(w.predictions[t]) for t in grid.tags},
     )
 
@@ -206,12 +206,18 @@ def run(
     check(not (edit and window), "Use --edit or --window, not both")
     inventory = []
     examples = []
+    # Selectors affect what is displayed, never the multiple-test denominator.
+    tests = 0
     for w in blocks:
+        singles = sum(len(changes) == 1 for changes in w.edits.values())
+        if not singles:
+            continue
+        tests += singles
         if window and w.name != window:
             continue
         if edit and edit not in {w.key(tag) for tag in w.edits}:
             continue
-        grid = shapes.prepare(w, guard, shared, minimum=1)
+        grid = shapes.prepare(w, guard, shared, minimum=1, keep_sparse=True)
         ids = choices(w, grid, edit)
         inventory.append(region(w, grid))
         if sites is not None:
@@ -233,7 +239,6 @@ def run(
         if progress is not None:
             progress(len(inventory))
     check(inventory and examples, "No matching single-edit predictions")
-    tests = len({r["edit"] for r in examples})
     return dict(
         format=FORMAT,
         source=source,

@@ -7,6 +7,65 @@ from pathlib import Path
 from . import __version__
 
 
+def triples_parser(commands):
+    p = commands.add_parser(
+        "triples",
+        allow_abbrev=False,
+        help="Inspect every three-site combination and test early examples on later draws.",
+        description="Use an ordered 192-draw prediction panel with seed blocks of 16. The first 64 draws select triples. The next two sets of 64 check them.",
+    )
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument("--archive", action="store_true", help="Saved mouse predictions")
+    src.add_argument(
+        "--demo", action="store_true", help="Constructed equal-pair example"
+    )
+    src.add_argument("--input", type=Path, help="Aligned JSON or native SMFNet v2 HDF5")
+    p.add_argument("--map", type=Path, help="Native HDF5 mapping TSV")
+    sel = p.add_mutually_exclusive_group()
+    sel.add_argument("--window", help="Process only one window")
+    sel.add_argument("--edit", help="Process only one single-edit ID")
+    p.add_argument(
+        "--sites",
+        type=int,
+        nargs=3,
+        metavar=("LEFT", "MIDDLE", "RIGHT"),
+        help="With --edit, inspect three retained sites in increasing order instead of screening",
+    )
+    p.add_argument(
+        "--guard",
+        type=int,
+        default=5,
+        help="Exclude sites within this distance of any single edit in the window",
+    )
+    p.add_argument(
+        "--shared",
+        action="store_true",
+        help="Allow intersection of changed assay grids",
+    )
+    p.add_argument(
+        "--separation",
+        type=int,
+        default=50,
+        help="Minimum gap for primary triples. Keep short-gap results separate",
+    )
+    p.add_argument(
+        "--response",
+        choices=("left", "middle", "right"),
+        default="middle",
+        help="Which of the three positions to inspect inside groups",
+    )
+    p.add_argument(
+        "--joint",
+        type=int,
+        help="Try a different later count of 111 with the three pair tables fixed",
+    )
+    p.add_argument(
+        "--out",
+        type=Path,
+        help="New directory for tables, networks and a portable report",
+    )
+
+
 def association_parser(commands):
     p = commands.add_parser(
         "association",
@@ -270,9 +329,14 @@ def parser():
     )
     p.add_argument("--window", help="List every edit in a window")
     p.add_argument(
+        "--response",
+        choices=("left", "middle", "right"),
+        help="Which of the three positions to inspect inside groups",
+    )
+    p.add_argument(
         "--joint",
         type=int,
-        help="For within reports, rearrange the edited pairing while preserving totals",
+        help="For within or triples reports, try an alternative edited joint count",
     )
     p = commands.add_parser(
         "verify", help="Check for changed, missing or extra result files."
@@ -319,6 +383,7 @@ def parser():
     p.add_argument("--json", action="store_true", help="Print the result as JSON")
     association_parser(commands)
     within_parser(commands)
+    triples_parser(commands)
     return root
 
 
@@ -378,7 +443,29 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "within":
+        if args.action == "triples":
+            from . import triple_report
+
+            triple_report.run(args)
+        elif args.action == "show" and (args.directory / "triples.json.gz").is_file():
+            from . import triple_view
+
+            if (
+                args.pair
+                or args.source
+                or args.site is not None
+                or args.group
+                or args.span
+            ):
+                raise ValueError(
+                    "Triple reports support --window or an edit with optional --joint"
+                )
+            triple_view.show(
+                args.directory, args.edit, args.window, args.joint, args.response
+            )
+        elif args.action == "show" and args.response:
+            raise ValueError("--response requires a triples report")
+        elif args.action == "within":
             from . import within_report
 
             within_report.run(args)
@@ -397,7 +484,7 @@ def main(argv=None):
                 )
             within_view.show(args.directory, args.edit, args.window, args.joint)
         elif args.action == "show" and args.joint is not None:
-            raise ValueError("--joint requires a within report")
+            raise ValueError("--joint requires a within or triples report")
         elif args.action == "association":
             from . import association_report
 
