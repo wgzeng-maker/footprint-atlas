@@ -3,10 +3,29 @@
 from itertools import combinations, product
 import unittest
 import numpy as np
-from . import features as f, study
+from . import challenge, features as f, study
 
 
 class PairTests(unittest.TestCase):
+    def test_shuffles_and_scores(self):
+        rng = np.random.default_rng(29)
+        matrix = rng.integers(0, 2, (50, 30))
+        ij = np.triu_indices(30, 1)
+        q = challenge.shuffled(matrix, ij, rng)
+        keys = challenge.buckets(11 * (ij[1] - ij[0]), matrix.mean(axis=0), ij)
+        changed = challenge.permute(q, keys, rng)
+        self.assertFalse(np.array_equal(changed, q))
+        for k in np.unique(keys):
+            np.testing.assert_array_equal(
+                np.sort(changed[keys == k]), np.sort(q[keys == k])
+            )
+        w = np.ones(3) / 3
+        y = np.array([0, 1, 0.5])
+        errors = challenge.measures(w, y, np.array([0, 1, 0.5]))
+        self.assertAlmostEqual(errors[0], 0.25 / 3)
+        self.assertAlmostEqual(errors[1], -(2 * np.log(0.999) + np.log(0.5)) / 3)
+        self.assertAlmostEqual(errors[2], 2.5 / 3)
+
     def test_read_pairs(self):
         rng = np.random.default_rng(1253)
         x = rng.choice([-1, 0, 1], p=[0.15, 0.3, 0.55], size=(26, 16))
