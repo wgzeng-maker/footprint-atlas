@@ -140,7 +140,8 @@ def reference(raw, study):
             refs[name.split()[0].decode("ascii")] = seq
     target = refs.pop(REGIONS["reporter"])
     require(
-        len(refs) == 28 and all(x[:SHORT] == target[:SHORT] for x in refs.values()),
+        len(refs) == 28
+        and all(x[: SHORT + OFFSET] == target[: SHORT + OFFSET] for x in refs.values()),
         "Panel",
     )
     start, stop = (OFFSET, OFFSET + 600) if study == "costa" else (0, BP)
@@ -290,16 +291,16 @@ def gapped(frame, other, lo, hi):
             if dist <= 2 * d + 3
         ):
             continue
-        l = align(x.translate(COLLAPSE), frame.short, k=12, task="path")
-        if l["editDistance"] < 0:
+        short_match = align(x.translate(COLLAPSE), frame.short, k=12, task="path")
+        if short_match["editDistance"] < 0:
             continue
         out[count, frame.start : frame.start + SHORT] = as_array(
-            restore(x, l["cigar"], SHORT)
+            restore(x, short_match["cigar"], SHORT)
         )
         out[count, frame.stop - LONG : frame.stop] = as_array(
             restore(y, h["cigar"], LONG)
         )
-        d1[count] = l["editDistance"]
+        d1[count] = short_match["editDistance"]
         d2[count] = d
         count += 1
     return out[:count], d1[:count], d2[:count]

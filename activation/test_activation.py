@@ -27,6 +27,15 @@ class Molecules(TestCase):
         groups = {b"group": (("main", 0, 3, 1, 120), {})}
         actual = reduce_calls(io.BytesIO(header + row), groups)
         self.assertEqual(actual[b"group"], [0, 0, 0, 0, 0, 1, 0, 0])
+        extra = row.replace(b"group-1", b"group-read-part-1")
+        other = row.replace(b"group-1", b"group2-1")
+        self.assertEqual(
+            reduce_calls(io.BytesIO(header + extra + other), groups), actual
+        )
+        with self.assertRaises(ValueError):
+            reduce_calls(
+                io.BytesIO(header + row), {**groups, b"group-extra": groups[b"group"]}
+            )
         with self.assertRaises(ValueError):
             reduce_calls(io.BytesIO(header + row.replace(b"False", b"")), groups)
 

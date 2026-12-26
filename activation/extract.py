@@ -80,16 +80,30 @@ def reduce_calls(stream, records):
     require(cols == list(range(19, 28)), "Site order changed")
     counts = {k: [0] * (1 << info[2]) for k, (info, _) in records.items()}
     codes = {b"True": 1, b"False": 0}
-    # A prefix is only a fast reject. Membership requires the exact sample and construct.
-    early = {k[:5] for k in records}
+    # Both sample names and read identifiers can contain hyphens. Match the
+    # complete sample and construct followed by their delimiter. No parsing of
+    # the read identifier is needed. The first five bytes only speed up lookup.
+    lengths = {}
+    for key in records:
+        require(
+            len(key) >= 5
+            and not any(key[:i] in records for i, c in enumerate(key) if c == 45),
+            "Ambiguous sample prefix",
+        )
+        lengths.setdefault(key[:5], set()).add(len(key))
     seen = 0
     for line in stream:
-        if line[:5] not in early:
+        candidates = lengths.get(line[:5])
+        if candidates is None:
+            continue
+        for width in candidates:
+            if line[width : width + 1] == b"-" and line[:width] in counts:
+                key = line[:width]
+                break
+        else:
             continue
         ident, tail = line.split(b"\t", 1)
-        key = ident.rsplit(b"-", 1)[0]
-        if key not in counts:
-            continue
+        require(len(ident) > width + 1, "Missing read identifier")
         n = records[key][0][2]
         cells = tail.split(b"\t", 27)
         require(len(cells) == 28, "Truncated table")
