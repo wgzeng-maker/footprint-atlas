@@ -74,8 +74,19 @@ def metadata(table):
     return records
 
 
-def reduce_calls(stream, records):
+def reduce_calls(stream, records, *, observe=None):
+    """The optional callback receives aggregate keys, the TF mask and nucleosome cells."""
     head = stream.readline().rstrip(b"\r\n").split(b"\t")
+    if observe is not None:
+        require(
+            head[1:19]
+            == [
+                f"nuc{i}_{tag}".encode()
+                for i in range(1, 7)
+                for tag in ("present", "start", "end")
+            ],
+            "Nucleosome order changed",
+        )
     cols = [head.index(f"tfbs_{i}".encode()) for i in range(1, 10)]
     require(cols == list(range(19, 28)), "Site order changed")
     counts = {k: [0] * (1 << info[2]) for k, (info, _) in records.items()}
@@ -113,6 +124,8 @@ def reduce_calls(stream, records):
                 raise ValueError("Missing TF status inside a selected construct")
             val = (val << 1) | codes[label]
         counts[key][val] += 1
+        if observe is not None:
+            observe(key, val, tuple(cells[:18]))
         seen += 1
         if seen % 500000 == 0:
             print(f"{seen:,} eligible calls processed", flush=True)
