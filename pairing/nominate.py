@@ -84,6 +84,8 @@ def ranking(regions):
                 gain=float(gain.mean()),
                 better=float((gain > 0).mean()),
                 gap=float(np.abs(full - base).mean()),
+                gap_squared=float(np.square(full - base).mean()),
+                midpoint=study.brier(w, y, (full + base) / 2),
             )
         )
     return picks, panel
