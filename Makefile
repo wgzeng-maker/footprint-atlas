@@ -38,6 +38,7 @@ reporter-check:
 	$(PYTHON) -S scripts/check_reporters.py
 	$(PYTHON) -S scripts/check_exposure.py
 	$(PYTHON) -S scripts/check_mixtures.py
+	$(PYTHON) -S scripts/check_matched.py
 	$(PYTHON) -S -m expression.bounds
 	$(PYTHON) -S -m expression.check_transfer
 	$(PYTHON) -S scripts/reporter_figures.py
@@ -50,7 +51,7 @@ reporters: export MKL_NUM_THREADS=1
 reporters: export OMP_NUM_THREADS=1
 reporters: reporter-check
 	$(PYTHON) -m unittest -q activation.test_activation expression.test_expression
-	$(PYTHON) -m unittest -q exposure.test_exposure mixtures.test_geometry mixtures.test_spatial mixtures.test_response
+	$(PYTHON) -m unittest -q exposure.test_exposure mixtures.test_geometry mixtures.test_spatial mixtures.test_response mixtures.test_matching
 	$(PYTHON) -m activation.run
 	$(PYTHON) -m expression.polarity
 	$(PYTHON) -m expression.run
@@ -73,6 +74,8 @@ reporters: reporter-check
 	$(PYTHON) -m mixtures.promoter
 	$(PYTHON) -m mixtures.challenge
 	$(PYTHON) -m mixtures.chemical
+	$(PYTHON) -m mixtures.matched
+	$(PYTHON) -m mixtures.consistent
 
 audit:
 	$(PYTHON) visibility/run.py --crosscheck --replay
