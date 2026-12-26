@@ -3,8 +3,12 @@
 from math import comb, prod
 import numpy as np
 
-from limits import signed_lower
-from pairs import agreement_delta, cell_counts, support
+if __package__:
+    from .limits import signed_lower
+    from .pairs import agreement_delta, cell_counts, support
+else:
+    from limits import signed_lower
+    from pairs import agreement_delta, cell_counts, support
 
 TESTS = 790 * 4
 METHODS = ("reference", "direct", "shared", "half")
