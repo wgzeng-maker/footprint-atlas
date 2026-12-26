@@ -66,11 +66,20 @@ def readable(table):
     return n, a[..., 0, :2].sum(-1) / n, a[..., :2, 0].sum(-1) / n, a[..., 0, 0] / n
 
 
-def _maximum_product(left, right, free):
-    # Distribute the remaining integer count as equally as possible.
-    total = left + right + free
-    a = np.clip(total // 2, left, left + free)
-    return (a + 0.5) * (total - a + 0.5)
+def _products(a, correction):
+    """Smallest diagonal and off-diagonal products and their largest values."""
+    diag = (a[..., 0, 0] + correction) * (a[..., 1, 1] + correction)
+    off = (a[..., 1, 0] + correction) * (a[..., 0, 1] + correction)
+
+    def maximum(i, j):
+        left = a[..., 0, i] + a[..., 0, 2] + a[..., 2, i]
+        right = a[..., 1, j] + a[..., 1, 2] + a[..., 2, j]
+        free = a[..., 2, 2]
+        total = left + right + free
+        k = np.clip(total // 2, left, left + free)
+        return (k + correction) * (total - k + correction)
+
+    return diag, off, maximum(0, 1), maximum(1, 0)
 
 
 def odds_interval(table):
@@ -79,18 +88,18 @@ def odds_interval(table):
     Applies to each link separately. Minima for different links might be
     inconsistent with a single simultaneous completion of all rows.
     """
+    diag, off, high, low = _products(_table(table), 0.5)
+    return np.log(diag / low), np.log(high / off)
+
+
+def excess_interval(table):
+    """Sharp joint-minus-product bounds, with *both* margins allowed to vary."""
     a = _table(table)
-    diag = (a[..., 0, 0] + 0.5) * (a[..., 1, 1] + 0.5)
-    off = (a[..., 1, 0] + 0.5) * (a[..., 0, 1] + 0.5)
-
-    def maximum(i, j):
-        return _maximum_product(
-            a[..., 0, i] + a[..., 0, 2] + a[..., 2, i],
-            a[..., 1, j] + a[..., 1, 2] + a[..., 2, j],
-            a[..., 2, 2],
-        )
-
-    return np.log(diag / maximum(1, 0)), np.log(maximum(0, 1) / off)
+    n = a.sum(axis=(-1, -2))
+    # Keep integer products and their sign exact. The square fits int64.
+    check(n.min() > 0 and n.max() <= 3_000_000_000, "Invalid depth for exact products")
+    diag, off, high, low = _products(a, 0)
+    return (diag - low) / (n * n), (high - off) / (n * n)
 
 
 def link_strength(table):

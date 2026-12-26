@@ -23,7 +23,10 @@ def possible(cells):
         a, b, c, d = (
             filled.count(v) + 0.5 for v in itertools.product(range(2), repeat=2)
         )
-        yield log(a * d / (b * c))
+        yield (
+            log(a * d / (b * c)),
+            ((a - 0.5) * (d - 0.5) - (b - 0.5) * (c - 0.5)) / len(filled) ** 2,
+        )
 
 
 class MarkLinks(unittest.TestCase):
@@ -33,10 +36,13 @@ class MarkLinks(unittest.TestCase):
         inp = list(itertools.combinations_with_replacement(pairs, 4))
         data = np.array([links.pair_tables(rows)[0] for rows in inp])
         lo, hi = links.odds_interval(data)
-        for r, x, y in zip(inp, lo, hi, strict=True):
-            vals = list(possible(r))
+        small, big = links.excess_interval(data)
+        for r, x, y, a, b in zip(inp, lo, hi, small, big, strict=True):
+            vals, excess = zip(*possible(r))
             self.assertAlmostEqual(min(vals), x)
             self.assertAlmostEqual(max(vals), y)
+            self.assertEqual(min(excess), a)
+            self.assertEqual(max(excess), b)
 
     def test_weighted(self):
         rng = np.random.default_rng(1658)
