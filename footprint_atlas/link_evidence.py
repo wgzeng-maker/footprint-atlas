@@ -6,7 +6,7 @@ from math import comb
 from .resolution import Law
 
 
-def pair_law(x, y):
+def pair_weights(x, y):
     """Consecutive ratios of exact conditional weights. Inputs ordered 00,01,10,11."""
     if (
         len(x) != 4
@@ -19,22 +19,29 @@ def pair_law(x, y):
     start = -min(b, c, e, h)
     stop = min(a, d, f, g)
     if start == stop:
-        return Law(0, (1,))
+        yield 0, 1
+        return
     w = (
         comb(a + e, a - start)
         * comb(b + f, b + start)
         * comb(c + g, c + start)
         * comb(d + h, d - start)
     )
-    weights = [w]
+    yield start, w
     for k in range(start, stop):
         w = (
             w
             * ((a - k) * (d - k) * (f - k) * (g - k))
             // ((b + k + 1) * (c + k + 1) * (e + k + 1) * (h + k + 1))
         )
-        weights.append(w)
-    return Law(start, tuple(weights))
+        yield k + 1, w
+
+
+def pair_law(x, y):
+    """Conditional law of shifts from the observed overlap."""
+    steps = pair_weights(x, y)
+    start, first = next(steps)
+    return Law(start, (first, *(w for _, w in steps)))
 
 
 def ratios(law):
