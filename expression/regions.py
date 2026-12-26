@@ -30,7 +30,7 @@ def partition(valid, cols, assay):
             "Extra site within a motif",
         )
     else:
-        # Index-matched pseudo-regions on unrelated control DNA.
+        # Index-matched regions on control DNA. The short promoter end is shared.
         between = [
             other[k] for k in np.rint(np.linspace(0, len(other) - 1, 13)).astype(int)
         ]

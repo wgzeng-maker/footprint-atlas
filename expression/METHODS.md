@@ -10,6 +10,8 @@ The [source script](source.py) verifies the [GEO reference](https://ftp.ncbi.nlm
 
 Positions in this study use the zero-based columns of these amplicons. The assay targets cytosines in GpC context. We keep the unambiguous GCH positions, where H is any base except G. That yields **53 positions** along the 600-base reporter and **46** along the 520-base control. The reporter deliberately has many labeling sites. Assay coverage at endogenous loci can be much sparser.
 
+**Control sequence update.** The two references share their first 227 bases. The original index-based comparison used different upstream sequence layouts. A [later analysis](../exposure/README.md) examines fourteen identical target positions on the shared segment.
+
 | Public input | All rows | Complete for 14 sites | Complete for every eligible position |
 | --- | ---: | ---: | ---: |
 | Reporter, deduplicated | 1,947,801 | 1,947,801 | 1,947,659 |

@@ -2,7 +2,30 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 25 December 2026 · Two tests on measured reporters
+## Current review · 26 December 2026 · What gets lost when we label a molecule?
+
+**Keep the software and the measurement checks. Hold the mechanism claim and further simulations.**
+
+Imagine two batches of identical reporter DNA, collected at 2 and 48 hours. Can we tell which batch a molecule came from? The authors' promoter label did better on one reporter than the best possible lookup of all seven transcription factor (TF) calls. When we recounted a few chemical marks at the promoter and motif edges, that lead disappeared. The promoter region still changed.
+
+![The inferred promoter label did better than all seven TF calls. The result depended on which measurements were retained.](mixtures/time.svg)
+
+1. **Why this matters for the software.** Choosing a configuration changes what the analysis can see. Keep the original measurements, the assigned labels and the missing calls available together. The new [two-sample comparison](footprint_atlas/USAGE.md#compare-two-mixtures) separates a change within shared patterns from the rest. The [multi-sample comparison](footprint_atlas/USAGE.md#test-a-fixed-response-across-samples) tests whether a fixed probability per pattern can reproduce every sample's outcome.
+2. **How far the result goes.** Across twelve designs, a comparison fixed in the first replicate established at least 2.7 percentage points of average worst-time error in the second. Omitting one DNA background reduced that bound to 1.1. Giving the analysis inferred nucleosome positions weakened the result. [How the test works](mixtures/README.md)
+3. **Why keep controls.** A labeling-time difference of six points shrank to about one point after subtracting the change on control DNA. The main treatment differences survived this subtraction. A local three-position signature from sorted cells failed to repeat across other treatments. [Chemical comparisons](exposure/README.md)
+
+These are secondary analyses of two studies, with two biological replicates per main comparison. The raw files span 54 public libraries and 20,824,336 read pairs after counting shared libraries once. A read pair is a unit of sequencing depth. The experiments sampled different cells at each time. We can challenge a static description without knowing the path of any molecule.
+
+```sh
+python3 -S review.py time       # The figure above as text
+python3 -S review.py spacing    # How a nucleosome call changes the comparison
+python3 -S review.py exposure   # Drug and dose comparisons
+make reporter-check           # Check the main results from integer counts
+```
+
+[Interpretation and prior work](activation/PRIOR.md) · [Full evidence](mixtures/METHODS.md) · [Reproduction](docs/reproduce.md#reporter-studies)
+
+## Earlier review · 25 December 2026 · Two tests on measured reporters
 
 **Stop the clustering forecast. Keep the comparison of DNA regions as an exploratory result. Hold a standalone manuscript.** The two studies answer different questions. Neither tests a simulated edit. No further SMFNet runs were needed.
 

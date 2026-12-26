@@ -6,7 +6,7 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
-**New research comparison.** How much of a molecule is worth keeping? In two published reporter datasets, [early TF clustering failed to improve a later promoter forecast](activation/README.md), while [the DNA between motifs helped distinguish expression groups at the same dose](expression/README.md). Both analyses use measured samples. They are separate from the simulated edits below.
+**Current research.** What gets lost when we reduce a molecule to a list of bound proteins? In a [measured time course](mixtures/README.md), even the full list of inferred TF positions could not account for the change in the inferred promoter fraction on some reporters. A simpler [chemical readout](mixtures/METHODS.md#what-the-paired-reads-say) lost the timing advantage. The [treatment controls](exposure/README.md) show why the position of each mark matters. These tests use public experiments on synthetic human-cell reporters. The mouse edits below remain predictions.
 
 ![The interactive report for R01-G922T shows how the fractions in four protection groups change. Most alternative draws fall in the high/high group.](docs/example.png)
 
@@ -35,7 +35,9 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
-python3 -S review.py reporters
+python3 -S review.py time
+python3 -S review.py spacing
+python3 -S review.py exposure
 python3 -S review.py masks R01-G922T
 python3 -S review.py edit R01-G922T --group HH --site 534
 python3 -S review.py validation

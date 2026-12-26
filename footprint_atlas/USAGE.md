@@ -140,6 +140,45 @@ The pair comparison uses this edit's changes. A group map uses the union of chan
 
 The pilot fixes three directional questions per edit. One tests a site's protection rate. Another tests agreement at a pair. The third tests whether the odds ratio changes after allowing individual rates to vary. The last pair is chosen by the largest excess of the absolute agreement shift over the sum of absolute endpoint shifts. Ties prefer greater absolute agreement change, then ascending coordinates. Exact conditional tails use only jointly known measured rows and are multiplied by three times the number of attempted edits. Missing tests remain in the family. The smallest attainable p-value helps distinguish a weak result from an uninformative design. The [human benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/field/METHODS.md) stratifies by orientation and uses measured pilot rows. It is a separate analysis.
 
+## Compare two mixtures
+
+For two samples split into the same set of mutually exclusive patterns, ask how much of a difference in means lies **within shared patterns**. The command works on counts and means. It only needs the Python standard library from a source checkout.
+
+```sh
+python3 -S -m footprint_atlas mixture exposure/results/example.csv
+footprint-atlas mixture exposure/results/example.csv --min-count 30 --json
+```
+
+Use a CSV with exactly this header. Give each pattern a unique name and use integer counts and means from zero through one. Leave the mean empty if its count is zero. Each sample must have positive total count. A row with no calls is different from a row with an observed mean of zero.
+
+```csv
+pattern,first_n,first_mean,second_n,second_mean
+low,20,0.10,60,0.05
+high,80,0.75,40,0.60
+```
+
+The example file compares downstream marking between a control and an inhibitor on one reporter. The program gives each pattern the smaller of its two sample fractions as weight, then sums the weighted differences of the means. It also reports the remainder and how much the result could change if either sample has too few observations for a pattern (default 10). A separate calculation uses only pattern counts and the two overall means. It gives the range of possible first means if the same response probabilities generated both samples while matching the second mean exactly. These are empirical checks, without sampling uncertainty. [Worked comparison](../exposure/README.md) · [Equations](../exposure/WITHIN.md)
+
+## Test a fixed response across samples
+
+Suppose every molecular pattern has its own probability of an outcome. Can these probabilities stay fixed as the mixture of patterns changes? Use at least two samples. The optional solver needs NumPy and SciPy.
+
+```sh
+python3 -m pip install '.[response]'
+footprint-atlas response mixtures/results/first.csv --held mixtures/results/second.csv
+```
+
+Use `sample,mean` followed by one column per pattern. Each row needs a unique sample name, a mean between 0 and 1, nonnegative integer counts and a positive total. Supply the same labels in both tables, with zeros for absent categories. The order of rows and pattern columns may change. Labels must mean the same thing across samples. For example, a simple two-pattern file could contain
+
+```csv
+sample,mean,low,high
+early,0.10,80,20
+middle,0.35,50,50
+late,0.60,20,80
+```
+
+The first result is the smallest possible worst absolute error over samples. With `--held`, the weights learned from the first table give a lower bound in the second, even allowing a new set of response probabilities. Add `--json` to see those weights and the signed bound. Zero means the test has left that explanation open. Separate histograms cannot prove it correct. In the supplied eight-site example, the pattern columns count the number of TF sites called occupied. The errors are 6.936 points in the first table and at least 4.443 points in the second. [Assumptions and limitations](../mixtures/METHODS.md#a-fixed-probability-per-pattern)
+
 ## Find the evidence
 
 Values in CSV files are generally fractions or integer counts. Multiply a difference of fractions by 100 for percentage points. Signs in this package consistently use alternative minus original. The historical studies retain their original conventions. Optional tables appear when applicable.

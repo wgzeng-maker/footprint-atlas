@@ -7,7 +7,7 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 | Goal | Command | Dependencies |
 | --- | --- | --- |
 | Read the examples | `make demo` | Python standard library |
-| Read both [reporter studies](#reporter-studies) and check the aggregate evidence | `make reporter-check` | Python standard library |
+| Read the [reporter studies](#reporter-studies) and check the aggregate evidence | `make reporter-check` | Python standard library |
 | Refit the promoter forecasts, motif classifiers, regional count models and the conditional checks | `make reporters` | [Optional dependencies](../activation/requirements.txt) |
 | Inspect a group or the effect of missing calls | `python3 -S review.py edit R01-G922T --group HH --site 534` or `python3 -S review.py masks` | Python standard library |
 | Review the human measurement results | `python3 -S review.py validation` or `python3 -S field/recount.py` | Python standard library |
@@ -50,9 +50,9 @@ The tests include small problems where every possible assignment of missing read
 
 ## Reporter studies
 
-These are independent research analyses in the source checkout. The installed Footprint Atlas application has no additional requirements. `python3 -S review.py reporters` gives a plain-text overview. Use `activation`, `expression`, `dose` or `challenge` in place of `reporters` to focus on one question.
+These are research analyses in the source checkout. `python3 -S review.py reporters` gives a plain-text overview. Use `time`, `spacing`, `exposure`, `activation`, `expression`, `dose` or `challenge` in place of `reporters` to focus on one question. The installed [response command](../footprint_atlas/USAGE.md#test-a-fixed-response-across-samples) also uses SciPy.
 
-**Offline.** The [standard-library checker](../scripts/check_reporters.py) recomputes errors from frozen predictions, checks molecule counts, reweights the dose groups from their histograms and checks the network. The optional fit command uses the [Doughty ledger](../activation/panel.csv) and Costa [pattern](../expression/counts.csv.gz), [regional](../expression/regions.csv.gz) and [methylation](../expression/methylation.csv.gz) summaries. Allow roughly 20–40 seconds of CPU time for the optional fits on a small Linux machine.
+**Offline.** The [first checker](../scripts/check_reporters.py) recomputes errors from frozen predictions, checks molecule counts, reweights dose groups and checks the network. The [chemical checker](../scripts/check_exposure.py) and [mixture checker](../scripts/check_mixtures.py) independently recompute ranks, control comparisons, available positions and transferred bounds using only Python's standard library. The optional fit command rebuilds the smaller models from aggregate counts. Allow roughly two minutes of CPU time on a small Linux machine. The two tests specific to raw alignment also need the optional packages in `exposure/requirements.txt`.
 
 ```sh
 make reporter-check
@@ -101,7 +101,38 @@ curl -fL -o data/opJS45.amplicon.fa 'https://raw.githubusercontent.com/Greenleaf
 python3 -m expression.location --references data/costa/GSE345733_pJS082.amplicon.fa.gz data/opJS45.amplicon.fa
 ```
 
-Numeric checks allow small solver rounding differences. The commands above preserve released tables. `python3 -S scripts/reporter_figures.py` verifies the five SVGs and GraphML offline. Add `--write` to regenerate the figures from tables.
+Numeric checks allow small solver rounding differences. These commands preserve the released tables. `python3 -S scripts/reporter_figures.py` verifies the first five SVGs and GraphML offline. `python3 -S scripts/measurement_figures.py` checks the four newer figures. Add `--write` to regenerate figures from tables.
+
+### Additional reporter inputs
+
+The [fixed-response study](../mixtures/METHODS.md) and [chemical check](../exposure/METHODS.md) use the same archive and references as above. These optional source checks include ENA metadata lookups. Use the pinned Python environment. For Table 4 allow several minutes of CPU time. Run the following from the root after preparing `data/doughty.zip`, `data/costa` and the pinned `data/opJS45.amplicon.fa` above.
+
+```sh
+python3 -m pip install -r exposure/requirements.txt
+python3 -m exposure.source data/doughty.zip
+python3 -m exposure.anchors data/doughty.zip
+python3 -m exposure.panel data/doughty.zip
+python3 -m exposure.costa
+python3 -m exposure.spike_source --directory data/costa
+python3 -m mixtures.source data/doughty.zip
+python3 -m mixtures.availability_source data/doughty.zip --fasta data/opJS45.amplicon.fa
+python3 -m mixtures.time_source data/doughty.zip
+python3 -m mixtures.probe_source --directory data/costa
+```
+
+### Optional paired-read audit
+
+This stage processes public FASTQ files. Across the [first set](../exposure/libraries.csv), [other pools](../exposure/extra.csv), [sorted libraries](../exposure/sorted_libraries.csv) and [harvest times](../mixtures/time_libraries.csv) there are 54 distinct runs, about 3.34 GB of compressed reads. The commands below fetch several runs more than once, about 4.6 GB total if every transfer succeeds on the first attempt. Each verifies byte counts and MD5 checksums before processing. Expect tens of minutes of CPU time and potentially hours of network time. Start with a single run, for example `python3 -m mixtures.time_reads --download --run SRR27838900`. No GPU or model inference is involved.
+
+```sh
+python3 -m exposure.recount --download
+python3 -m exposure.panel_reads --download
+python3 -m exposure.spike_raw --download
+python3 -m mixtures.time_reads --download
+make reporters
+```
+
+Alternatively use `--directory data/reads` in place of `--download`. Place the paired files under the basenames from the ledgers, together with `opJS45.amplicon.fa` and `GSE345733_pJS082.amplicon.fa.gz` in that directory. The four commands each support `--run` for one accession in the corresponding ledger. If the public mirror fails, retry or use this local mode. The commands compare all rebuilt counts with the archived counts by default. The aggregate analysis and figure checks work without these downloads. Do not commit the source reads.
 
 ## Rebuild the application report
 
