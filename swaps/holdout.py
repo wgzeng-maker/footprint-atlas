@@ -47,11 +47,10 @@ def selection(rows):
             continue
         sense = 1 if row["background"] == 1 else -1
 
-        def test(prefix, suffix):
+        def test(prefix):
             return (
-                row[prefix + "joint_low" + suffix] > 0
-                and sense
-                * row[prefix + "within_" + ("low" if sense == 1 else "high") + suffix]
+                row[prefix + "joint_low"] > 0
+                and sense * row[prefix + "within_" + ("low" if sense == 1 else "high")]
                 > 0
             )
 
@@ -69,8 +68,8 @@ def selection(rows):
             sample_lo=row["within_sample_low"],
             sample_hi=row["within_sample_high"],
             point=row["observed"] > 0 and sense * row["within"] > 0,
-            sites=test("sites_", ""),
-            paired=test("both_", ""),
+            sites=test("sites_"),
+            paired=test("both_"),
             sampling=row["joint_sample_low"] > 0
             and sense * row["within_sample_" + ("low" if sense == 1 else "high")] > 0,
         )

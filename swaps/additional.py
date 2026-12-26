@@ -109,9 +109,12 @@ def libraries():
 def local(row, hist):
     """All nine corresponding pairs in every version, including scrambled sites."""
     key = row["group"]
-    records = project(
-        dict(row, series=key, minute=1440 if key.startswith("dose") else 0), hist
+    minute = (
+        int(key[6:])
+        if key.startswith("minute")
+        else (1440 if key.startswith("dose") else 0)
     )
+    records = project(dict(row, series=key, minute=minute), hist)
     for record in records:
         d = pairs.Panel.unpack(record)
         for slot in pairs.STEPS:
@@ -147,8 +150,9 @@ def finish(records, write):
     )
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def recount(description, manifest, counts, verify, libraries, finish):
+    """Optionally verify a public manifest and replay one or all of its runs."""
+    p = argparse.ArgumentParser(description=description)
     p.add_argument(
         "--archive",
         type=Path,
@@ -165,7 +169,7 @@ def main():
         p.error("Write only a whole panel")
     if args.archive:
         block = verify(args.archive, public.ena(public.DATASETS[0]))
-        emit("libraries.csv", block, args.write, pairs.ROOT)
+        emit(manifest, block, args.write, pairs.ROOT)
         if not args.directory and not args.download:
             return
     if not args.download and not (args.directory and args.reference):
@@ -185,13 +189,15 @@ def main():
         result.extend(local(row, hist))
         print(row["run"], "projected", flush=True)
     if args.run:
-        original = [
-            r for r in data(pairs.OUT / "additional.csv.gz") if r["run"] == args.run
-        ]
+        original = [r for r in data(pairs.OUT / counts) if r["run"] == args.run]
         new = [{k: str(v) for k, v in r.items()} for r in ordered(result)]
         require(new == original, "Single library mismatch")
     else:
         finish(result, args.write)
+
+
+def main():
+    recount(__doc__, "libraries.csv", "additional.csv.gz", verify, libraries, finish)
 
 
 if __name__ == "__main__":
