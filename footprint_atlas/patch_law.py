@@ -172,7 +172,7 @@ def packed_budget(keys, counts, chosen):
     return order, need, mask, give_a, give_b
 
 
-def allocations(first, second, k):
+def allocations(first, second, k, *, state_budget=None):
     """Coefficient polynomial for the favored positive count at fixed site totals."""
     positive(k)
     for mapping in (first, second):
@@ -189,6 +189,12 @@ def allocations(first, second, k):
     observed = sum(v * flag for v, flag in zip(alt, high, strict=True))
     if not any(high) or all(high) or not sum(alt) or sum(alt) == sum(counts):
         return FIXED
+    if state_budget is not None:
+        positive(state_budget)
+        if len(keys) > 400 or sum(counts) > 4096 or max(keys).bit_length() > 96:
+            raise ValueError(
+                "This exact test is for small spans. Reduce the set of positions or omit --exact"
+            )
     order, need, mask, aa, bb = packed_budget(keys, counts, alt)
     # Each coefficient is at most 2^N. Multiply by a threshold indeterminate
     # by shifting a whole slot, without carrying into adjacent coefficients.
@@ -203,8 +209,20 @@ def allocations(first, second, k):
             ]
         )
 
-    @lru_cache(maxsize=120000)
+    cache_size = min(
+        120000,
+        max(1, (128 * 1024**2) // (256 + (mask.bit_length() + slot * slot) // 8)),
+    )
+    visited = 0
+
+    @lru_cache(maxsize=cache_size)
     def visit(index, left):
+        nonlocal visited
+        visited += 1
+        if state_budget is not None and visited > state_budget:
+            raise ValueError(
+                "Exact test exceeded its state budget. Raise --max-states or omit --exact"
+            )
         if index == len(moves):
             return int(left == 0)
         total = 0
@@ -215,8 +233,10 @@ def allocations(first, second, k):
             total += (visit(index + 1, residue) * ways) << shift
         return total
 
-    coeff = visit(0, need)
-    visit.cache_clear()
+    try:
+        coeff = visit(0, need)
+    finally:
+        visit.cache_clear()
     words = []
     while coeff:
         words.append(coeff & ((1 << slot) - 1))

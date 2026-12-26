@@ -389,10 +389,11 @@ def parser():
     association_parser(commands)
     within_parser(commands)
     triples_parser(commands)
-    from . import resolution_cli, order_cli
+    from . import resolution_cli, order_cli, patch_cli
 
     resolution_cli.add(commands)
     order_cli.add(commands)
+    patch_cli.add(commands)
     p = commands.add_parser(
         "labels",
         allow_abbrev=False,
@@ -482,7 +483,11 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "order":
+        if args.action == "patch":
+            from . import patch_cli
+
+            patch_cli.run(args)
+        elif args.action == "order":
             from . import order_cli
 
             order_cli.run(args)

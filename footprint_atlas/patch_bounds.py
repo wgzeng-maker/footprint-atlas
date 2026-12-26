@@ -78,6 +78,45 @@ def independent(counts, n, k):
     return min(1.0, fsum(hit if forward else prob))
 
 
+def compact_witness(counts, n, k, t):
+    """Same cyclic witness as witness(), grouped without expanding n rows."""
+    from collections import Counter, defaultdict
+
+    c = tuple(counts)
+    lo, hi = limits(c, n, k)
+    if not lo <= integer(t) <= hi:
+        raise ValueError("Requested count is outside the feasible range")
+    hist = Counter()
+    for size, group in (
+        (t, (min(x, t) for x in c)),
+        (n - t, (max(0, x - t) for x in c)),
+    ):
+        if not size:
+            continue
+        edges = defaultdict(list)
+        template = ["0"] * len(c)
+        start = 0
+        for j, amount in enumerate(group):
+            if amount == size:
+                template[j] = "1"
+            elif amount:
+                end = (start + amount) % size
+                if end < start:
+                    template[j] = "1"
+                edges[start].append(j)
+                edges[end].append(j)
+            start = (start + amount) % size
+        last = 0
+        for point in sorted(edges):
+            if point > last:
+                hist["".join(template)] += point - last
+            for j in edges[point]:
+                template[j] = "1" if template[j] == "0" else "0"
+            last = point
+        hist["".join(template)] += size - last
+    return dict(sorted(hist.items()))
+
+
 @dataclass(frozen=True)
 class Tally:
     """Definite and possible successes out of a fixed positive total."""

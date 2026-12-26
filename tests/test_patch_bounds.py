@@ -1,6 +1,6 @@
 """Independent small-sample checks of the patch arithmetic, without NumPy."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import product, combinations
 from math import prod
@@ -54,6 +54,8 @@ class PatchArithmetic(TestCase):
                     self.assertEqual(support, set(range(low, high + 1)))
                     for t in support:
                         matrix = p.witness(c, n, k, t)
+                        mapped = Counter("".join(map(str, row)) for row in matrix)
+                        self.assertEqual(p.compact_witness(c, n, k, t), mapped)
                         self.assertEqual(c, tuple(map(sum, zip(*matrix))))
                         self.assertEqual(
                             [sum(row) >= k for row in matrix],
