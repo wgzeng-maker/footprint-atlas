@@ -143,7 +143,7 @@ FIELDS = (
 )
 
 
-def analyze(row, first, second, ref):
+def analyze(row, first, second, ref, *, observe=None):
     short, templates, targets, controls = prepare(ref)
     records = {
         (i, k): (
@@ -161,7 +161,10 @@ def analyze(row, first, second, ref):
             eligible = (low <= n) & (high <= m)
             for i in np.unique(index[eligible]):
                 use = (index == i) & eligible
-                accumulate(records[i, k], raw[use], targets[i], controls[i])
+                selected = raw[use]
+                accumulate(records[i, k], selected, targets[i], controls[i])
+                if observe is not None:
+                    observe(int(i), k, selected, targets[i], controls[i])
     require(count == int(row["pairs"]), "Library size")
     out = []
     for (i, k), (stats, h) in records.items():
