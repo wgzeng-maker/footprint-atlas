@@ -4,7 +4,7 @@ This extension was specified **after** the [four-row search](PLAN.md) found six 
 
 ## Fixed search
 
-Use the same 952 matrices and the same 719 preselected pairs. Form two disjoint groups of three molecules. For each position either
+Use the same 962 matrices and the same 719 preselected pairs. Form two disjoint groups of three molecules. For each position either
 
 - each group has the same counts of protected, accessible and missing calls, or
 - the position is protected on all three molecules in one group and accessible on all three in the other.
@@ -14,3 +14,5 @@ Exchange the calls of the latter positions between groups. Require a change in a
 This operation preserves the complete pair table at every pair, including counts involving unknowns. It keeps every missing entry in place and the entire joint distribution on the untouched sites. As in the first search, flag switches retaining each row's total protected count and those allowing three positions mutually at least 50 bases apart.
 
 Report counts separately for original observations, original predictions and single-edit predictions. For the edited matrices also report how often the example can include both selected sites with a third. Retain all prior exclusions and identify any additional matrices with examples. Verify certificates directly and compare the search with brute-force grouping on small constructed inputs before running the archive. Do not search the follow-up draws or pool across edits. Treat this as one family of six-row operations. A complete classification was only attempted through four rows.
+
+**Inventory correction.** The initial plans added the unchanged category counts incorrectly. The six-row program refused to save its first run at the final inventory assertion. The replay checks the 110 measured originals, 110 predicted originals and 742 predicted edits separately and compares every table identifier with the four-row run. No eligibility criterion changed.
