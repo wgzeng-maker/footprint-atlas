@@ -61,9 +61,9 @@ def matrix(r, p):
     return values, fields
 
 
-def score(regions, *, track=None, models=MODELS):
+def score(regions, *, track=None, models=MODELS, depth=192, fitted=None):
     rates = {
-        w.name: (w.predictions["WT"].sum(0) + 1) / (len(w.predictions["WT"]) + 2)
+        w.name: (w.predictions["WT"][:depth].sum(0) + 1) / (depth + 2)
         for w in data.files("archive")
         if w.name.startswith("W")
     }
@@ -103,6 +103,8 @@ def score(regions, *, track=None, models=MODELS):
                 loss="squared_error",
             )
             model.fit(x[:, idx], y, sample_weight=weight)
+            if fitted is not None:
+                fitted[chrom, mode] = model, idx
             for key in test:
                 rows, truth, weights = raw[key]
                 if track is not None:
