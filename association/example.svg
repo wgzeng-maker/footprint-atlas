@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="838" viewBox="0 0 1120 838" role="img">
+<title>One edit, five changes in predicted pairing</title><desc>In W13 the five highest-ranked nonoverlapping changes span the prediction window. Pair 604 and 1261 changes sign between later batches. Pair 837 and 939 retains its sign.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="838.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">01    /    MODEL PREDICTIONS     ·     W13     ·     G TO T AT POSITION 913</text>
+<text x="44.0" y="94.0" fill="#152D42" font-size="38" font-weight="700" text-anchor="start">Do the same links show up again?</text>
+<text x="44.0" y="131.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Each arc joins two positions chosen in the first 64 draws. We kept those positions fixed for both checks.</text>
+<rect x="42.0" y="157.0" width="1035.0" height="231.0" fill="#F4F7F8" rx="12"/>
+<line x1="83.3" y1="334.0" x2="83.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="106.4" y1="334.0" x2="106.4" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="116.9" y1="334.0" x2="116.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="123.6" y1="334.0" x2="123.6" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="129.4" y1="334.0" x2="129.4" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="131.3" y1="334.0" x2="131.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="135.1" y1="334.0" x2="135.1" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="138.0" y1="334.0" x2="138.0" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="143.8" y1="334.0" x2="143.8" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="148.6" y1="334.0" x2="148.6" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="156.2" y1="334.0" x2="156.2" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="158.1" y1="334.0" x2="158.1" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="162.9" y1="334.0" x2="162.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="178.3" y1="334.0" x2="178.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="212.8" y1="334.0" x2="212.8" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="223.4" y1="334.0" x2="223.4" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="279.9" y1="334.0" x2="279.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="318.3" y1="334.0" x2="318.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="327.9" y1="334.0" x2="327.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="341.3" y1="334.0" x2="341.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="349.9" y1="334.0" x2="349.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="374.9" y1="334.0" x2="374.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="379.7" y1="334.0" x2="379.7" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="388.3" y1="334.0" x2="388.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="434.3" y1="334.0" x2="434.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="446.8" y1="334.0" x2="446.8" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="465.0" y1="334.0" x2="465.0" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="474.6" y1="334.0" x2="474.6" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="477.5" y1="334.0" x2="477.5" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="509.1" y1="334.0" x2="509.1" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="532.1" y1="334.0" x2="532.1" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="553.2" y1="334.0" x2="553.2" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="570.5" y1="334.0" x2="570.5" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="583.9" y1="334.0" x2="583.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="592.6" y1="334.0" x2="592.6" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="601.2" y1="334.0" x2="601.2" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="618.5" y1="334.0" x2="618.5" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="640.5" y1="334.0" x2="640.5" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="653.9" y1="334.0" x2="653.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="677.0" y1="334.0" x2="677.0" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="677.9" y1="334.0" x2="677.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="686.5" y1="334.0" x2="686.5" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="691.3" y1="334.0" x2="691.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="704.8" y1="334.0" x2="704.8" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="749.8" y1="334.0" x2="749.8" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="757.5" y1="334.0" x2="757.5" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="760.4" y1="334.0" x2="760.4" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="771.9" y1="334.0" x2="771.9" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="783.4" y1="334.0" x2="783.4" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="786.3" y1="334.0" x2="786.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="804.5" y1="334.0" x2="804.5" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="810.3" y1="334.0" x2="810.3" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="831.4" y1="334.0" x2="831.4" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="839.0" y1="334.0" x2="839.0" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="849.6" y1="334.0" x2="849.6" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="918.6" y1="334.0" x2="918.6" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="956.0" y1="334.0" x2="956.0" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="975.2" y1="334.0" x2="975.2" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="979.0" y1="334.0" x2="979.0" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="985.7" y1="334.0" x2="985.7" y2="351.0" stroke="#7795A4" stroke-width="2"/>
+<line x1="68.0" y1="342.0" x2="1050.0" y2="342.0" stroke="#7795A4" stroke-width="2"/>
+<path d="M 148.6 342 C 148.6 152.7, 985.7 152.7, 985.7 342" fill="none" stroke="#2858A3" stroke-width="3"/>
+<circle cx="148.6" cy="342.0" r="4.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="985.7" cy="342.0" r="4.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<circle cx="567.2" cy="200.0" r="13.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="567.2" y="205.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<path d="M 156.2 342 C 156.2 207.3, 786.3 207.3, 786.3 342" fill="none" stroke="#BB472E" stroke-width="3"/>
+<circle cx="156.2" cy="342.0" r="4.0" fill="#BB472E" stroke="none" stroke-width="1.6"/>
+<circle cx="786.3" cy="342.0" r="4.0" fill="#BB472E" stroke="none" stroke-width="1.6"/>
+<circle cx="471.3" cy="241.0" r="13.0" fill="#BB472E" stroke="none" stroke-width="1.6"/>
+<text x="471.3" y="246.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<path d="M 223.4 342 C 223.4 246.0, 374.9 246.0, 374.9 342" fill="none" stroke="#65479F" stroke-width="3"/>
+<circle cx="223.4" cy="342.0" r="4.0" fill="#65479F" stroke="none" stroke-width="1.6"/>
+<circle cx="374.9" cy="342.0" r="4.0" fill="#65479F" stroke="none" stroke-width="1.6"/>
+<circle cx="299.1" cy="270.0" r="13.0" fill="#65479F" stroke="none" stroke-width="1.6"/>
+<text x="299.1" y="275.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">3</text>
+<path d="M 143.8 342 C 143.8 275.3, 686.5 275.3, 686.5 342" fill="none" stroke="#8F5C04" stroke-width="3"/>
+<circle cx="143.8" cy="342.0" r="4.0" fill="#8F5C04" stroke="none" stroke-width="1.6"/>
+<circle cx="686.5" cy="342.0" r="4.0" fill="#8F5C04" stroke="none" stroke-width="1.6"/>
+<circle cx="582.7" cy="301.7" r="13.0" fill="#8F5C04" stroke="none" stroke-width="1.6"/>
+<text x="582.7" y="306.7" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<path d="M 379.7 342 C 379.7 295.3, 477.5 295.3, 477.5 342" fill="none" stroke="#00766C" stroke-width="3"/>
+<circle cx="379.7" cy="342.0" r="4.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="477.5" cy="342.0" r="4.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<circle cx="428.6" cy="307.0" r="13.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="428.6" y="312.0" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">5</text>
+<path d="M452.6 348 l-6 11 h12 z" fill="#152D42"/>
+<text x="68.0" y="378.0" fill="#152D42" font-size="16" font-weight="400" text-anchor="middle">512</text>
+<text x="452.6" y="378.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">913   edit</text>
+<text x="1049.0" y="378.0" fill="#152D42" font-size="16" font-weight="400" text-anchor="middle">1,535</text>
+<text x="66.0" y="185.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">60 sites after the five-base guard</text>
+<text x="102.0" y="430.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="start">Pair</text>
+<text x="354.0" y="430.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Pilot</text>
+<text x="500.0" y="430.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Check 1</text>
+<text x="643.0" y="430.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Check 2</text>
+<text x="848.0" y="430.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Direction</text>
+<text x="1058.0" y="430.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Original reads</text>
+<circle cx="68.0" cy="461.0" r="12.0" fill="#2858A3" stroke="none" stroke-width="1.6"/>
+<text x="68.0" y="466.0" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">1</text>
+<text x="102.0" y="468.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">596 / 1469</text>
+<text x="354.0" y="468.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">-36.5</text>
+<text x="500.0" y="468.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">-13.6</text>
+<text x="643.0" y="468.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">-10.8</text>
+<text x="848.0" y="468.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="end">Both agree</text>
+<text x="1058.0" y="468.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">73 / 117</text>
+<rect x="42.0" y="483.0" width="1035.0" height="41.0" fill="#FDF0EB" rx="6"/>
+<circle cx="68.0" cy="504.0" r="12.0" fill="#BB472E" stroke="none" stroke-width="1.6"/>
+<text x="68.0" y="509.0" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">2</text>
+<text x="102.0" y="511.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">604 / 1261</text>
+<text x="354.0" y="511.0" fill="#BB472E" font-size="21" font-weight="700" text-anchor="end">-60.5</text>
+<text x="500.0" y="511.0" fill="#BB472E" font-size="21" font-weight="700" text-anchor="end">-36.0</text>
+<text x="643.0" y="511.0" fill="#BB472E" font-size="21" font-weight="700" text-anchor="end">+40.4</text>
+<text x="848.0" y="511.0" fill="#BB472E" font-size="18" font-weight="700" text-anchor="end">Mixed</text>
+<text x="1058.0" y="511.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">77 / 117</text>
+<circle cx="68.0" cy="547.0" r="12.0" fill="#65479F" stroke="none" stroke-width="1.6"/>
+<text x="68.0" y="552.0" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">3</text>
+<text x="102.0" y="554.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">674 / 832</text>
+<text x="354.0" y="554.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">+39.7</text>
+<text x="500.0" y="554.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">+26.1</text>
+<text x="643.0" y="554.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">+21.1</text>
+<text x="848.0" y="554.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="end">Both agree</text>
+<text x="1058.0" y="554.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">83 / 117</text>
+<circle cx="68.0" cy="590.0" r="12.0" fill="#8F5C04" stroke="none" stroke-width="1.6"/>
+<text x="68.0" y="595.0" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">4</text>
+<text x="102.0" y="597.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">591 / 1157</text>
+<text x="354.0" y="597.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">+37.7</text>
+<text x="500.0" y="597.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">+20.3</text>
+<text x="643.0" y="597.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="end">+0.9</text>
+<text x="848.0" y="597.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="end">Both agree</text>
+<text x="1058.0" y="597.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">70 / 117</text>
+<rect x="42.0" y="612.0" width="1035.0" height="41.0" fill="#E6F4F0" rx="6"/>
+<circle cx="68.0" cy="633.0" r="12.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="68.0" y="638.0" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">5</text>
+<text x="102.0" y="640.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">837 / 939</text>
+<text x="354.0" y="640.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">-63.2</text>
+<text x="500.0" y="640.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">-27.3</text>
+<text x="643.0" y="640.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="end">-41.4</text>
+<text x="848.0" y="640.0" fill="#00766C" font-size="18" font-weight="700" text-anchor="end">Both agree</text>
+<text x="1058.0" y="640.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">76 / 117</text>
+<line x1="45.0" y1="673.0" x2="1074.0" y2="673.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="45.0" y="706.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Values are shifts in pairing, in percentage points. Each column uses 64 draws per DNA version.</text>
+<text x="45.0" y="740.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Original reads count measured molecules with both positions recorded. Edited DNA was never measured here.</text>
+<text x="45.0" y="789.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Two later batches agreed on link 5. They disagreed on link 2.</text>
+</g>
+</svg>

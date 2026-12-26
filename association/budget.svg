@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="677" viewBox="0 0 1120 677" role="img">
+<title>Which edits are worth a closer look?</title><desc>Keep one of the single substitutions per W region. Estimated shares were 71 percent with a site pilot and 69 percent from the original motif score alone. Pilot costs differ greatly.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="677.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">04    /    A FIXED REVIEW BUDGET     ·     100 OF 303 EDITS</text>
+<text x="44.0" y="96.0" fill="#152D42" font-size="37" font-weight="700" text-anchor="start">Which edits are worth a closer look?</text>
+<text x="44.0" y="132.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Keep one single-letter change per region. Measure its pairing signal on 128 separate predictions per version.</text>
+<text x="46.0" y="200.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">How we picked an edit</text>
+<text x="390.0" y="200.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">Share of estimated signal retained</text>
+<text x="1064.0" y="200.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="end">Draws needed</text>
+<line x1="44.0" y1="217.0" x2="1076.0" y2="217.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="47.0" y="263.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Random choice</text>
+<rect x="390.0" y="246.0" width="440.0" height="22.0" fill="#F4F7F8" rx="3"/>
+<rect x="390.0" y="246.0" width="162.7" height="22.0" fill="#455D6E" rx="3"/>
+<text x="855.0" y="263.0" fill="#455D6E" font-size="19" font-weight="700" text-anchor="end">37.0%</text>
+<text x="1064.0" y="263.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="end">25,600</text>
+<text x="47.0" y="317.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Original CTCF motif score</text>
+<rect x="390.0" y="300.0" width="440.0" height="22.0" fill="#F4F7F8" rx="3"/>
+<rect x="390.0" y="300.0" width="304.4" height="22.0" fill="#2858A3" rx="3"/>
+<text x="855.0" y="317.0" fill="#2858A3" font-size="19" font-weight="700" text-anchor="end">69.2%</text>
+<text x="1064.0" y="317.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="end">25,600</text>
+<text x="47.0" y="371.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Site shifts, 16 pilot draws</text>
+<rect x="390.0" y="354.0" width="440.0" height="22.0" fill="#F4F7F8" rx="3"/>
+<rect x="390.0" y="354.0" width="311.7" height="22.0" fill="#00766C" rx="3"/>
+<text x="855.0" y="371.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">70.8%</text>
+<text x="1064.0" y="371.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="end">32,048</text>
+<text x="47.0" y="425.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Site shifts, 64 pilot draws</text>
+<rect x="390.0" y="408.0" width="440.0" height="22.0" fill="#F4F7F8" rx="3"/>
+<rect x="390.0" y="408.0" width="314.3" height="22.0" fill="#00766C" rx="3"/>
+<text x="855.0" y="425.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="end">71.4%</text>
+<text x="1064.0" y="425.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="end">51,392</text>
+<text x="47.0" y="479.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Pair shifts, 64 pilot draws</text>
+<rect x="390.0" y="462.0" width="440.0" height="22.0" fill="#F4F7F8" rx="3"/>
+<rect x="390.0" y="462.0" width="311.1" height="22.0" fill="#65479F" rx="3"/>
+<text x="855.0" y="479.0" fill="#65479F" font-size="19" font-weight="700" text-anchor="end">70.7%</text>
+<text x="1064.0" y="479.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="end">51,392</text>
+<rect x="44.0" y="521.0" width="1032.0" height="88.0" fill="#E6F4F0" rx="10"/>
+<text x="66.0" y="556.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">Pilot plus follow-up nearly costs as much as checking all 303 edits.</text>
+<text x="66.0" y="586.0" fill="#152D42" font-size="17" font-weight="400" text-anchor="start">With 64 pilot draws the total is 51,392. Checking all edits with 128 draws per version takes 51,584.</text>
+<text x="45.0" y="648.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Costs are hypothetical. The share is a weighted estimate from saved predictions. It is not a detection rate.</text>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="726" viewBox="0 0 1120 726" role="img">
+<title>A large first estimate usually shrinks</title><desc>For 303 single edits the weighted selected shift of 19.3 points fell to 2.3 points on later draws. Most highlighted links failed to repeat in both later batches.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="726.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">02    /    SELECTION    ·    303 SINGLE SUBSTITUTIONS IN 100 REGIONS</text>
+<text x="44.0" y="96.0" fill="#152D42" font-size="37" font-weight="700" text-anchor="start">The first look overstates the effect</text>
+<text x="44.0" y="134.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Per edit, choose the pair with the largest early contrast. Measure that same pair again in the original direction.</text>
+<text x="44.0" y="206.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">At selection</text>
+<rect x="307.0" y="183.0" width="616.6" height="32.0" fill="#2858A3" rx="5"/>
+<text x="937.6" y="206.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="start">19.3 pts</text>
+<text x="44.0" y="280.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">On later draws</text>
+<rect x="307.0" y="257.0" width="74.7" height="32.0" fill="#00766C" rx="5"/>
+<text x="395.7" y="280.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">2.3 pts</text>
+<text x="44.0" y="333.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">Weighted averages of predicted changes in pairing. One pair per edit. The two later batches each contain 64 draws.</text>
+<line x1="44.0" y1="365.0" x2="1072.0" y2="365.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="44.0" y="413.0" fill="#152D42" font-size="26" font-weight="700" text-anchor="start">Now keep up to five pairs per edit</text>
+<text x="44.0" y="447.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Of 1,512 links, how often did both later batches move in the pilot direction?</text>
+<rect x="46.0" y="477.0" width="213.5" height="52.0" fill="#00766C" rx="2"/>
+<text x="153.8" y="511.0" fill="#FFFFFF" font-size="21" font-weight="700" text-anchor="middle">317</text>
+<rect x="261.5" y="477.0" width="354.3" height="52.0" fill="#2858A3" rx="2"/>
+<text x="439.7" y="511.0" fill="#FFFFFF" font-size="21" font-weight="700" text-anchor="middle">524</text>
+<rect x="617.8" y="477.0" width="307.4" height="52.0" fill="#607586" rx="2"/>
+<text x="772.5" y="511.0" fill="#FFFFFF" font-size="21" font-weight="700" text-anchor="middle">455</text>
+<rect x="927.1" y="477.0" width="144.9" height="52.0" fill="#BB472E" rx="2"/>
+<text x="1000.6" y="511.0" fill="#FFFFFF" font-size="21" font-weight="700" text-anchor="middle">216</text>
+<rect x="46.0" y="567.0" width="14.0" height="14.0" fill="#00766C" rx="2"/>
+<text x="69.0" y="581.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">Both agree</text>
+<text x="69.0" y="613.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="start">21.0%</text>
+<rect x="305.0" y="567.0" width="14.0" height="14.0" fill="#2858A3" rx="2"/>
+<text x="328.0" y="581.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">Checks disagree</text>
+<text x="328.0" y="613.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="start">34.7%</text>
+<rect x="564.0" y="567.0" width="14.0" height="14.0" fill="#607586" rx="2"/>
+<text x="587.0" y="581.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">At least one tie</text>
+<text x="587.0" y="613.0" fill="#607586" font-size="20" font-weight="700" text-anchor="start">30.1%</text>
+<rect x="823.0" y="567.0" width="14.0" height="14.0" fill="#BB472E" rx="2"/>
+<text x="846.0" y="581.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">Both reverse</text>
+<text x="846.0" y="613.0" fill="#BB472E" font-size="20" font-weight="700" text-anchor="start">14.3%</text>
+<text x="46.0" y="676.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">These links share draws and positions. Agreement is a useful warning check. It cannot establish binding.</text>
+</g>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="727" viewBox="0 0 1120 727" role="img">
+<title>The difference depends on a few windows</title><desc>In 61 CTCF windows, 42 differences favor the motif change. The top five account for 96 percent of the net difference.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="727.0" fill="#FFFFFF" rx="0"/>
+<text x="44.0" y="44.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">03    /    MATCHED SUBSTITUTIONS     ·     CTCF SEQUENCE MATCHES</text>
+<text x="44.0" y="94.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">Five regions carry most of the difference</text>
+<text x="44.0" y="132.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">We compared the same base change inside a motif match and upstream, using identical readout positions.</text>
+<text x="44.0" y="195.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="start">Each bar is one region’s contribution to the pooled difference</text>
+<rect x="62.0" y="233.0" width="12.0" height="164.0" fill="#00766C" rx="1"/>
+<rect x="78.5" y="297.0" width="12.0" height="100.0" fill="#00766C" rx="1"/>
+<rect x="95.1" y="325.7" width="12.0" height="71.3" fill="#00766C" rx="1"/>
+<rect x="111.7" y="350.8" width="12.0" height="46.2" fill="#00766C" rx="1"/>
+<rect x="128.2" y="354.8" width="12.0" height="42.2" fill="#00766C" rx="1"/>
+<rect x="144.8" y="362.0" width="12.0" height="35.0" fill="#2858A3" rx="1"/>
+<rect x="161.3" y="382.5" width="12.0" height="14.5" fill="#2858A3" rx="1"/>
+<rect x="177.9" y="382.7" width="12.0" height="14.3" fill="#2858A3" rx="1"/>
+<rect x="194.4" y="388.4" width="12.0" height="8.6" fill="#2858A3" rx="1"/>
+<rect x="211.0" y="389.6" width="12.0" height="7.4" fill="#2858A3" rx="1"/>
+<rect x="227.5" y="391.7" width="12.0" height="5.3" fill="#2858A3" rx="1"/>
+<rect x="244.1" y="393.1" width="12.0" height="3.9" fill="#2858A3" rx="1"/>
+<rect x="260.6" y="393.3" width="12.0" height="3.7" fill="#2858A3" rx="1"/>
+<rect x="277.1" y="393.7" width="12.0" height="3.3" fill="#2858A3" rx="1"/>
+<rect x="293.7" y="393.8" width="12.0" height="3.2" fill="#2858A3" rx="1"/>
+<rect x="310.2" y="394.4" width="12.0" height="2.6" fill="#2858A3" rx="1"/>
+<rect x="326.8" y="394.6" width="12.0" height="2.4" fill="#2858A3" rx="1"/>
+<rect x="343.4" y="394.6" width="12.0" height="2.4" fill="#2858A3" rx="1"/>
+<rect x="359.9" y="394.9" width="12.0" height="2.1" fill="#2858A3" rx="1"/>
+<rect x="376.4" y="395.0" width="12.0" height="2.0" fill="#2858A3" rx="1"/>
+<rect x="393.0" y="395.4" width="12.0" height="1.6" fill="#2858A3" rx="1"/>
+<rect x="409.6" y="395.4" width="12.0" height="1.6" fill="#2858A3" rx="1"/>
+<rect x="426.1" y="395.4" width="12.0" height="1.6" fill="#2858A3" rx="1"/>
+<rect x="442.7" y="395.6" width="12.0" height="1.4" fill="#2858A3" rx="1"/>
+<rect x="459.2" y="395.6" width="12.0" height="1.4" fill="#2858A3" rx="1"/>
+<rect x="475.8" y="395.7" width="12.0" height="1.3" fill="#2858A3" rx="1"/>
+<rect x="492.3" y="395.8" width="12.0" height="1.2" fill="#2858A3" rx="1"/>
+<rect x="508.9" y="395.9" width="12.0" height="1.1" fill="#2858A3" rx="1"/>
+<rect x="525.4" y="396.0" width="12.0" height="1.0" fill="#2858A3" rx="1"/>
+<rect x="542.0" y="396.0" width="12.0" height="1.0" fill="#2858A3" rx="1"/>
+<rect x="558.5" y="396.0" width="12.0" height="1.0" fill="#2858A3" rx="1"/>
+<rect x="575.1" y="396.4" width="12.0" height="0.6" fill="#2858A3" rx="1"/>
+<rect x="591.6" y="396.6" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="608.1" y="396.6" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="624.7" y="396.6" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="641.2" y="396.7" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="657.8" y="396.7" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="674.4" y="396.7" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="690.9" y="396.8" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="707.5" y="396.8" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="724.0" y="396.9" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="740.6" y="396.9" width="12.0" height="0.4" fill="#2858A3" rx="1"/>
+<rect x="757.1" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="773.6" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="790.2" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="806.8" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="823.3" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="839.9" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="856.4" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="873.0" y="397.0" width="12.0" height="0.4" fill="#BB472E" rx="1"/>
+<rect x="889.5" y="397.0" width="12.0" height="0.5" fill="#BB472E" rx="1"/>
+<rect x="906.1" y="397.0" width="12.0" height="0.6" fill="#BB472E" rx="1"/>
+<rect x="922.6" y="397.0" width="12.0" height="0.8" fill="#BB472E" rx="1"/>
+<rect x="939.2" y="397.0" width="12.0" height="0.9" fill="#BB472E" rx="1"/>
+<rect x="955.7" y="397.0" width="12.0" height="1.1" fill="#BB472E" rx="1"/>
+<rect x="972.2" y="397.0" width="12.0" height="1.2" fill="#BB472E" rx="1"/>
+<rect x="988.8" y="397.0" width="12.0" height="2.7" fill="#BB472E" rx="1"/>
+<rect x="1005.4" y="397.0" width="12.0" height="3.1" fill="#BB472E" rx="1"/>
+<rect x="1021.9" y="397.0" width="12.0" height="3.6" fill="#BB472E" rx="1"/>
+<rect x="1038.5" y="397.0" width="12.0" height="4.1" fill="#BB472E" rx="1"/>
+<rect x="1055.0" y="397.0" width="12.0" height="88.3" fill="#BB472E" rx="1"/>
+<line x1="58.0" y1="397.0" x2="1074.0" y2="397.0" stroke="#455D6E" stroke-width="1"/>
+<text x="1058.0" y="258.0" fill="#2858A3" font-size="18" font-weight="700" text-anchor="end">Motif change larger</text>
+<text x="59.0" y="449.0" fill="#BB472E" font-size="18" font-weight="700" text-anchor="start">Upstream change larger</text>
+<text x="210.0" y="298.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="start">First five = 96% of the net contrast</text>
+<line x1="200.0" y1="293.0" x2="145.0" y2="293.0" stroke="#00766C" stroke-width="1.8"/>
+<rect x="44.0" y="497.0" width="333.0" height="129.0" fill="#F4F7F8" rx="8"/>
+<text x="62.0" y="528.0" fill="#152D42" font-size="17" font-weight="700" text-anchor="start">All 61 regions</text>
+<text x="62.0" y="572.0" fill="#00766C" font-size="30" font-weight="700" text-anchor="start">+5.82</text>
+<text x="62.0" y="606.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">42 favor the motif change</text>
+<rect x="391.0" y="497.0" width="333.0" height="129.0" fill="#F4F7F8" rx="8"/>
+<text x="409.0" y="528.0" fill="#152D42" font-size="17" font-weight="700" text-anchor="start">Omit the largest five</text>
+<text x="409.0" y="572.0" fill="#00766C" font-size="30" font-weight="700" text-anchor="start">+0.26</text>
+<text x="409.0" y="606.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">56 regions left</text>
+<rect x="738.0" y="497.0" width="333.0" height="129.0" fill="#F4F7F8" rx="8"/>
+<text x="756.0" y="528.0" fill="#152D42" font-size="17" font-weight="700" text-anchor="start">Omit the largest ten</text>
+<text x="756.0" y="572.0" fill="#BB472E" font-size="30" font-weight="700" text-anchor="start">-0.95</text>
+<text x="756.0" y="606.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="start">51 regions left</text>
+<text x="46.0" y="662.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Values are differences in weighted squared changes, in squared percentage points. Cuts use the largest positive</text>
+<text x="46.0" y="691.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">contributions after seeing the results. They show sensitivity to the regions in the sample.</text>
+</g>
+</svg>
