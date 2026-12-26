@@ -28,6 +28,9 @@ class Block:
     # Match multibase alternatives by the actual substitutions. Never export
     # the sequence or infer the alternate allele from an external sample ID.
     alleles: dict = field(default_factory=dict, repr=False)
+    # A window can have a different *set* of versions in another replicate.
+    # Match only the two sequences used by a given measured comparison.
+    comparison_hashes: dict = field(default_factory=dict, repr=False)
 
     @property
     def changes(self):
@@ -64,6 +67,9 @@ def from_records(doc, label):
             alleles={
                 t: tuple((p, r.samples[t].dna[p]) for p in ps)
                 for t, ps in edits.items()
+            },
+            comparison_hashes={
+                t: fingerprint([r.samples["WT"].dna, r.samples[t].dna]) for t in edits
             },
         )
 

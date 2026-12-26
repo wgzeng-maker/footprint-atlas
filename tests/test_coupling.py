@@ -1,0 +1,281 @@
+"""Clustered sample panels, partial calls and CLI round trips."""
+
+import csv
+from contextlib import redirect_stderr, redirect_stdout
+from fractions import Fraction as F
+import gzip
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from xml.etree import ElementTree as ET
+
+from footprint_atlas import cli, coupling, coupling_cli
+
+DIAG = (24, 2, 1, 23, 1, 0, 0, 0, 0)
+OFF = (1, 22, 25, 2, 0, 1, 0, 0, 0)
+DARK = (0,) * 8 + (35,)
+
+
+def row(edit="W-a", sample="A", i=2, j=8, x=DIAG, y=OFF):
+    return list(map(str, (edit, sample, i, j, *x, *y)))
+
+
+def invoke(*args, fail=False):
+    out = io.StringIO()
+    with redirect_stdout(out), redirect_stderr(out):
+        try:
+            cli.main(list(map(str, args)))
+        except SystemExit as ex:
+            if not fail or ex.code != 2:
+                raise AssertionError(out.getvalue()) from ex
+        else:
+            if fail:
+                raise AssertionError("Expected error")
+    return out.getvalue()
+
+
+class TestPanel(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.out = self.base / "out"
+
+    def write(self, *rows, columns=coupling.FIELDS):
+        path = self.base / "in.csv"
+        with path.open("w") as f:
+            w = csv.writer(f)
+            w.writerow(columns)
+            w.writerows(rows)
+        return path
+
+    def panel(self, *a, **kw):
+        return coupling.table(self.write(*a, **kw))
+
+    def test_validation(self):
+        for bad in [
+            row(i=8),
+            row(j=1),
+            row(i=2**53),
+            row(i=-2),
+            row(i=" 1"),
+            row(j="0.3"),
+            row(edit="=X"),
+            row(sample="</script>"),
+            row()[:-1],
+            row() + ["extra"],
+            row(x=(-1, *DIAG[1:])),
+            row(y=(2**53 - 1, *OFF[1:])),
+        ]:
+            with self.subTest(r=bad), self.assertRaises(ValueError):
+                self.panel(bad)
+        with self.assertRaisesRegex(ValueError, "Repeated"):
+            self.panel(row(), row())
+        with self.assertRaisesRegex(ValueError, "Empty"):
+            self.panel()
+        with self.assertRaises(ValueError):
+            self.panel(row(), columns=(*coupling.FIELDS[:-1], "edit"))
+        fields = (*coupling.FIELDS, "source")
+        with self.assertRaisesRegex(ValueError, "predictions"):
+            self.panel(row() + ["predicted"], columns=fields)
+        self.assertEqual(
+            self.panel(row() + ["measured"], columns=fields).samples, ("A",)
+        )
+        with self.assertRaises(ValueError):
+            coupling.run(self.panel(row(), row("B")), F(0), 1)
+        for rate in (F(-1), F(2), 0.5):
+            with self.assertRaises(ValueError):
+                coupling.run(self.panel(row()), rate)
+        for rate in ("1/0", "1.02", "1e300000000", "bad"):
+            self.assertIn(
+                "fraction",
+                invoke(
+                    "coupling",
+                    "--table",
+                    self.write(row()),
+                    "--error-rate",
+                    rate,
+                    fail=True,
+                ),
+            )
+
+    def test_conjunction_and_unknown(self):
+        panel = self.panel(
+            row(),
+            row(sample="B"),
+            row("W-b"),
+            row("W-b", "B", x=OFF, y=DIAG),
+            row("W-c"),
+            row("W-d", x=DARK),
+            row("W-d", "B"),
+            row("W-e", x=(0,) * 9),
+            row("W-e", "B"),
+        )
+        doc = coupling.run(panel, F(0))
+        a, b, c, d, e = doc["rows"]
+        self.assertEqual(
+            [r["status"] for r in (a, b, c, d, e)],
+            ["passed", "inconclusive", "unresolved", "unresolved", "unresolved"],
+        )
+        self.assertEqual(a["sign"], -1)
+        self.assertEqual(b["sign"], 0)
+        self.assertEqual(c["samples"][1]["status"], "absent")
+        self.assertIsNone(c["p_adjusted"])
+        self.assertIsNone(d["samples"][0]["joint"])
+        self.assertEqual(e["samples"][0]["status"], "unreadable")
+        x = a["samples"][0]
+        self.assertAlmostEqual(x["joint"], (2 - 23) / 50)
+        self.assertAlmostEqual(x["within"], 2 / 27 - 23 / 24)
+        self.assertAlmostEqual(x["reverse"], 2 / 24 - 23 / 25)
+        self.assertEqual(sum(x["wt_witness"]), sum(DIAG))
+        self.assertEqual(sum(x["alt_witness"]), sum(OFF))
+        cut = F(a["break_rate"])
+        self.assertGreater(cut, 0)
+        self.assertEqual(coupling.run(panel, cut)["rows"][0]["sign"], 0)
+        self.assertEqual(coupling.run(panel, cut - F(1, 51))["rows"][0]["sign"], -1)
+        self.assertEqual(
+            coupling.run(self.panel(row(x=OFF, y=DIAG)), F(0))["rows"][0]["sign"], 1
+        )
+
+    def test_blank_calls_can_erase_sign(self):
+        def blanks(t):
+            return (*t[:8], 100)
+
+        panel = self.panel(row(x=blanks(DIAG), y=blanks(OFF)))
+        (z,) = coupling.run(panel, F(0))["rows"]
+        self.assertEqual(z["called"], -1)
+        self.assertEqual(z["sign"], 0)
+        self.assertEqual(float(z["p_adjusted"]), 1)
+        self.assertIsNone(z["break_rate"])
+        self.assertIsNone(coupling.summarize((1, 0, 0, 0), DIAG)["within"])
+
+    def test_checked_directory(self):
+        src = self.write(row(), row(j=9), row("X", "B", x=DARK))
+        path = src.with_suffix(".csv.gz")
+        with gzip.open(path, "wb") as f:
+            f.write(src.read_bytes())
+        summary = invoke(
+            "coupling",
+            "--table",
+            path,
+            "--out",
+            self.out,
+            "--json",
+            "--family-size",
+            "25",
+            "--error-rate",
+            "1/100",
+        )
+        doc = json.loads(summary)
+        self.assertEqual(doc["family"], 25)
+        self.assertEqual(coupling_cli.read(self.out), doc)
+        self.assertEqual(doc["rate"], "1/100")
+        self.assertIn("match", invoke("verify", self.out))
+        self.assertIn("unresolved", invoke("show", self.out, "W-a", "--pair", 8, 2))
+        self.assertIn("absent", invoke("show", self.out, "W-a", "--pair", 8, 2))
+        self.assertIn("Order", invoke("show", self.out, "W-a", "--pair", 8, 2))
+        self.assertIn(
+            "No matching", invoke("show", self.out, "X", "--pair", 6, 3, fail=True)
+        )
+        self.assertIn(
+            "Choose an edit", invoke("show", self.out, "--pair", 8, 2, fail=True)
+        )
+        self.assertIn("support", invoke("show", self.out, "--window", "W", fail=True))
+        self.assertIn(
+            "JSON",
+            invoke("coupling", "--table", src, "--edit", "X", "--json", fail=True),
+        )
+        self.assertIn(
+            "Existing", invoke("coupling", "--table", src, "--out", self.out, fail=True)
+        )
+        tree = ET.parse(self.out / "network.graphml")
+        self.assertEqual(len(tree.findall(".//{*}node")), 5)
+        self.assertEqual(len(tree.findall(".//{*}edge")), 3)
+        self.assertEqual(tree.find(".//{*}graph").get("edgedefault"), "undirected")
+        with gzip.open(self.out / "samples.csv.gz", "rt") as f:
+            self.assertEqual(len(list(csv.DictReader(f))), 6)
+        body = (self.out / "index.html").read_text()
+        self.assertIn("script-src 'sha256-", body)
+        self.assertNotIn("@@PAYLOAD@@", body)
+        self.assertNotIn(str(self.base), body)
+        (self.out / "links.csv").write_text("changed")
+        self.assertIn("changed", invoke("show", self.out, fail=True))
+
+    def test_filter_is_display_only(self):
+        src = self.write(row(), row("other"))
+        text = invoke(
+            "coupling",
+            "--table",
+            src,
+            "--out",
+            self.out,
+            "--edit",
+            "W-a",
+            "--pair",
+            2,
+            8,
+        )
+        self.assertIn("1 comparisons shown   family 2", text)
+        self.assertIn("First failing", text)
+        self.assertEqual(len(coupling_cli.read(self.out)["rows"]), 2)
+
+    def make(self, name, alt="T", extra=False, kind="measured", guard=-1):
+        source = self.base / (name + ".json")
+        base = "GCAA" * 8
+
+        def item(dna):
+            return dict(
+                dna=dna,
+                observed=["1?000011", "01?01010", "?1?00000", "11000011"],
+                model=["00000000"] * 192,
+            )
+
+        samples = dict(WT=item(base), a=item(base[:2] + alt + base[3:]))
+        if extra:
+            samples["b"] = item(base[:6] + "T" + base[7:])
+        source.write_text(json.dumps(dict(windows=[dict(name="W", samples=samples)])))
+        d = self.base / name
+        invoke("run", "--source", kind, "--guard", guard, "--input", source, "--out", d)
+        return d
+
+    def test_roundtrip_from_runs(self):
+        first = self.make("a", kind="both")
+        second = self.make("b", extra=True)
+        text = invoke("coupling", "--reports", first, second, "--out", self.out)
+        self.assertIn("absent_edit", text)
+        doc = coupling_cli.read(self.out)
+        self.assertEqual(doc["family"], 56)
+        self.assertEqual(doc["labels"], ["sample1", "sample2"])
+        self.assertEqual(
+            doc["omitted"], [dict(edit="W-b", reason="absent_edit", sample="sample1")]
+        )
+        self.assertEqual(sum(r["sign"] is None for r in doc["rows"]), 28)
+        (q,) = [
+            r
+            for r in doc["rows"]
+            if r["edit"] == "W-a" and r["left"] == 1 and r["right"] == 5
+        ]
+        self.assertEqual(q["samples"][0]["wt"], [0, 1, 0, 1, 0, 1, 0, 1, 0])
+        self.assertIn(
+            "distinct", invoke("coupling", "--reports", first, first, fail=True)
+        )
+        other = self.make("wrong", alt="C")
+        self.assertIn(
+            "identities", invoke("coupling", "--reports", first, other, fail=True)
+        )
+        pred = self.make("pred", kind="predicted")
+        self.assertIn("Predictions", invoke("coupling", "--reports", pred, fail=True))
+        self.assertIn(
+            "Supply measured", invoke("coupling", "--reports", self.out, fail=True)
+        )
+
+    def test_all_omitted(self):
+        src = self.make("masked", guard=100)
+        self.assertIn(
+            "few_sites", invoke("coupling", "--reports", src, "--out", self.out)
+        )
+        self.assertTrue((self.out / "omitted.csv").is_file())
+        self.assertEqual(coupling_cli.read(self.out)["rows"], [])
+        self.assertIn("0 comparisons", invoke("show", self.out))

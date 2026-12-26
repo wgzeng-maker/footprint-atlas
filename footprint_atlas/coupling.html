@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Measured pairs · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to selected pair</a>
+<header><div class="wrap"><div class="brand"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M0 10H38M0 22H38M6 10Q19 -6 32 10"/></g><g fill="#85e7ca"><circle cx="6" cy="10" r="4"/><circle cx="32" cy="10" r="4"/><circle cx="19" cy="22" r="4"/></g></svg>Footprint Atlas</div><span class="eyebrow">Measured pair explorer</span></div></header>
+<main class="wrap">
+  <section aria-labelledby="title" class="intro">
+    <h1 id="title">Did the two marks change together?</h1>
+    <p id="context"></p>
+    <div id="totals"></div>
+  </section>
+  <details id="method">
+    <summary>What does a passing pair mean?</summary>
+    <p id="model"></p>
+    <p>If each position shows more 1s on its own, two 1s will often appear together more often too. This check asks a different question. After allowing for the individual frequencies, did their <strong>odds ratio</strong> rise or fall in the same direction in every sample?</p>
+    <p>The calculation tries the least favorable assignments of missing calls and any allowed errors. The odds ratio compares the product of counts for 00 and 11 with the product for 01 and 10. A larger ratio favors the matching patterns. The exact test uses integer counts. A half count per cell is added only to summarize log odds.</p>
+    <p>Copied reads, mistaken sample assignment, selection of a pair after inspection or systematic labeling bias can undermine this interpretation. A failed test can reflect limited information. A passing result identifies neither a particular protein nor a change through time.</p>
+  </details>
+  <div id="noPairs" hidden>No position pair was available in the supplied comparisons.</div>
+  <section id="explore" aria-label="Choose a comparison">
+    <div class="controls">
+      <label>DNA comparison<select id="edit"></select></label>
+      <label>Positions<select id="pair"></select></label>
+      <button id="first" type="button">Next passing pair</button>
+    </div>
+    <div id="map"></div>
+    <div class="key"><span><i class="inc"></i>Odds ratio rose</span><span><i class="dec"></i>Odds ratio fell</span><span><i class="none"></i>Inconclusive</span><span><i class="blank"></i>Unresolved</span></div>
+    <p class="fine" id="window"></p>
+    <details id="matrix"><summary>Compare all tested pairs</summary>
+      <div class="scroll" id="matrixBody"></div>
+      <div class="paging"><button id="prev" type="button">Previous</button><span id="page"></span><button id="next" type="button">Next</button></div>
+    </details>
+  </section>
+  <section id="results" tabindex="-1" aria-live="polite"></section>
+  <section id="readout">
+    <div class="row"><h2>Count the calls</h2><label>Sample<select id="sample"></select></label></div>
+    <div id="numbers"></div>
+    <p class="fine">Rows refer to the left position, columns to the right. A ? is a missing reading. The dark cell counts rows where both sites read 1.</p>
+    <details id="audit"><summary>Check uncertainty and errors</summary><div id="limits"></div></details>
+  </section>
+  <aside id="excluded"></aside>
+  <footer>Footprint Atlas · All data in this file · No network connection required</footer>
+</main>
+<script type="application/json" id="data">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

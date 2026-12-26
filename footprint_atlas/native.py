@@ -215,4 +215,8 @@ def read(path, map_path, mode):
                     t: tuple((p, sequences[t][p - offset]) for p in ps)
                     for t, ps in edits.items()
                 },
+                comparison_hashes={
+                    t: fingerprint([assay_type, sequences["WT"], sequences[t]])
+                    for t in edits
+                },
             )

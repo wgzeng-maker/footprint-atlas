@@ -394,8 +394,9 @@ def parser():
     association_parser(commands)
     within_parser(commands)
     triples_parser(commands)
-    from . import resolution_cli, order_cli, patch_cli, combination_cli
+    from . import resolution_cli, order_cli, patch_cli, combination_cli, coupling_cli
 
+    coupling_cli.add(commands)
     resolution_cli.add(commands)
     order_cli.add(commands)
     patch_cli.add(commands)
@@ -489,7 +490,31 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
-        if args.action == "combine":
+        if args.action == "coupling":
+            from . import coupling_cli
+
+            coupling_cli.run(args)
+        elif args.action == "show" and (args.directory / "coupling.json.gz").is_file():
+            from . import coupling_cli
+
+            if (
+                args.window
+                or args.family
+                or args.explain
+                or args.source
+                or args.site is not None
+                or args.group
+                or args.span
+                or args.response
+                or args.joint is not None
+            ):
+                raise ValueError(
+                    "Association checks support an optional edit and --pair"
+                )
+            coupling_cli.display(
+                coupling_cli.read(args.directory), args.edit, args.pair
+            )
+        elif args.action == "combine":
             from . import combination_cli
 
             combination_cli.run(args)

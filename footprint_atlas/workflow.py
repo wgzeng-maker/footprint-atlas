@@ -365,6 +365,10 @@ def run(
                             pilot=lookup.get(w.key(tag)),
                             sensitivity=sensitivity,
                         )
+                        if kind == "measured":
+                            record["comparison_hash"] = w.comparison_hashes.get(
+                                tag, w.sequence_hash
+                            )
                         if confirm and kind == "measured":
                             from .confirmation import assess, QUESTIONS
 
