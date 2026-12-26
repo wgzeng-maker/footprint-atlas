@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="738" viewBox="0 0 1120 738" role="img">
+<title>The two DNA backgrounds diverged at later times</title><desc>At the eighth block, unmarked right ends became more common among unmarked left ends in one background and less common in the other at 8, 24 and 48 hours. Replicates are shown separately.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="738.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MEASURED REPORTERS     /     MAIN TIME SERIES     •     BLOCK 8     •     7 TO 8 INTACT SITES</text>
+<text x="42.0" y="89.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">The two DNA backgrounds diverged at later times</text>
+<text x="42.0" y="126.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Change in the unmarked fraction at 554 among reads unmarked at 533. One dot per replicate.</text>
+<rect x="42.0" y="451.0" width="1036.0" height="145.0" fill="#F4F7F8" rx="8"/>
+<text x="57.0" y="230.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Untreated</text>
+<text x="57.0" y="276.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Spin-down</text>
+<text x="57.0" y="322.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">10 min</text>
+<text x="57.0" y="368.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">30 min</text>
+<text x="57.0" y="414.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">2 h</text>
+<text x="57.0" y="460.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">8 h</text>
+<text x="57.0" y="506.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">24 h</text>
+<text x="57.0" y="552.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">48 h</text>
+<text x="390.0" y="171.0" fill="#00766C" font-size="20" font-weight="700" text-anchor="middle">Background 1</text>
+<line x1="213.0" y1="197.0" x2="213.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="213.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">-10</text>
+<line x1="303.0" y1="197.0" x2="303.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="303.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">-5</text>
+<line x1="393.0" y1="197.0" x2="393.0" y2="595.0" stroke="#152D42" stroke-width="1.7"/>
+<text x="393.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<line x1="483.0" y1="197.0" x2="483.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="483.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">+5</text>
+<line x1="573.0" y1="197.0" x2="573.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="573.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">+10</text>
+<circle cx="328.4" cy="216.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="268.9" cy="232.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="330.4" cy="262.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="265.8" cy="278.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="292.2" cy="308.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="361.8" cy="324.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="258.2" cy="354.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="247.1" cy="370.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="359.0" cy="400.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="351.4" cy="416.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="476.4" cy="446.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="450.5" cy="462.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="434.7" cy="492.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="505.2" cy="508.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="483.5" cy="538.0" r="6.0" fill="#00766C" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="480.3" cy="554.0" r="6.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="846.0" y="171.0" fill="#2858A3" font-size="20" font-weight="700" text-anchor="middle">Background 2</text>
+<line x1="669.0" y1="197.0" x2="669.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="669.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">-10</text>
+<line x1="759.0" y1="197.0" x2="759.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="759.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">-5</text>
+<line x1="849.0" y1="197.0" x2="849.0" y2="595.0" stroke="#152D42" stroke-width="1.7"/>
+<text x="849.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<line x1="939.0" y1="197.0" x2="939.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="939.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">+5</text>
+<line x1="1029.0" y1="197.0" x2="1029.0" y2="595.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="1029.0" y="624.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">+10</text>
+<circle cx="724.9" cy="216.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="752.1" cy="232.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="804.6" cy="262.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="756.1" cy="278.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="763.0" cy="308.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="734.2" cy="324.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="684.0" cy="354.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="661.3" cy="370.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="735.2" cy="400.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="738.1" cy="416.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="785.6" cy="446.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="733.4" cy="462.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="800.3" cy="492.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="779.3" cy="508.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="731.8" cy="538.0" r="6.0" fill="#2858A3" stroke="#2858A3" stroke-width="1.6"/>
+<circle cx="798.6" cy="554.0" r="6.0" fill="#FFFFFF" stroke="#2858A3" stroke-width="1.6"/>
+<text x="626.0" y="656.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="middle">Change in percentage points</text>
+<text x="42.0" y="693.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">Filled and open dots distinguish the two replicates. Time labels denote separate collections of reads.</text>
+<text x="42.0" y="720.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">A separate pilot showed a weaker pattern. These samples cannot establish an onset time.</text>
+</g>
+</svg>

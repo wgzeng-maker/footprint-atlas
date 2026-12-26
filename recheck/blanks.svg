@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="735" viewBox="0 0 1120 735" role="img">
+<title>Two missing calls can hide the pairing</title><desc>Four illustrative molecules. Keeping both site totals and every recorded call unchanged, two different assignments to blanks produce 100% and 50% right protection among left-protected reads.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="735.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">ILLUSTRATION     /     SAME READS AND SAME SITE TOTALS</text>
+<text x="42.0" y="89.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">Two missing calls can hide the pairing</text>
+<text x="42.0" y="126.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Each line represents a molecule. A solid dot means protected, an open dot means accessible.</text>
+<rect x="42.0" y="159.0" width="335.0" height="342.0" fill="#F4F7F8" rx="9"/>
+<text x="67.0" y="195.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Recorded calls</text>
+<text x="130.0" y="233.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="middle">Left</text>
+<text x="286.0" y="233.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="middle">Right</text>
+<rect x="60.0" y="247.0" width="299.0" height="40.0" fill="#D6EDE7" rx="6"/>
+<line x1="74.0" y1="267.0" x2="345.0" y2="267.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="130.0" cy="267.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="286.0" cy="267.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<line x1="74.0" y1="316.0" x2="345.0" y2="316.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="130.0" cy="316.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="286.0" cy="316.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<rect x="60.0" y="345.0" width="299.0" height="40.0" fill="#D6EDE7" rx="6"/>
+<line x1="74.0" y1="365.0" x2="345.0" y2="365.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="130.0" cy="365.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<rect x="269.0" y="348.0" width="34.0" height="34.0" fill="#F7D4AC" rx="5"/>
+<text x="286.0" y="373.0" fill="#9E421F" font-size="22" font-weight="700" text-anchor="middle">?</text>
+<line x1="74.0" y1="414.0" x2="345.0" y2="414.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="130.0" cy="414.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<rect x="269.0" y="397.0" width="34.0" height="34.0" fill="#F7D4AC" rx="5"/>
+<text x="286.0" y="422.0" fill="#9E421F" font-size="22" font-weight="700" text-anchor="middle">?</text>
+<text x="209.0" y="469.0" fill="#455D6E" font-size="21" font-weight="700" text-anchor="middle">Two gaps</text>
+<rect x="392.0" y="159.0" width="335.0" height="342.0" fill="#F4F7F8" rx="9"/>
+<text x="417.0" y="195.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Possibility A</text>
+<text x="480.0" y="233.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="middle">Left</text>
+<text x="636.0" y="233.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="middle">Right</text>
+<rect x="410.0" y="247.0" width="299.0" height="40.0" fill="#D6EDE7" rx="6"/>
+<line x1="424.0" y1="267.0" x2="695.0" y2="267.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="480.0" cy="267.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="636.0" cy="267.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<line x1="424.0" y1="316.0" x2="695.0" y2="316.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="480.0" cy="316.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="636.0" cy="316.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<rect x="410.0" y="345.0" width="299.0" height="40.0" fill="#D6EDE7" rx="6"/>
+<line x1="424.0" y1="365.0" x2="695.0" y2="365.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="480.0" cy="365.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<rect x="619.0" y="348.0" width="34.0" height="34.0" fill="#F7D4AC" rx="5"/>
+<circle cx="636.0" cy="365.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<line x1="424.0" y1="414.0" x2="695.0" y2="414.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="480.0" cy="414.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<rect x="619.0" y="397.0" width="34.0" height="34.0" fill="#F7D4AC" rx="5"/>
+<circle cx="636.0" cy="414.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<text x="559.0" y="469.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="middle">2 of 2    /    100%</text>
+<rect x="742.0" y="159.0" width="335.0" height="342.0" fill="#F4F7F8" rx="9"/>
+<text x="767.0" y="195.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="start">Possibility B</text>
+<text x="830.0" y="233.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="middle">Left</text>
+<text x="986.0" y="233.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="middle">Right</text>
+<rect x="760.0" y="247.0" width="299.0" height="40.0" fill="#D6EDE7" rx="6"/>
+<line x1="774.0" y1="267.0" x2="1045.0" y2="267.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="830.0" cy="267.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="986.0" cy="267.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<line x1="774.0" y1="316.0" x2="1045.0" y2="316.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="830.0" cy="316.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="986.0" cy="316.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<rect x="760.0" y="345.0" width="299.0" height="40.0" fill="#D6EDE7" rx="6"/>
+<line x1="774.0" y1="365.0" x2="1045.0" y2="365.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="830.0" cy="365.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<rect x="969.0" y="348.0" width="34.0" height="34.0" fill="#F7D4AC" rx="5"/>
+<circle cx="986.0" cy="365.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<line x1="774.0" y1="414.0" x2="1045.0" y2="414.0" stroke="#96ACB6" stroke-width="2"/>
+<circle cx="830.0" cy="414.0" r="10.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<rect x="969.0" y="397.0" width="34.0" height="34.0" fill="#F7D4AC" rx="5"/>
+<circle cx="986.0" cy="414.0" r="10.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<text x="909.0" y="469.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="middle">1 of 2    /    50%</text>
+<text x="42.0" y="543.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Both possibilities give exactly two protected calls at each site.</text>
+<text x="42.0" y="581.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Now look only at the two molecules protected on the left, shaded green.</text>
+<text x="42.0" y="613.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">How many are also protected on the right? The answer depends on the orange squares.</text>
+<line x1="42.0" y1="648.0" x2="1078.0" y2="648.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="42.0" y="683.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">We ran the same check on measured mouse reads, keeping every known call fixed.</text>
+<text x="42.0" y="710.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Every blank got one consistent value even when the same position was part of several pairs.</text>
+</g>
+</svg>

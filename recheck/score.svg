@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="718" viewBox="0 0 1120 718" role="img">
+<title>Pairing helped where both sites could be read</title><desc>Using model pairing reduced average error from 7.32 to 5.71 percentage points. Either method can win on all retained rows. Missing calls were varied with every site total held fixed.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="718.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MOUSE     /     MEASURED ORIGINAL DNA     •     275 PAIRS IN 82 REGIONS</text>
+<text x="42.0" y="89.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">Pairing helped where both sites could be read</text>
+<text x="42.0" y="126.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Given both site counts, estimate protection on the right among molecules protected on the left.</text>
+<text x="42.0" y="184.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">1     READABLE MOLECULES     /     MEAN ABSOLUTE ERROR IN POINTS     •     LOWER IS BETTER</text>
+<text x="42.0" y="236.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Treat sites as independent</text>
+<rect x="483.0" y="214.0" width="488.1" height="30.0" fill="#455D6E" rx="3"/>
+<text x="985.1" y="236.0" fill="#455D6E" font-size="21" font-weight="700" text-anchor="start">9.76</text>
+<text x="42.0" y="290.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Distance, coverage and site totals</text>
+<rect x="483.0" y="268.0" width="366.2" height="30.0" fill="#2858A3" rx="3"/>
+<text x="863.2" y="290.0" fill="#2858A3" font-size="21" font-weight="700" text-anchor="start">7.32</text>
+<text x="42.0" y="344.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Also use pairing from SMFNet</text>
+<rect x="483.0" y="322.0" width="285.7" height="30.0" fill="#00766C" rx="3"/>
+<text x="782.7" y="344.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">5.71</text>
+<rect x="42.0" y="382.0" width="1036.0" height="61.0" fill="#E6F4F0" rx="8"/>
+<text x="59.0" y="420.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">The error fell by 1.61 points. The typical pair was readable on 60% of retained molecules.</text>
+<text x="42.0" y="493.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">2     ALL RETAINED MOLECULES     /     HOW MUCH COULD PAIRING HELP OR HURT?</text>
+<rect x="42.0" y="516.0" width="508.0" height="68.0" fill="#FCF0E9" rx="8"/>
+<text x="296.0" y="559.0" fill="#9E421F" font-size="24" font-weight="700" text-anchor="middle">4.39 points more error</text>
+<rect x="567.0" y="516.0" width="508.0" height="68.0" fill="#E6F4F0" rx="8"/>
+<text x="821.0" y="559.0" fill="#00766C" font-size="24" font-weight="700" text-anchor="middle">4.36 points less error</text>
+<text x="42.0" y="626.0" fill="#152D42" font-size="19" font-weight="400" text-anchor="start">Both extremes are possible with the same measured calls and the same assumed total at each site.</text>
+<text x="42.0" y="660.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Only the allocation of missing calls changed. These extremes say what the data leave open.</text>
+<text x="42.0" y="688.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">We held out one region at a time. The edited mouse sequences have no matching measurements.</text>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="698" viewBox="0 0 1120 698" role="img">
+<title>The same count answers two different questions</title><desc>Paired calls on different DNA versions. Of the reads with both positions readable, the fraction unmarked at both rose. Of those unmarked at the left, the fraction also unmarked at the right fell.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="698.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="43.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MEASURED REPORTERS     /     DOUGHTY ET AL.     •     24 HOURS     •     BACKGROUND 2, REPLICATE 1</text>
+<text x="42.0" y="89.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">The same count answers two different questions</text>
+<text x="42.0" y="126.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">One DNA block was replaced. Count reads unmarked at both edges, positions 533 and 554.</text>
+<rect x="42.0" y="156.0" width="1036.0" height="192.0" fill="#F4F7F8" rx="10"/>
+<text x="66.0" y="196.0" fill="#152D42" font-size="24" font-weight="700" text-anchor="start">Out of all reads with both ends readable</text>
+<text x="66.0" y="250.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">7 intact sites</text>
+<rect x="216.0" y="229.0" width="407.0" height="30.0" fill="#DCE7EC" rx="3"/>
+<rect x="216.0" y="229.0" width="125.9" height="30.0" fill="#00766C" rx="3"/>
+<text x="641.0" y="251.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">30.9%</text>
+<text x="733.0" y="250.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">1,395 / 4,508</text>
+<text x="66.0" y="308.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">8 intact sites</text>
+<rect x="216.0" y="287.0" width="407.0" height="30.0" fill="#DCE7EC" rx="3"/>
+<rect x="216.0" y="287.0" width="297.5" height="30.0" fill="#00766C" rx="3"/>
+<text x="641.0" y="309.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">73.1%</text>
+<text x="733.0" y="308.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">2,873 / 3,931</text>
+<line x1="888.0" y1="219.0" x2="888.0" y2="321.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="979.0" y="267.0" fill="#00766C" font-size="31" font-weight="700" text-anchor="middle">+42.1</text>
+<text x="979.0" y="295.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">points</text>
+<rect x="42.0" y="362.0" width="1036.0" height="192.0" fill="#F4F7F8" rx="10"/>
+<text x="66.0" y="402.0" fill="#152D42" font-size="24" font-weight="700" text-anchor="start">Out of those already unmarked on the left</text>
+<text x="66.0" y="456.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">7 intact sites</text>
+<rect x="216.0" y="435.0" width="407.0" height="30.0" fill="#DCE7EC" rx="3"/>
+<rect x="216.0" y="435.0" width="371.1" height="30.0" fill="#9E421F" rx="3"/>
+<text x="641.0" y="457.0" fill="#9E421F" font-size="21" font-weight="700" text-anchor="start">91.2%</text>
+<text x="733.0" y="456.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">1,395 / 1,530</text>
+<text x="66.0" y="514.0" fill="#455D6E" font-size="18" font-weight="700" text-anchor="start">8 intact sites</text>
+<rect x="216.0" y="493.0" width="407.0" height="30.0" fill="#DCE7EC" rx="3"/>
+<rect x="216.0" y="493.0" width="352.4" height="30.0" fill="#9E421F" rx="3"/>
+<text x="641.0" y="515.0" fill="#9E421F" font-size="21" font-weight="700" text-anchor="start">86.6%</text>
+<text x="733.0" y="514.0" fill="#152D42" font-size="18" font-weight="400" text-anchor="start">2,873 / 3,318</text>
+<line x1="888.0" y1="425.0" x2="888.0" y2="527.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="979.0" y="473.0" fill="#9E421F" font-size="31" font-weight="700" text-anchor="middle">-4.6</text>
+<text x="979.0" y="501.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">points</text>
+<text x="42.0" y="602.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">The group unmarked on the left grew faster than the count unmarked at both ends.</text>
+<text x="42.0" y="637.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Each bar uses the denominator beside it. Reads come from separate samples of the two reporters.</text>
+<text x="42.0" y="665.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">An unmarked position can reflect protection or a missed label. The second change is uncertain.</text>
+</g>
+</svg>
