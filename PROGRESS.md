@@ -2,7 +2,25 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · When do the links matter?
+## Current review · 26 December 2026 · Two edits together
+
+**Keep the molecule-level information. Hold additional SMFNet runs.** We tested whether predictions for two single edits can tell us where a simple sum would fail. Five combinations passed a statistical screen on later predictions. A much simpler ranking by single-edit effect size captured similar cases.
+
+![How much edited links helped forecasts with equal site frequencies. The error reduction was larger in the eight same-motif examples and near the edited bases.](combinations/gain.svg)
+
+* **Can the screen prioritize costly predictions?** The five passing cases came from eight selected pilot regions. All 39 repeatable warnings involve two changes that weaken the same predicted CTCF motif. Motif scores are a useful baseline. The historical sampling makes a broad ranking claim premature.
+* **What did the molecule contribute?** Across 48 available doubles we held the site percentages and training depth fixed. The linked prediction beat the original-odds reference in all eight W examples and 32 of 40 R examples. A stronger reference using aligned simulation seeds won 35 of 40 R cases. Those 40 cases represent ten different regions.
+* **Can we interpret the absence of a group?** A missing position can leave the answer unresolved. For W04, 28 of 117 measured original molecules still allow either label. No prediction of a double edit here has a matching measurement.
+
+```sh
+python3 -S review.py combinations W04-C1211G+G1216A
+python3 -S review.py combinations W04-C1211G+G1216A --family site
+python3 -S review.py combinations R01
+```
+
+[Decision](combinations/README.md) · [Original plan](combinations/PLAN.md) · [Follow-up](combinations/BALANCE.md) · [Recount the 9,745 searches](docs/reproduce.md#two-edit-combinations)
+
+## 26 December 2026 · When do the links matter?
 
 **Keep the molecules and use a simple first screen.** Across the additional 39 measured regions, the less protected group averaged 13.5% in 15-base stretches. Shuffling marks among molecules with every position total fixed gave 6.0%. A correction for dependence helped predict group size. It gave little advantage over a calibrated average for predicting changes between DNA versions.
 

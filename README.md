@@ -6,6 +6,21 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+## Can we forecast two DNA edits from the singles?
+
+Take a group of molecules with two accessible positions. In one mouse example, either edit almost wipes out that group in the SMFNet predictions. **Adding the two decreases gives an impossible negative count.** The saved double edit lets us check what happened.
+
+![In W04 both positions are accessible in 84 of 128 original predictions, zero or one with either single edit, and zero with both.](combinations/group.svg)
+
+The screen covers **9,745** combinations of saved single edits. Only **48** have a saved double for comparison. In eight selected examples, keeping the two-position patterns from the singles lowered average squared forecast error by 9.1% compared with keeping the original pairing odds. The improvement was 0.8% in the other forty. The two sets were selected differently. The edited sequences still lack matching experimental measurements.
+
+```sh
+python3 -S review.py combinations
+python3 -S review.py combinations W04-C1211G+G1216A
+```
+
+**[Read the results and limits](combinations/README.md)** · [Download the offline network](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/combinations/explore.html) · [Analyze your own predictions](footprint_atlas/USAGE.md#combine-two-edits)
+
 ## What would we lose by keeping only position averages?
 
 In 39 measured human regions, **13.5%** of molecules on average had low protection in a 15-base stretch. Redistributing the marks among molecules while preserving every position count gives **6.0%**. A lab that saves only the averages loses the information needed to count that group.

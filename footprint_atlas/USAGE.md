@@ -44,6 +44,36 @@ In that example only 87 of 122 measured original molecules have both calls. Amon
 
 The [pairing benchmark](https://github.com/wgzeng-maker/footprint-atlas/blob/main/pairing/README.md) uses this summary to score forecasts on original DNA. The standard pilot and confirmation thresholds are unchanged.
 
+## Combine two edits
+
+Start with a region containing a reference and at least two single substitutions at different bases. A double prediction is optional. The software chooses a pattern from the singles and the original. It checks the pattern on later rows, then compares to a double if one exists.
+
+```sh
+footprint-atlas combine --demo
+footprint-atlas combine --archive --combo W04-C1211G+G1216A
+footprint-atlas combine --archive --window W04 --out my_analysis/edits
+footprint-atlas show my_analysis/edits W04-C1211G+G1216A
+footprint-atlas show my_analysis/edits W04-C1211G+G1216A --family short
+footprint-atlas verify my_analysis/edits
+```
+
+For the entire saved panel omit `--window`. From the project root, `python3 -S review.py combinations` reads the published results without rerunning the scan. The [worked examples](https://github.com/wgzeng-maker/footprint-atlas/blob/main/combinations/README.md) include how to read a negative forecast and the uncertainty on measured molecules.
+
+Supply [JSON or v2 HDF5](#use-your-own-data) with ordered model calls. One version must be `WT`. Provide 192 or more complete predictions per single and original on the retained grid. The first 64 rows choose the patterns. Rows 65–128 and 129–192 are two separate checks. Keep versions aligned by seed and row, or use independent rows. Later rows are ignored except for a separately labeled archive follow-up. An optional measured original may contain missing calls. Native HDF5 only records the output DNA. Changes outside it cannot be verified here.
+
+```sh
+footprint-atlas combine --input calls.json --short 21 3 --long 121 8 --fraction 2/3 --out my_analysis/custom
+footprint-atlas combine --input samples.h5 --map regions.tsv --shared --guard 15 --out my_analysis/shared
+```
+
+* `--short WIDTH MIN_SITES` and `--long WIDTH MIN_SITES` default to 15 bases with 3 calls and 147 bases with 10. The threshold rounds `--fraction` times the site count up to an integer. The default is 1/2. A span cannot bridge excluded positions around any single edit. `--guard` defaults to 5 bases, inclusive.
+* `--shared` explicitly intersects changed single-edit grids. A double must contain the entire retained grid to be evaluated. External doubles are matched by the actual alternate bases. Use just one version of each double. Coverage and the effect of changing the grid need separate interpretation.
+* `--family site|pair|short|long|triangle` chooses the terminal focus. All five families run. `--window` and `--combo` filter the output while retaining the full candidate count for correction. Combination IDs list the edits by base offset. The first and second training columns follow version-name order, identified in the output.
+* `index.html` is an offline network. Select an edge or matrix entry, change the readout, and use **Swap positions** to change the grouping. A selected group can contain more than one pattern. If there is no negative group in the pilot, the first eligible location is used for the separate forecast checks.
+* `screen.csv.gz` includes a row per combination and family, including abstentions. Shortfalls are counts out of 64. `tables` contains three successive batches, each with original, first single and second single counts. Pair cells follow 00, 01, 10, 11 with one protected. `double_tables` has the two later double batches when usable. `positions.csv` inventories the grid. `graphs/` contains one undirected GraphML file per region. Each edge is a tested combination, regardless of strength. The full `combinations.json.gz` retains all counts and the forecast benchmarks.
+
+The screen compares frequencies in model samples. A pass concerns a failure of adding changes on the probability scale. A nonpass does not guarantee an additive effect. Keep the thresholds fixed before checking new data. Changing them after looking at the outcome makes those checks exploratory. See the [bound and sampling assumptions](https://github.com/wgzeng-maker/footprint-atlas/blob/main/combinations/METHODS.md).
+
 ## Inspect a stretch
 
 Use `patch` to ask how many molecules reach a threshold and how much of that answer could be inferred if only the separate position counts survived. A molecule is high when at least half the selected positions are protected by default. Set `--threshold` to choose the minimum **number** of protected positions.

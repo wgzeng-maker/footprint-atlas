@@ -6,6 +6,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Rebuild the [two-edit screen](#two-edit-combinations) from saved predictions | `make combinations` | NumPy |
+| Recount every pilot choice, original reading and tail bound independently | `make combinations-recount` | Standard library and C++17 |
 | Recompute measured patch scores, exact follow-ups, calibration summaries and figures | `make patches` | Python standard library |
 | Recount the 319 human regions and verify all rankings by independent arithmetic | `make patches-sources FIELD_CACHE=../atlas-field PROFILE_CACHE=../atlas-data` | Two original caches, scientific Python |
 | Check the mouse label screen by matching, recount all 397,028 extra pairs and audit reporter projections and fits | `make ordering-check` | Python standard library |
@@ -67,6 +69,29 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Two-edit combinations
+
+```sh
+python3 -S review.py combinations W04-C1211G+G1216A
+make combinations-check
+make combinations
+make combinations-recount
+```
+
+`make combinations-check` verifies the compressed study results, score and rank tables, embedded network, example graph and figures with the standard library. `make combinations` also reselects every group from [archived mouse calls](../reliability/DATA.md), compares every field of the export, repeats guard and tie checks, and recomputes equal-depth forecasts from ordered predictions. It takes about a minute on this CPU. All of these steps are offline. No model inference runs.
+
+The independent recount compiles [a C++17 program](../combinations/recount.cpp) in a temporary directory using `c++`. The main search uses [pair disagreement counts](../footprint_atlas/combination_search.py). The independent program counts all relative patterns directly on 64-bit columns. [Python](../combinations/audit.py) also inspects every span, the measured original calls, all three groups of 64 predictions per single and the double follow-ups. It checks the bound via integer convolution.
+
+To test the installed command, use a new directory. The last command is optional and requires Node, Playwright and Chromium. Use `ATLAS_CHROMIUM` for a system Chromium executable.
+
+```sh
+footprint-atlas combine --archive --out my_analysis/combinations
+python3 -S scripts/check_combinations.py my_analysis/combinations
+node scripts/check_combinations.cjs combinations/explore.html my_analysis/combinations/index.html
+```
+
+The archive includes the R and W prediction panels, the [released original mouse measurements](../footprint_atlas/mouse.csv.gz), [additional model rows](../hidden/extra.csv.gz) and [previous CTCF annotations](../hidden/results/primary.csv). An edit's letter coordinates are local offsets. No source molecule ID is needed in the output. The four compressed JSON parts under [results](../combinations/results) contain the full study records. The smaller HTML retains every status and the detailed counts for selected warnings and double checks. [Plans and assumptions](../combinations/METHODS.md)
 
 ## Protected stretches
 
