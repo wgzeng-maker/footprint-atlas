@@ -162,6 +162,12 @@ class Permutations(unittest.TestCase):
             num += d * d2
             den += h * h2
             linear += d * h2 + h * d2
+        raw = e.divisions(e.tables(x, ij, 8), e.tables(y, ij, 8))
+        # Each unordered division in the faster method represents two orders.
+        self.assertEqual(
+            (num, linear, den),
+            tuple(2 * int(v.sum()) for v in (raw.squared, raw.linear, raw.weight)),
+        )
         test = e.averaged(e.tables(x, ij, 8), e.tables(y, ij, 8))
         np.testing.assert_allclose(
             [test.squared[0], test.linear[0], test.weight[0]],
