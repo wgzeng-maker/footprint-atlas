@@ -1,0 +1,30 @@
+# How many ways can an edit change a window?
+
+## Scope before calculating these summaries
+
+This is a **retrospective** analysis on the [saved predictions](../hidden/DATA.md). We have studied the same draws extensively. We know that some edits cause large changes, that R01 dominates several comparisons and that a few extreme-looking links shrink badly. The [earlier two-population check](../mixtures/PLAN.md) concerned measured reporters. Here we ask a different question about the *whole distribution* across mouse sequence versions. No new model runs, independent biological validation or inferential claims about a random panel of edits are planned.
+
+Within one window, suppose the original and every single-edit distribution are mixtures of just **two unchanged distributions of binary patterns**. Let the fraction change freely with the version. The two distributions allow arbitrary variation within each population, including correlations. Each window has its own two distributions. This is an intentionally restrictive compression hypothesis. A failure would leave many explanations, including a single continuous change that affects different probes nonlinearly. It would not count physical states.
+
+For any list of measurements of one molecule, subtract the across-version mean from each version's expectation. With two fixed components, this matrix has at most one independent direction. Every measurement uses **the same relative weights across edits**. In a full representation of all pattern probabilities, one direction is also sufficient. Use the two extreme versions as endpoints. With K fixed components the dimension cannot exceed K minus one. Above two components, rank alone need not give a valid nonnegative factorization.
+
+## Fixed panel and split
+
+* R is the main test because its ten windows have 37 to 57 single edits apiece. W, with two to five single edits in each of 100 windows, is a separate test. Include the original as one version. Give versions equal weight in each window. Keep all windows. Include no doubles or extra follow-up draws in the main analysis.
+* Use a single grid for every version. Drop all positions within five bases of **any** single edit in this window. Repeat at distances at least 50 bases from all edits. Show the original measured coverage without treating it as validation of the edits.
+* Use the first 64 rows to learn candidate directions for each window. These include [a numerical path difference](../hidden/DATA.md) early in R00 and R01. Estimate the reproducible signal on rows 65 to 192, the same accelerated implementation throughout. Respect the common random numbers across versions. Work with eight blocks of 16, treating different seeds as independent. R shares seeds across windows. Neither a seed nor a row is a biological replicate.
+
+## Measurements
+
+1. All individual protection indicators.
+2. The agreement indicator for **every** pair on the same molecule.
+3. A full pattern comparison. Give every subset an inclusion weight by keeping positions independently with probability `2 / number of sites`, and measure the parity of the number protected in that subset. Average **squared** response across subsets by their exact weights. The empty set has no effect. This uses the whole distribution in principle but downweights high orders. Also report the component restricted to subsets of at least three sites, conditioning on subset size at least three. A higher-order moment can change just because individual frequencies changed.
+
+## Main checks
+
+1. Estimate the squared strength of differences between versions, averaged over features, from products of distinct evaluation blocks. Fit a **single** direction across versions on the early *site* measurements. How much later signal does that direction capture at the sites, across pairs and in the full representation? Also evaluate two and three early directions (when available), the leading direction learned separately from each representation, and the direction given by one number per version, mean protection. These are projections of test signal, with the feature loadings left free. They do not forecast unseen edits. A bad direction from a short pilot can lose signal even if one ideal direction would suffice.
+2. To test that last possibility, estimate the sum of squared two-by-two minors of each centered population matrix and the square of total signal using **four distinct** evaluation blocks. The former is zero for every possible one-direction model. Compare their pooled ratio with the signal fraction outside the best possible direction. Do not truncate negative estimates or silently force estimates into the range of the population quantities.
+3. Report both panels separately. Pool equally weighted window contributions before taking ratios. Report concentration, the result leaving out each window and a leave-one-seed-block-out sensitivity. For W also check leaving out the historical pilot and both chromosomes. A result that changes sign, rests on one window or depends on the grid will be described as such. These checks measure sensitivity, not guaranteed confidence levels.
+4. Look for a readable counterexample in single positions. For each window choose two sites and two changes between versions on rows 1–64 alone. Maximize the weakest one-sided paired evidence for a strict increase at the first site in both changes, and opposite changes at the second. Resolve ties deterministically. Freeze the choice on later draws. Under the null at least one required inequality fails. Use the largest of the four exact conditional sign-test tails as the technical p-value and adjust over windows within panel. Check the stronger assumption of independent rows against a bounded product test using independent 16-row blocks only. The main search uses only the five-base exclusion. Show failures.
+
+Keep the question of practical compression separate from whether one can reject **exact** compression. A small but reproducible residual can matter at one position yet explain little of the total response. Keep the uncompressed archive available in either case.
