@@ -75,6 +75,7 @@ evidence-check:
 	$(PYTHON) -S -m recheck.predict
 	$(PYTHON) -S -m recheck.separate
 	$(PYTHON) -S -m recheck.extra
+	$(PYTHON) -S -m recheck.keep
 
 evidence-reporters evidence-mouse: export OPENBLAS_NUM_THREADS=1
 evidence-reporters evidence-mouse: export MKL_NUM_THREADS=1

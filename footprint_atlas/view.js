@@ -719,7 +719,9 @@ function repeatSummary(m) {
   const repeated = picked.filter((h) => ['repeated', 'linked'].includes(h.outcome));
   const block = (h, key) => {
     const u = h[key + '_delta'];
-    return u == null ? '—' : diff(u, u) + ' · ' + fmt(h[key + '_n']);
+    const what = {below:'Below cutoff', sites:'Sites only', original:'Original', alternative:'Alternative',
+      either:'Either version', both:'Both versions'}[h[key + '_keep']];
+    return u == null ? '—' : diff(u, u) + ' · ' + fmt(h[key + '_n']) + (what ? '<br>' + what : '');
   };
   const rows = m.repeat.map((h, i) => [
     evidenceNames[i],
@@ -733,6 +735,7 @@ function repeatSummary(m) {
   return `<details id="pairRepeat"><summary>${title}</summary>
     <p>Choose one pair per measure using only the first 64 draws. Keep the largest change that needs linked data to establish a shift of at least ${m.repeat[0].points} points. Check the same pair and direction in two more batches of 64. Different measures may select the same pair.</p>
     ${table(['Measure', 'Positions', 'Pilot', 'Batch B', 'Batch C', 'Outcome'], rows)}
+    <p class="fine">Below each shift we show which version’s pairs to keep alongside site totals. “Either version” means one set of pairs suffices regardless of which you keep. “Both versions” means neither alone is enough.</p>
     <p class="fine">Each change is followed by the smaller group count across versions. Fewer than five leaves a batch unresolved. “Needed pairs twice” means both later changes cleared the cutoff and each needed linked data. “Repeated” means both cleared it and site totals explained at least one. These are checks on simulations. They do not test binding or biological reproducibility.</p></details>`;
 }
 function evidenceSummary(m) {

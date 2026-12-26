@@ -11,6 +11,8 @@ import numpy as np
 from .core import check
 from .pair_evidence import EVENTS
 
+REQUIREMENTS = ("below", "sites", "original", "alternative", "either", "both")
+
 
 @dataclass(frozen=True)
 class Measurement:
@@ -19,6 +21,7 @@ class Measurement:
     maximum: np.ndarray
     support: np.ndarray
     stage: np.ndarray
+    requirement: np.ndarray
 
     def choose(self, min_count):
         eligible = (self.support >= min_count) & (self.stage >= 2)
@@ -60,12 +63,23 @@ def measure(x, y, event, points):
     def large(u, v):
         return (100 * np.maximum(u, -v) + 1e-12 >= points) & (ok > 0)
 
+    site = large(low, high)
+    original = large(c - q, d - q)
+    alternative = large(p - b, p - a)
+    hit = large(delta, delta)
     stage = np.select(
-        [large(low, high), large(c - q, d - q), large(delta, delta)],
+        [site, original, hit],
         [1, 2, 3],
         default=0,
     )
-    return Measurement(delta, low, high, ok, stage)
+    # At fixed margins, try retaining the alternative pairs first as well.
+    # Stage 3 alone says only that original pairs were insufficient.
+    requirement = np.select(
+        [site, original & alternative, original, alternative, hit],
+        [1, 4, 2, 3, 5],
+        default=0,
+    )
+    return Measurement(delta, low, high, ok, stage, requirement)
 
 
 def tables(x, y):
@@ -116,6 +130,9 @@ def summarize(values, ij, positions, event, select, minimum):
         row[key + "_n"] = support
         row[key + "_delta"] = change
         row[key + "_stage"] = stage
+        row[key + "_keep"] = (
+            None if stage is None else REQUIREMENTS[int(v.requirement[pick])]
+        )
     # "repeated" always evaluates unused blocks. The retrospective pooled
     # example has just one earlier check, not two later ones.
     if pick is None:

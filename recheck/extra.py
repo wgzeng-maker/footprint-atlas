@@ -96,6 +96,7 @@ def check(r, draws, extra, source):
         alt="|".join(map(str, b)),
         n=group,
         stage=stage,
+        keep=audit.retain(u, v, m),
         target=change,
         direction=int(direction),
         reached=int(hit),

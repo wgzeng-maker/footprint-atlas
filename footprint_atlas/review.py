@@ -191,6 +191,9 @@ def fixed_pairs(rows):
         pair = str(z["left"]) + " / " + str(z["right"])
         deltas = " ".join(change(z[u + "_delta"]) for u in ("pilot", "second", "third"))
         print(f"{tag:<21} {pair:<14} {deltas}    {labels[z['outcome']]}")
+        if "pilot_keep" in z:
+            print("  Pairs needed beyond site totals, pilot / B / C    " +
+                  " / ".join(z[k+"_keep"] or "few" for k in ("pilot","second","third")))
     print("Paired twice means both checks required links to establish the cutoff.")
     print("Repeated means at least one check could use the site totals alone.")
 

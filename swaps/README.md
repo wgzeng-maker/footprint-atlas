@@ -54,6 +54,8 @@ At eight hours we have nine replacements, two backgrounds, two replicate labels 
 
 With both sets of paired readings, the right-given-left fraction was forced up in 51 comparisons and down in nine. The average range of possible changes narrowed from **54.3 to 3.7 points**. These are statements about the retained records, without an assumption about sampling error. The primary alignment gave 60 certain within-group signs. An alternative alignment gave 58.
 
+We [also tried the opposite order](../recheck/results/keep_summary.csv). Out of those 60 signs, two were forced by site totals alone. In 33 more, the original pairs sufficed but the alternative pairs alone did not. In one, either version sufficed. **In 24, we needed both sets of pairs.** The remaining 12 of 72 could go unresolved even after restoring every observed pair. This check asks for the direction alone. The [mouse check](../recheck/README.md) also imposes a ten-point cutoff.
+
 The joint fraction rose in all 72 on readable pairs, by 23.60 points on average. Multiplying separate site frequencies predicted 30.04 points. At the changed block the joint shift ranked first by absolute size in 56 of 72 comparisons among nine block-edge pairs, in 45 among nearby pairs of similar separation and in 12 among all shared pairs. Choosing only the largest change in a window can overlook the altered block. [Pair ranges](results/limits.csv.gz) · [Ranks](results/steps.csv.gz)
 
 ### Do we need to remember the exact pairing?

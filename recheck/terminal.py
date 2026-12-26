@@ -23,6 +23,8 @@ def overview():
         ("signs", "same direction in both later sets of 64"),
         ("reached", "also reached 10 points in both"),
         ("linked", "also needed paired calls to establish it in both"),
+        ("require_edit", "also required the edited pair counts in both"),
+        ("require_both", "also required both DNA versions' pairs in both"),
     ]:
         print(f"{r[k]:>4}   {title}")
     print(
@@ -88,19 +90,21 @@ def detail(key):
     print(f"Of those protected at {i}, what fraction were protected at {j}?")
     print("Block        Group min.    Change (points)   Enough to establish 10 points")
     why = {
-        "0": "Below 10",
+        "below": "Below 10",
         "": "Group too small",
-        "1": "Site totals",
-        "2": "Add original pairs",
-        "3": "Need edited pairs",
+        "sites": "Site totals",
+        "original": "Add original pairs",
+        "alternative": "Add edited pairs",
+        "either": "Add either version's pairs",
+        "both": "Need both versions' pairs",
     }
 
     def line(label, h):
         change = f"{float(h['delta']) * 100:+.2f}" if h["delta"] else "?"
-        print(f"{label:13} {h['n']:>8} {change:>16}      {why[h['stage']]}")
+        print(f"{label:13} {h['n']:>8} {change:>16}      {why[h['keep']]}")
 
     for lab, k in [("First 64", "pilot"), ("Next 64", "second"), ("Third 64", "third")]:
-        line(lab, {f: r[k + "_" + f] for f in ("n", "delta", "stage")})
+        line(lab, {f: r[k + "_" + f] for f in ("n", "delta", "keep")})
     extra = rows("extra_edits.csv.gz", source="all", minimum=5, edit=key)
     if extra:
         z = extra[0]

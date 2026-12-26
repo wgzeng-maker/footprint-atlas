@@ -1,0 +1,5 @@
+measure,n,sites,original,alternative,either,both,uncertain
+joint,72,58,1,0,1,5,7
+within,72,2,33,0,1,24,12
+reverse,72,23,20,0,4,10,15
+excess,72,0,38,0,0,28,6

@@ -48,6 +48,7 @@ class Check(unittest.TestCase):
         # Both original margins were 50%. The original conditional could
         # still be 100% until the original pairing is restored.
         self.assertEqual(rows[1]["third_stage"], 2)
+        self.assertEqual(rows[1]["third_keep"], "original")
         self.assertEqual(rows[1]["outcome"], "linked")
         self.assertEqual(rows[3]["outcome"], "direction")
 
@@ -60,7 +61,23 @@ class Check(unittest.TestCase):
         b = np.ones_like(a)
         rows, choices = test.inspect(a, b, [4, 6], 60)
         self.assertEqual(rows[0]["pilot_stage"], 2)
+        self.assertEqual(rows[0]["pilot_keep"], "original")
+        reversed_rows, _ = test.inspect(b, a, [4, 6], 60)
+        self.assertEqual(reversed_rows[0]["pilot_keep"], "alternative")
         self.assertEqual(rows[0]["outcome"], "linked")
+
+    def test_either_or_both(self):
+        # Each intersection can range from 0 to 32. At opposite extremes
+        # neither packed count alone rules out equality of the two versions.
+        x, y = counts(0), counts(32)
+        result, _ = test.inspect(np.tile(x, (3, 1)), np.tile(y, (3, 1)), [4, 6], 10)
+        self.assertEqual(result[0]["pilot_keep"], "both")
+        # Original intersection may be 0 to 22. Alternative may be 20 to 42.
+        # At 0 and 42, keeping either one guarantees a shift.
+        x = np.array([[0, 0]] * 20 + [[1, 0]] * 22 + [[0, 1]] * 22)
+        y = np.array([[1, 1]] * 42 + [[0, 0]] * 22)
+        result, _ = test.inspect(np.tile(x, (3, 1)), np.tile(y, (3, 1)), [4, 6], 10)
+        self.assertEqual(result[0]["pilot_keep"], "either")
 
     def test_tied_fractions_and_support(self):
         # Both deltas are exactly one fifth. Either sign may be selected.

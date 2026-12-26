@@ -56,6 +56,7 @@ For every single edit we scanned **all eligible pairs** outside a five-base buff
 | Also at least ten points in both | 57 |
 | Also required some paired data in both to establish ten points | **42** |
 | Also required the **edited** overlap in both, even given the original overlap | 29 |
+| Required **both versions'** overlaps in each check, even after trying either alone | 19 |
 
 For example, knowing that the protected-left group has 20 members and the right group has 30 among 100 molecules allows anywhere from zero to 20 shared members. This explains why the actual pair is necessary for **certainty**. A statistical guess using just those totals can still be good.
 
@@ -67,7 +68,9 @@ For example, knowing that the protected-left group has 20 members and the right 
 | 16 | 341 | 164 | 56 | 41 | 39 |
 | 32 | 270 | 128 | 41 | 29 | 14 |
 
-The choice of cutoff can change which pair is selected. These are descriptive counts. The supplied model draws use shared randomness across versions. The archive has been examined before. No row here counts independent biological discoveries or passes a multiple-testing criterion.
+The choice of cutoff can change which pair is selected. These are descriptive counts. The supplied model draws use shared randomness across versions. The archive has been examined before. No significance claim follows from these counts.
+
+**A stricter follow-up.** The initial screen first restores the original pairs. We then checked the opposite order as well. We asked whether either version's pairs would suffice if both sets of percentages were already known. The 19 edits requiring both sets of pairs in both checks represent only 14 pairs in nine windows. **Eleven of the 19 are in R04.** With group cutoffs 16 and 32 the stricter counts were 17 and 13. [Breakdown](results/keep_mouse.csv) · [All edit decisions](results/edits.csv.gz)
 
 ### The extra predictions were informative but highly selected
 
@@ -76,7 +79,7 @@ The archive has [additional draws](../hidden/extra.csv.gz) for 102 edits in nine
 * `R01-A976T` moved by +27.63 points in the first block, +11.37 and +11.82 in the two checks, then only **+6.09** on 832 extra predictions. The measured original left group had only 26 members on 97 jointly readable rows.
 * `R01-A923T` remained large at **+34.06** points in 320 extra predictions.
 
-We used matched depths per version for each edit. Limiting the pool to the first 320 extra predictions for edits with that many left the 21 of 23 unchanged. [All denominators](results/extra.csv) · [Per-edit counts](results/extra_edits.csv.gz) · [Forecasts](results/extra_scores.csv)
+We used matched depths per version for each edit. Limiting the pool to the first 320 extra predictions for edits with that many left the 21 of 23 unchanged. Of the 19 stricter examples, 11 had extra draws and 10 again needed both versions. These checks were retrospective. [All denominators](results/extra.csv) · [Per-edit counts](results/extra_edits.csv.gz) · [Forecasts](results/extra_scores.csv)
 
 ## Can we predict the change more cheaply?
 

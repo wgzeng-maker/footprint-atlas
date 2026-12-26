@@ -62,6 +62,26 @@ def summary(rows, region=False):
             selected=len(z) - counts["none"],
             signs=sum(counts[k] for k in OUTCOMES[3:]),
             reached=counts["repeated"] + counts["linked"],
+            require_edit=sum(
+                r["outcome"] == "linked"
+                and all(
+                    r[t + "_keep"] in ("alternative", "both")
+                    for t in (
+                        ("second", "third") if r["selection"] == "pilot" else ("pilot",)
+                    )
+                )
+                for r in z
+            ),
+            require_both=sum(
+                r["outcome"] == "linked"
+                and all(
+                    r[t + "_keep"] == "both"
+                    for t in (
+                        ("second", "third") if r["selection"] == "pilot" else ("pilot",)
+                    )
+                )
+                for r in z
+            ),
             pooled=pooled if key[-3] == "pilot" else "",
             **{name: counts[name] for name in OUTCOMES},
         )

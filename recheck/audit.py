@@ -92,12 +92,27 @@ def evaluate(a, b, m):
     return "0"
 
 
+def retain(a, b, m):
+    """Exactly recount sufficiency in both orders. Swapping versions flips the sign."""
+    forward, backward = evaluate(a, b, m), evaluate(b, a, m)
+    return {
+        ("", ""): "",
+        ("0", "0"): "below",
+        ("1", "1"): "sites",
+        ("2", "2"): "either",
+        ("2", "3"): "original",
+        ("3", "2"): "alternative",
+        ("3", "3"): "both",
+    }[forward, backward]
+
+
 def winner(record, wt, alt, pair, k, selection, m):
     values = {}
     for label in BLOCKS:
         a, b = [limits(p, pair, label, k) for p in (wt, alt)]
         depth = min(a[0], b[0])
         stage = evaluate(a, b, m)
+        require(retain(a, b, m) == record[label + "_keep"], "Wrong required pairing")
         delta = b[1] - a[1] if depth else None
         require(
             int(record[label + "_n"]) == depth and record[label + "_stage"] == stage,
