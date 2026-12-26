@@ -1,0 +1,6 @@
+metric,subset,edits,pairs,windows,right_alone,neither,either,both,all_three,crossed,five,ten,coverage,sparse
+within,selected,371,279,83,59,341,30,1,0,0,0,0,370,4
+within,linked,42,28,17,34,40,2,0,0,0,0,0,42,0
+within,both,19,14,9,13,17,2,0,0,0,0,0,19,0
+exception,selected,692,554,108,,608,84,2,2,0,0,0,691,2
+exception,repeated,2,2,2,,0,2,2,2,0,0,0,2,0

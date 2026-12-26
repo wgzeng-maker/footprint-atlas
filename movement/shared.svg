@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="730" viewBox="0 0 1120 730" role="img">
+<title>Eleven edits share just two right-hand positions</title><desc>In R04, eleven predicted edits select six pairs. All six end at position 1064 or 1088. Eight edits point to 1064. Lines show shared readouts, not transitions.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="730.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="40.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">R04    /    MOUSE DNA    /    SMFNET PREDICTIONS</text>
+<text x="42.0" y="85.0" fill="#152D42" font-size="32" font-weight="700" text-anchor="start">Eleven edits share just two right-hand positions</text>
+<text x="42.0" y="120.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">One region accounts for 11 of the 19 single edits that needed both versions’ pairs in two checks.</text>
+<text x="155.0" y="174.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="middle">11 single edits</text>
+<text x="535.0" y="174.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="middle">6 selected pairs</text>
+<text x="951.0" y="174.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="middle">2 right positions</text>
+<line x1="42.0" y1="190.0" x2="1078.0" y2="190.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<path d="M648,226.0 C750.0,226.0 750.0,366.0 852,366.0" fill="none" stroke="#00766C" stroke-width="3"/>
+<path d="M648,266.0 C750.0,266.0 750.0,366.0 852,366.0" fill="none" stroke="#00766C" stroke-width="3"/>
+<path d="M648,306.0 C750.0,306.0 750.0,366.0 852,366.0" fill="none" stroke="#00766C" stroke-width="3"/>
+<path d="M648,426.0 C750.0,426.0 750.0,366.0 852,366.0" fill="none" stroke="#00766C" stroke-width="7"/>
+<path d="M648,566.0 C750.0,566.0 750.0,586.0 852,586.0" fill="none" stroke="#2858A3" stroke-width="4"/>
+<path d="M648,626.0 C750.0,626.0 750.0,586.0 852,586.0" fill="none" stroke="#2858A3" stroke-width="3"/>
+<path d="M246,226 C334.0,226 334.0,226.0 422,226.0" fill="none" stroke="#00766C" stroke-width="1.7"/>
+<rect x="64.0" y="210.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="232.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">G1106A</text>
+<path d="M246,266 C334.0,266 334.0,266.0 422,266.0" fill="none" stroke="#00766C" stroke-width="1.7"/>
+<rect x="64.0" y="250.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="272.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">G1105T</text>
+<path d="M246,306 C334.0,306 334.0,306.0 422,306.0" fill="none" stroke="#00766C" stroke-width="1.7"/>
+<rect x="64.0" y="290.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="312.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">A1110T</text>
+<path d="M246,346 C334.0,346 334.0,426.0 422,426.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<rect x="64.0" y="330.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="352.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">G1103A</text>
+<path d="M246,386 C334.0,386 334.0,426.0 422,426.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<rect x="64.0" y="370.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="392.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">G1104T</text>
+<path d="M246,426 C334.0,426 334.0,426.0 422,426.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<rect x="64.0" y="410.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="432.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">G1105A</text>
+<path d="M246,466 C334.0,466 334.0,426.0 422,426.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<rect x="64.0" y="450.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="472.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">G1106T</text>
+<path d="M246,506 C334.0,506 334.0,426.0 422,426.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<rect x="64.0" y="490.0" width="182.0" height="32.0" fill="#E6F4F0" rx="6"/>
+<text x="155.0" y="512.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">G1108T</text>
+<path d="M246,546 C334.0,546 334.0,566.0 422,566.0" fill="none" stroke="#2858A3" stroke-width="1.7"/>
+<rect x="64.0" y="530.0" width="182.0" height="32.0" fill="#eaf0fa" rx="6"/>
+<text x="155.0" y="552.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="middle">G1143T</text>
+<path d="M246,586 C334.0,586 334.0,566.0 422,566.0" fill="none" stroke="#2858A3" stroke-width="1.7"/>
+<rect x="64.0" y="570.0" width="182.0" height="32.0" fill="#eaf0fa" rx="6"/>
+<text x="155.0" y="592.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="middle">T1107G</text>
+<path d="M246,626 C334.0,626 334.0,626.0 422,626.0" fill="none" stroke="#2858A3" stroke-width="1.7"/>
+<rect x="64.0" y="610.0" width="182.0" height="32.0" fill="#eaf0fa" rx="6"/>
+<text x="155.0" y="632.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="middle">G1109T</text>
+<rect x="422.0" y="210.0" width="226.0" height="32.0" fill="#00766C" rx="6"/>
+<text x="535.0" y="232.0" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle">629   /   1064</text>
+<rect x="422.0" y="250.0" width="226.0" height="32.0" fill="#00766C" rx="6"/>
+<text x="535.0" y="272.0" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle">718   /   1064</text>
+<rect x="422.0" y="290.0" width="226.0" height="32.0" fill="#00766C" rx="6"/>
+<text x="535.0" y="312.0" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle">986   /   1064</text>
+<rect x="422.0" y="410.0" width="226.0" height="32.0" fill="#00766C" rx="6"/>
+<text x="535.0" y="432.0" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle">991   /   1064</text>
+<rect x="422.0" y="550.0" width="226.0" height="32.0" fill="#2858A3" rx="6"/>
+<text x="535.0" y="572.0" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle">994   /   1088</text>
+<rect x="422.0" y="610.0" width="226.0" height="32.0" fill="#2858A3" rx="6"/>
+<text x="535.0" y="632.0" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle">1018   /   1088</text>
+<rect x="852.0" y="322.0" width="198.0" height="88.0" fill="#E6F4F0" rx="14"/>
+<text x="951.0" y="363.0" fill="#00766C" font-size="29" font-weight="700" text-anchor="middle">1064</text>
+<text x="951.0" y="390.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">8 edits</text>
+<rect x="852.0" y="542.0" width="198.0" height="88.0" fill="#eaf0fa" rx="14"/>
+<text x="951.0" y="583.0" fill="#2858A3" font-size="29" font-weight="700" text-anchor="middle">1088</text>
+<text x="951.0" y="610.0" fill="#2858A3" font-size="17" font-weight="700" text-anchor="middle">3 edits</text>
+<line x1="42.0" y1="657.0" x2="1078.0" y2="657.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="42.0" y="687.0" fill="#152D42" font-size="17" font-weight="400" text-anchor="start">Each link shows which positions were used to score an edit. Several edits share the same original counts.</text>
+<text x="42.0" y="712.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">No matching edited mouse DNA was measured. The lines do not establish a physical interaction.</text>
+</g>
+</svg>

@@ -52,6 +52,24 @@ Consider all molecules that look protected at the left position. How often does 
 
 For complete predictions, `pair_repeat.csv` also locks one choice per question in the first 64 draws, then checks that very pair in each later block of 64. The choice must need paired data and meet the support and size thresholds. The `*_keep` fields check **both orders** of restoring paired calls. `sites` means the separate percentages suffice. `original` or `alternative` means only that version suffices on its own. `either` means either version works alone. Here `both` means that **neither version alone** works. `below` misses the cutoff and a blank lacks a choice or enough support. These checks describe reproducibility across saved predictions. [Mouse example and denominators](https://github.com/wgzeng-maker/footprint-atlas/tree/main/recheck)
 
+## Compare edits that share a pair
+
+A complete prediction `run` also writes `changes.html`, `changes.graphml` and `changes.csv`. Open the HTML locally or use the same output folder in a terminal.
+
+```sh
+footprint-atlas show my_analysis/mouse --changes
+footprint-atlas show my_analysis/mouse --changes --window R04
+footprint-atlas show my_analysis/mouse W50-C1093A --changes
+```
+
+**Right among left** follows the conditional pair from the first block of predictions. **One-way shifts** makes a separate choice. At each site, allow the amount of protection to move in one direction of its own. Find the smallest fraction of the 64 draws that must break that rule in any hypothetical matching. The second search picks the largest positive magnitude in the first batch, breaking ties by position. We then check that same pair in the two later batches and with the batches crossed between DNA versions.
+
+Switch to **Every edit** to see failures and exclusions. A line in the network records a choice. The pair node is shared within the same region across edits. The two questions can link an edit to the same pair, so retain parallel edges when importing GraphML. A demo case uses simulated inputs. Personal input files can have different positions and labels.
+
+In `changes.csv` there is one row per edit and question. The `pilot`, `second` and `third` counts use `00|01|10|11`. A 1 means protected. Changes are fractions. Positive `exception` means that 00 and 11 increased and both mixed patterns decreased. Negative means the reverse. A zero means some one-way matching fits, even when the conditional fraction changed. See [a worked example](https://github.com/wgzeng-maker/footprint-atlas/tree/main/movement).
+
+**Measured calls.** For every eligible measured pair, `run` writes `shift_status`, `shift_min` and `shift_max` in `pairs/*.csv.gz`. The last two are signed endpoints after varying all missing calls. `together` and `split` require a positive and a negative exception, respectively. `compatible` means every filling permits a one-way explanation. `unresolved` means a filling can erase or produce the exception. These bounds concern the counts alone. A zero or a small group does not establish absence of an effect in the population. Use `show --pair` with an edit for the numerical explanation.
+
 ## Compare links in measured samples
 
 `coupling` asks if the association between two marks changes across DNA versions. A simultaneous rise in both positions can make the pair more common even when the association weakens. The optional baseline asks if the DNA contrast in log odds ratios itself differs between two conditions. From the repository root, try the public reporter tables.
@@ -68,6 +86,8 @@ python3 -S -m footprint_atlas verify my_analysis/links
 Open `index.html` locally. Select an edge to see the counts by sample, changes on jointly readable molecules and ranges allowing missing calls. Compare the site totals, each version's pairs alone and both versions together. The extra fixed-total check allocates missing positives in proportion to each site's observed calls, rounded to the nearest integer. This is a sensitivity assumption. `links.csv` and `network.graphml` carry the decisions. `samples.csv.gz` and `coupling.json.gz` retain the evidence. Look for `omitted.csv` when a report lacks edits or pairs.
 
 **Table input.** Supply one row per edit, sample and increasing position pair in CSV or CSV.gz. Use the following header, with an optional `source` column set to `measured`. Counts are nonnegative integers. Use 1 for the event of interest, 0 for its complement and x for a missing call. Each molecule contributes to exactly one cell per pair in its own version. Include partial readings and double blanks. Only compare positions where the assay can read both sequences.
+
+The `samples.csv.gz` export also carries the [one-way shift limits](#compare-edits-that-share-a-pair). A comparison to baseline gives separate `base_shift_*` fields. An absent comparison or a sample with zero records has no range. This descriptive check keeps observed calls fixed regardless of the error allowance supplied to the odds-ratio test.
 
 ```text
 edit,sample,left,right,wt00,wt01,wt10,wt11,wt0x,wt1x,wtx0,wtx1,wtxx,alt00,alt01,alt10,alt11,alt0x,alt1x,altx0,altx1,altxx

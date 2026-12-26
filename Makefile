@@ -10,6 +10,7 @@ PYTHON ?= python3
 .PHONY: patches patches-sources
 .PHONY: combinations-check combinations combinations-recount
 .PHONY: evidence-check evidence-reporters evidence-mouse evidence
+.PHONY: changes-check changes
 
 demo:
 	$(PYTHON) -S review.py swaps
@@ -32,7 +33,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check changes-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -54,6 +55,20 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+changes-check:
+	$(PYTHON) -S -m movement.audit
+	$(PYTHON) -S -m movement.mouse --from-counts
+	$(PYTHON) -S -m movement.reporters
+	$(PYTHON) -S scripts/change_figures.py
+	$(PYTHON) -S review.py changes
+	$(PYTHON) -S review.py changes R04
+	$(PYTHON) -S review.py changes W50-C1093A
+	$(PYTHON) -S review.py changes reporters
+
+changes: changes-check
+	$(PYTHON) -m unittest -q tests.test_thresholds tests.test_changes
+	$(PYTHON) -m movement.mouse
 
 evidence-check:
 	$(PYTHON) -S scripts/check_evidence.py

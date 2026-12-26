@@ -2,7 +2,18 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · Which measurements do we need?
+## Current review · 26 December 2026 · Which edits share a readout?
+
+**Keep the network as an inspection tool.** It traces each selected pair back to the individual rates, the four possible patterns and the missing readings. Avoid interpreting an edit-to-pair line as a physical interaction. [Open the study](movement/README.md) · [Inspect one group](movement/counts.svg) · [Check the proof](movement/PROOF.md)
+
+* **A few readouts dominate.** In R04, eleven of the 19 strict single edits selected six pairs. Eight edits chose pairs ending at 1064. The remaining three chose pairs ending at 1088.
+* **A change inside a group can have a simple explanation.** Among the 42 single edits needing paired information in both checks, 34 also had a large overall change at the right position in both. For 40, both checks were compatible with one-way shifts at each site. The other two had one compatible check.
+* **A direct search found little repeatable evidence against this control.** For each of 742 single edits, we examined every eligible pair and froze at most one choice. Of 692 choices only two had exceptions in the original direction twice. Each required just one exception in 64 draws per check. Neither survived crossing the batches.
+* **Measurements change the interpretation.** In a separate reporter experiment 94 of 648 comparisons required exceptions on complete readings. Only 31 required them with all gaps allowed. None agreed in one direction across all four samples. A change in odds ratio can coexist with a shift of thresholds.
+
+The comparison only tests one pair and two DNA versions at a time. Several locally compatible results might fail to fit one shared explanation across all versions. No new SMFNet predictions were generated for this review.
+
+## 26 December 2026 · Which measurements do we need?
 
 **Keep individual molecules and their missing readings. Hold further model runs.** The useful output is a map that tells us which conclusions depend on keeping the original and edited readings paired within molecules. A large change in a pair's frequency alone gives little evidence that the relationship changed.
 

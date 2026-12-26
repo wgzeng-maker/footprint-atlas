@@ -6,6 +6,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Verify the [shared readouts](#shared-readouts), exact matching, network and figures | `make changes-check` | Python standard library |
+| Also rebuild the full prediction scan and test small exhaustive examples | `make changes` | NumPy |
 | Check the [molecule-level evidence](#evidence-from-paired-readings), counts, reports and independent recounts | `make evidence-check` | Python standard library |
 | Refit the mouse pairing forecasts and reconstruct worst cases with shared missing calls | `make evidence-mouse` | NumPy and SciPy |
 | Recompute the reporter replacements, held-out scores and baseline comparisons | `make evidence-reporters` | NumPy and SciPy |
@@ -73,6 +75,18 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Shared readouts
+
+`make changes-check` verifies the [prediction map](../movement/README.md) using the packed archives, an independent agreement calculation and the published count tables. The same target rebuilds and compares the measured reporter checks, vector figures, GraphML and offline page. `make check` includes this step. `make changes` additionally scans the 790 prediction sets from scratch with the application code, verifies the numerical results, and runs the small-table and interface tests.
+
+To check a full archive export, compare its `changes.html` and `changes.graphml` byte for byte with `movement/explore.html` and `movement/network.graphml`. These outputs use the default pair threshold and guard. The full `--sensitivity` option leaves them unchanged. For optional browser checks, use Playwright and set the local Chromium path.
+
+```sh
+ATLAS_CHROMIUM=/usr/bin/chromium node scripts/check_changes.cjs movement/explore.html
+```
+
+[Proof](../movement/PROOF.md) · [Selection and denominators](../movement/PLAN.md) · [Program options](../footprint_atlas/USAGE.md#compare-edits-that-share-a-pair)
 
 ## Evidence from paired readings
 
