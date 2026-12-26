@@ -97,3 +97,79 @@ class TestBounds(unittest.TestCase):
                 odds.worst(h, (0,) * 9)
         with self.assertRaises(ValueError):
             odds.conjunction([])
+
+
+def corruptions(h, budget):
+    # Treat any one whole row as unreliable and replace it by two unknowns.
+    if budget == 0:
+        return possible(h)
+    out = possible(h)
+    for i, n in enumerate(h[:-1]):
+        if n:
+            z = list(h)
+            z[i] -= 1
+            z[-1] += 1
+            out.update(corruptions(tuple(z), budget - 1))
+    return out
+
+
+class Errors(unittest.TestCase):
+    def test_all_one_error(self):
+        corpus = [table(z) for z in combinations_with_replacement(range(9), 2)]
+        variants = {x: corruptions(x, 1) for x in corpus}
+        pairs = {}
+        for x, y in product(corpus, repeat=2):
+            tails = []
+            for p in product(variants[x], variants[y]):
+                if p not in pairs:
+                    pairs[p] = exact(*p)
+                tails.append(pairs[p])
+            self.assertEqual(
+                odds.worst(x, y, (1, 1)),
+                odds.Result(*map(max, zip(*tails, strict=True))),
+            )
+
+    def test_larger(self):
+        import random
+
+        g = random.Random(8102)
+        for j in range(110):
+
+            def sample():
+                u = table(g.choices(range(4, 9), k=3))
+                return tuple(
+                    n + (g.randrange(1, 11) if i < 4 else 0) for i, n in enumerate(u)
+                )
+
+            x, y = sample(), sample()
+            n = j % 3
+            alternatives = corruptions(x, n)
+            v = g.randrange(2)
+            lo, hi = odds.extremes(x, n)
+            self.assertIn(lo, alternatives)
+            self.assertIn(hi, alternatives)
+            # Check separately with different budgets on the other group.
+            for sign in (-1, 1):
+                z = odds.extremes(y, v)[int(sign < 0)]
+                self.assertEqual(
+                    max(exact(a, z)[int(sign > 0)] for a in alternatives),
+                    exact(hi if sign > 0 else lo, z)[int(sign > 0)],
+                )
+            self.assertEqual(
+                odds.worst(x, y, (n, v)).decrease, odds.worst(y, x, (v, n)).increase
+            )
+
+    def test_first_failure(self):
+        x = (17, 0, 1, 26, 0, 0, 0, 0, 1)
+        y = (2, 23, 19, 1, 1, 0, 0, 0, 1)
+        w = odds.tipping(x, y, -1, 3)
+        rates = sorted({F(k, n) for n in (sum(x), sum(y)) for k in range(1, n + 1)})
+        self.assertGreater(w.rate, 0)
+        self.assertEqual(
+            w.rate, next(q for q in rates if odds.witness(x, y, -1, q).p > F(1, 120))
+        )
+        self.assertEqual(w.p, exact(w.before, w.after)[0])
+        self.assertEqual(odds.tipping(y, x, -1, 3).rate, 0)
+        for k in (-1, sum(x) + 1, 2.5, True):
+            with self.assertRaises(ValueError):
+                odds.extremes(x, k)
