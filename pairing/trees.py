@@ -61,13 +61,14 @@ def matrix(r, p):
     return values, fields
 
 
-def score(regions):
+def score(regions, *, track=None, models=MODELS):
     rates = {
         w.name: (w.predictions["WT"].sum(0) + 1) / (len(w.predictions["WT"]) + 2)
         for w in data.files("archive")
         if w.name.startswith("W")
     }
     raw = {}
+    full = {}
     for r in regions:
         if r.name not in rates:
             continue
@@ -76,6 +77,8 @@ def score(regions):
         use = target.use & (r.d >= f.CUT)
         wt = target.total[use] / target.total[use].sum()
         raw[r.name] = values[use], target.target[use], wt
+        if track is not None:
+            full[r.name] = (values, use)
     check(
         len(raw) == 100
         and Counter(r.chrom for r in regions if r.name in raw)
@@ -88,7 +91,7 @@ def score(regions):
         x, y, w = [np.concatenate([raw[r][i] for r in train]) for i in range(3)]
         weight = w * len(y) / len(train)
         out = {r: dict(window=r, chrom=chrom) for r in test}
-        for mode in MODELS:
+        for mode in models:
             idx = fields[mode]
             model = HistGradientBoostingRegressor(
                 max_iter=80,
@@ -102,7 +105,13 @@ def score(regions):
             model.fit(x[:, idx], y, sample_weight=weight)
             for key in test:
                 rows, truth, weights = raw[key]
-                p = np.clip(model.predict(rows[:, idx]), 0, 1)
+                if track is not None:
+                    whole, use = full[key]
+                    values = np.clip(model.predict(whole[:, idx]), 0, 1)
+                    track.setdefault(key, {})[mode] = values
+                    p = values[use]
+                else:
+                    p = np.clip(model.predict(rows[:, idx]), 0, 1)
                 out[key][mode] = study.brier(weights, truth, p)
             print(chrom, mode, "scored", len(test), "windows", flush=True)
         yield from out.values()
