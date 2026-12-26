@@ -9,7 +9,7 @@ from activation.extract import require
 from activation.tables import table
 from footprint_atlas import data, shapes, within_scan, link_evidence as links
 from .paired import encode, histogram
-from .reporters import RESULTS
+from . import RESULTS
 
 FAMILY = 397028
 LEAD = (882, 956)

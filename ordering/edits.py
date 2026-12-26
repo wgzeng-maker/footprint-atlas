@@ -10,7 +10,7 @@ from statistics import mean
 from activation.extract import require
 from activation.tables import encode, table
 from footprint_atlas import annotation as ann, data, shapes
-from .reporters import RESULTS
+from . import RESULTS
 
 FILE = RESULTS / "labels.csv.gz"
 SIZE = 742

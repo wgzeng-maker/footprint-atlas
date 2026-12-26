@@ -14,7 +14,7 @@ const pValue = x => x===0 ? 'below numerical precision' : Number(x.toPrecision(3
 const amount = (r,s) => (r[s+'_alt']-r[s+'_ref'])/64;
 const final = r => (amount(r,'first')+amount(r,'second'))/2;
 const pooled = states => states.slice(-2).reduce((a,b)=>a.map((x,i)=>x+b[i]));
-const names = {site:'One site',count:'Total count',pair:'Up to two sites',full:'All positions'};
+const names = {site:'One site',count:'Total count',pair:'Up to two sites',full:'Any increasing rule'};
 const byFamily = Object.keys(names);
 let doc, active, direction='more', family='pair';
 const passing = e => e.rules.some(r=>r.passed);

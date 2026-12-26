@@ -8,7 +8,8 @@ from statistics import mean
 from activation.extract import require
 from activation.tables import table
 from . import flanks as f
-from .reporters import RESULTS, METHODS, SAMPLES, TIMES, WIDTHS
+from . import RESULTS
+from .reporters import METHODS, SAMPLES, TIMES, WIDTHS
 
 
 def loss_limits(score, lo, hi):

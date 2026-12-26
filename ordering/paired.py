@@ -11,7 +11,7 @@ from activation.tables import table
 from footprint_atlas import annotation as ann, data, shapes, within_scan, resolution
 from footprint_atlas.dominance import upper_tail
 from . import edits
-from .reporters import RESULTS
+from . import RESULTS
 
 EVENT = Fraction(1, 8 * 20 * edits.SIZE)
 PAIR = Fraction(1, 2 * 20 * edits.SIZE)

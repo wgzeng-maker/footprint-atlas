@@ -3,6 +3,7 @@
 import base64
 import gzip
 import json
+from textwrap import fill
 
 from . import store
 from .link_evidence import gap, tipping
@@ -97,15 +98,20 @@ def detail(z):
         return
     print("Edited minus original, in percentage points. Early chooses the rule.")
     print(
-        "Family  Pick      Early   Check 1  Check 2    Later across ties   Flag  Definition"
+        "Family  Pick      Early   Check 1  Check 2    Later across ties   Flag    Unknown  Definition"
     )
     for r in z["rules"]:
         sign = 1 if r["direction"] == "more" else -1
         a, b = sorted((100 * sign * r["low"], 100 * sign * r["high"]))
         c, d = [100 * (r[k + "_alt"] - r[k + "_ref"]) / 64 for k in ("first", "second")]
+        total = sum(r["original_" + k] for k in ("yes", "no", "unknown"))
+        gap = f"{r['original_unknown']}/{total}" if total else "n/a"
         print(
-            f"{r['family']:<7} {r['direction']:<5} {sign * 100 * r['early']:+z8.1f} {c:+8.1f} {d:+8.1f}    {a:+z6.1f} to {b:+z6.1f}  {'yes' if r['passed'] else ' - ':>4}  {r['label']}"
+            f"{r['family']:<7} {r['direction']:<5} {sign * 100 * r['early']:+z8.1f} {c:+8.1f} {d:+8.1f}    {a:+z6.1f} to {b:+z6.1f}  {'yes' if r['passed'] else ' - ':>4} {gap:>10}  {r['label']}"
         )
+    print(
+        "Unknown counts original measured molecules whose missing calls could change the answer."
+    )
     print(
         "More and less are training directions. Ties cover equally good rules on pooled later rows."
     )
@@ -115,7 +121,62 @@ def detail(z):
             link_text(r["pair"], r["direction"].capitalize() + " choice. ")
 
 
-def display(doc, edit=None, window=None):
+def explain_rule(doc, row, choice):
+    print(
+        {
+            "demo": "Constructed example",
+            "archive": "Saved mouse predictions",
+            "input": "Supplied predictions",
+        }[doc["source"]]
+    )
+    inv = next(x for x in doc["inventory"] if x["window"] == row["window"])
+    print(row["edit"], "  Original measurements    Guard", doc["guard"], "bp")
+    if choice == "sites":
+        print("Offset   Use in comparison    Readable / total")
+        for p in inv["positions"]:
+            ratio = (
+                f"{p['calls']}/{inv['recorded']}" if p["calls"] is not None else "n/a"
+            )
+            print(f"{p['site']:6}   {p['why']:<18}   {ratio}")
+        print("Guard excludes positions close to any single edit in the region.")
+        print("Eligibility and reading coverage cannot establish protein identity.")
+        return
+    if not row["rules"]:
+        print("No common usable positions. The result is unresolved.")
+        return
+    sites = [p["site"] for p in inv["positions"] if p["why"] == "retained"]
+    print(
+        "Selected for",
+        "an increase" if choice == "more" else "a decrease",
+        "on the first predictions.",
+    )
+    for rule in row["rules"]:
+        if rule["direction"] != choice:
+            continue
+        print(f"  {rule['family']:6}   {rule['label']}")
+        if inv["recorded"]:
+            print(
+                f"    Original calls   {rule['original_yes']} yes   {rule['original_no']} no   {rule['original_unknown']} unresolved"
+            )
+        if rule["family"] == "full" and rule["masks"]:
+            print("    All positions in at least one numbered group must be protected.")
+            for i, word in enumerate(rule["masks"], 1):
+                mask = int(word, 16)
+                group = [
+                    p for j, p in enumerate(sites) if mask >> (len(sites) - 1 - j) & 1
+                ]
+                print(
+                    fill(
+                        " ".join(map(str, group)) or "always",
+                        width=78,
+                        initial_indent=f"    {i:3}    ",
+                        subsequent_indent=" " * 11,
+                    )
+                )
+    print("Rules were chosen on predictions. Coverage refers to original DNA only.")
+
+
+def display(doc, edit=None, window=None, explain=None):
     if edit and window:
         raise ValueError("Choose an edit or window")
     if doc["format"] != FORMAT:
@@ -127,6 +188,10 @@ def display(doc, edit=None, window=None):
     ]
     if not rows:
         raise ValueError("No matching label screen")
+    if explain:
+        if len(rows) != 1:
+            raise ValueError("Choose one edit for --explain")
+        return explain_rule(doc, rows[0], explain)
     source = {
         "archive": "Saved mouse model",
         "demo": "Constructed example",
@@ -169,8 +234,8 @@ def display(doc, edit=None, window=None):
     )
 
 
-def show(directory, edit=None, window=None):
+def show(directory, edit=None, window=None, explain=None):
     store.verify(directory)
     with gzip.open(directory / FILE, "rt", encoding="utf-8") as f:
         doc = json.load(f)
-    display(doc, edit, window)
+    display(doc, edit, window, explain)

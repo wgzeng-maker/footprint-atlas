@@ -527,6 +527,7 @@ def documents():
         ROOT / "quartets",
         ROOT / "triples",
         ROOT / "resolution",
+        ROOT / "ordering",
         ROOT / "shapes",
         ROOT / "field",
         ROOT / "orthogonal",

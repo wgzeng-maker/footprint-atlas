@@ -6,8 +6,10 @@ PYTHON ?= python3
 .PHONY: shapes-check shapes
 .PHONY: quartets-check quartets quartets-six triples-check triples triples-trees
 .PHONY: resolution resolution-check resolution-kernel
+.PHONY: ordering ordering-check ordering-edits ordering-reporters
 
 demo:
+	$(PYTHON) -S review.py order
 	$(PYTHON) -S review.py resolution
 	$(PYTHON) -S review.py triples
 	$(PYTHON) -S review.py quartets W22-G850C
@@ -23,7 +25,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -45,6 +47,39 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+ordering ordering-edits ordering-reporters: export OPENBLAS_NUM_THREADS=1
+ordering ordering-edits ordering-reporters: export MKL_NUM_THREADS=1
+ordering ordering-edits ordering-reporters: export OMP_NUM_THREADS=1
+ordering-check:
+	$(PYTHON) -S scripts/check_order.py
+	$(PYTHON) -S scripts/check_flanks.py
+	$(PYTHON) -S scripts/check_labels.py
+	$(PYTHON) -S scripts/order_figures.py
+	$(PYTHON) -S review.py order R01-G922C --pair 882 956 --max-opposing 22
+	$(PYTHON) -S review.py order reporters
+	$(PYTHON) -S -m footprint_atlas order --demo --rule '1|2' --threshold 2 --targets .5 .8 --max-opposing 1
+	$(PYTHON) -S scripts/check_order_panel.py
+
+ordering-edits: ordering-check
+	$(PYTHON) -m ordering.edits
+	$(PYTHON) -m ordering.paired
+	$(PYTHON) -m ordering.all_pairs
+	$(PYTHON) -m ordering.observed
+	$(PYTHON) -m ordering.application
+
+ordering-reporters:
+	$(PYTHON) -m unittest -q ordering.test_analysis
+	$(PYTHON) -m ordering.source
+	$(PYTHON) -m ordering.reporters
+	$(PYTHON) -m ordering.edges
+	$(PYTHON) -m ordering.levels
+	$(PYTHON) -m ordering.flank_source
+	$(PYTHON) -m ordering.flanks
+	$(PYTHON) -m ordering.swap
+	$(PYTHON) scripts/check_calibration.py
+
+ordering: ordering-edits ordering-reporters
 
 resolution resolution-check resolution-kernel: export OPENBLAS_NUM_THREADS=1
 resolution resolution-check resolution-kernel: export MKL_NUM_THREADS=1
@@ -256,10 +291,12 @@ reference:
 	$(PYTHON) -S reference/flanks.py
 	$(PYTHON) -S review.py masks
 
-reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes quartets triples resolution
+reproduce: audit replication human variants transfer hidden field reference workflow pairing association shapes quartets triples resolution ordering-edits
 	$(PYTHON) reliability/run.py --replay --networks
 
 figures:
+	$(PYTHON) -S scripts/order_figures.py --write
+	$(PYTHON) -m ordering.application --write
 	$(PYTHON) -S scripts/resolution_figures.py --write
 	$(PYTHON) -S scripts/quartets_figures.py --write
 	$(PYTHON) -S scripts/triples_figures.py --write

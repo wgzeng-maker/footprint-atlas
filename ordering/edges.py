@@ -10,7 +10,8 @@ from activation.extract import require
 from activation.tables import table
 from footprint_atlas import dominance as order
 from . import source
-from .reporters import RESULTS, METHODS, SAMPLES, TIMES, WIDTHS, read_edges, read_tf
+from . import RESULTS
+from .reporters import METHODS, SAMPLES, TIMES, WIDTHS, read_edges, read_tf
 
 VIEWS = ("count", "both", "individual")
 COVERS = ("both", "middle", "either")

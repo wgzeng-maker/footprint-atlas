@@ -43,7 +43,7 @@ def overview():
     info = fetch("families")
     for family, label in zip(
         view.FAMILIES,
-        ("One position", "Total threshold", "Up to two sites", "All positions"),
+        ("One position", "Total threshold", "Up to two sites", "Any increasing"),
         strict=True,
     ):
         a, b = (
@@ -54,6 +54,7 @@ def overview():
             f"{label:<18} {100 * float(a['discovery']):11.1f}   {100 * float(a['later']):6.1f}   {int(a['passed']):6}  {int(b['passed']):6}"
         )
     print("The first two columns concern rules selected for an increase.")
+    print("An increasing rule can only stay on or turn on when more positions are protected.")
     print("All 17 single-site flags were among the 19 found by the two-site screen.")
     print(
         "No edit passed in both directions. Edited sequences have no matching measurements."
@@ -162,7 +163,9 @@ def sensitivity(p, cap):
         print(f"  the most adverse possible gap is {float(worst) * 100:+.2f} points.")
 
 
-def show(key=None, pair=None, cap=None):
+def show(key=None, pair=None, cap=None, explain=None):
+    if explain:
+        return view.display(gallery(), edit=key, explain=explain)
     if (pair or cap is not None) and (not key or key == "reporters"):
         raise ValueError("Choose one full edit ID")
     if cap is not None and cap < 0:

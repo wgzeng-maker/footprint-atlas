@@ -8,7 +8,7 @@ from fractions import Fraction
 from activation.tables import table
 from activation.extract import require
 from footprint_atlas import link_evidence as links, cooccurrence
-from .reporters import RESULTS
+from . import RESULTS
 
 
 def expand(values):

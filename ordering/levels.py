@@ -10,7 +10,8 @@ from activation.tables import table
 from footprint_atlas import dominance as order
 from footprint_atlas import calibration
 from .edges import TARGETS, VIEWS, add_masks, rate, improves, numeric, tv_upper
-from .reporters import RESULTS, METHODS, SAMPLES, TIMES, WIDTHS, read_edges, read_tf
+from . import RESULTS
+from .reporters import METHODS, SAMPLES, TIMES, WIDTHS, read_edges, read_tf
 from . import source
 
 

@@ -126,7 +126,9 @@ def summary():
     trials = read("default/edits", "variants")
     considered = sum(r["status"] == "usable" for r in trials)
     print("How much does the choice of rule matter?")
-    print("  A rule using up to two sites flagged 19 simulated edits. One site found 17.")
+    print(
+        "  A rule using up to two sites flagged 19 simulated edits. One site found 17."
+    )
     print("  Try python3 -S review.py order R01-G922C --pair 882 956")
     print("\nWhat could the measurements resolve?")
     print("  In 236 human regions, only three balanced choices could pass the test.")
@@ -958,7 +960,19 @@ if __name__ == "__main__":
         type=int,
         help="With order and a full edit ID, limit the number of incomplete molecules opposing the observed pair sign",
     )
+    ap.add_argument(
+        "--explain",
+        choices=("sites", "more", "less"),
+        help="With order and an edit ID, show coverage at every site or all selected definitions",
+    )
     args = ap.parse_args()
+    if args.explain and (
+        args.view != "order"
+        or args.pair
+        or args.max_opposing is not None
+        or not args.key
+    ):
+        ap.error("Use --explain with order and an edit ID by itself")
     if args.max_opposing is not None and args.view != "order":
         ap.error("--max-opposing applies to order")
     if args.joint is not None and (
@@ -991,7 +1005,7 @@ if __name__ == "__main__":
         from ordering.terminal import show
 
         try:
-            show(args.key, args.pair, args.max_opposing)
+            show(args.key, args.pair, args.max_opposing, args.explain)
         except ValueError as e:
             ap.error(str(e))
     elif args.view == "resolution":

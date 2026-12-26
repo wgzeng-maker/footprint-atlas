@@ -355,6 +355,8 @@ def show(doc):
         print(k.upper())
         for name, row in rows.items():
             describe(name, row)
+    if doc["rules"]:
+        print("SUPPLIED RULES   Second minus first")
     for row in doc["rules"]:
         describe("Your rule", row)
     if "pair" in doc:
@@ -369,7 +371,7 @@ def show(doc):
                 print("   One conditioning group can be empty.")
             if x["worst"] is not None:
                 print(
-                    f"   Worst gap with at most {x['maximum']} opposing incomplete molecules   {points(x['worst'])} points"
+                    f"   Worst gap if at most {x['maximum']} of {x['missing']} incomplete calls oppose the sign   {points(x['worst'])} points"
                 )
             if x["required"] is not None:
                 what = "opposite" if x["sign"] > 0 else "matching"

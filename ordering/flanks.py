@@ -10,7 +10,8 @@ from scipy.optimize import lsq_linear
 
 from activation.extract import require
 from activation.tables import table
-from .reporters import RESULTS, SAMPLES, TIMES, WIDTHS, METHODS, read_tf
+from . import RESULTS
+from .reporters import SAMPLES, TIMES, WIDTHS, METHODS, read_tf
 from . import flank_source
 
 LAYOUTS = ("nearest", "shared")

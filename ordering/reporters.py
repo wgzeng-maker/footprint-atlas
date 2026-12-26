@@ -7,7 +7,6 @@ from fractions import Fraction
 from functools import lru_cache
 import hashlib
 from itertools import product
-from pathlib import Path
 import numpy as np
 
 from activation.extract import OUT as PANEL, require
@@ -16,7 +15,8 @@ from activation.tables import table
 from footprint_atlas import dominance as order
 from mixtures import partial, time_reads, matched
 
-RESULTS = Path(__file__).resolve().with_name("results")
+from . import RESULTS
+
 TIMES = (120, 480)
 WIDTHS = (5, 6, 7, 8)
 SAMPLES = (("main", 1), ("main", 2), ("control", 1), ("control", 2))

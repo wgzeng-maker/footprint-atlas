@@ -311,6 +311,11 @@ def parser():
     )
     p.add_argument("directory", type=Path)
     p.add_argument("edit", nargs="?")
+    p.add_argument(
+        "--explain",
+        choices=("sites", "more", "less"),
+        help="Labels report for one edit. Print position decisions or all selected definitions.",
+    )
     p.add_argument("--source", choices=["predicted", "measured"])
     p.add_argument("--pair", type=int, nargs=2, metavar=("A", "B"))
     p.add_argument("--site", type=int, help="Inspect one zero-based coordinate")
@@ -498,7 +503,9 @@ def main(argv=None):
                 or args.response
             ):
                 raise ValueError("Labels reports support an edit or --window")
-            label_view.show(args.directory, args.edit, args.window)
+            label_view.show(args.directory, args.edit, args.window, args.explain)
+        elif args.action == "show" and args.explain:
+            raise ValueError("--explain requires a labels report")
         elif args.action == "resolution":
             from . import resolution_cli
 
