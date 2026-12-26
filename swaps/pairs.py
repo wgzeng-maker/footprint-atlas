@@ -52,8 +52,8 @@ def expected(s, r):
     return set(product([s], LEVELS[s], [r], VIEWS, BACKGROUNDS, range(10)))
 
 
-def filename(s, r):
-    return f"{s}-{r}.csv.gz"
+def filename(s, r, t):
+    return f"{s}-{r}-{t}.csv.gz"
 
 
 @dataclass
@@ -145,13 +145,20 @@ class Panel:
         return self.subset((i, j))[0]
 
 
-def stored(s, r):
+def stored(s, r, minute=None):
     found = {}
-    for row in data(OUT / filename(s, r)):
-        k = key(row)
-        require(k not in found, "Duplicate design")
-        found[k] = Panel.unpack(row)
-    require(found.keys() == expected(s, r), "Unexpected sample panel")
+    if minute is not None:
+        require(minute in LEVELS[s], "Unexpected time point")
+    times = LEVELS[s] if minute is None else (minute,)
+    for t in times:
+        for row in data(OUT / filename(s, r, t)):
+            k = key(row)
+            require(k not in found and k[1] == t, "Duplicate or misfiled design")
+            found[k] = Panel.unpack(row)
+    require(
+        found.keys() == {k for k in expected(s, r) if k[1] in times},
+        "Unexpected sample panel",
+    )
     return found
 
 
@@ -160,7 +167,9 @@ def save(s, r, rows, write):
         {key(a) for a in rows} == expected(s, r) and len(rows) == len(expected(s, r)),
         "Incomplete replay",
     )
-    emit(filename(s, r), sorted(rows, key=key), write, OUT)
+    for t in LEVELS[s]:
+        subset = [z for z in rows if key(z)[1] == t]
+        emit(filename(s, r, t), sorted(subset, key=key), write, OUT)
 
 
 def load():

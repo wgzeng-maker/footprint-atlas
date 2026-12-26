@@ -112,7 +112,7 @@ def main():
         print(row["run"], len(block), "design views", flush=True)
         if a.run:
             tag = (row["series"], int(row["rep"]))
-            saved = pairs.stored(*tag)
+            saved = pairs.stored(*tag, minute=int(row["minute"]))
             require(
                 all(pairs.Panel.unpack(z).same(saved[pairs.key(z)]) for z in block),
                 "Single library differs",
