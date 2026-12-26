@@ -17,14 +17,24 @@ async function verify(browser,file) {
   const size = await page.evaluate(()=>doc.panels.length);
   if(size===1484){
     const records=await page.evaluate(()=>{
-      const rounded=x=>Number(x.toFixed(8));
-      return doc.panels.map(({window,edit,base,band,triples,tied,example:e})=>[
-        edit+' '+band,window,base,triples,tied,e.sites,e.direction,e.repeat,e.support,
-        rounded(e.bound),rounded(e.minimum),e.tails.map(rounded),e.rank.map(rounded),
-        e.original,e.edited,e.observed.table,e.observed.complete,e.observed.n
-      ]).sort((a,b)=>a[0].localeCompare(b[0]));
+      return doc.panels.map(({window,edit,base,band,triples,tied,example:e})=>({
+        key:edit+' '+band,
+        exact:[window,base,triples,tied,e.sites,e.direction,e.repeat,e.support,
+          e.original,e.edited,e.observed.table,e.observed.complete,e.observed.n,
+          e.rank.map(sign),e.tails.map(prob),e.minimum<=.05/doc.tests,e.bound<=.05/doc.tests],
+        scores:[e.bound,e.minimum,...e.tails,...e.rank]
+      })).sort((a,b)=>a.key.localeCompare(b.key));
     });
-    if(archive)assert.deepEqual(records,archive,'Gallery differs from the installed screen');
+    if(archive)records.forEach(({key,exact,scores},i)=>{
+      assert.equal(key,archive[i].key);
+      assert.deepEqual(exact,archive[i].exact,'Counts or displayed results differ at '+key);
+      // The gallery reads 12-significant-digit CSV scores. Compare distances
+      // directly so rounding near the middle of a decimal bin is harmless.
+      scores.forEach((v,j)=>{
+        const u=archive[i].scores[j];
+        assert(Math.abs(u-v)<=6e-12*Math.max(Math.abs(u),Math.abs(v)),'Score differs at '+key);
+      });
+    });
     archive=records;
   }
   const text = id=>page.locator('#'+id).innerText();
