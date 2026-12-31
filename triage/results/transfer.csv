@@ -1,0 +1,4 @@
+choice,siblings,flagged,both,shared,opposite,quiet,quiet_flagged,no_flag,no_flag_but_sibling
+first,236,27,18,17,0,160,4,206,9
+alpha,236,29,18,16,0,153,3,208,11
+uniform,236,28.833333,18.333333,16.666667,0,157,4.333333,207.166667,10.500000
