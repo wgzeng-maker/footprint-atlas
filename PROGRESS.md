@@ -2,7 +2,17 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 26 December 2026 · Which edits share a readout?
+## Current review · 31 December 2026 · Can the other DNA versions fill a gap?
+
+**Use a simple estimate first.** If we know how often each site is unmarked, can we predict how often both are unmarked on the same molecule? Combining several sequences can rule out answers that all separate comparisons allow. The extra mathematical restriction rarely helped on these data. [Results and figure](series/README.md) · [Proof and counterexample](series/PROOF.md)
+
+* Across 72 reporter replacements the extra restriction narrowed ten ranges. The measured overlap fell outside the shared range in 18 comparisons. Grouping the training versions by motif state gave smaller mean absolute errors in all four primary samples.
+* When forecasting the **change** with both versions hidden, the motif rule beat both a pooled estimate and a linear trend in both directions in 21 of 24 settings. Requiring it to beat the nearest sequences too left nine. The design links local motif state with total motif count.
+* In the ten mouse regions with many edits, averaging the estimated pairing across versions beat the shared ranking in both directions. All methods had access to the edited marginal rates. This cannot decide which edits we can afford to leave unsimulated.
+
+`python3 -S review.py series B1-2` walks through four reporter comparisons. `python3 -S review.py series W50-C1093A` shows a simulated case with all changes at one nucleotide held out.
+
+## 26 December 2026 · Which edits share a readout?
 
 **Keep the network as an inspection tool.** It traces each selected pair back to the individual rates, the four possible patterns and the missing readings. Avoid interpreting an edit-to-pair line as a physical interaction. [Open the study](movement/README.md) · [Inspect one group](movement/counts.svg) · [Check the proof](movement/PROOF.md)
 

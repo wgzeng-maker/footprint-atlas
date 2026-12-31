@@ -11,6 +11,7 @@ PYTHON ?= python3
 .PHONY: combinations-check combinations combinations-recount
 .PHONY: evidence-check evidence-reporters evidence-mouse evidence
 .PHONY: changes-check changes
+.PHONY: series-check series
 
 demo:
 	$(PYTHON) -S review.py swaps
@@ -33,7 +34,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check changes-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check changes-check series-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -55,6 +56,25 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+series-check:
+	$(PYTHON) -S -m unittest -q series.test_series.Ranks series.test_series.Holdout
+	$(PYTHON) -S -m series.study
+	$(PYTHON) -S -m series.sensitivity
+	$(PYTHON) -S -m series.mouse
+	$(PYTHON) -S -m series.audit
+	$(PYTHON) -S -m series.findings
+	$(PYTHON) -S scripts/series_figure.py
+	$(PYTHON) -S review.py series
+	$(PYTHON) -S review.py series B1-2
+	$(PYTHON) -S review.py series W50-C1093A
+	$(PYTHON) -S review.py series R00-A725C
+
+series: series-check
+	$(PYTHON) -m unittest -q series.test_series.Solver
+	$(PYTHON) -m series.study --refit
+	$(PYTHON) -m series.sensitivity --refit
+	$(PYTHON) -m series.mouse --refit
 
 changes-check:
 	$(PYTHON) -S -m movement.audit

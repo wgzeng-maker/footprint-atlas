@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="544" viewBox="0 0 1120 544" role="img">
+<title>A narrower range misses the measured overlap</title><desc>Of 2631 reads with both sites readable, 2416 were unmarked on the left, 2321 on the right and 2212 at both positions. Nine other DNA versions narrow the range too far.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="544.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="40.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">HUMAN REPORTERS     /     BACKGROUND 1     /     BLOCK 2     /     8 HOURS</text>
+<text x="42.0" y="91.0" fill="#152D42" font-size="34" font-weight="700" text-anchor="start">How often are both sites unmarked?</text>
+<text x="43.0" y="128.0" fill="#152D42" font-size="21" font-weight="400" text-anchor="start">Out of 2,631 readable records, 2,416 were unmarked on the left and 2,321 on the right.</text>
+<text x="43.0" y="159.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">We kept those two counts and hid how many records belonged to both groups.</text>
+<rect x="40.0" y="182.0" width="1040.0" height="274.0" fill="#F4F7F8" rx="14"/>
+<line x1="335.0" y1="245.0" x2="335.0" y2="404.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="335.0" y="434.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">80%</text>
+<line x1="479.0" y1="245.0" x2="479.0" y2="404.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="479.0" y="434.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">82%</text>
+<line x1="623.0" y1="245.0" x2="623.0" y2="404.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="623.0" y="434.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">84%</text>
+<line x1="767.0" y1="245.0" x2="767.0" y2="404.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="767.0" y="434.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">86%</text>
+<line x1="911.0" y1="245.0" x2="911.0" y2="404.0" stroke="#D7E1E6" stroke-width="1"/>
+<text x="911.0" y="434.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="middle">88%</text>
+<text x="628.4" y="222.0" fill="#BB472E" font-size="20" font-weight="700" text-anchor="middle">Measured    2,212 of 2,631    (84.07%)</text>
+<text x="62.0" y="273.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Two site counts</text>
+<text x="62.0" y="301.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">80.05% to 88.22%</text>
+<rect x="338.3" y="266.0" width="588.4" height="20.0" fill="#2858A3" rx="8"/>
+<circle cx="338.3" cy="276.0" r="4.0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<circle cx="926.7" cy="276.0" r="4.0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<text x="62.0" y="365.0" fill="#152D42" font-size="21" font-weight="700" text-anchor="start">Add nine versions</text>
+<text x="62.0" y="393.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">81.96% to 83.42%</text>
+<rect x="476.4" y="358.0" width="104.8" height="20.0" fill="#00766C" rx="8"/>
+<circle cx="476.4" cy="368.0" r="4.0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<circle cx="581.2" cy="368.0" r="4.0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<line x1="628.4" y1="235.0" x2="628.4" y2="400.0" stroke="#BB472E" stroke-width="3"/>
+<circle cx="628.4" cy="276.0" r="8.0" fill="#BB472E" stroke="#FFFFFF" stroke-width="1.6"/>
+<circle cx="628.4" cy="368.0" r="8.0" fill="#BB472E" stroke="#FFFFFF" stroke-width="1.6"/>
+<text x="43.0" y="493.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">The smaller range missed the measured overlap in 18 of 72 comparisons.</text>
+<text x="43.0" y="523.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">One example from the second main sample. Missing readings are excluded from these counts.</text>
+</g>
+</svg>

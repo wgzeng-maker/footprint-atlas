@@ -902,6 +902,7 @@ if __name__ == "__main__":
             "order",
             "patches",
             "changes",
+            "series",
             "recheck",
             "swaps",
             "reuse",
@@ -1011,7 +1012,14 @@ if __name__ == "__main__":
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "changes":
+    if args.view == "series":
+        from series.terminal import show
+
+        try:
+            show(args.key)
+        except ValueError as e:
+            ap.error(str(e))
+    elif args.view == "changes":
         from footprint_atlas.changes import show
         from movement.mouse import read
         from movement.reporters import summary

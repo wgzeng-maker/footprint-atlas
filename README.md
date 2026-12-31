@@ -16,6 +16,8 @@ The network shows **which positions were chosen to read out each edit**. Several
 
 **What did a simpler explanation account for?** Of 42 single edits that needed pairing to establish a repeated shift, 40 fit a model of separate one-way changes at the two positions in both checks. The other two fit in one check. The predictions can reveal a change inside a group without establishing a change in how two proteins interact. [An example in 64 molecules](movement/README.md#start-with-a-single-comparison) · [Math and checks](movement/PROOF.md)
 
+**Can other DNA versions predict the overlap?** We hid the fraction of molecules unmarked at both positions and supplied the two individual percentages. In the measured reporter panel, grouping by whether a motif was intact gave smaller average errors than requiring one ranking across all versions. [See the hidden count](series/README.md) · [Mouse comparison](series/README.md#what-happened-with-the-mouse-edits)
+
 ## What do we learn by keeping two marks on the same molecule?
 
 Imagine two DNA positions. We know how often each looks protected. **Among molecules protected on the left, how often is the right side also protected?** The individual percentages can leave this question wide open.
@@ -155,6 +157,8 @@ From the repository root, Python 3.12 alone can read the evidence. These command
 python3 -S review.py changes
 python3 -S review.py changes W50-C1093A
 python3 -S review.py changes reporters
+python3 -S review.py series
+python3 -S review.py series B1-2
 python3 -S review.py recheck measured
 python3 -S review.py recheck R01-A976T
 python3 -S review.py swaps

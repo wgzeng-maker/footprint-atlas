@@ -6,6 +6,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Replay the [cross-version comparisons](#several-versions-of-one-sequence), 5,610 certificates and held-out errors | `make series-check` | Python standard library |
+| Also solve every cross-version optimization afresh and verify the results | `make series` | NumPy and SciPy |
 | Verify the [shared readouts](#shared-readouts), exact matching, network and figures | `make changes-check` | Python standard library |
 | Also rebuild the full prediction scan and test small exhaustive examples | `make changes` | NumPy |
 | Check the [molecule-level evidence](#evidence-from-paired-readings), counts, reports and independent recounts | `make evidence-check` | Python standard library |
@@ -75,6 +77,12 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Several versions of one sequence
+
+`make series-check` verifies the [joint constraints](../series/PROOF.md), held-out outcomes, original library projections, controls and figure using exact certificates and Python alone. `make series` also needs the [scientific dependencies](../pairing/requirements.txt). It solves the optimization problems again with HiGHS and compares the results. Different optimal grids are allowed. The terms in the objective and the reported decisions must agree.
+
+The [primary plan](../series/PLAN.md), [read sensitivity checks](../series/ADDITIONAL.md) and [mouse extension](../series/MOUSE.md) record the order of decisions. The complete local inputs are the existing reporter ledgers under `swaps/results`, the [pilot selection](../recheck/results/edits.csv.gz) and the [stored mouse draws](../variants/draws.csv.gz). No model weights or network connection are needed.
 
 ## Shared readouts
 
