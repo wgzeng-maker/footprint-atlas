@@ -11,7 +11,7 @@ from footprint_atlas import coupling, fixed_marks, thresholds
 from patches.tables import emit, require
 from reuse.audit import estimate
 from .certify import Ledger
-from .grid import Point, envelope, free, pair_error
+from .grid import Point, chain, envelope, free, pair_error
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results"
@@ -70,11 +70,15 @@ def dec(v):
 
 def summarize(key, versions, ledger):
     out = {}
+    required = {}
     for label, fixed in (("complete", False), ("fixed", True)):
         points = [point(h, fixed) for h in versions]
         cheap = pair_error(points)
         exact = ledger.value(key + "-" + label, points)
         require(exact >= cheap, "Missed two-point restriction")
+        if chain([p.rates for p in points]):
+            require(cheap == exact, "Extra fit error on a monotone path")
+        required[label] = cheap
         out.update(
             {
                 label + "_pairs": dec(cheap),
@@ -91,7 +95,7 @@ def summarize(key, versions, ledger):
         worst_forced=dec(max(map(abs, direct))),
     )
     require(
-        F(out["worst_forced"]) <= 2 * F(out["fixed_pairs"]) + F(2, 10**12),
+        max(map(abs, direct)) <= 2 * required["fixed"],
         "Missed direct exception",
     )
     return out
@@ -110,6 +114,8 @@ def ranges(key, points, previous, rates, ledger):
         "pairs": envelope(points, rates, pad),
         "shared": shared,
     }
+    if chain([rates] + [p.rates for p in points]):
+        require(shared == intervals["pairs"], "Extra constraint on a monotone path")
     for i, j in (
         ("previous", "previous_pad"),
         ("previous_pad", "free"),

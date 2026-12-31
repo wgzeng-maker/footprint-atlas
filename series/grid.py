@@ -47,6 +47,7 @@ def gain(x, y):
 
 def pair_error(points):
     """Minimal common relaxation using only two-point constraints."""
+    require(bool(points), "Need at least one point")
     return (
         max(
             ZERO,
@@ -56,6 +57,15 @@ def pair_error(points):
         )
         / 2
     )
+
+
+def chain(rates):
+    """Can we put both sets of frequencies in monotone order at once?"""
+    for sign in (1, -1):
+        ordered = sorted((x, sign * y) for x, y in rates)
+        if all(p[1] <= q[1] for p, q in zip(ordered, ordered[1:])):
+            return True
+    return False
 
 
 def envelope(points, target, error):
