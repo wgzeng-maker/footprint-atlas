@@ -1,0 +1,9 @@
+group,stage,display_only,hits,targets,sites,original,edited,either,both,each_both,independent,opposite,direction_sites,target_sites,target_both
+R,checks,0,3437,94,14,40,266,23,3094,2301,1374,3,52,3,65
+R,checks,1,144,94,2,0,10,1,131,99,31,1,3,2,82
+R,extra,0,2019,51,44,35,417,129,1394,1394,1505,0,154,6,31
+R,extra,1,67,37,3,0,14,0,50,50,46,0,3,3,23
+W,checks,0,9920,70,670,346,1784,390,6730,3973,6125,47,1276,13,28
+W,checks,1,70,70,1,3,9,0,57,46,28,0,1,1,57
+W,extra,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+W,extra,1,0,0,0,0,0,0,0,0,0,0,0,0,0
