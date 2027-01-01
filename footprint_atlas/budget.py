@@ -56,32 +56,6 @@ class Options:
         return 64 if self.unit == "base" or self.panel != "input" else 16
 
 
-def _groups(w):
-    by = defaultdict(list)
-    for t, ps in sorted(w.edits.items()):
-        if len(ps) == 1:
-            by[int(ps[0])].append(t)
-    for site, tags in sorted(by.items()):
-        if not w.archive_original:
-            alleles = [w.alleles.get(k) for k in tags]
-            check(
-                all(
-                    z
-                    and len(z) == 1
-                    and z[0][0] == site
-                    and z[0][1] in ("A", "C", "G", "T")
-                    for z in alleles
-                ),
-                "Unverified substitution",
-            )
-            check(
-                len({z[0][1] for z in alleles}) == len(alleles),
-                "Duplicate alternative. Keep replicates separate",
-            )
-        check(len(tags) <= 3, "More than three alternatives at one base")
-        yield site, tags
-
-
 def _rows(w, tag, sites, sl):
     return [
         w.predictions[k][sl][:, np.searchsorted(w.positions[k], sites)]
@@ -177,7 +151,7 @@ def plan(blocks, cfg):
     records = []
     units = []
     for w in blocks:
-        for site, tags in _groups(w):
+        for site, tags in letter_scan.single_groups(w):
             g = [
                 _trial(w, site, t, tags if cfg.unit == "base" else [t], cfg)
                 for t in tags
@@ -391,7 +365,7 @@ def letter_map(blocks, plan, replay):
     panels = []
     for w in blocks:
         take = set()
-        for site, tags in _groups(w):
+        for site, tags in letter_scan.single_groups(w):
             decision = groups[w.name, site][0]["decision"]
             if decision in ("audit", "priority") or (replay and decision == "defer"):
                 take.update(["WT", *tags])

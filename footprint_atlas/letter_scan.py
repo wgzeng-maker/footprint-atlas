@@ -123,7 +123,7 @@ def grid(w, site, tags, guard):
     return good, omissions, changed
 
 
-def scan(w, site, tags, doc):
+def verify_substitutions(w, site, tags):
     if not w.archive_original:
         variants = [w.alleles.get(t) for t in tags]
         check(
@@ -141,6 +141,21 @@ def scan(w, site, tags, doc):
             f"Duplicated alternative at {w.name} {site}. Keep replicates separate",
         )
     check(1 <= len(tags) <= 3, "Expected one through three alternatives at a base")
+
+
+def single_groups(w):
+    """Group substitutions at one base, validating before scoring or selection."""
+    by = defaultdict(list)
+    for tag, changed in sorted(w.edits.items()):
+        if len(changed) == 1:
+            by[int(changed[0])].append(tag)
+    for site, tags in sorted(by.items()):
+        verify_substitutions(w, site, tags)
+        yield site, tags
+
+
+def scan(w, site, tags, doc):
+    verify_substitutions(w, site, tags)
     versions = ["WT"] + tags
     sites, excluded, changed = grid(w, site, versions, doc["guard"])
     measured = doc["source"] == "measured"

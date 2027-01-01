@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Readout network · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#detail">Skip to selected edit</a>
+<header><div class="frame header">
+<b><svg width="30" height="27" viewBox="0 0 35 30" aria-hidden="true"><path d="M1 7H34M1 23H34" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" fill="#183449" stroke-width="2"><circle cx="11" cy="7" r="5"/><circle cx="24" cy="23" r="5"/></g><g fill="#92e3cf"><circle cx="24" cy="7" r="4"/><circle cx="11" cy="23" r="4"/></g></svg>Footprint Atlas</b>
+<span id="origin">Predicted edits · Offline</span></div></header>
+<main class="frame">
+<h1>Which edits share a readout?</h1>
+<p class="intro">Each column is a pair of DNA positions. They agree when both look accessible or both look protected on one predicted molecule.</p>
+<p class="alert" id="error" role="alert" hidden></p>
+<noscript>Enable JavaScript for this local viewer or read the count tables in the terminal.</noscript>
+<section class="tools">
+<label>Region<select id="region"></select></label>
+<label>Show<select id="filter"><option value="hits">Edits with a flag</option><option value="all">All substitutions</option><option value="checks">With extra predictions</option><option value="outside">Extra support off map</option><option value="gaps">Unresolved or skipped</option></select></label>
+<label>Find an edit<input type="search" id="search" placeholder="Region or edit ID" autocomplete="off"></label>
+<div><span id="totals"></span><button id="reset">Reset</button></div>
+</section>
+<div id="layout">
+<section class="card">
+<div class="padded heading">
+<div class="eyebrow" id="name"></div>
+<h2 id="count"></h2>
+<p id="explain"></p>
+<div id="key"><span><b class="mark pos">+</b> More agreement</span><span><b class="mark neg">−</b> Less agreement</span></div>
+</div>
+<div id="grid" role="region" aria-label="Edit by readout network" tabindex="0"></div>
+<div class="padded legend"><p id="guide"></p><p id="narrow"></p></div>
+</section>
+<section class="card" id="detail" tabindex="-1">
+<div class="padded">
+<div id="empty" hidden>No edits in this view. Change the filter or region.</div>
+<div id="readout">
+<div class="eyebrow" id="index"></div>
+<h2 id="edit"></h2>
+<p id="inventory"></p>
+<div id="data">
+<label class="pick">Readout pair <select id="links"></select></label>
+<p id="role"></p>
+<div id="outside"></div>
+<details id="manual"><summary>Inspect any two retained positions</summary>
+<div class="choose"><label>Left <select id="left"></select></label><label>Right <select id="right"></select></label><button id="apply">Inspect</button></div>
+<p id="invalid" role="status"></p>
+</details>
+<div id="evidence" aria-live="polite">
+<div class="title"><h3 id="pair"></h3><span id="grade"></span></div>
+<div id="steps" aria-label="Agreement change for each batch"></div>
+<p id="result"></p>
+<div id="picture"></div>
+<div id="calls"></div>
+<div id="inside"></div>
+<div id="totalsOnly">
+<b>What if we kept just the site percentages?</b>
+<p id="range"></p>
+<p id="verdict"></p>
+<details><summary>How to read this comparison</summary>
+<p>Keep the percentage at each position and allow all ways to pair calls on a molecule. The range gives the extremes possible for this batch, including any missing calls. It is not a confidence interval.</p>
+<p id="guess"></p>
+</details></div>
+<div class="notice" id="observed"></div>
+</div>
+</div>
+<details id="coverage"><summary>Which sites did we keep?</summary><p id="sites"></p><p id="excluded"></p></details>
+</div>
+</div>
+</section>
+</div>
+<details class="bottom"><summary>What survives in the short display?</summary>
+<p>The full scan happens first. For every edit, we keep an example of each direction that reached the cutoff in both batches. A single pair can show a change for several edits. The total number of displayed pairs is minimized separately in each region when an exact solution is available.</p>
+<p>Required pairs occur in every minimum display. If there are ties, the viewer favors the set with more original molecules readable across the displayed pairs. A molecule can contribute to several pairs. Coordinate order breaks remaining ties. Another choice may need several columns to change together.</p>
+<p id="method"></p>
+<p>Both batches were searched for these patterns. The cutoff is descriptive. Changing the number of readable positions changes the chances of finding a flag. The links do not establish protein identity, physical interactions or transitions over time.</p>
+</details>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="payload">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

@@ -57,3 +57,14 @@ def product(h):
     a, b, c, d = h[:4]
     n = sum(h)
     return F((a + b) * (a + c) + (c + d) * (b + d), n * n)
+
+
+def assess(original, edited, direction, points):
+    """One batch. Report what survives discarding co-occurrence, plus a model estimate."""
+    r = ranges(original, edited)
+    a, b = product(original), product(edited)
+    return (
+        r["sites"],
+        sufficient([r], direction, points) if direction else "",
+        None if a is None or b is None else b - a,
+    )

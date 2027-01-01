@@ -276,7 +276,15 @@ def run(args):
     if args.out:
         with store.transaction(args.out) as stage:
             dump(stage, doc, network)
+            if "checks" in doc:
+                from . import compact_scan, compact_report
+
+                compact_report.save(
+                    stage / "compact", compact_scan.screen(blocks, plan=plan)
+                )
         store.verify(args.out)
         print("Saved and verified", args.out)
         if network:
             print("Funded letter map", args.out / "letters" / "explore.html")
+        if "checks" in doc:
+            print("Funded readout network", args.out / "compact" / "network.html")

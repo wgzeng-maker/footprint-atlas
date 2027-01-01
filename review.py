@@ -905,6 +905,7 @@ if __name__ == "__main__":
             "series",
             "letters",
             "triage",
+            "compact",
             "recheck",
             "swaps",
             "reuse",
@@ -1005,16 +1006,23 @@ if __name__ == "__main__":
     if args.group and (args.view != "edit" or not args.key or args.results):
         ap.error("Use --group with an archived edit")
     if args.pair and (
-        args.view not in {"hidden", "association", "links", "order", "letters"} or not args.key
+        args.view not in {"hidden", "association", "links", "order", "letters", "compact"} or not args.key
     ):
         ap.error(
-            "Use --pair with letters and a base, association, order or hidden and an edit ID, or links and a window"
+            "Use --pair with letters and a base, compact, association, order or hidden and an edit ID, or links and a window"
         )
     if args.results and args.view not in {"edit", "window"}:
         ap.error("Use --results with the edit or window view")
     if args.view != "pattern" and (args.threshold or args.radius):
         ap.error("Use threshold and radius with the pattern view")
-    if args.view == "triage":
+    if args.view == "compact":
+        from compact.terminal import show
+
+        try:
+            show(args.key, args.pair)
+        except (ValueError, OSError) as e:
+            ap.error(str(e))
+    elif args.view == "triage":
         from triage.terminal import show
 
         try:

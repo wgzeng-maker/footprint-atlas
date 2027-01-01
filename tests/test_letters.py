@@ -74,6 +74,44 @@ def complete(calls):
     return list(product(*[("0", "1") if x == "x" else (x,) for x in calls]))
 
 
+def native_panel(src, mapping):
+    with h5py.File(src, "w") as f:
+        samples = panel()["windows"][0]["samples"]
+        ids = [f"private-id{i}" for i in range(3)]
+        f.attrs.update(
+            dict(
+                schema="smfnet.samples",
+                schema_version=2,
+                assay_type="cg_gc_accessibility",
+                num_regions=3,
+            )
+        )
+        f.create_dataset(
+            "region_ids", data=np.array(ids, dtype=h5py.string_dtype("utf-8"))
+        )
+        lines = ["window\tversion\tregion_id"]
+        for i, (t, s) in enumerate(samples.items()):
+            z = f.create_group(f"regions/{i:08d}")
+            z.attrs.update(
+                dict(
+                    window_start=127,
+                    model_input_length=32,
+                    model_output_offset=4,
+                    region_id=ids[i],
+                )
+            )
+            z.create_dataset(
+                "dna", data=np.array(["ACGT".index(k) for k in s["dna"]], np.int8)
+            )
+            z.create_dataset("predicted/positions", data=np.array([1, 5, 9], np.int32))
+            z.create_dataset(
+                "predicted/smf",
+                data=np.array([list(map(int, x)) for x in s["model"]], np.int8),
+            )
+            lines.append(f"tiny\t{t}\t{ids[i]}")
+        mapping.write_text("\n".join(lines) + "\n")
+
+
 class Limits(unittest.TestCase):
     def test_all_three_row_masks(self):
         # Try every completion, then all ways of reconnecting the two columns.
@@ -329,43 +367,7 @@ class Screen(unittest.TestCase):
     def test_native(self):
         src = self.root / "private.h5"
         mapping = self.root / "samples.tsv"
-        with h5py.File(src, "w") as f:
-            samples = panel()["windows"][0]["samples"]
-            ids = [f"private-id{i}" for i in range(3)]
-            f.attrs.update(
-                dict(
-                    schema="smfnet.samples",
-                    schema_version=2,
-                    assay_type="cg_gc_accessibility",
-                    num_regions=3,
-                )
-            )
-            f.create_dataset(
-                "region_ids", data=np.array(ids, dtype=h5py.string_dtype("utf-8"))
-            )
-            lines = ["window\tversion\tregion_id"]
-            for i, (t, s) in enumerate(samples.items()):
-                z = f.create_group(f"regions/{i:08d}")
-                z.attrs.update(
-                    dict(
-                        window_start=127,
-                        model_input_length=32,
-                        model_output_offset=4,
-                        region_id=ids[i],
-                    )
-                )
-                z.create_dataset(
-                    "dna", data=np.array(["ACGT".index(k) for k in s["dna"]], np.int8)
-                )
-                z.create_dataset(
-                    "predicted/positions", data=np.array([1, 5, 9], np.int32)
-                )
-                z.create_dataset(
-                    "predicted/smf",
-                    data=np.array([list(map(int, x)) for x in s["model"]], np.int8),
-                )
-                lines.append(f"tiny\t{t}\t{ids[i]}")
-            mapping.write_text("\n".join(lines) + "\n")
+        native_panel(src, mapping)
         out = self.root / "test"
         run(
             "letters", "--input", src, "--map", mapping, "--out", out, "--batch-size", 4

@@ -400,7 +400,7 @@ def parser():
     within_parser(commands)
     triples_parser(commands)
     from . import resolution_cli, order_cli, patch_cli, combination_cli, coupling_cli
-    from . import letter_cli, budget_cli
+    from . import letter_cli, budget_cli, compact_cli
 
     coupling_cli.add(commands)
     resolution_cli.add(commands)
@@ -409,6 +409,7 @@ def parser():
     combination_cli.add(commands)
     letter_cli.add(commands)
     budget_cli.add(commands)
+    compact_cli.add(commands)
     p = commands.add_parser(
         "labels",
         allow_abbrev=False,
@@ -520,6 +521,14 @@ def main(argv=None):
                 )
             doc = changes.document(store.read_report(args.directory))
             changes.show(doc, args.edit, args.window)
+        elif args.action == "compact":
+            from . import compact_cli
+
+            compact_cli.run(args)
+        elif args.action == "show" and (args.directory / "compact.json.gz").is_file():
+            from . import compact_cli
+
+            compact_cli.reload(args)
         elif args.action == "budget":
             from . import budget_cli
 

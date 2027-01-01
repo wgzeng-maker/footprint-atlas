@@ -15,11 +15,15 @@ def render(payload, view="view"):
         "coupling",
         "changes",
         "letters",
+        "compact",
     ):
         raise ValueError("Unknown report type")
     folder = Path(__file__).parent
     template = (folder / (view + ".html")).read_text(encoding="utf-8")
     script = (folder / (view + ".js")).read_text(encoding="utf-8")
+    if view in {"letters", "compact"}:
+        shared = (folder / "count_reader.js").read_text(encoding="utf-8")
+        script = script.replace("/*@@COUNT_READER@@*/\n", shared)
     styles = (folder / (view + ".css")).read_text(encoding="utf-8")
     script_hash = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     safe = (

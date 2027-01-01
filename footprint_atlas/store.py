@@ -56,6 +56,7 @@ def verify(base):
                 "labels.json.gz",
                 "combinations.json.gz",
                 "letters.json.gz",
+                "compact.json.gz",
                 "budget.json",
                 "coupling.json.gz",
             }
