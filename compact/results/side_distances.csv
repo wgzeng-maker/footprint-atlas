@@ -1,0 +1,17 @@
+rule,method,edits,any,retained,survive,repeated,regions,distinct,concordant,forced,distinct_forced
+default,pairs,101,101,101,14,14,2,7,14,4,2
+default,sites,101,101,101,2,2,1,1,2,0,0
+guard10,pairs,101,101,88,7,13,2,6,13,0,0
+guard10,sites,101,101,91,2,2,1,1,2,0,0
+guard20,pairs,101,101,69,6,12,2,5,12,0,0
+guard20,sites,101,101,73,2,2,1,1,2,0,0
+guard50,pairs,101,101,30,0,0,0,0,0,0,0
+guard50,sites,101,101,32,0,0,0,0,0,0,0
+spaced,pairs,101,101,84,6,14,2,7,11,0,0
+spaced,sites,101,101,73,2,2,1,1,2,0,0
+calls20,pairs,101,101,101,14,14,2,7,14,4,2
+calls20,sites,101,101,101,2,2,1,1,2,0,0
+calls50,pairs,101,101,100,14,14,2,7,14,4,2
+calls50,sites,101,101,101,2,2,1,1,2,0,0
+calls100,pairs,101,100,41,7,16,2,5,16,1,1
+calls100,sites,101,100,48,2,8,2,2,8,0,0
