@@ -181,6 +181,19 @@ def region(w, opts, more, plan):
     )
     check(all(chosen & v for v in needs.values()), "Display omitted a direction")
     for r in region["edits"]:
+        # Secondary optimization over the whole display can still sacrifice
+        # readability on a particular direction. Keep those alternatives visible.
+        if quality:
+            for sign in (1, -1):
+                options = needs.get((r["edit"], sign))
+                if not options:
+                    continue
+                best = min(options, key=lambda p: (-quality[p], p))
+                shown = max(quality[p] for p in options & chosen)
+                if quality[best] > shown:
+                    r.setdefault("readable", []).append(
+                        [*best, sign, quality[best], shown]
+                    )
         if r["uncertain"]:
             r["ambiguous"] = [
                 p

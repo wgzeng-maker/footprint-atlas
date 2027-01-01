@@ -19,7 +19,7 @@
 <noscript>Enable JavaScript for this local viewer or read the count tables in the terminal.</noscript>
 <section class="tools">
 <label>Region<select id="region"></select></label>
-<label>Show<select id="filter"><option value="hits">Edits with a flag</option><option value="all">All substitutions</option><option value="checks">With extra predictions</option><option value="outside">Extra support off map</option><option value="gaps">Unresolved or skipped</option></select></label>
+<label>Show<select id="filter"><option value="hits">Edits with a flag</option><option value="all">All substitutions</option><option value="checks">With extra predictions</option><option value="outside">Extra support off map</option><option value="readable">Better coverage off map</option><option value="gaps">Unresolved or skipped</option></select></label>
 <label>Find an edit<input type="search" id="search" placeholder="Region or edit ID" autocomplete="off"></label>
 <div><span id="totals"></span><button id="reset">Reset</button></div>
 </section>
@@ -45,6 +45,7 @@
 <label class="pick">Readout pair <select id="links"></select></label>
 <p id="role"></p>
 <div id="outside"></div>
+<div id="readable"></div>
 <details id="manual"><summary>Inspect any two retained positions</summary>
 <div class="choose"><label>Left <select id="left"></select></label><label>Right <select id="right"></select></label><button id="apply">Inspect</button></div>
 <p id="invalid" role="status"></p>

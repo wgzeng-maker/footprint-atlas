@@ -3,6 +3,7 @@
 import gzip
 import json
 from collections import Counter
+from textwrap import fill
 
 from . import store, letters, compact_evidence
 
@@ -42,7 +43,8 @@ def totals(w):
         readouts=len({(i, j) for r in rows for i, j, *_ in r["links"]}),
         targets=w["targets"],
         shown=len(w["selected"]),
-        minimum=int(w["exact"]),
+        minimum_proven=int(w["exact"]),
+        more_readable=sum(len(r.get("readable", ())) for r in rows),
         required=len(w["required"]) if w["exact"] else "",
         extra_options=len(w["optional"]) if w["exact"] else "",
         skipped=w["skipped"],
@@ -113,6 +115,21 @@ def classify(stages, points):
 def inside(h):
     n = h[2] + h[3]
     return f"{h[3]}/{n} ({100 * h[3] / n:.1f}%)" if n else "empty"
+
+
+def shortcuts(doc, w, r):
+    for i, j, sign, _ in outside(w, r, doc["points"]):
+        print(
+            f"Extra draws support {'an increase' if sign > 0 else 'a decrease'} only outside the short list."
+        )
+        print(f"Inspect one such pair with --pair {i} {j}")
+    for i, j, sign, n, best in r.get("readable", ()):
+        print(
+            f"More readable {'increase' if sign > 0 else 'decrease'}    --pair {i} {j}"
+        )
+        print(
+            f"Both calls on {n}/{w['measured']} originals. Best shown pair has {best}/{w['measured']}."
+        )
 
 
 def show_pair(doc, w, r, pair):
@@ -235,6 +252,10 @@ def show_matrix(w):
     print("\nAt least one example per flagged edit and direction is visible.")
     if w["exact"]:
         print("Required = used in every smallest display. Other choices can tie.")
+    if z["more_readable"]:
+        print(
+            f"{z['more_readable']} directions have better original coverage elsewhere. Inspect an edit for details."
+        )
 
 
 def show(doc, window=None, edit=None, pair=None):
@@ -276,14 +297,18 @@ def show(doc, window=None, edit=None, pair=None):
                         + "   "
                         + status(w, (i, j))
                     )
-                print("Other passing pairs remain in links.csv.gz and the offline map.")
-                for i, j, sign, _ in outside(w, r, doc["points"]):
-                    print(
-                        f"Extra draws support {'an increase' if sign > 0 else 'a decrease'} only outside the short list."
-                    )
-                    print(f"Inspect one such pair with --pair {i} {j}")
+                if any(link[:2] not in w["selected"] for link in r["links"]):
+                    print("Other passing pairs remain available in the offline map.")
+                shortcuts(doc, w, r)
             print("Choose any two retained positions with --pair LEFT RIGHT.")
-            print("Positions   " + " ".join(map(str, r["sites"])))
+            print(
+                fill(
+                    " ".join(map(str, r["sites"])),
+                    width=84,
+                    initial_indent="Positions   ",
+                    subsequent_indent=" " * 12,
+                )
+            )
         return
     if window:
         show_matrix(windows[0])
@@ -303,6 +328,10 @@ def show(doc, window=None, edit=None, pair=None):
     )
     if any(not w["exact"] for w in windows):
         print("Some windows have a complete display without a proven minimum.")
+    if z["more_readable"]:
+        print(
+            f"{z['more_readable']} directions have a pair with better original coverage outside the display."
+        )
     print(
         "A compact display summarizes an existing scan. Always scan new edits in full."
     )

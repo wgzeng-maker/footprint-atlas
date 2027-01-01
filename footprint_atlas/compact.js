@@ -93,6 +93,7 @@ function visibleEdits(w) {
         (mode === 'hits' && r.links.length) ||
         (mode === 'checks' && r.links.some((l) => l.length > 3)) ||
         (mode === 'outside' && outside(w, r).length) ||
+        (mode === 'readable' && r.readable?.length) ||
         (mode === 'gaps' && (!r.blocks || r.uncertain))),
   );
 }
@@ -255,7 +256,26 @@ function pick(r, p, move) {
   const menu = $('links');
   menu.replaceChildren();
   $('outside').replaceChildren();
+  $('readable').replaceChildren();
   if (r.blocks) {
+    for (const [i, j, s, n, best] of r.readable || []) {
+      button($('readable'), 'Inspect ' + mark(s) + ' at ' + name([i, j]) + ' ↗', () => inspect([i, j]));
+      el(
+        'p',
+        'Both sites readable on ' +
+          num(n) +
+          ' of ' +
+          num(win.measured) +
+          ' original molecules. Best displayed ' +
+          (s === 1 ? 'increase' : 'decrease') +
+          ' has ' +
+          num(best) +
+          ' of ' +
+          num(win.measured) +
+          '.',
+        $('readable'),
+      );
+    }
     const off = outside(win, r);
     for (const s of new Set(off.map((z) => z[2]))) {
       const picks = off.filter((z) => z[2] === s);
@@ -283,7 +303,12 @@ function pick(r, p, move) {
         name(l),
         mark(l[2]) + '  ' + name(l) + (has(win.selected, l) ? ' · shown' : '') + (l[3] ? ' · extra' : ''),
       );
-    const start = p || ($('filter').value === 'outside' && off[0]) || ordered[0] || r.sites.slice(0, 2);
+    const start =
+      p ||
+      ($('filter').value === 'outside' && off[0]) ||
+      ($('filter').value === 'readable' && r.readable?.[0]) ||
+      ordered[0] ||
+      r.sites.slice(0, 2);
     const first = $('left');
     first.replaceChildren();
     for (const a of r.sites.slice(0, -1)) option(first, a, a);
@@ -504,6 +529,8 @@ function stage(k) {
 }
 function init() {
   if (doc.format !== 'footprint-atlas/compact/1') throw new Error('Unknown map.');
+  if (!doc.windows.some((w) => w.edits.some((r) => r.readable?.length)))
+    $('filter').querySelector('[value="readable"]').remove();
   if (!doc.archive || doc.funded || doc.skip + 2 * doc.size > 192) {
     for (const k of ['outside', 'checks'])
       $('filter')

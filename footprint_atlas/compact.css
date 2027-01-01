@@ -606,17 +606,24 @@ footer {
     margin-right: 4px;
   }
 }
-#outside:not(:empty) {
+#outside:not(:empty),
+#readable:not(:empty) {
   padding: 10px;
   background: #fff5db;
   border-radius: 8px;
 }
-#outside p {
+#readable:not(:empty) {
+  background: var(--soft);
+  margin-top: 6px;
+}
+#outside p,
+#readable p {
   font-size: 13px;
   line-height: 1.4;
   margin: 2px 0;
 }
-#outside button {
+#outside button,
+#readable button {
   font-size: 13px;
   min-height: 28px;
   height: auto;

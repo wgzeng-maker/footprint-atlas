@@ -94,6 +94,14 @@ def verify(doc):
         r["window"]: r for r in data(OUT.parents[1] / "footprint_atlas/mouse.csv.gz")
     }
     verdicts = {r["edit"]: r for r in data(TRIAGE / "flags.csv.gz")}
+    shortcuts = {
+        (r["edit"], int(r["sign"])): [
+            int(r[k]) for k in ("full_i", "full_j", "sign", "full", "chosen")
+        ]
+        for r in data(OUT / "readable_pairs.csv")
+        if int(r["full"]) > int(r["chosen"])
+    }
+    require(len(shortcuts) == 60, "Expected 60 better-covered pairs")
     pairs = {
         (r["edit"], int(r["left"]), int(r["right"])): (int(r["b"]), int(r["c"]))
         for r in data(TRIAGE / "pairs.csv.gz")
@@ -129,6 +137,10 @@ def verify(doc):
             edit = r["edit"]
             tag = r["version"]
             v = verdicts.pop(edit)
+            for tip in r.get("readable", ()):
+                require(
+                    tip == shortcuts.pop((edit, tip[2])), edit + " coverage shortcut"
+                )
             require(
                 r["sites"] == coordinates(raw[k], tag)
                 and r["pairs"] == comb(len(r["sites"]), 2) == int(v["pairs"]),
@@ -170,7 +182,9 @@ def verify(doc):
             }
             require(outside == off - supported, edit + " hidden signs")
             misses.update((edit, s) for s in outside)
-    require(not any((pairs, verdicts, windows, refs)), "Rows missing from map")
+    require(
+        not any((pairs, verdicts, windows, refs, shortcuts)), "Rows missing from map"
+    )
     require(
         tally == [2610262, 13357, 214, 122, 67] and len(misses) == 14,
         "Unexpected archive counts",

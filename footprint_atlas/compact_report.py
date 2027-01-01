@@ -19,6 +19,8 @@ def edits(doc):
                 hits=len(r["links"]),
                 directions=len({z[2] for z in r["links"]}),
                 visible=sum(z[:2] in w["selected"] for z in r["links"]),
+                more_readable=len(r.get("readable", ())),
+                extra_only_off_display=len(list(compact.outside(w, r, doc["points"]))),
             )
 
 
