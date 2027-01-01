@@ -5,7 +5,7 @@ from math import comb
 
 import numpy as np
 
-from . import pairs
+from . import pairs, side_scan
 from .core import check
 from .compact import FORMAT, classify, read
 from .cover import minimum
@@ -153,6 +153,7 @@ def compare(w, t, p, tags, opts, reason, extra):
         stages.append((a, b))
         row["blocks"].append(frame(z, b))
     direction, row["uncertain"] = flags(stages, n, opts["points"])
+    row["sides"] = side_scan.search(sites, (x, y), stages, n, opts["points"])
     row["pairs"] = comb(len(sites), 2)
     links = row["links"]
     for k in np.flatnonzero(direction):
@@ -243,6 +244,7 @@ def region(w, opts, more, plan):
     )
     check(all(chosen & v for v in needs.values()), "Display omitted a direction")
     region["by_sites"] = by_sites(region, both)
+    side_scan.reference(region, ref if valid is not None else None)
     for r in region["edits"]:
         # Secondary optimization over the whole display can still sacrifice
         # readability on a particular direction. Keep those alternatives visible.

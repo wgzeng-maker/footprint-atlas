@@ -1,7 +1,7 @@
 """Export the short display, every positive link and detailed counts for all pairs."""
 
 from xml.etree import ElementTree as ET
-from . import compact, compact_evidence, letters, store, web
+from . import compact, compact_evidence, letters, sides, store, web
 
 
 def edits(doc):
@@ -21,7 +21,74 @@ def edits(doc):
                 visible=sum(z[:2] in w["selected"] for z in r["links"]),
                 more_readable=len(r.get("readable", ())),
                 extra_only_off_display=len(list(compact.outside(w, r, doc["points"]))),
+                trios=r.get("sides", {}).get("tested", ""),
+                trios_incomplete=r.get("sides", {}).get("skipped", ""),
+                trios_paired=r.get("sides", {}).get("pairs", {}).get("hits", 0)
+                if r.get("sides")
+                else "",
+                trios_sites=r.get("sides", {}).get("sites", {}).get("hits", 0)
+                if r.get("sides")
+                else "",
             )
+
+
+def trios(doc):
+    for w in doc["windows"]:
+        for r in w["edits"]:
+            for choice, _ in sides.NAMES:
+                picked = r.get("sides", {}).get(choice)
+                if not picked:
+                    continue
+                p = picked["sites"]
+                row = dict(
+                    window=w["name"],
+                    edit=r["edit"],
+                    method=choice,
+                    left=p[0],
+                    middle=p[1],
+                    right=p[2],
+                    direction=picked["direction"],
+                    hits=picked["hits"],
+                    weakest=picked["margin"],
+                    scale=picked["scale"],
+                )
+                obs = sides.observed(w, p)
+                if obs:
+                    row.update(
+                        measured=obs["n"],
+                        complete=obs["complete"],
+                        matches_left=obs["cells"][1],
+                        matches_right=obs["cells"][2],
+                        may_be_empty=int(obs["empty"]),
+                        share_low=obs["conditional"][0],
+                        share_high=obs["conditional"][1],
+                    )
+                stages = sides.estimates(w, r, p)
+                flag = sides.checked(stages, picked["direction"], doc["points"])
+                for name, records in stages.items():
+                    for label, v in zip(("original", "edited"), records, strict=True):
+                        yield dict(
+                            **row,
+                            repeat="" if flag is None else int(flag),
+                            stage=name,
+                            version=label,
+                            n=v["n"],
+                            equal=v["cells"][0],
+                            left_only=v["cells"][1],
+                            right_only=v["cells"][2],
+                            neither=v["cells"][3],
+                            lead=v["score"],
+                            lead_min=v["sites"][0][0],
+                            lead_max=v["sites"][0][1],
+                            independent_lead=v["product"],
+                            left_share=v["rate"],
+                            site_share_min=v["sites"][1][0],
+                            site_share_max=v["sites"][1][1],
+                            site_empty=int(v["sites"][2]),
+                            independent_share=v["rate_product"],
+                            all_protected_min=v["joint"][0],
+                            all_protected_max=v["joint"][1],
+                        )
 
 
 def sites(doc):
@@ -207,6 +274,14 @@ def save(path, doc):
             for w in doc["windows"]:
                 for r in w["edits"]:
                     f.writerows(compact.comparison(w, r, doc["points"]))
+        fields = (
+            "window edit method left middle right direction hits weakest scale measured complete "
+            "matches_left matches_right may_be_empty share_low share_high repeat stage version n equal "
+            "left_only right_only neither lead lead_min lead_max independent_lead left_share "
+            "site_share_min site_share_max site_empty independent_share all_protected_min all_protected_max"
+        ).split()
+        with store.csv_table(stage / "trios.csv.gz", fields) as f:
+            f.writerows(trios(doc))
         with store.text_output(stage / "network.graphml") as f:
             f.write(graph(doc))
     store.verify(path)

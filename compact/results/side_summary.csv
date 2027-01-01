@@ -1,0 +1,5 @@
+group,method,edits,trios,qualifying,picked,regions,available,checked,prefix,prefix_extra,sign,pooled,both,distinct,prefix_both,picked_observed,picked_forced,picked_forced_cutoff,picked_opposite,picked_opposite_forced,picked_tied,picked_empty,both_observed,both_forced,both_forced_cutoff,both_opposite,both_opposite_forced,both_tied,both_empty,site_sign,site_ten,outer_sign,outer_ten,product_sign,product_ten,row0,row10,block0,block10,row_all0,row_all10,block_all0,block_all10
+R,pairs,439,49373317,1635,29,3,101,24,7,7,21,23,14,7,7,23,4,0,6,0,0,0,14,4,0,0,0,0,0,0,0,0,0,9,4,4,2,1,0,3,2,0,0
+R,sites,439,49373317,207,8,2,101,8,3,3,6,6,2,1,2,8,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,2,2,,,,,,,,
+W,pairs,303,39032098,10578,23,16,0,0,13,0,0,0,0,0,0,23,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+W,sites,303,39032098,3813,15,11,0,0,9,0,0,0,0,0,0,14,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,

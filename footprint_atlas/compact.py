@@ -396,9 +396,17 @@ def show_matrix(w):
         )
 
 
-def show(doc, window=None, edit=None, pair=None, compare=False):
-    if compare and (not edit or pair is not None):
-        raise ValueError("Use --compare with only an edit ID")
+def validate_options(edit, pair, compare, choose, trio):
+    if sum(map(bool, (pair, compare, choose, trio))) > 1:
+        raise ValueError("Choose only one of --compare, --pair, --sides or --trio")
+    if (compare or choose or trio) and not edit:
+        raise ValueError("Specify an edit for this comparison")
+
+
+def show(
+    doc, window=None, edit=None, pair=None, compare=False, choose=False, trio=None
+):
+    validate_options(edit, pair, compare, choose, trio)
     windows = doc["windows"]
     print(
         f"Model predictions    {doc['points']} points per check    {doc['size']} draws per version per check"
@@ -420,7 +428,11 @@ def show(doc, window=None, edit=None, pair=None, compare=False):
         print(
             f"{LABELS[r['status']]}.    {len(r['links']):,} links    {r['uncertain']:,} unresolved pairs"
         )
-        if compare:
+        if choose or trio:
+            from . import sides
+
+            sides.show(doc, w, r, trio)
+        elif compare:
             show_comparison(doc, w, r)
         elif pair is not None:
             show_pair(doc, w, r, pair)
@@ -462,6 +474,14 @@ def show(doc, window=None, edit=None, pair=None, compare=False):
         f"{len(windows)} regions    {z['scanned']}/{z['edits']} single edits scanned    {z['pairs']:,} pairs tested"
     )
     print(f"{z['flagged']} edits with flags    {z['targets']} edit directions")
+    side_rows = [r["sides"] for w in windows for r in w["edits"] if "sides" in r]
+    if side_rows:
+        print(
+            f"{sum(q['tested'] for q in side_rows):,} trios checked    {sum(q['skipped'] for q in side_rows):,} unresolved"
+        )
+        print(
+            f"{sum('pairs' in q for q in side_rows)} edits with opposite leads at a middle position"
+        )
     print(
         f"{z['shown']} of {z['readouts']:,} distinct regional pairs display every direction."
     )

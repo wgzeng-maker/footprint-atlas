@@ -4,6 +4,21 @@ from pathlib import Path
 from . import compact
 
 
+def trio_options(p):
+    p.add_argument(
+        "--sides",
+        action="store_true",
+        help="Compare which outer position a middle call matches, for one edit on a compact map",
+    )
+    p.add_argument(
+        "--trio",
+        type=int,
+        nargs=3,
+        metavar=("LEFT", "MIDDLE", "RIGHT"),
+        help="Inspect a specific ordered trio on a compact map",
+    )
+
+
 def add(commands):
     p = commands.add_parser(
         "compact",
@@ -55,6 +70,7 @@ def add(commands):
         "--window", help="Print a window. The saved map still covers every window"
     )
     g.add_argument("--edit", help="Print one edit ID")
+    trio_options(p)
     p.add_argument(
         "--compare",
         action="store_true",
@@ -87,10 +103,7 @@ def run(args):
     )
     check(bool(args.map) == (kind == "native"), "Provide --map with native HDF5 only")
     check(not args.pair or args.edit, "Use --pair with --edit")
-    check(
-        not args.compare or (args.edit and not args.pair),
-        "Use --compare with only --edit",
-    )
+    compact.validate_options(args.edit, args.pair, args.compare, args.sides, args.trio)
     if args.out:
         check(
             not args.out.exists() and not args.out.is_symlink(),
@@ -108,7 +121,9 @@ def run(args):
         size=args.batch_size,
         points=args.points,
     )
-    compact.show(doc, args.window, args.edit, args.pair, args.compare)
+    compact.show(
+        doc, args.window, args.edit, args.pair, args.compare, args.sides, args.trio
+    )
     if args.out:
         from .compact_report import save
 
@@ -128,9 +143,13 @@ def reload(args):
         or args.site is not None
         or (args.edit and args.window)
     ):
-        raise ValueError(
-            "Compact maps support --window, or an edit with optional --pair"
-        )
+        raise ValueError("Use --window or an edit with one compact map query")
     compact.show(
-        compact.load(args.directory), args.window, args.edit, args.pair, args.compare
+        compact.load(args.directory),
+        args.window,
+        args.edit,
+        args.pair,
+        args.compare,
+        args.sides,
+        args.trio,
     )

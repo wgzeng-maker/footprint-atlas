@@ -327,6 +327,9 @@ def parser():
         help="Labels report for one edit. Print position decisions or all selected definitions.",
     )
     p.add_argument("--source", choices=["predicted", "measured"])
+    from .compact_cli import trio_options
+
+    trio_options(p)
     p.add_argument("--pair", type=int, nargs=2, metavar=("A", "B"))
     p.add_argument(
         "--compare",
@@ -506,10 +509,12 @@ def main(argv=None):
     try:
         if (
             args.action == "show"
-            and args.compare
+            and (args.compare or args.sides or args.trio)
             and (args.changes or not (args.directory / "compact.json.gz").is_file())
         ):
-            raise ValueError("--compare requires a compact map and one edit")
+            raise ValueError(
+                "--compare, --sides and --trio require a compact map and one edit"
+            )
         if args.action == "show" and args.changes:
             from . import changes, store
 

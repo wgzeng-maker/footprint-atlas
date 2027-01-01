@@ -965,6 +965,8 @@ if __name__ == "__main__":
         metavar=("LEFT", "RIGHT"),
         help="Inspect a retained pair for an archived edit or a shortlisted original pair",
     )
+    from footprint_atlas.compact_cli import trio_options
+    trio_options(ap)
     ap.add_argument(
         "--compare", action="store_true",
         help="With compact and one edit ID, compare readout lists",
@@ -982,10 +984,10 @@ if __name__ == "__main__":
     ap.add_argument("--family",choices=("site","pair","triangle","short","long"),
                     help="Readout family for the combination report")
     args = ap.parse_args()
-    if args.compare and (
+    if (args.compare or args.sides or args.trio) and (
         args.view != "compact" or "-" not in (args.key or "") or args.pair
     ):
-        ap.error("Use --compare with compact and only an edit ID")
+        ap.error("Use --compare, --sides or --trio with compact and one edit ID")
     if args.family and args.view!="combinations":
         ap.error("Use --family with combinations")
     if args.explain and (
@@ -1027,7 +1029,7 @@ if __name__ == "__main__":
         from compact.terminal import show
 
         try:
-            show(args.key, args.pair, args.compare)
+            show(args.key, args.pair, args.compare, args.sides, args.trio)
         except (ValueError, OSError) as e:
             ap.error(str(e))
     elif args.view == "triage":
