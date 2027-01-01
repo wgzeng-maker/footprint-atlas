@@ -19,9 +19,9 @@
 <noscript>Enable JavaScript for this local viewer or read the count tables in the terminal.</noscript>
 <section class="tools">
 <label>Region<select id="region"></select></label>
-<label>Show<select id="filter"><option value="hits">Edits with a flag</option><option value="all">All substitutions</option><option value="checks">With extra predictions</option><option value="outside">Extra support off map</option><option value="readable">Better coverage off map</option><option value="gaps">Unresolved or skipped</option></select></label>
+<label>Show<select id="filter"><option value="hits">Pair flags</option><option value="all">All substitutions</option><option value="sides">Opposite sides</option><option value="again">Repeated trios</option><option value="checks">Extra predictions</option><option value="outside">Off-map support</option><option value="readable">Better coverage</option><option value="gaps">Gaps or skips</option></select></label>
 <label>Find an edit<input type="search" id="search" placeholder="Region or edit ID" autocomplete="off"></label>
-<div><span id="totals"></span><button id="reset">Reset</button></div>
+<div><span id="totals"></span><button id="example" hidden>Trio example</button><button id="reset">Reset</button></div>
 </section>
 <div id="layout">
 <section class="card">
@@ -42,6 +42,22 @@
 <h2 id="edit"></h2>
 <p id="inventory"></p>
 <div id="data">
+<details id="side">
+<summary>Which side does the middle position match?</summary>
+<p id="trioIntro"></p>
+<label id="sideChoice">Choose three positions<select id="trioSelect"></select></label>
+<div id="trioReport">
+<h3 id="trioTitle"></h3>
+<p id="trioCaption"></p>
+<div id="trioBars"></div>
+<div id="trioScores"></div>
+<p id="trioFlag"></p>
+<p class="notice" id="trioOriginal"></p>
+<p id="trioText"></p>
+<div id="trioLinks"></div>
+</div>
+</details>
+<div id="pairView">
 <label class="pick">Readout pair <select id="links"></select></label>
 <p id="role"></p>
 <div id="outside"></div>
@@ -71,6 +87,7 @@
 <p id="guess"></p>
 </details></div>
 <div class="notice" id="observed"></div>
+</div>
 </div>
 </div>
 <details id="coverage"><summary>Which sites did we keep?</summary><p id="sites"></p><p id="excluded"></p></details>

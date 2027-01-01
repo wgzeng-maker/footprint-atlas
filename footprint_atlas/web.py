@@ -24,6 +24,9 @@ def render(payload, view="view"):
     if view in {"letters", "compact"}:
         shared = (folder / "count_reader.js").read_text(encoding="utf-8")
         script = script.replace("/*@@COUNT_READER@@*/\n", shared)
+    if view == "compact":
+        trios = (folder / "sides.js").read_text(encoding="utf-8")
+        script = script.replace("/*@@SIDES@@*/\n", trios)
     styles = (folder / (view + ".css")).read_text(encoding="utf-8")
     script_hash = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     safe = (

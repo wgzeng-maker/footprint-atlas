@@ -5,7 +5,7 @@ from math import comb
 
 import numpy as np
 
-from . import pairs, side_scan
+from . import pairs, side_scan, sides
 from .core import check
 from .compact import FORMAT, classify, read
 from .cover import minimum
@@ -246,6 +246,13 @@ def region(w, opts, more, plan):
     region["by_sites"] = by_sites(region, both)
     side_scan.reference(region, ref if valid is not None else None)
     for r in region["edits"]:
+        for name, _ in sides.NAMES:
+            pick = r.get("sides", {}).get(name)
+            if pick and r.get("extra"):
+                batches = sides.estimates(region, r, pick["sites"])
+                pick["repeat"] = sides.checked(
+                    batches, pick["direction"], opts["points"]
+                )
         # Secondary optimization over the whole display can still sacrifice
         # readability on a particular direction. Keep those alternatives visible.
         if quality:

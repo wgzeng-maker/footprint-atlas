@@ -153,10 +153,19 @@ button:hover {
 .tools div {
   flex: auto;
   font-size: 13px;
+  flex-wrap: wrap;
   align-items: center;
   color: var(--muted);
   min-height: 38px;
   justify-content: end;
+}
+#example {
+  background: var(--sea);
+  color: white;
+  border-color: var(--sea);
+}
+#example:hover {
+  background: var(--ink);
 }
 label {
   min-width: 0;
@@ -473,6 +482,91 @@ details {
 .track span {
   height: 17px;
 }
+#sideChoice,
+#sideChoice select {
+  width: 100%;
+}
+#sideChoice {
+  display: block;
+}
+#side p {
+  font-size: 13px;
+}
+#trioScores {
+  margin-top: 12px;
+}
+#trioScores td {
+  border-top: 1px solid var(--line);
+}
+#trioScores th:first-child,
+#trioScores td:first-child {
+  text-align: left;
+}
+#trioScores tr:last-child {
+  background: var(--soft);
+  font-weight: 650;
+}
+#trioScores td,
+#trioScores th {
+  font-size: 13px;
+  padding: 5px 3px;
+  overflow-wrap: anywhere;
+}
+#side h3 {
+  margin: 14px 0 4px;
+}
+#trioLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#trioLinks button {
+  font-size: 13px;
+}
+#trioBars small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 10px 0 0 68px;
+}
+#trioBars small span:first-child {
+  color: var(--sea);
+}
+#trioBars .bar {
+  grid-template-columns: 58px minmax(0, 1fr) 49px;
+}
+#trioBars .bar strong {
+  text-align: right;
+}
+#trioBars .track span {
+  background: var(--positive);
+}
+#trioBars .track span + span {
+  background: #284b70;
+}
+#trioBars .track {
+  position: relative;
+}
+#trioBars .track::after {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  top: 0;
+  bottom: 0;
+  content: '';
+  background: white;
+}
+#trioFlag {
+  font-weight: 650;
+  color: var(--ink);
+}
+#trioScores .muted {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
 #calls table {
   font-size: 13px;
 }
@@ -583,6 +677,13 @@ footer {
   }
 }
 @media (max-width: 540px) {
+  #totals {
+    flex-basis: 100%;
+  }
+  .tools div {
+    justify-content: flex-start;
+    gap: 6px;
+  }
   :root {
     --edge: 13px;
   }

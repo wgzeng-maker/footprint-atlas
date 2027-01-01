@@ -314,6 +314,37 @@ def ledger(doc):
     print(
         "Every agreement range classification and selected link matches the saved analysis."
     )
+    records = {
+        (r["edit"], r["method"], r["stage"], r["version"]): r
+        for r in data(OUT / "side_counts.csv.gz")
+    }
+    measures = {(r["edit"], r["method"]): r for r in data(OUT / "side_originals.csv")}
+    for z in compact_report.trios(doc):
+        ix = (z["edit"], z["method"])
+        v = records.pop((*ix, z["stage"].replace(" ", ""), z["version"]))
+        for source, target in (
+            ("all", "equal"),
+            ("left", "left_only"),
+            ("right", "right_only"),
+            ("neither", "neither"),
+            ("lead", "lead"),
+            ("share", "left_share"),
+            ("under_product", "independent_lead"),
+        ):
+            require(
+                v[source] == ("" if z[target] is None else str(z[target])),
+                "Trio ledger",
+            )
+        if z["stage"] == "First" and z["version"] == "original":
+            obs = measures.pop(ix)
+            require(
+                int(obs["complete"]) == z["complete"]
+                and int(obs["match_left"]) == z["matches_left"]
+                and int(obs["match_right"]) == z["matches_right"],
+                "Trio measurement",
+            )
+    require(not records and not measures, "Missing trio ledger records")
+    print("Trio counts, original availability and independent estimates agree.")
 
 
 def main():

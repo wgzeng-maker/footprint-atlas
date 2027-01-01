@@ -213,6 +213,7 @@ def run(doc, write=False):
                     ),
                     ten=int(sides.checked(stages, orient, 10)),
                 )
+                require(row["ten"] == item["repeat"], "Trio viewer classification")
                 for col, k in [
                     ("site", "sites"),
                     ("outer", "outer"),

@@ -44,6 +44,7 @@ async function width(page, px) {
       'steps',
       'manual',
       'comparison',
+      'trioReport',
       'coverage',
       'evidence',
       'totalsOnly',
@@ -62,6 +63,11 @@ async function check(browser, file) {
     await page.locator('#network th small').allTextContents(),
     [105, 143, 127, 147, 141, 47].map((v) => v + '/254'),
   );
+  await get('example').click();
+  await get('trioReport').waitFor();
+  assert.equal(await get('edit').textContent(), 'R01-G922C');
+  await get('reset').click();
+  await ready();
   await page.locator('#network tbody tr').first().locator('td button').nth(3).click();
   await ready();
   assert.equal(await get('edit').textContent(), 'R04-A1102T');
@@ -156,6 +162,29 @@ async function check(browser, file) {
   assert.match(await get('pair').textContent(), /832 and 1064/);
   await width(page, 320);
   await get('reset').click();
+  await get('filter').selectOption('sides');
+  await ready();
+  assert.match(await get('totals').textContent(), /^52 of 742 edits · 19 regions/);
+  await get('filter').selectOption('again');
+  await ready();
+  assert.match(await get('totals').textContent(), /^14 of 742 edits · 2 regions/);
+  await get('search').fill('R01-G922C');
+  await ready();
+  await get('trioReport').waitFor();
+  assert.match(await get('trioTitle').textContent(), /916 match 889 or 1230/);
+  assert.match(await get('trioBars').textContent(), /15.8%.*84.1%/);
+  assert.match(await get('trioOriginal').textContent(), /16 of 71.*14.5% to 48.6%/);
+  assert.match(await get('trioFlag').textContent(), /Both extra halves passed/);
+  for (const w of [320, 360, 540, 941, 960, 1120, 1440]) await width(page, w);
+  await get('trioSelect').selectOption('sites');
+  await get('trioReport').waitFor();
+  assert.match(await get('trioTitle').textContent(), /882 match 596 or 1206/);
+  assert.match(await get('trioFlag').textContent(), /missed the initial cutoff.*missed the cutoff/);
+  await get('trioLinks').locator('button').first().click();
+  await ready();
+  assert.match(await get('pair').textContent(), /596 and 882/);
+  assert.equal(await get('pairView').isVisible(), true);
+  await get('reset').click();
   await get('filter').selectOption('all');
   await ready();
   assert.match(await get('totals').textContent(), /^742 of 742 edits · 110 regions/);
@@ -239,7 +268,11 @@ async function check(browser, file) {
 }
 async function checkFixture(browser, file) {
   const { get, page, ready } = await load(browser, file);
-  assert.equal(await get('filter').locator('option').count(), 3);
+  assert.equal(await get('filter').locator('option').count(), 4);
+  assert.equal(await get('example').isVisible(), false);
+  await get('filter').selectOption('sides');
+  await get('trioReport').waitFor();
+  assert.match(await get('trioFlag').textContent(), /No extra check/);
   await get('filter').selectOption('gaps');
   await ready();
   assert.match(await get('totals').textContent(), /2 of 3/);

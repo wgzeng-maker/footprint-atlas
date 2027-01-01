@@ -168,6 +168,9 @@ class Scan(unittest.TestCase):
         self.assertEqual(by["c"]["status"], "changed")
         self.assertEqual(by["a"]["status"], "unknown")
         self.assertEqual(by["a"]["uncertain"], 3)
+        self.assertEqual(by["a"]["sides"], dict(tested=0, skipped=1))
+        self.assertEqual(by["b"]["sides"]["pairs"]["sites"], [1, 5, 9])
+        self.assertNotIn("sites", by["b"]["sides"])
         self.assertEqual(by["a"]["ambiguous"], w["selected"])
         self.assertEqual(
             view.classify(view.read(w, by["a"], [1, 9])[0], 10), "unresolved"
@@ -321,6 +324,22 @@ class Commands(unittest.TestCase):
         self.assertNotIn("private.json", raw)
         self.assertNotIn("GCTTGCT", raw)
         self.assertNotIn("@@COUNT_READER", raw)
+        self.assertNotIn("@@SIDES", raw)
+        self.assertIn(
+            "Paired calls    1 qualifying", run("show", out, "tiny-b", "--sides")
+        )
+        self.assertIn(
+            "0 trios checked    1 unresolved", run("show", out, "tiny-a", "--sides")
+        )
+        self.assertIn("5 match 1?", run("show", out, "tiny-b", "--trio", 1, 5, 9))
+        self.assertIn("No trio search", run("show", out, "tiny-c", "--sides"))
+        run("show", out, "tiny-a", "--trio", 1, 5, 9, error=True)
+        run("show", out, "tiny-c", "--trio", 1, 5, 9, error=True)
+        with gzip.open(out / "trios.csv.gz", "rt") as f:
+            detail = list(csv.DictReader(f))
+            self.assertEqual(len(detail), 4)
+            self.assertEqual({r["complete"] for r in detail}, {"2"})
+            self.assertEqual({r["version"] for r in detail}, {"original", "edited"})
         self.assertIn("? unresolved", run("show", out, "--window", "tiny"))
         self.assertIn("unresolved", run("show", out, "tiny-a", "--pair", 1, 9))
         self.assertIn(
@@ -347,6 +366,9 @@ class Commands(unittest.TestCase):
         for opts in (
             ("--pair", 1, 4),
             ("--compare",),
+            ("--sides",),
+            ("--edit", "tiny-b", "--sides", "--compare"),
+            ("--edit", "tiny-b", "--trio", 9, 1, 5),
             ("--compare", "--edit", "tiny-b", "--pair", 1, 9),
             ("--out", out),
             ("--map", self.src),

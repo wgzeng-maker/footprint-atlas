@@ -52,6 +52,7 @@ function error(e) {
 window.addEventListener('unhandledrejection', (e) => error(e.reason));
 window.addEventListener('error', (e) => error(e.error || e));
 /*@@COUNT_READER@@*/
+/*@@SIDES@@*/
 const same = (x, y) => x[0] === y[0] && x[1] === y[1];
 const has = (items, target) => !!items?.some((e) => same(e, target));
 const name = (p) => p[0] + ' / ' + p[1];
@@ -91,6 +92,8 @@ function visibleEdits(w) {
       r.edit.toUpperCase().includes(query) &&
       (mode === 'all' ||
         (mode === 'hits' && r.links.length) ||
+        (mode === 'sides' && r.sides?.pairs) ||
+        (mode === 'again' && r.sides?.pairs?.repeat) ||
         (mode === 'checks' && r.extra) ||
         (mode === 'outside' && outside(w, r).length) ||
         (mode === 'readable' && r.readable?.length) ||
@@ -147,7 +150,7 @@ function openWindow(w) {
     : 'No flag in this region';
   const unknown = w.edits.filter((r) => !r.blocks).length;
   $('explain').textContent = w.targets
-    ? 'Each edit has an example of each direction that reached ' +
+    ? 'Each flagged edit shows every direction that reached ' +
       doc.points +
       ' percentage points in both checks. ' +
       (w.exact ? 'No smaller set covers them all.' : 'The minimum is unknown.')
@@ -238,6 +241,7 @@ function pick(r, p, move) {
       (r.uncertain ? ' · ' + num(r.uncertain) + ' unresolved' : '')
     : marks[r.status];
   $('data').hidden = !r.blocks;
+  prepareTrio(r, !p && ['sides', 'again'].includes($('filter').value));
   $('comparison').open = false;
   $('comparison').hidden = !win.selected.length;
   $('lists').replaceChildren();
@@ -262,7 +266,7 @@ function pick(r, p, move) {
   $('readable').replaceChildren();
   if (r.blocks) {
     for (const [i, j, s, n, best] of r.readable || []) {
-      button($('readable'), 'Inspect ' + mark(s) + ' at ' + name([i, j]) + ' ↗', () => inspect([i, j]));
+      button($('readable'), 'Inspect ' + mark(s) + ' at ' + name([i, j]), () => inspect([i, j]));
       el(
         'p',
         'Both sites readable on ' +
@@ -282,7 +286,7 @@ function pick(r, p, move) {
     const off = outside(win, r);
     for (const s of new Set(off.map((z) => z[2]))) {
       const picks = off.filter((z) => z[2] === s);
-      button($('outside'), 'Inspect ' + mark(s) + ' at ' + name(picks[0]) + ' ↗', () =>
+      button($('outside'), 'Inspect ' + mark(s) + ' at ' + name(picks[0]), () =>
         inspect(picks[0].slice(0, 2)),
       );
       el(
@@ -647,6 +651,10 @@ function init() {
   if (doc.format !== 'footprint-atlas/compact/1') throw new Error('Unknown map.');
   if (!doc.windows.some((w) => w.edits.some((r) => r.readable?.length)))
     $('filter').querySelector('[value="readable"]').remove();
+  if (!doc.windows.some((w) => w.edits.some((r) => r.sides?.pairs)))
+    $('filter').querySelector('[value="sides"]').remove();
+  if (!doc.windows.some((w) => w.edits.some((r) => r.sides?.pairs?.repeat)))
+    $('filter').querySelector('[value="again"]').remove();
   if (!doc.archive || doc.funded || doc.skip + 2 * doc.size > 192) {
     for (const k of ['outside', 'checks'])
       $('filter')
@@ -657,8 +665,28 @@ function init() {
   $('search').oninput = $('filter').onchange = () => refresh(win?.name);
   $('region').onchange = () => openWindow(doc.windows[Number($('region').value)]);
   $('reset').onclick = reset;
+  const example = doc.windows.find((w) => w.name === 'R01')?.edits.find((r) => r.edit === 'R01-G922C');
+  if (
+    doc.archive &&
+    !doc.funded &&
+    doc.skip === 64 &&
+    doc.size === 64 &&
+    doc.guard === 5 &&
+    doc.points === 10 &&
+    example?.sides?.pairs?.repeat
+  ) {
+    $('example').hidden = false;
+    $('example').onclick = () => {
+      $('search').value = example.edit;
+      $('filter').value = 'again';
+      refresh('R01');
+      if (media.matches) $('detail').scrollIntoView({ block: 'start' });
+    };
+  }
   $('links').onchange = () => inspect($('links').value.split(' / ').map(Number));
   $('comparison').ontoggle = () => compare(win, edit);
+  $('side').ontoggle = () => showTrio(win, edit);
+  $('trioSelect').onchange = () => showTrio(win, edit);
   $('left').onchange = () => right(Number($('right').value));
   $('apply').onclick = () => inspect([Number($('left').value), Number($('right').value)]);
   $('method').textContent =
