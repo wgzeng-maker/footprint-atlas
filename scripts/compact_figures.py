@@ -400,7 +400,8 @@ def reuse():
                 bins.setdefault((letter[:-1], r["middle"]), []).append(letter[-1])
         middle_order = sorted(
             {k[1] for k in bins},
-            key=lambda m: min(int(b[1:]) for b, t in bins if t == m),
+            # G922 contributes two different middle sites. Sort those by coordinate.
+            key=lambda m: (min(int(b[1:]) for b, t in bins if t == m), int(m)),
         )
         bases = {k[0] for k in bins}
         total = sum(map(len, bins.values()))
