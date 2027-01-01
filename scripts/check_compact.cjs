@@ -72,6 +72,10 @@ async function check(browser, file) {
   assert.match(await get('pair').textContent(), /882 and 916/);
   assert.match(await get('inside').textContent(), /193\/212 \(91.0%\).*489\/620 \(78.9%\)/);
   assert.match(await get('observed').textContent(), /110 of 146/);
+  assert.match(await get('observed').textContent(), /30\/110 .*27.3%/);
+  assert.match(await get('observed').textContent(), /15\/64 .*23.4%/);
+  await get('observed').locator('summary').click();
+  assert.match(await get('observed').textContent(), /25.6% to 31.6% across 117 molecules/);
   assert.match(await get('range').textContent(), /\+12.50 to \+78.37/);
   assert.match(await get('verdict').textContent(), /already guarantee/);
   await page.locator('#totalsOnly summary').click();

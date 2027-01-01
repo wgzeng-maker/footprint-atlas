@@ -99,6 +99,57 @@ def signed_bounds(stages):
     return [letters.difference(a, b) for a, b in stages]
 
 
+def reference(w, pair):
+    if not w["observed"]:
+        return {}
+    i, j = letters.locate(w, pair)
+    h = letters.table(w["observed"], i, j)
+    n = sum(h)
+    both = sum(h[:4])
+    span = w["spans"][i][j - i - 1]
+    if not both <= span <= n:
+        raise ValueError("Invalid original support")
+    out = dict(
+        original_total=n,
+        original_both=both,
+        original_agree=h[0] + h[3],
+        original_span=span,
+    )
+    if w.get("prefix"):
+        z = letters.table(w["prefix"], i, j)
+        if sum(z[4:]):
+            raise ValueError("Incomplete original prefix")
+        out.update(prefix_size=sum(z), prefix_agree=z[0] + z[3])
+    return out
+
+
+def show_reference(w, pair):
+    info = reference(w, pair)
+    if not info:
+        print("No original measurements available.")
+        return
+    n, known, h = info["original_total"], info["original_both"], info["original_agree"]
+    print(f"\nMeasured original DNA    {known}/{n} with both calls.")
+    print(
+        f"  Agreement when readable    {h}/{known} ({h / known:.1%})"
+        if known
+        else "  No jointly readable molecules."
+    )
+    for label, m in (("All originals", n), ("Spanning pair", info["original_span"])):
+        if m:
+            print(
+                f"  {label:<18} {m:>6} rows    {h / m:.1%} to {(m - known + h) / m:.1%} possible"
+            )
+        else:
+            print(f"  {label:<18} no rows")
+    if "prefix_size" in info:
+        a, b = info["prefix_agree"], info["prefix_size"]
+        print(f"  First {b} original predictions    {a}/{b} ({a / b:.1%}) agree")
+    print(
+        "Span requires a call at or beyond each end. Ranges fill gaps in these samples."
+    )
+
+
 def classify(stages, points):
     bounds = signed_bounds(stages)
     if all(100 * lo >= points for lo, hi in bounds):
@@ -133,7 +184,7 @@ def shortcuts(doc, w, r):
 
 
 def show_pair(doc, w, r, pair):
-    stages, original = read(w, r, pair)
+    stages, _ = read(w, r, pair)
     label = classify(stages, doc["points"])
     link = next((z for z in r["links"] if z[:2] == list(pair)), None)
     kind = status(w, pair) if link else "manual inspection"
@@ -187,12 +238,7 @@ def show_pair(doc, w, r, pair):
         print("Both checks    " + compact_evidence.DESCRIPTIONS[joint])
         if len(stages) == 3:
             print("Extra draws    " + compact_evidence.DESCRIPTIONS[labels[-1]])
-    if original:
-        print(
-            f"Original DNA measured    {sum(original[:4])}/{sum(original)} with both calls."
-        )
-    else:
-        print("No original measurements available.")
+    show_reference(w, pair)
     print("This map uses predicted edits. Two batches were searched together.")
 
 

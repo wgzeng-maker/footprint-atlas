@@ -352,6 +352,8 @@ async function inspect(pair) {
     edit.blocks.map(async (f, k) => [await table(win.blocks[k], ...first), await table(f, ...second)]),
   );
   const original = win.observed ? await table(win.observed, ...first) : null;
+  const prefix = win.prefix ? await table(win.prefix, ...first) : null;
+  const span = win.spans?.[first[0]][first[1] - first[0] - 1];
   if (revision !== serial) return;
   const grade = direction(batches.map(([a, b]) => changes(a, b)));
   if (
@@ -377,7 +379,45 @@ async function inspect(pair) {
       sum(original.slice(0, 4)) + ' of ' + sum(original) + ' original molecules have both calls.',
       $('observed'),
     );
-    $('observed').append('This measures readability on the original DNA. The edit is a prediction.');
+    const n = sum(original),
+      known = sum(original.slice(0, 4)),
+      agree = original[0] + original[3];
+    if (!(known <= span && span <= n)) throw new Error('Invalid original coverage.');
+    if (known)
+      el(
+        'p',
+        'Agreement on readable molecules    ' + agree + '/' + known + ' (' + pct(agree / known) + ').',
+        $('observed'),
+      );
+    if (prefix) {
+      const value = prefix[0] + prefix[3];
+      el(
+        'p',
+        'First ' +
+          sum(prefix) +
+          ' original predictions    ' +
+          value +
+          '/' +
+          sum(prefix) +
+          ' (' +
+          pct(value / sum(prefix)) +
+          ') agree.',
+        $('observed'),
+      );
+    }
+    const panel = el('details', null, $('observed'));
+    el('summary', 'What could missing calls change?', panel);
+    const interval = (m) =>
+      m
+        ? pct(agree / m) + ' to ' + pct((agree + m - known) / m) + ' across ' + num(m) + ' molecules.'
+        : 'No spanning molecules.';
+    el('p', 'All originals    ' + interval(n), panel);
+    el('p', 'With evidence of span    ' + interval(span), panel);
+    el(
+      'p',
+      'Span requires a call at or beyond each end of the pair. The ranges fill missing calls in these samples and omit sampling uncertainty. Only original DNA has measurements in this comparison.',
+      panel,
+    );
   } else
     $('observed').textContent =
       'No original measurements for this comparison. These are model predictions.';

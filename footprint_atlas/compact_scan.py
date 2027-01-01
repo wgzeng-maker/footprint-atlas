@@ -163,6 +163,14 @@ def region(w, opts, more, plan):
         if valid is not None:
             region["measured"] = len(ref)
             region["observed"] = packed(ref)
+            left = np.maximum.accumulate(valid, axis=1)
+            right = np.maximum.accumulate(valid[:, ::-1], axis=1)[:, ::-1]
+            spans = left.T @ right
+            region["spans"] = [spans[i, i + 1 :].tolist() for i in range(len(raw))]
+            # Only the archived comparison has a designated independent prefix
+            # for this check. Never open skipped input rows or pilot-only plans.
+            if w.archive_original and not opts["funded"] and opts["skip"] >= 64:
+                region["prefix"] = packed(w.predictions["WT"][:64])
             both = valid.T @ valid
             loc = {int(a): i for i, a in enumerate(raw)}
             quality = {

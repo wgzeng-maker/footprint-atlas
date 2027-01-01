@@ -187,6 +187,17 @@ class Scan(unittest.TestCase):
                     for i in range(nsites):
                         for j in range(i + 1, nsites):
                             stages, reference = view.read(v, r, (i, j))
+                            original = view.reference(v, (i, j))
+                            measured = w.measured["WT"]
+                            spans = sum(
+                                (row[: i + 1] >= 0).any() and (row[j:] >= 0).any()
+                                for row in measured
+                            )
+                            self.assertEqual(original["original_span"], spans)
+                            self.assertEqual(
+                                original["original_agree"], reference[0] + reference[3]
+                            )
+                            self.assertNotIn("prefix_size", original)
                             for h, x in [(reference, w.measured["WT"])] + [
                                 (h, w.predictions[t][k * n : (k + 1) * n])
                                 for k, q in enumerate(stages)
@@ -272,6 +283,7 @@ class Commands(unittest.TestCase):
         self.assertEqual(view.totals(w)["scanned"], 1)
         deferred = next(r for r in w["edits"] if r["status"] == "deferred")
         self.assertFalse(deferred.get("blocks"))
+        self.assertNotIn("prefix", w)
         # Keep only the pilot rows of the deferred DNA.
         version = deferred["version"]
         full["windows"][0]["samples"][version] = seed["windows"][0]["samples"][version]
@@ -321,6 +333,8 @@ class Commands(unittest.TestCase):
         run(*args, "--out", out)
         w = view.load(out)["windows"][0]
         self.assertEqual(w["measured"], 3)
+        self.assertEqual(view.reference(w, [9, 13])["original_span"], 0)
+        self.assertIn("no rows", run("show", out, "tiny-b", "--pair", 9, 13))
         self.assertEqual(sum(view.read(w, w["edits"][0], [5, 9])[1][:4]), 2)
         self.assertEqual(sum(view.read(w, w["edits"][0], [9, 13])[1][:4]), 0)
         self.assertNotIn("private", store.encode(w))

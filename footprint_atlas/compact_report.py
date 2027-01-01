@@ -59,11 +59,14 @@ def evidence(key, a, b, direction, points):
     }
 
 
+REFERENCE = "original_total original_both original_agree original_span prefix_size prefix_agree".split()
+
+
 def ledgers(doc):
     for w in doc["windows"]:
         for r in w["edits"]:
             for a, b, d, *more in r["links"]:
-                stages, ref = compact.read(w, r, (a, b))
+                stages, _ = compact.read(w, r, (a, b))
                 row = dict(
                     window=w["name"],
                     edit=r["edit"],
@@ -72,8 +75,7 @@ def ledgers(doc):
                     direction=d,
                     status=compact.status(w, (a, b)),
                     shown=int([a, b] in w["selected"]),
-                    original_both=sum(ref[:4]) if ref else "",
-                    original_total=w["measured"] or "",
+                    **compact.reference(w, (a, b)),
                     check_size=doc["size"],
                 )
                 row["need"] = compact_evidence.sufficient(
@@ -112,6 +114,7 @@ def graph(doc):
         ("first_high", "int"),
         ("second_low", "int"),
         ("second_high", "int"),
+        *((k, "long") for k in REFERENCE),
     ]:
         ET.SubElement(
             tree, "key", id=name, **{"for": "all", "attr.name": name, "attr.type": kind}
@@ -134,6 +137,7 @@ def graph(doc):
                 window=w["name"],
                 kind="readout",
                 status=compact.status(w, p),
+                **compact.reference(w, p),
             )
         for j, r in enumerate(w["edits"]):
             identity = f"e{k}_{j}"
@@ -180,7 +184,10 @@ def save(path, doc):
         fields = "window edit versions position reason present wt1_missing wt2_missing alt1_missing alt2_missing".split()
         with store.csv_table(stage / "sites.csv.gz", fields) as f:
             f.writerows(sites(doc))
-        fields = "window edit left right direction status shown original_both original_total check_size".split()
+        fields = (
+            "window edit left right direction status shown check_size".split()
+            + REFERENCE
+        )
         fields += [
             a + "_" + b + "_" + key
             for a in ("first", "second")

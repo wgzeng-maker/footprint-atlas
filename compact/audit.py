@@ -59,6 +59,19 @@ def original(w, source):
     ]
     require(w["measured"] == int(source["rows"]), "Original depth")
     verify_frame(w["observed"], w["measured"], *bits)
+    observed = [x | y for x, y in zip(*bits, strict=True)]
+    lft, rgt = observed.copy(), observed.copy()
+    for i in range(1, m):
+        lft[i] |= lft[i - 1]
+        rgt[-i - 1] |= rgt[-i]
+    require(
+        w["spans"]
+        == [
+            [(left & right).bit_count() for right in rgt[j + 1 :]]
+            for j, left in enumerate(lft)
+        ],
+        "Span differs",
+    )
 
 
 def model(block, source):
@@ -132,6 +145,8 @@ def verify(doc):
             k + " possible readouts",
         )
         original(w, refs.pop(k))
+        ones = [raw[k]["WT"][p] & ((1 << 64) - 1) for p in w["sites"]]
+        verify_frame(w["prefix"], 64, [(1 << 64) - 1 - x for x in ones], ones)
         model(w, raw[k]["WT"])
         for r in w["edits"]:
             edit = r["edit"]
