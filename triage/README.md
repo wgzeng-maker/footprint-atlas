@@ -8,6 +8,8 @@
 
 These are cost calculations from **saved mouse SMFNet predictions**. The trials share later draws. Their ordering rules were developed on this archive. The number of complete comparisons is more informative here than whether we kept three particular examples.
 
+**Should we also narrow the positions we read?** Keeping just three high-scoring positions per edit missed 54 of the 56 flags in our first trial on the dense panel. [Compare the shortcuts](SITES.md). The [compact network](../compact/README.md) shortens the display after scanning the full grid.
+
 ## Two goals have different costs
 
 At base 923 the archive contains an original A and two substitutions, G and T. Testing T against A needs two versions. To see how [T differs from G](../letters/README.md) we also need G, even if G alone looks uninteresting.

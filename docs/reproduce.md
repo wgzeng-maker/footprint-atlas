@@ -6,8 +6,11 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Recount [compact maps and trios](#compact-maps-and-trios), check count identities, four figures and missing calls | `make compact-check` | Python standard library |
+| Also rebuild the network, enumerate trios, verify integer optima and refit the linear comparisons | `make compact` | NumPy and SciPy |
+| Refit the nonlinear comparisons on the measured originals | `make compact-trees` | [Pinned scientific packages](../pairing/requirements.txt) |
 | Recount [replacement letters and cost](#replacement-letters-and-cost) from saved predictions, including failures | `make letters-check triage-check` | Python standard library |
-| Also rebuild the map, verify 12,238 exact optima and test both installed commands from source | `make letters triage` | NumPy and SciPy |
+| Also rebuild the map, verify 12,238 exact optima and exercise both commands from source | `make letters triage` | NumPy and SciPy |
 | Replay the [cross-version comparisons](#several-versions-of-one-sequence), 5,610 certificates and held-out errors | `make series-check` | Python standard library |
 | Also solve every cross-version optimization afresh and verify the results | `make series` | NumPy and SciPy |
 | Verify the [shared readouts](#shared-readouts), exact matching, network and figures | `make changes-check` | Python standard library |
@@ -80,6 +83,31 @@ make check
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
 
+## Compact maps and trios
+
+```sh
+python3 -S review.py compact story
+python3 -S review.py compact repeats
+python3 -S review.py compact R01-G922C --sides
+python3 -S review.py compact W24-C1249G --pair 1208 1402
+python3 -m pip install -r pairing/requirements.txt
+make compact compact-trees
+```
+
+Everything runs on the [saved predictions and original measurements](../hidden/DATA.md). No SMFNet inference or external downloads are needed after setup. The short reading commands use the standard library. The results distinguish extra draws from original measurements. The additional draws have different depths and exist for selected edits only.
+
+* `make compact-check` is included in `make check`. It verifies the [map](../compact/METHODS.md), [missing-call analysis](../compact/ORIGINALS.md) and [trio search](../compact/TRIOS.md) from saved counts and forecasts. It checks small exhaustive examples and regenerates the four SVGs in memory.
+* `make compact-recount` runs the slower half of `make compact`. It reconstructs the exported counts, recounts every eligible trio, refits the odds and linear controls, checks the formula averaging over prediction splits and independently solves the optimization problems. `make compact-trees` is separate because it requires scikit-learn. Refit with the pinned versions and one numerical thread to compare saved rounded forecasts.
+* For the [installed program](../footprint_atlas/USAGE.md#build-a-compact-map), run `footprint-atlas compact --archive --out my_analysis/compact`, then `footprint-atlas verify my_analysis/compact`. Compare `network.graphml` with [the displayed network](../compact/network.graphml). The HTML contains compressed data and may differ byte for byte with another compressor.
+
+With Node, Playwright and Chromium available, the following exercises both the offline archive and a small example with exclusions and missing calls. Set `ATLAS_CHROMIUM` to the Chromium executable if needed. Passing only the first HTML path checks the main network alone.
+
+```sh
+mkdir -p my_analysis
+python3 -c 'from tests.test_compact import mixed,screen,store;from footprint_atlas.web import render;print(render(store.encode(screen(mixed())),"compact"))' > my_analysis/mixed.html
+node scripts/check_compact.cjs compact/network.html my_analysis/mixed.html
+```
+
 ## Replacement letters and cost
 
 ```sh
@@ -91,7 +119,7 @@ make letters triage
 The study starts from the [draw archive](../hidden/DATA.md), [candidate positions](../visibility/SELECTION.md) and the earlier motif scores. It uses zero-based offsets. No step generates new SMFNet predictions.
 
 * `make letters-check` recomputes the [chosen readouts](../letters/PLAN.md), extra counts, noise limits and rank diagnostics. It compares the saved map with the independent recount and checks the three diagrams. `make letters` also rebuilds every packed count table in memory and checks the [four-version formula](../letters/PROOF.md) against rationally certified optima.
-* `make triage-check` replays the [initial policy](../triage/PLAN.md), transfer controls, budget curves, failures, bounds and [two delivery options](../triage/PAIRS_PLAN.md). `make triage` also checks the results using the array engine and runs the planner in retrospective mode. The failure of the first policy motivated later comparisons on the same draws.
+* `make triage-check` replays the [initial policy](../triage/PLAN.md), transfer controls, budget curves, failures, bounds, [two delivery options](../triage/PAIRS_PLAN.md) and [three-site shortcuts](../triage/SITES.md). `make triage` also checks the results using the array engine, enumerates all site triples in the flagged cases and runs the planner in retrospective mode. The failure of the first policy motivated later comparisons on the same draws.
 * To check the standalone interface with Node, Playwright and Chromium installed, run `node scripts/check_letters.cjs`. Set `ATLAS_CHROMIUM` to an alternative Chromium executable if needed. The test opens the saved HTML offline, checks 195 selections and 195 manual pairs, moves through each available batch, exercises narrow screens and rejects external requests.
 
 For a fresh report use the [letter command](../footprint_atlas/USAGE.md#compare-replacement-letters) and [planner](../footprint_atlas/USAGE.md#plan-a-limited-budget). The app exports raw counts per outcome and pair summaries. The separate research scripts reproduce the historical controls, policy comparisons and simulator noise analysis.

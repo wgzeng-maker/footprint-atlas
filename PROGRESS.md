@@ -2,7 +2,18 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 1 January 2027 · Which replacement letters should we keep?
+## Current review · 1 January 2027 · How much of a molecule can a small map preserve?
+
+**Scan broadly, then shorten the display.** The new viewer keeps the counts behind every eligible pair. A separate search shows how the middle of three positions matches its neighbors. [Walkthrough](compact/README.md) · [Proof and tests](compact/TRIOS.md) · [What the measurements support](compact/ORIGINALS.md)
+
+* **Start here.** Run `python3 -S review.py compact story`. For G922C in R01, the predicted fraction matching the left among outer disagreements rises from 16% to 84%. The measured original favors the right under every completion of its gaps. We cannot check the edited sequence in cells with these data.
+* **The specific question matters.** At the same budget of one trio per edit, the paired method found 14 repeated reversals in 101 edits. A site-only rule found two and a shared association model found eleven. The latter also uses edited pairing. All 14 came from two regions and reused seven trios. For the broader question of finding any repeated pair change in a fixed regional list, a [site-based ranking](compact/METHODS.md#which-list-would-we-show) reached more edits.
+* **A limit on compression.** Selecting three positions before searching missed many flags in the [pilot trial](triage/SITES.md). After the full search, 78 pairs displayed every flagged direction across 37 regions. Only 16 pairs were indispensable in their smallest maps. Different equally small maps performed differently in additional predictions.
+* **Decision.** Use the map to inspect patterns. Keep missing calls visible and keep the full molecular records. Neither the paired advantage across regions nor the response to an edit in cells is established. Repetition alone is weak evidence under conservative assumptions about shared simulation seeds. We used only existing predictions.
+
+**Check-in before more simulation.** A new panel would test whether these choices generalize. A comparison against measured altered DNA would test biological transfer. Those are separate decisions. [Decision criteria](compact/README.md#what-would-change-the-decision)
+
+## 1 January 2027 · Which replacement letters should we keep?
 
 **Keep all supplied letters at any base selected for a network.** Try each substitution briefly first. Then extend the promising bases together. Use the faster individual screen when the only comparison is against the original. [Decision and costs](triage/README.md) · [Letter map study](letters/README.md)
 

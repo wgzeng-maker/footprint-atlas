@@ -6,6 +6,28 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+## Can one change in DNA affect which sites match?
+
+**Yes in the model.** Look at three positions on a single molecule. When the two outer positions disagree about protection, the middle position must match one of them. We can count how often it matches the left.
+
+![At G922C, the predicted left share rises from 15.8% to 84.1%. On the original DNA the measured left share is 22.5% among complete disagreements.](compact/example.svg)
+
+The original measurements favor the right even if every missing reading is filled in the most favorable way for the left. **Only the original sequence was measured.** The two predictions describe separate groups of molecules.
+
+The software searched every eligible trio for each of 742 substitutions. It chose one example for each of 52 edits. We had additional predictions for 24, and 14 met the same cutoff again. All 14 came from two regions. [What repeated and what failed](compact/README.md) · [How much can pairs tell us?](compact/TRIOS.md)
+
+Read the example in a terminal from this checkout with Python 3.12. No install or model run is needed.
+
+```sh
+python3 -S review.py compact story
+python3 -S review.py compact repeats
+```
+
+[Download the offline network](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/compact/network.html) and choose **Trio example**, or [inspect a six-column map](compact/README.md#what-can-we-fit-on-one-screen) · [GraphML](compact/network.graphml) · [Use your own predictions](footprint_atlas/USAGE.md#build-a-compact-map)
+
+<details>
+<summary>Compare replacement letters and plan a smaller prediction run</summary>
+
 ## Does it matter which letter replaces A?
 
 ![At base 923 in R01, the predicted fraction of molecules with matching states at 889 and 912 is 28% for the original A, 33% with G and 64% with T.](letters/example.svg)
@@ -23,6 +45,11 @@ python3 -S review.py letters R01-923
 python3 -S review.py triage
 ```
 
+</details>
+
+<details>
+<summary>Explore shared positions and stratified changes across molecules</summary>
+
 ## Which edits share a pair of positions?
 
 ![Eleven edits in one region select six pairs, all ending at just two positions.](movement/shared.svg)
@@ -34,6 +61,8 @@ The network shows **which positions were chosen to read out each edit**. Several
 **What did a simpler explanation account for?** Of 42 single edits that needed pairing to establish a repeated shift, 40 fit a model of separate one-way changes at the two positions in both checks. The other two fit in one check. The predictions can reveal a change inside a group without establishing a change in how two proteins interact. [An example in 64 molecules](movement/README.md#start-with-a-single-comparison) · [Math and checks](movement/PROOF.md)
 
 **Can other DNA versions predict the overlap?** We hid the fraction of molecules unmarked at both positions and supplied the two individual percentages. In the measured reporter panel, grouping by whether a motif was intact gave smaller average errors than requiring one ranking across all versions. [See the hidden count](series/README.md) · [Mouse comparison](series/README.md#what-happened-with-the-mouse-edits)
+
+</details>
 
 <details>
 <summary>What do paired marks add in measured mouse DNA, predicted edits and human reporters?</summary>
@@ -176,6 +205,9 @@ We hid predicted calls wherever an original read lacked a measurement. The range
 From the repository root, Python 3.12 alone can read the evidence. These commands work offline.
 
 ```sh
+python3 -S review.py compact R01-G922C --sides
+python3 -S review.py compact R01-A923T --compare
+python3 -S review.py compact R04
 python3 -S review.py changes
 python3 -S review.py changes W50-C1093A
 python3 -S review.py changes reporters
@@ -222,6 +254,8 @@ To scan the full archive and create new reports, install the package from this c
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install .
+footprint-atlas compact --archive --out my_analysis/compact
+footprint-atlas show my_analysis/compact R01-G922C --sides
 footprint-atlas run --archive --sensitivity --out my_analysis/mouse
 footprint-atlas show my_analysis/mouse --window W13
 footprint-atlas verify my_analysis/mouse
@@ -284,6 +318,8 @@ The [original network gallery](docs/networks.md) displays 32 selected simulated 
 </details>
 
 ## What this project adds
+
+The [compact map](compact/README.md) searches all eligible pairs, finds a smallest set that still shows each flagged edit and direction when the exact search succeeds, and tracks what disappears under compression. A [three-position calculation](compact/TRIOS.md) reconstructs four pattern counts exactly from three pair tables on the same complete molecules. The [original DNA check](compact/ORIGINALS.md) asks whether missing readings could change which prediction method performs better.
 
 The [protection rule screen](footprint_atlas/USAGE.md#compare-protection-rules) searches every eligible position. It reports the exact range of later predictions across all definitions tied for the best early score. For two positions it also computes the fewest incomplete readings that would need to support the opposite conclusion. [Mathematics and independent checks](ordering/METHODS.md)
 

@@ -52,6 +52,41 @@ Consider all molecules that look protected at the left position. How often does 
 
 For complete predictions, `pair_repeat.csv` also locks one choice per question in the first 64 draws, then checks that very pair in each later block of 64. The choice must need paired data and meet the support and size thresholds. The `*_keep` fields check **both orders** of restoring paired calls. `sites` means the separate percentages suffice. `original` or `alternative` means only that version suffices on its own. `either` means either version works alone. Here `both` means that **neither version alone** works. `below` misses the cutoff and a blank lacks a choice or enough support. These checks describe reproducibility across saved predictions. [Mouse example and denominators](https://github.com/wgzeng-maker/footprint-atlas/tree/main/recheck)
 
+## Build a compact map
+
+Start with the [mouse example](../compact/README.md). From a checkout, `python3 -S review.py compact story` prints one result without any installation. Use `python3 -S review.py compact repeats` for all the choices that passed on additional predictions. To build and query the full map from the installed program, run
+
+```sh
+footprint-atlas compact --archive --edit R01-G922C --sides --out my_analysis/compact
+footprint-atlas verify my_analysis/compact
+footprint-atlas show my_analysis/compact --window R04
+footprint-atlas show my_analysis/compact R01-G922C --sides
+footprint-atlas show my_analysis/compact R01-A923T --trio 882 916 1230
+footprint-atlas show my_analysis/compact R01-A923T --compare
+footprint-atlas show my_analysis/compact W24-C1249G --pair 1208 1402
+```
+
+For your own predictions use `--input panel.json` or `--input samples.h5 --map labels.tsv` in place of `--archive`. Supply an original (`WT`) and aligned single substitutions in [JSON](#aligned-json) or [native HDF5](#native-smfnet-files). Each row is one molecule. Preserve column order, missing calls and the original draw order. The program sets aside multiple substitutions. Optional measured originals contribute coverage and comparisons. The screen requires predictions. Only the archive supplies designated additional prediction batches.
+
+* **Rows.** By default, skip the first 64 predictions and use two consecutive batches of 64 per version. If you have only 128 rows, set `--skip 0 --batch-size 64`. The search sees both batches. A result that clears both has still been selected on them.
+* **Positions.** The default `--guard 5` excludes positions up to and including five bases from the edit. Use `--guard -1` for no distance exclusion. A changed assay grid blocks the comparison unless you explicitly choose `--shared`. A readout lost after an edit cannot tell us whether the DNA became accessible.
+* **Pairs.** Scan every retained pair for the same direction of change in agreement in both batches. The default `--points 10` requires at least ten percentage points even after filling gaps against the result. Choose a whole number from 1 to 100. A comparison that could cross the cutoff depending on missing calls stays unresolved. The short display keeps at least one passing example of every edit direction per window. The program marks a fallback display if it cannot certify the minimum. [Map and limits](../compact/METHODS.md)
+* **Three positions.** Use `--sides` to see the strongest qualifying reversal for an edit. When the outer positions disagree, does the middle match the left or the right? The difference in counts divided by **all** draws must clear the cutoff in opposite directions on the two versions, twice. A trio with missing predicted calls is skipped. `--trio L M R` explores your own increasing coordinates. Original three-call counts are saved for nominated trios and for two displayed pairs that meet at the middle. Other manual queries can have predictions without a measured table. [What the counts recover](../compact/TRIOS.md)
+* **Comparisons.** The `--compare` view also ranks pairs using the changes expected from separate site percentages under independence. It uses complete prediction tables for a candidate and, if measurements exist, requires 20 jointly readable originals. It takes up to the same number of columns as the compact display. When extra predictions are available it grades both lists on them. Check the row source before interpreting a comparison.
+
+Choose one of `--edit` and `--window` for a close-up when building a report. Neither limits the saved scan. On reload use an edit ID directly. Use one of `--pair`, `--compare`, `--sides` and `--trio` at a time with that edit.
+
+Open `network.html` offline or load `network.graphml` in a graph viewer. The GraphML has one node per single edit and one per displayed pair, including edits without links. In the archive this gives 742 edit nodes, 78 pair nodes and 214 links. The full report retains all 13,357 passing links and can retrieve pairs below the threshold.
+
+| Export | What to look for |
+| --- | --- |
+| `windows.csv` and `edits.csv` | Counts, exclusions, status, unresolved comparisons and display size |
+| `sites.csv.gz` | Position, exclusion reason, presence by version and missing-call counts per batch |
+| `links.csv.gz` | Every passing link, whether shown, paired counts and possible changes from separate site totals |
+| `comparison.csv.gz` | Display and site-ranked alternatives. Divide each signed `low` or `high` count by `size` for a fraction. `source` distinguishes search and extra rows |
+| `trios.csv.gz` | One row per nominated method, edit, stage and version. `lead` and its limits are left-only minus right-only counts. Divide by `n` to compare with the fraction `independent_lead`. The left share uses only disagreements. A blank `repeat` has no extra check |
+| `compact.json.gz` and `manifest.json` | Counts for reinspection and checksums. Keep the folder intact for `verify` and `show` |
+
 ## Compare replacement letters
 
 Use `letters` to ask how G differs from T at the **same edited base**, with the original DNA shown alongside both. This is separate from comparing each edit to the original. The [worked example](../letters/README.md) needs no new predictions.
@@ -80,6 +115,7 @@ footprint-atlas budget --archive --unit base --out my_analysis/plan
 footprint-atlas show my_analysis/plan R04-G1103A
 footprint-atlas budget --archive --resume my_analysis/plan --out my_analysis/funded
 footprint-atlas show my_analysis/funded/letters --window R01 --site 923
+footprint-atlas show my_analysis/funded/compact --window R04
 footprint-atlas verify my_analysis/funded
 footprint-atlas budget --archive --unit base --audit 15 --seed 8129 --replay
 ```
@@ -96,6 +132,8 @@ footprint-atlas show my_analysis/later
 2. Inspect `decisions.csv`, `bases.csv` and `followup.csv` before any new computation. The cap includes 16 trial draws for every single substitution and original. Original draws are shared within a window. The planner takes a prefix of the ranking that fits. The default cap is 75% of full cost. An optional `--audit N` reserves room for a uniform sample of N eligible units from outside the priority list. Fix the seed and size before reading later results.
 3. Keep all trial versions and all original trial rows unchanged. Append predictions only where requested. With `--unit base` each selected version needs 176 more, for 192 total. With `--unit edit` each needs 128 more, for 144 total. The edit baseline costs 128 per version because a full screen needs no trial. The historical edit replay uses rows 65–192 for the 128 checks to match the study. For supplied files the edit checks start at row 17.
 4. Resume the verified plan. This recomputes the ranking and checks the pilot identities and options. Missing follow-up rows remain unresolved. `checks.csv` covers the edit comparisons and `audit.csv` gives exact intervals for flagged **units** in the nonpriority pool. Each interval has its own 95% coverage under uniform auditing. Unusable audits widen it. With base funding, the nested `letters` report also covers letter comparisons. Use a new output directory for each step.
+
+After `--resume` or `--replay` with an output directory, both budget modes include a [compact map](#build-a-compact-map) of funded follow-up. Deferred edits remain visible as inventory. The map never uses their later rows, additional archive draws or the separate original forecast from the skipped prefix. Verify the map separately with `footprint-atlas verify my_analysis/funded/compact`.
 
 The screen can miss a change that leaves individual site rates fixed. A zero-hit audit cannot generally rule out every missed effect. The counts refer to simulator flags under these definitions. They do not estimate how many substitutions affect binding in cells.
 
