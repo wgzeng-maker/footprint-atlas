@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Different letters · Footprint Atlas</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#readout">Skip to the selected base</a>
+<header><div class="frame top">
+ <span class="brand"><svg width="31" height="27" viewBox="0 0 35 30" aria-hidden="true"><path d="M1 7H34M1 23H34" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" fill="#183449" stroke-width="2"><circle cx="11" cy="7" r="5"/><circle cx="24" cy="23" r="5"/></g><g fill="#92e3cf"><circle cx="24" cy="7" r="4"/><circle cx="11" cy="23" r="4"/></g></svg>Footprint Atlas</span><span id="kind" class="cap"></span>
+</div></header>
+<main class="frame">
+<div class="intro"><div><h1>Same base, different letter</h1><p id="subtitle">How often do two positions on one molecule have the same protection state?</p></div><div id="totals"></div></div>
+<noscript>Enable JavaScript in a current browser or use the terminal report.</noscript>
+<p id="error" role="alert" hidden></p>
+<div class="workspace">
+<aside class="card">
+ <div class="tools">
+   <label for="status">Find a comparison</label>
+   <select id="status"></select>
+   <label class="sr" for="query">Window, base or version</label>
+   <input id="query" type="search" placeholder="Window, base or version" autocomplete="off" spellcheck="false">
+ </div>
+ <div class="row"><span id="nrows" aria-live="polite"></span><button id="reset">Show all</button></div>
+ <div id="list" role="group" aria-label="Edited bases"></div>
+ <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</aside>
+<section id="readout" tabindex="-1">
+ <div id="empty" class="card" hidden>No match. Clear the search or change the filter.</div>
+ <div id="panel">
+ <div class="card" id="primary">
+   <div class="row title"><h2 id="heading"></h2><span id="grade"></span></div>
+   <p id="summary"></p>
+   <div id="body">
+     <div id="tabs" role="group" aria-label="Batch"></div>
+     <div class="row subheading"><h3 id="question"></h3><span id="source"></span></div>
+     <p id="answer" aria-live="polite"></p>
+     <div id="bars"></div>
+     <p id="note" class="muted"></p>
+     <div id="lost"><b>What if we kept only site averages?</b><p id="bound"></p></div>
+     <div id="diagrams">
+       <div class="row"><h3>Where the molecules fall</h3><button id="all">All patterns</button></div>
+       <p class="muted" id="guide"></p>
+       <div id="network"></div>
+       <div id="choices" role="group" aria-label="Highlight one pattern"></div>
+       <div id="caption"></div>
+     </div>
+     <details id="table"><summary>Exact counts and conditional protection</summary><div id="cells"></div><div id="condition"></div><div id="rank"></div></details>
+   </div>
+ </div>
+ <section class="card inspection" id="validation"><h3 id="checktitle">Did the difference repeat?</h3>
+   <div id="checklist"></div><p id="checkmore"></p><p id="original"></p></section>
+ <section class="card inspection" id="picker"><h3>Inspect other sites</h3>
+   <p id="coverage"></p>
+   <div id="ruler" aria-hidden="true"></div><div class="legend"><span>Shared site</span><span>Excluded</span><span>Viewed</span><span>Edited base</span></div>
+   <div id="controls">
+   <div id="pick"><label>Left<select id="left"></select></label><label>Right<select id="right"></select></label><button id="inspect">Inspect pair</button><button id="restore">Reset pair</button></div>
+   <p id="use"></p>
+   </div>
+   <details><summary>Excluded positions and coverage limits</summary><div id="exclude"></div></details>
+ </section>
+ </div>
+</section>
+</div>
+<details id="help" class="card"><summary>How to read this report</summary>
+ <p id="selection"></p><p id="safeguard"></p>
+ <p>Missing calls can hide either state. A range covers all completions of the missing calls at this pair. It does not account for sampling uncertainty or assay error. Seeing protection alone does not identify a protein.</p>
+ <p>The four patterns refer to the same two positions on one molecule. A change in agreement can come from changing the individual rates. A line connects a version to an outcome class, with no timing or causal interpretation.</p>
+ <p id="method"></p>
+</details>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="payload">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

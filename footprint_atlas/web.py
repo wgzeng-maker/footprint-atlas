@@ -14,6 +14,7 @@ def render(payload, view="view"):
         "combinations",
         "coupling",
         "changes",
+        "letters",
     ):
         raise ValueError("Unknown report type")
     folder = Path(__file__).parent
