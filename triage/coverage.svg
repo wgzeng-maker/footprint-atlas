@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="598" viewBox="0 0 1120 598" role="img">
+<title>How many bases keep all their substitutions?</title><desc>At a similar budget, selecting entire bases kept 139 of 194 comparisons. Individual selection kept 108 or 119, depending on the 16-draw trial.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="598.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="40.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">SCREEN REPLAY   /   TEN MOUSE REGIONS</text>
+<text x="42.0" y="93.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">Keep the other letter in the comparison</text>
+<text x="42.0" y="130.0" fill="#455D6E" font-size="21" font-weight="400" text-anchor="start">At 194 bases, we have at least two substitutions. How many keep every version?</text>
+<text x="42.0" y="183.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="start">Trial using rows 1–16</text>
+<text x="852.0" y="183.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="end">Bases kept</text>
+<text x="1064.0" y="183.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="end">Draws needed</text>
+<text x="42.0" y="230.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Select individual edits</text>
+<rect x="321.0" y="210.0" width="406.0" height="24.0" fill="#F4F7F8" rx="5"/>
+<rect x="321.0" y="210.0" width="226.0" height="24.0" fill="#455D6E" rx="5"/>
+<text x="852.0" y="230.0" fill="#455D6E" font-size="23" font-weight="700" text-anchor="end">108</text>
+<text x="1064.0" y="230.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="end">64,560</text>
+<text x="42.0" y="278.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Select whole bases</text>
+<rect x="321.0" y="258.0" width="406.0" height="24.0" fill="#F4F7F8" rx="5"/>
+<rect x="321.0" y="258.0" width="290.9" height="24.0" fill="#00766C" rx="5"/>
+<text x="852.0" y="278.0" fill="#00766C" font-size="23" font-weight="700" text-anchor="end">139</text>
+<text x="1064.0" y="278.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="end">64,384</text>
+<line x1="42.0" y1="303.0" x2="1064.0" y2="303.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="42.0" y="343.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="start">Trial using rows 49–64</text>
+<text x="852.0" y="343.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="end">Bases kept</text>
+<text x="1064.0" y="343.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="end">Draws needed</text>
+<text x="42.0" y="390.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Select individual edits</text>
+<rect x="321.0" y="370.0" width="406.0" height="24.0" fill="#F4F7F8" rx="5"/>
+<rect x="321.0" y="370.0" width="249.0" height="24.0" fill="#455D6E" rx="5"/>
+<text x="852.0" y="390.0" fill="#455D6E" font-size="23" font-weight="700" text-anchor="end">119</text>
+<text x="1064.0" y="390.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="end">64,560</text>
+<text x="42.0" y="438.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Select whole bases</text>
+<rect x="321.0" y="418.0" width="406.0" height="24.0" fill="#F4F7F8" rx="5"/>
+<rect x="321.0" y="418.0" width="290.9" height="24.0" fill="#00766C" rx="5"/>
+<text x="852.0" y="438.0" fill="#00766C" font-size="23" font-weight="700" text-anchor="end">139</text>
+<text x="1064.0" y="438.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="end">64,384</text>
+<line x1="42.0" y1="463.0" x2="1064.0" y2="463.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="42.0" y="511.0" fill="#00766C" font-size="21" font-weight="700" text-anchor="start">Whole bases preserved 31 more comparisons in the first trial and 20 in the second.</text>
+<text x="42.0" y="550.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Both plans try every substitution for 16 draws and extend selected versions to 192 draws.</text>
+<text x="42.0" y="577.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Full cost was 86,208 model draws. The two trials share later predictions.</text>
+</g>
+</svg>

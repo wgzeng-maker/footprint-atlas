@@ -77,9 +77,17 @@ def run(write=False):
             (r["nominated"], r["repeated"], r["ten_both"]) for r in res if r["matched"]
         ),
     )
+    print("Base        Two 64-draw checks   Extra rows per letter   Both halves")
     for r in res:
         if r["repeated"] == "1" or r["ten_both"]:
-            print(r)
+            base = f"{r['window']}-{r['site']}"
+            grade = "repeated" if r["repeated"] == "1" else "below cutoff"
+            halves = (
+                "unavailable"
+                if not r["matched"]
+                else ("repeated" if r["ten_both"] else "below cutoff")
+            )
+            print(f"{base:<12}{grade:<22}{r['matched']:>5}                 {halves}")
 
 
 if __name__ == "__main__":

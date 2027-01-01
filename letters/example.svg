@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="635" viewBox="0 0 1120 635" role="img">
+<title>Two substitutions at the same base</title><desc>SMFNet predictions in mouse region R01. At positions 889 and 912, G gives 105 agreements in 320 additional draws, T gives 206. Both protected and both accessible become more common.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="635.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="41.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MODEL PREDICTIONS   /   MOUSE REGION R01</text>
+<text x="42.0" y="92.0" fill="#152D42" font-size="38" font-weight="700" text-anchor="start">One base, two different predictions</text>
+<text x="42.0" y="129.0" fill="#455D6E" font-size="22" font-weight="400" text-anchor="start">How often do sites 889 and 912 have the same state on a single molecule?</text>
+<line x1="56.0" y1="192.0" x2="1062.0" y2="192.0" stroke="#152D42" stroke-width="3"/>
+<text x="169.0" y="173.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">Read site 889</text>
+<circle cx="169.0" cy="192.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="169.0" cy="192.0" r="5.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="704.0" y="173.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="middle">Read site 912</text>
+<circle cx="704.0" cy="192.0" r="10.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<circle cx="704.0" cy="192.0" r="5.0" fill="#00766C" stroke="none" stroke-width="1.6"/>
+<text x="961.0" y="173.0" fill="#BB472E" font-size="17" font-weight="700" text-anchor="middle">Edit base 923</text>
+<circle cx="961.0" cy="192.0" r="10.0" fill="#FFFFFF" stroke="#BB472E" stroke-width="1.6"/>
+<circle cx="961.0" cy="192.0" r="5.0" fill="#BB472E" stroke="none" stroke-width="1.6"/>
+<text x="42.0" y="241.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="start">DNA at 923</text>
+<text x="305.0" y="241.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="start">Fraction with matching states</text>
+<text x="1064.0" y="241.0" fill="#455D6E" font-size="17" font-weight="700" text-anchor="end">Count</text>
+<text x="42.0" y="284.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Original A</text>
+<rect x="305.0" y="261.0" width="466.0" height="31.0" fill="#F4F7F8" rx="6"/>
+<rect x="305.0" y="261.0" width="129.6" height="31.0" fill="#455D6E" rx="6"/>
+<text x="799.0" y="285.0" fill="#455D6E" font-size="24" font-weight="700" text-anchor="start">27.8%</text>
+<text x="1064.0" y="284.0" fill="#152D42" font-size="22" font-weight="400" text-anchor="end">89 of 320</text>
+<text x="42.0" y="345.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Replace with G</text>
+<rect x="305.0" y="322.0" width="466.0" height="31.0" fill="#F4F7F8" rx="6"/>
+<rect x="305.0" y="322.0" width="152.9" height="31.0" fill="#00766C" rx="6"/>
+<text x="799.0" y="346.0" fill="#00766C" font-size="24" font-weight="700" text-anchor="start">32.8%</text>
+<text x="1064.0" y="345.0" fill="#152D42" font-size="22" font-weight="400" text-anchor="end">105 of 320</text>
+<text x="42.0" y="406.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Replace with T</text>
+<rect x="305.0" y="383.0" width="466.0" height="31.0" fill="#F4F7F8" rx="6"/>
+<rect x="305.0" y="383.0" width="300.0" height="31.0" fill="#BB472E" rx="6"/>
+<text x="799.0" y="407.0" fill="#BB472E" font-size="24" font-weight="700" text-anchor="start">64.4%</text>
+<text x="1064.0" y="406.0" fill="#152D42" font-size="22" font-weight="400" text-anchor="end">206 of 320</text>
+<rect x="38.0" y="446.0" width="1044.0" height="106.0" fill="#E6F4F0" rx="10"/>
+<text x="62.0" y="484.0" fill="#00766C" font-size="25" font-weight="700" text-anchor="start">T exceeds G by 31.6 percentage points.</text>
+<text x="62.0" y="522.0" fill="#152D42" font-size="20" font-weight="400" text-anchor="start">Both protected rose from 90 to 151 draws. Both accessible rose from 15 to 55.</text>
+<text x="42.0" y="590.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">The first 64 draws chose the pair. The bars use 320 additional draws for each version.</text>
+<text x="42.0" y="616.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Only the original DNA was measured. The edit effects have not been tested in cells.</text>
+</g>
+</svg>

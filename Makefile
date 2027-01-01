@@ -12,8 +12,11 @@ PYTHON ?= python3
 .PHONY: evidence-check evidence-reporters evidence-mouse evidence
 .PHONY: changes-check changes
 .PHONY: series-check series
+.PHONY: letters-check letters triage-check triage
 
 demo:
+	$(PYTHON) -S review.py letters R01-923
+	$(PYTHON) -S review.py triage
 	$(PYTHON) -S review.py swaps
 	$(PYTHON) -S review.py recheck measured
 	$(PYTHON) -S review.py combinations W04-C1211G+G1216A
@@ -34,7 +37,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check changes-check series-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check changes-check series-check letters-check triage-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -56,6 +59,42 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+letters-check:
+	$(PYTHON) -S -m unittest -q letters.test_noise
+	$(PYTHON) -S -m letters.recount
+	$(PYTHON) -S -m letters.reserve
+	$(PYTHON) -S -m letters.noise
+	$(PYTHON) -S -m letters.audit
+	$(PYTHON) -S review.py letters
+	$(PYTHON) -S review.py letters R01-923
+	$(PYTHON) -S review.py letters R04-1107 --pair 1088 1228
+	$(PYTHON) -S scripts/letter_figures.py
+
+letters: letters-check
+	$(PYTHON) -m unittest -q tests.test_letters
+	$(PYTHON) -m letters.audit --rebuild
+	$(PYTHON) -m letters.verify
+
+triage-check:
+	$(PYTHON) -S -m unittest -q triage.test_triage triage.test_delivery
+	$(PYTHON) -S -m triage.flags
+	$(PYTHON) -S -m triage.study
+	$(PYTHON) -S -m triage.direct
+	$(PYTHON) -S -m triage.transfer
+	$(PYTHON) -S -m triage.allocation
+	$(PYTHON) -S -m triage.frontier
+	$(PYTHON) -S -m triage.misses
+	$(PYTHON) -S -m triage.limits
+	$(PYTHON) -S -m triage.local
+	$(PYTHON) -S -m triage.delivery
+	$(PYTHON) -S review.py triage
+	$(PYTHON) -S review.py triage R02-A1392T
+
+triage: triage-check
+	$(PYTHON) -m unittest -q tests.test_budget
+	$(PYTHON) -m triage.recount
+	$(PYTHON) -m footprint_atlas budget --archive --unit base --replay
 
 series-check:
 	$(PYTHON) -S -m unittest -q series.test_series.Ranks series.test_series.Holdout
