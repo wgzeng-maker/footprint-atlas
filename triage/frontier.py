@@ -21,22 +21,26 @@ def required(group, method):
     )
 
 
-def order(groups, method):
+def order(groups, method, scores=None):
     if method == "individual":
         entries = [((w, p, r["edit"]), [r]) for (w, p), g in groups.items() for r in g]
 
         def score(item):
+            if scores is not None:
+                return scores[item[1][0]["edit"]]
             return F(item[1][0]["first16"])
     else:
         entries = groups.items()
 
         def score(item):
+            if scores is not None:
+                return scores[source(item[1], method)["edit"]]
             return priority(item[1], method)
 
     return sorted(sorted(entries, key=lambda item: item[0]), key=score, reverse=True)
 
 
-def curve(panel, method, flags, cohort, drop):
+def curve(panel, method, flags, cohort, drop, *, scores=None):
     groups = {k: v for k, v in panel.items() if k[0] != drop}
     nwin = len({k[0] for k in groups})
     nedit = sum(map(len, groups.values()))
@@ -67,7 +71,7 @@ def curve(panel, method, flags, cohort, drop):
             if e in held:
                 yield "held"
 
-    ranked = order(groups, method)
+    ranked = order(groups, method, scores)
     total = Counter(k for g in groups.values() for r in g for k in outcomes(r))
     taken = Counter()
     win = set()
