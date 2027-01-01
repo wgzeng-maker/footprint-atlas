@@ -1,0 +1,5 @@
+display_only,method,links,true_positive,false_positive,true_negative,false_negative
+1,forced,122,3,0,55,64
+1,product,122,46,0,55,21
+0,forced,2994,44,0,975,1975
+0,product,2994,1505,100,875,514
