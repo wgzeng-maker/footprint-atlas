@@ -82,13 +82,52 @@ def shortlist(doc):
     )
 
 
+def decision():
+    from triage.flags import data
+    from .study import OUT
+
+    scores = {
+        r["method"]: r for r in data(OUT / "side_reuse.csv") if r["region"] == "all"
+    }
+    spacing = {
+        r["method"]: r["maximum"]
+        for r in data(OUT / "side_spacing.csv")
+        if r["gap"] == "0" and r["include_edits"] == "0"
+    }
+    print("Would more predictions here tell us which method works best?")
+    print(
+        f"One nomination per edit. {scores['pairs']['tested']} edits with extra model draws.\n"
+    )
+    print("Method               Repeats   Bases   Trios   Disjoint   Regions")
+    for key, label in (
+        ("pairs", "Paired calls"),
+        ("shared", "Shared odds"),
+        ("reference", "Original odds"),
+        ("sites", "Site percentages"),
+    ):
+        v = scores[key]
+        print(
+            f"{label:<20} {v['edits']:>7} {v['bases']:>7} {v['trios']:>7} {spacing[key]:>10} {v['regions']:>9}"
+        )
+    print("Disjoint means distinct edited bases with no shared readout.\n")
+    s = scores["shared"]
+    print(
+        f"Across {s['tested_regions']} regions, paired calls won {s['pair_wins']}, shared odds won {s['other_wins']}, and {s['ties']} tied."
+    )
+    print("Keep the viewer. Hold a larger run until we have new, independent regions.")
+    print("These are selected model results. Edited DNA was never measured here.")
+
+
 def show(key=None, pair=None, compare=False, choose=False, trio=None):
     key = (key or "").upper()
+    if key == "DECISION" and not any((pair, compare, choose, trio)):
+        return decision()
     doc = read()
     if not key:
         compact.show(doc)
         print("\nShort example      python3 -S review.py compact story")
         print("Repeated trios     python3 -S review.py compact repeats")
+        print("Method comparison  python3 -S review.py compact decision")
         print("\nRead one window    python3 -S review.py compact R04")
         print("Compare lists      python3 -S review.py compact R01-A923T --compare")
         print("Middle position    python3 -S review.py compact R01-G922C --sides")

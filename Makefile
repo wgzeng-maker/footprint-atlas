@@ -63,7 +63,7 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) scripts/check_report.py
 
 compact-check:
-	$(PYTHON) -S -m unittest -q compact.test_cover compact.test_information compact.test_originals compact.test_sides
+	$(PYTHON) -S -m unittest -q compact.test_cover compact.test_information compact.test_originals compact.test_sides compact.test_depth
 	$(PYTHON) -S -m compact.study
 	$(PYTHON) -S -m compact.extra
 	$(PYTHON) -S -m compact.ties
@@ -80,10 +80,14 @@ compact-check:
 	$(PYTHON) -S -m compact.list_comparison
 	$(PYTHON) -S -m compact.side_study
 	$(PYTHON) -S -m compact.side_scores
+	$(PYTHON) -S -m compact.reuse
+	$(PYTHON) -S -m compact.spacing
+	$(PYTHON) -S -m compact.depth
 	$(PYTHON) -S -m compact.audit
 	$(PYTHON) -S scripts/compact_figures.py
 	$(PYTHON) -S review.py compact story
 	$(PYTHON) -S review.py compact repeats
+	$(PYTHON) -S review.py compact decision
 	$(PYTHON) -S review.py compact R01-G922C --sides
 	$(PYTHON) -S review.py compact R01-A923T --trio 882 916 1230
 	$(PYTHON) -S review.py compact R01-A923T --compare
@@ -100,6 +104,7 @@ compact-recount:
 	$(PYTHON) -m compact.verify_sides
 	$(PYTHON) -m compact.side_odds
 	$(PYTHON) -m compact.side_geometry
+	$(PYTHON) -m compact.verify_depth
 	$(PYTHON) -m compact.check_split
 	$(PYTHON) -m compact.verify_originals
 	$(PYTHON) -m compact.control

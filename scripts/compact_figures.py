@@ -371,11 +371,91 @@ def coverage():
     return p.save()
 
 
+def reuse():
+    groups = [r for r in read("side_groups", "compact") if r["method"] == "pairs"]
+    levels = [("R01", TEAL), ("R04", NAVY)]
+    p = Plot(
+        "Four middle sites account for all 14 repeats",
+        "The direct paired search kept eight edits in region R01 and six in R04. R01 reuses three middle positions and R04 reuses one. The marks describe predictions only.",
+        720,
+    )
+    p.section(42, 38, "SAVED MOUSE PREDICTIONS     /     REPEATED THREE-SITE PATTERNS")
+    p.text(42, 88, "Four middle sites account for all 14 repeats", 36, INK, True)
+    p.text(
+        42,
+        126,
+        "Each letter in a circle is a replacement. Follow its line to the middle readout the search chose.",
+        19,
+        MUTED,
+    )
+    for j, (w, color) in enumerate(levels):
+        x = 42 + 526 * j
+        # One line per combination of an edited base and a middle position.
+        bins = {}
+        for r in groups:
+            if r["window"] != w:
+                continue
+            for tag in r["members"].split("|"):
+                letter = tag.split("-")[1]
+                bins.setdefault((letter[:-1], r["middle"]), []).append(letter[-1])
+        middle_order = sorted(
+            {k[1] for k in bins},
+            key=lambda m: min(int(b[1:]) for b, t in bins if t == m),
+        )
+        bases = {k[0] for k in bins}
+        total = sum(map(len, bins.values()))
+        order = sorted(bins, key=lambda k: (middle_order.index(k[1]), int(k[0][1:])))
+        if (total, len(bases), len(order)) != [(8, 4, 5), (6, 5, 5)][j]:
+            raise ValueError("Unexpected overlap")
+        p.rect(x, 154, 510, 406, BG, 12)
+        p.text(x + 22, 193, w, 24, color, True)
+        p.text(
+            x + 488, 193, f"{total} edits at {len(bases)} bases", 19, INK, True, "end"
+        )
+        p.line(x + 22, 213, x + 488, 213)
+        p.text(x + 22, 243, "Base", 16, MUTED, True)
+        p.text(x + 132, 243, "Replace with", 16, MUTED, True)
+        p.text(x + 424, 243, "Middle", 16, MUTED, True, "middle")
+        for m in middle_order:
+            rows = [k for k, (_, v) in enumerate(order) if v == m]
+            nodes = [283 + 58 * t for t in rows]
+            cy = sum(nodes) / len(nodes)
+            for k, y in zip(rows, nodes, strict=True):
+                z = order[k]
+                p.text(x + 22, y + 7, z[0], 20, INK, True)
+                p.line(x + 114, y, x + 281, y, color, 2)
+                p.parts.append(
+                    f'<path d="M {x + 280} {y} C {x + 333} {y} {x + 327} {cy} {x + 380} {cy}" fill="none" stroke="{color}" stroke-width="2.4"/>'
+                )
+                for i, letter in enumerate(sorted(bins[z])):
+                    cx = x + 141 + 52 * i
+                    p.dot(cx, y, 19, WHITE, color)
+                    p.text(cx, y + 7, letter, 19, color, True, "middle")
+            p.rect(x + 374, cy - 22, 100, 44, color, 10)
+            p.text(x + 424, cy + 8, m, 22, WHITE, True, "middle")
+    p.text(42, 600, "Why does G922 appear twice?", 23, INK, True)
+    p.text(
+        42,
+        637,
+        "Its A and T replacements led to middle position 912. The C replacement led to 916.",
+        19,
+        MUTED,
+    )
+    p.text(
+        42,
+        679,
+        "Sharing a readout does not mean the molecules are identical. No edited sequence was measured.",
+        18,
+        MUTED,
+    )
+    return p.save()
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
     for_write = p.parse_args().write
-    for func in (example, matrix, comparison, coverage):
+    for func in (example, matrix, comparison, coverage, reuse):
         dest = ROOT / "compact" / (func.__name__ + ".svg")
         payload = func()
         ET.fromstring(payload)

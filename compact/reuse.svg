@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img">
+<title>Four middle sites account for all 14 repeats</title><desc>The direct paired search kept eight edits in region R01 and six in R04. R01 reuses three middle positions and R04 reuses one. The marks describe predictions only.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="720.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="38.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">SAVED MOUSE PREDICTIONS     /     REPEATED THREE-SITE PATTERNS</text>
+<text x="42.0" y="88.0" fill="#152D42" font-size="36" font-weight="700" text-anchor="start">Four middle sites account for all 14 repeats</text>
+<text x="42.0" y="126.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Each letter in a circle is a replacement. Follow its line to the middle readout the search chose.</text>
+<rect x="42.0" y="154.0" width="510.0" height="406.0" fill="#F4F7F8" rx="12"/>
+<text x="64.0" y="193.0" fill="#00766C" font-size="24" font-weight="700" text-anchor="start">R01</text>
+<text x="530.0" y="193.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="end">8 edits at 4 bases</text>
+<line x1="64.0" y1="213.0" x2="530.0" y2="213.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="64.0" y="243.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="start">Base</text>
+<text x="174.0" y="243.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="start">Replace with</text>
+<text x="466.0" y="243.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="middle">Middle</text>
+<text x="64.0" y="290.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">C917</text>
+<line x1="156.0" y1="283.0" x2="323.0" y2="283.0" stroke="#00766C" stroke-width="2"/>
+<path d="M 322 283 C 375 283 369 283.0 422 283.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<circle cx="183.0" cy="283.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="183.0" y="290.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="235.0" cy="283.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="235.0" y="290.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">G</text>
+<circle cx="287.0" cy="283.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="287.0" y="290.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">T</text>
+<rect x="416.0" y="261.0" width="100.0" height="44.0" fill="#00766C" rx="10"/>
+<text x="466.0" y="291.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="middle">927</text>
+<text x="64.0" y="348.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">G922</text>
+<line x1="156.0" y1="341.0" x2="323.0" y2="341.0" stroke="#00766C" stroke-width="2"/>
+<path d="M 322 341 C 375 341 369 370.0 422 370.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<circle cx="183.0" cy="341.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="183.0" y="348.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="235.0" cy="341.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="235.0" y="348.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">T</text>
+<text x="64.0" y="406.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">G924</text>
+<line x1="156.0" y1="399.0" x2="323.0" y2="399.0" stroke="#00766C" stroke-width="2"/>
+<path d="M 322 399 C 375 399 369 370.0 422 370.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<circle cx="183.0" cy="399.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="183.0" y="406.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<rect x="416.0" y="348.0" width="100.0" height="44.0" fill="#00766C" rx="10"/>
+<text x="466.0" y="378.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="middle">912</text>
+<text x="64.0" y="464.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">G922</text>
+<line x1="156.0" y1="457.0" x2="323.0" y2="457.0" stroke="#00766C" stroke-width="2"/>
+<path d="M 322 457 C 375 457 369 486.0 422 486.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<circle cx="183.0" cy="457.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="183.0" y="464.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">C</text>
+<text x="64.0" y="522.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">A923</text>
+<line x1="156.0" y1="515.0" x2="323.0" y2="515.0" stroke="#00766C" stroke-width="2"/>
+<path d="M 322 515 C 375 515 369 486.0 422 486.0" fill="none" stroke="#00766C" stroke-width="2.4"/>
+<circle cx="183.0" cy="515.0" r="19.0" fill="#FFFFFF" stroke="#00766C" stroke-width="1.6"/>
+<text x="183.0" y="522.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="middle">T</text>
+<rect x="416.0" y="464.0" width="100.0" height="44.0" fill="#00766C" rx="10"/>
+<text x="466.0" y="494.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="middle">916</text>
+<rect x="568.0" y="154.0" width="510.0" height="406.0" fill="#F4F7F8" rx="12"/>
+<text x="590.0" y="193.0" fill="#284B70" font-size="24" font-weight="700" text-anchor="start">R04</text>
+<text x="1056.0" y="193.0" fill="#152D42" font-size="19" font-weight="700" text-anchor="end">6 edits at 5 bases</text>
+<line x1="590.0" y1="213.0" x2="1056.0" y2="213.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="590.0" y="243.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="start">Base</text>
+<text x="700.0" y="243.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="start">Replace with</text>
+<text x="992.0" y="243.0" fill="#455D6E" font-size="16" font-weight="700" text-anchor="middle">Middle</text>
+<text x="590.0" y="290.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">A1102</text>
+<line x1="682.0" y1="283.0" x2="849.0" y2="283.0" stroke="#284B70" stroke-width="2"/>
+<path d="M 848 283 C 901 283 895 399.0 948 399.0" fill="none" stroke="#284B70" stroke-width="2.4"/>
+<circle cx="709.0" cy="283.0" r="19.0" fill="#FFFFFF" stroke="#284B70" stroke-width="1.6"/>
+<text x="709.0" y="290.0" fill="#284B70" font-size="19" font-weight="700" text-anchor="middle">T</text>
+<text x="590.0" y="348.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">G1105</text>
+<line x1="682.0" y1="341.0" x2="849.0" y2="341.0" stroke="#284B70" stroke-width="2"/>
+<path d="M 848 341 C 901 341 895 399.0 948 399.0" fill="none" stroke="#284B70" stroke-width="2.4"/>
+<circle cx="709.0" cy="341.0" r="19.0" fill="#FFFFFF" stroke="#284B70" stroke-width="1.6"/>
+<text x="709.0" y="348.0" fill="#284B70" font-size="19" font-weight="700" text-anchor="middle">T</text>
+<text x="590.0" y="406.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">T1107</text>
+<line x1="682.0" y1="399.0" x2="849.0" y2="399.0" stroke="#284B70" stroke-width="2"/>
+<path d="M 848 399 C 901 399 895 399.0 948 399.0" fill="none" stroke="#284B70" stroke-width="2.4"/>
+<circle cx="709.0" cy="399.0" r="19.0" fill="#FFFFFF" stroke="#284B70" stroke-width="1.6"/>
+<text x="709.0" y="406.0" fill="#284B70" font-size="19" font-weight="700" text-anchor="middle">G</text>
+<text x="590.0" y="464.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">G1108</text>
+<line x1="682.0" y1="457.0" x2="849.0" y2="457.0" stroke="#284B70" stroke-width="2"/>
+<path d="M 848 457 C 901 457 895 399.0 948 399.0" fill="none" stroke="#284B70" stroke-width="2.4"/>
+<circle cx="709.0" cy="457.0" r="19.0" fill="#FFFFFF" stroke="#284B70" stroke-width="1.6"/>
+<text x="709.0" y="464.0" fill="#284B70" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<circle cx="761.0" cy="457.0" r="19.0" fill="#FFFFFF" stroke="#284B70" stroke-width="1.6"/>
+<text x="761.0" y="464.0" fill="#284B70" font-size="19" font-weight="700" text-anchor="middle">T</text>
+<text x="590.0" y="522.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">G1109</text>
+<line x1="682.0" y1="515.0" x2="849.0" y2="515.0" stroke="#284B70" stroke-width="2"/>
+<path d="M 848 515 C 901 515 895 399.0 948 399.0" fill="none" stroke="#284B70" stroke-width="2.4"/>
+<circle cx="709.0" cy="515.0" r="19.0" fill="#FFFFFF" stroke="#284B70" stroke-width="1.6"/>
+<text x="709.0" y="522.0" fill="#284B70" font-size="19" font-weight="700" text-anchor="middle">A</text>
+<rect x="942.0" y="377.0" width="100.0" height="44.0" fill="#284B70" rx="10"/>
+<text x="992.0" y="407.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="middle">1069</text>
+<text x="42.0" y="600.0" fill="#152D42" font-size="23" font-weight="700" text-anchor="start">Why does G922 appear twice?</text>
+<text x="42.0" y="637.0" fill="#455D6E" font-size="19" font-weight="400" text-anchor="start">Its A and T replacements led to middle position 912. The C replacement led to 916.</text>
+<text x="42.0" y="679.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="start">Sharing a readout does not mean the molecules are identical. No edited sequence was measured.</text>
+</g>
+</svg>
