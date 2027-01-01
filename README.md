@@ -16,11 +16,14 @@ The original measurements favor the right even if every missing reading is fille
 
 The software searched every eligible trio for each of 742 substitutions. It chose one example for each of 52 edits. We had additional predictions for 24, and 14 met the same cutoff again. All 14 came from two regions. [What repeated and what failed](compact/README.md) · [How much can pairs tell us?](compact/TRIOS.md)
 
+**Would we run more predictions?** Hold for now. The 14 repeats all use [four middle positions](compact/DECISION.md). Against a second method that also uses paired calls, each method won in one region and tied in seven. We need new independent regions to decide which ranking generalizes.
+
 Read the example in a terminal from this checkout with Python 3.12. No install or model run is needed.
 
 ```sh
 python3 -S review.py compact story
 python3 -S review.py compact repeats
+python3 -S review.py compact decision
 ```
 
 [Download the offline network](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/compact/network.html) and choose **Trio example**, or [inspect a six-column map](compact/README.md#what-can-we-fit-on-one-screen) · [GraphML](compact/network.graphml) · [Use your own predictions](footprint_atlas/USAGE.md#build-a-compact-map)

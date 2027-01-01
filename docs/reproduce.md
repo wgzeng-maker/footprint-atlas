@@ -6,7 +6,7 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
-| Recount [compact maps and trios](#compact-maps-and-trios), check count identities, four figures and missing calls | `make compact-check` | Python standard library |
+| Recount [compact maps and trios](#compact-maps-and-trios), check count identities, five figures and missing calls | `make compact-check` | Python standard library |
 | Also rebuild the network, enumerate trios, verify integer optima and refit the linear comparisons | `make compact` | NumPy and SciPy |
 | Refit the nonlinear comparisons on the measured originals | `make compact-trees` | [Pinned scientific packages](../pairing/requirements.txt) |
 | Recount [replacement letters and cost](#replacement-letters-and-cost) from saved predictions, including failures | `make letters-check triage-check` | Python standard library |
@@ -88,6 +88,7 @@ The tests include small problems where every possible assignment of missing read
 ```sh
 python3 -S review.py compact story
 python3 -S review.py compact repeats
+python3 -S review.py compact decision
 python3 -S review.py compact R01-G922C --sides
 python3 -S review.py compact W24-C1249G --pair 1208 1402
 python3 -m pip install -r pairing/requirements.txt
@@ -96,8 +97,8 @@ make compact compact-trees
 
 Everything runs on the [saved predictions and original measurements](../hidden/DATA.md). No SMFNet inference or external downloads are needed after setup. The short reading commands use the standard library. The results distinguish extra draws from original measurements. The additional draws have different depths and exist for selected edits only.
 
-* `make compact-check` is included in `make check`. It verifies the [map](../compact/METHODS.md), [missing-call analysis](../compact/ORIGINALS.md) and [trio search](../compact/TRIOS.md) from saved counts and forecasts. It checks small exhaustive examples and regenerates the four SVGs in memory.
-* `make compact-recount` runs the slower half of `make compact`. It reconstructs the exported counts, recounts every eligible trio, refits the odds and linear controls, checks the formula averaging over prediction splits and independently solves the optimization problems. `make compact-trees` is separate because it requires scikit-learn. Refit with the pinned versions and one numerical thread to compare saved rounded forecasts.
+* `make compact-check` is included in `make check`. It verifies the [map](../compact/METHODS.md), [missing-call analysis](../compact/ORIGINALS.md) and [trio search](../compact/TRIOS.md) from saved counts and forecasts. It checks small exhaustive examples and regenerates the five SVGs in memory. It also counts [overlapping readouts](../compact/DECISION.md), rechecks the CTCF profile and verifies [fresh sample budgets](../compact/DEPTH.md) with exact arithmetic.
+* `make compact-recount` runs the slower half of `make compact`. It reconstructs the exported counts, recounts every eligible trio, refits the odds and linear controls, checks the formula averaging over prediction splits and independently solves the optimization problems. Its `python3 -m compact.verify_depth` step checks all 404 choices, the maximum sets of disjoint readouts and the planning thresholds by a second implementation. `make compact-trees` is separate because it requires scikit-learn. Refit with the pinned versions and one numerical thread to compare saved rounded forecasts.
 * For the [installed program](../footprint_atlas/USAGE.md#build-a-compact-map), run `footprint-atlas compact --archive --out my_analysis/compact`, then `footprint-atlas verify my_analysis/compact`. Compare `network.graphml` with [the displayed network](../compact/network.graphml). The HTML contains compressed data and may differ byte for byte with another compressor.
 
 With Node, Playwright and Chromium available, the following exercises both the offline archive and a small example with exclusions and missing calls. Set `ATLAS_CHROMIUM` to the Chromium executable if needed. Passing only the first HTML path checks the main network alone.

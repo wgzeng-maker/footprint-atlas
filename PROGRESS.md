@@ -2,7 +2,17 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 1 January 2027 · How much of a molecule can a small map preserve?
+## Current review · 1 January 2027 · How many different examples did we find?
+
+**Keep the viewer. Hold the larger simulation run.** The paired search found 14 repeated edits in two regions. They reduce to four middle positions. Another ranking found fewer edits but more distinct trios. Each method wins in one region and ties in seven. The apparent advantage depends on the question. [Decision and evidence](compact/DECISION.md) · [Review in a terminal](footprint_atlas/USAGE.md#build-a-compact-map)
+
+![The eight repeated edits in R01 use three middle sites. All six in R04 use one.](compact/reuse.svg)
+
+* **What is worth inspecting?** The R01 changes overlap one strong CTCF motif. R04 has no match above our cutoff anywhere in the available crop. We cannot assign a protein to that pattern. The edited DNA has predictions only.
+* **What would more compute buy?** More independent predictions could sharpen a single model result. No additional draws in the same two regions can establish transfer to new ones. We [calculated the cost of each question](compact/DEPTH.md) without generating new predictions.
+* **How to review.** Run `python3 -S review.py compact story` for one edit, then `python3 -S review.py compact decision` for the comparison. [Study plan and follow-up](compact/DEPTH_PLAN.md) · [Run the checks](docs/reproduce.md#compact-maps-and-trios)
+
+## 1 January 2027 · How much of a molecule can a small map preserve?
 
 **Scan broadly, then shorten the display.** The new viewer keeps the counts behind every eligible pair. A separate search shows how the middle of three positions matches its neighbors. [Walkthrough](compact/README.md) · [Proof and tests](compact/TRIOS.md) · [What the measurements support](compact/ORIGINALS.md)
 

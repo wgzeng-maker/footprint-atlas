@@ -54,7 +54,7 @@ For complete predictions, `pair_repeat.csv` also locks one choice per question i
 
 ## Build a compact map
 
-Start with the [mouse example](../compact/README.md). From a checkout, `python3 -S review.py compact story` prints one result without any installation. Use `python3 -S review.py compact repeats` for all the choices that passed on additional predictions. To build and query the full map from the installed program, run
+Start with the [mouse example](../compact/README.md). From a checkout, `python3 -S review.py compact story` prints one result without any installation. Use `python3 -S review.py compact repeats` for all the choices that passed on additional predictions, or `python3 -S review.py compact decision` to see how often they reuse the same positions. To build and query the full map from the installed program, run
 
 ```sh
 footprint-atlas compact --archive --edit R01-G922C --sides --out my_analysis/compact

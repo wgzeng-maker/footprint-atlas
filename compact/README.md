@@ -19,6 +19,7 @@ The fraction of disagreements changed too. We compare different groups of molecu
 ```sh
 python3 -S review.py compact story
 python3 -S review.py compact repeats
+python3 -S review.py compact decision
 python3 -S review.py compact R01-G922C --sides
 ```
 
@@ -67,6 +68,8 @@ python3 -S review.py compact R01-A923T --pair 916 1230
 ```
 
 ## What would change the decision?
+
+**Hold a larger run.** Of the 14 repeated predictions, eight involve one strong CTCF motif and six share middle position 1069 in another region. The two leading methods tie at four examples apiece when we require different edited bases and disjoint readouts. [See the overlap diagram and decision](DECISION.md) · [How much would a fresh test cost?](DEPTH.md)
 
 Use this version for retrospective inspection. Keep the full scans and the molecule records. The [small pilot](../triage/SITES.md) missed many flags when it chose just three sites up front. The [original measurements](ORIGINALS.md) also show how greatly the verdict depends on which positions a molecule covers.
 
