@@ -3,7 +3,7 @@
 from collections import Counter
 import csv
 import gzip
-from itertools import product
+from itertools import combinations, product
 import json
 from math import comb
 from pathlib import Path
@@ -15,6 +15,7 @@ import numpy as np
 
 from footprint_atlas import compact as view, compact_report, compact_scan as scan, store
 from compact.terminal import read
+from compact.list_comparison import counts
 from tests.test_budget import fixture
 from tests.test_letters import panel, block, run, h5py, native_panel
 
@@ -33,6 +34,84 @@ def screen(doc=None, **kw):
 
 
 class Scan(unittest.TestCase):
+    def test_nominations(self):
+        # Recount pair scores by crossing every row with every other row,
+        # independently for each sequence. Only the marginal rates survive.
+        rng = np.random.default_rng(531)
+        for masked in (False, True):
+            w = block()
+            for t in w.predictions:
+                w.positions[t] = np.arange(8)
+                w.predictions[t] = rng.integers(0, 2, (18, 8))
+            if masked:
+                w.predictions["a"][8, 0] = -1
+                w.predictions["WT"][13, 3] = -1
+            w.measured["WT"] = rng.integers(0, 2, (25, 8))
+            w.measured["WT"][:6, 4] = -1
+            w.measured["WT"][:3, 5] = -1
+            for observed in (True, False):
+                if not observed:
+                    w.measured.clear()
+                v = scan.screen([w], skip=0, size=9, points=8)["windows"][0]
+                ranks = []
+                for i, j in combinations(range(8), 2):
+                    m = sum(min(x[i], x[j]) >= 0 for x in w.measured.get("WT", ()))
+                    if observed and m < 20:
+                        continue
+
+                    def crossed(x):
+                        return sum(row[i] == other[j] for row in x for other in x)
+
+                    a = w.predictions["WT"]
+                    values = []
+                    for tag in ("a", "b"):
+                        b = w.predictions[tag]
+                        if min(x[:, [i, j]].min() for x in (a, b)) < 0:
+                            continue
+                        d, e = [
+                            crossed(b[k : k + 9]) - crossed(a[k : k + 9])
+                            for k in (0, 9)
+                        ]
+                        values.append(min(abs(d), abs(e)) if d * e > 0 else 0)
+                    if values:
+                        ranks.append((-max(values), -m, [i, j]))
+                self.assertTrue(v["selected"] and ranks)
+                self.assertEqual(
+                    v["by_sites"], [t[-1] for t in sorted(ranks)[: len(v["selected"])]]
+                )
+                # A later block, and swaps of readable original calls, cannot affect this list.
+                for tag, x in w.predictions.items():
+                    w.predictions[tag] = np.vstack([x[:18], 1 - x[:4].clip(0)])
+                if observed:
+                    x = w.measured["WT"]
+                    x[x >= 0] = 1 - x[x >= 0]
+                v2 = scan.screen([w], skip=0, size=9, points=8)["windows"][0]
+                self.assertEqual(v["by_sites"], v2["by_sites"])
+
+    def test_both_halves_must_use_one_pair(self):
+        def record(x, y, a):
+            return dict(
+                edit="test",
+                window="W",
+                method="display",
+                left=a,
+                right=12,
+                half1=x,
+                half2=y,
+                n=40,
+                eligible=1,
+                both=int(x * y > 0 and min(abs(x), abs(y)) >= 2),
+            )
+
+        rows = [record(6, 0, 1), record(1, 8, 2), record(-2, -3, 3), record(-5, 5, 4)]
+
+        def ten(passed):
+            return [r["display"] for r in counts(rows, passed) if r["cutoff"] == 10]
+
+        self.assertEqual(ten({}), ["D", ""])
+        self.assertEqual(ten({("test", 3, 12): 1}), ["D", ""])
+        self.assertEqual(ten({("test", 3, 12): -1}), ["D", "D"])
+
     def test_direction_logic(self):
         # For every possible original and edited count at n=4, including missing
         # rows, enumerate every way the unknown rows could affect agreement.
@@ -248,8 +327,27 @@ class Commands(unittest.TestCase):
             "Independent estimate", run("show", out, "tiny-b", "--pair", 1, 5)
         )
         self.assertIn("Different measurement", run("show", out, "tiny-c"))
+        self.assertIn("Fewer pairs", run("show", out, "tiny-b", "--compare"))
+        self.assertIn("No comparison", run("show", out, "tiny-c", "--compare"))
+        self.assertIn(
+            "No additional check", run(*args, "--edit", "tiny-b", "--compare")
+        )
+        self.assertIn(
+            "compact", run("show", self.root, "tiny-b", "--compare", error=True)
+        )
+        run("show", out, "--compare", error=True)
+        run("show", out, "tiny-b", "--compare", "--pair", 1, 5, error=True)
+        with gzip.open(out / "comparison.csv.gz", "rt") as f:
+            tables = list(csv.DictReader(f))
+        self.assertTrue(tables)
+        self.assertEqual({r["source"] for r in tables}, {"search"})
+        self.assertEqual(
+            {r["outcome"] for r in tables if r["edit"] == "tiny-a"}, {"unresolved"}
+        )
         for opts in (
             ("--pair", 1, 4),
+            ("--compare",),
+            ("--compare", "--edit", "tiny-b", "--pair", 1, 9),
             ("--out", out),
             ("--map", self.src),
             ("--edit", "tiny-a", "--pair", 9, 1),
