@@ -77,7 +77,7 @@ letters: letters-check
 	$(PYTHON) -m letters.verify
 
 triage-check:
-	$(PYTHON) -S -m unittest -q triage.test_triage triage.test_delivery
+	$(PYTHON) -S -m unittest -q triage.test_triage triage.test_delivery triage.test_sites
 	$(PYTHON) -S -m triage.flags
 	$(PYTHON) -S -m triage.study
 	$(PYTHON) -S -m triage.direct
@@ -88,12 +88,15 @@ triage-check:
 	$(PYTHON) -S -m triage.limits
 	$(PYTHON) -S -m triage.local
 	$(PYTHON) -S -m triage.delivery
+	$(PYTHON) -S -m triage.sites
+	$(PYTHON) -S -m triage.anchors
 	$(PYTHON) -S review.py triage
 	$(PYTHON) -S review.py triage R02-A1392T
 
 triage: triage-check
 	$(PYTHON) -m unittest -q tests.test_budget
 	$(PYTHON) -m triage.recount
+	$(PYTHON) -m triage.check_sites
 	$(PYTHON) -m footprint_atlas budget --archive --unit base --replay
 
 series-check:
