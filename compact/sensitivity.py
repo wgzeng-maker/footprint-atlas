@@ -12,20 +12,29 @@ from .study import OUT
 from triage.flags import emit, require
 
 
-def intervals(w, bias):
+def allowance(e, bias, rounded):
+    if not rounded or not e.missing:
+        return bias
+    return max(bias, e.hidden_bias(round(e.y * e.missing)))
+
+
+def intervals(w, bias, rounded=False):
     """Allowed number agreeing on rows missing at least one call at this pair."""
-    return [
-        (
-            max(0, ceil((e.y - bias) * e.missing)),
-            min(e.missing, floor((e.y + bias) * e.missing)),
+    result = []
+    for e in w.links:
+        t = allowance(e, bias, rounded)
+        result.append(
+            (
+                max(0, ceil((e.y - t) * e.missing)),
+                min(e.missing, floor((e.y + t) * e.missing)),
+            )
         )
-        for e in w.links
-    ]
+    return result
 
 
-def ideal(w, bias, sign):
+def ideal(w, bias, sign, rounded=False):
     """Optimistic score. This relaxation may use incompatible values at shared sites."""
-    ranges = intervals(w, bias)
+    ranges = intervals(w, bias, rounded)
     require(all(a <= b for a, b in ranges), "Impossible marginal")
     return w.delta(
         [
@@ -60,12 +69,12 @@ def vectors(w):
     return fs, coupled, options
 
 
-def optimize(w, bias, sign):
+def optimize(w, bias, sign, rounded=False):
     """Return attainable extremum, edge counts and a full choice on every row.
 
     sign=1 maximizes paired error minus independent error, sign=-1 minimizes.
     """
-    limits = intervals(w, bias)
+    limits = intervals(w, bias, rounded)
     if any(a > b for a, b in limits):
         return None
     fs, rows, options = vectors(w)
@@ -146,7 +155,7 @@ def optimize(w, bias, sign):
     require(
         all(
             sum((mask >> j) & 1 for mask in assignment) == v[j]
-            and w.links[j].hidden_bias(v[j]) <= bias
+            and w.links[j].hidden_bias(v[j]) <= allowance(w.links[j], bias, rounded)
             for j in slots
         ),
         "Invalid witness count or bias",
@@ -177,8 +186,8 @@ def first(steps, criterion):
     return j
 
 
-def one(windows, bias, sign):
-    scores = [optimize(w, bias, sign) for w in windows]
+def one(windows, bias, sign, rounded=False):
+    scores = [optimize(w, bias, sign, rounded) for w in windows]
     require(all(scores), "No joint assignment at this bias")
     return mean(q[0] for q in scores), [v for _, v, _ in scores]
 
@@ -206,13 +215,19 @@ def run(write=False):
         ("twenty", F(1, 5)),
         ("unrestricted", F(1)),
     ]
+    record(windows, labels, write)
+
+
+def record(windows, labels, write, prefix=""):
+    readable = mean(mean(e.delta(e.y) for e in w.links) for w in windows)
     summary = []
     witnesses = []
     for label, t in labels:
-        left, m = one(windows, t, -1)
-        right, b = one(windows, t, 1)
-        low = mean(ideal(w, t, -1) for w in windows)
-        high = mean(ideal(w, t, 1) for w in windows)
+        rounded = label == "five_rounded"
+        left, m = one(windows, t, -1, rounded)
+        right, b = one(windows, t, 1, rounded)
+        low = mean(ideal(w, t, -1, rounded) for w in windows)
+        high = mean(ideal(w, t, 1, rounded) for w in windows)
         require(low <= left <= right <= high, "Bound error")
         if t == 1:
             require(
@@ -249,8 +264,8 @@ def run(write=False):
                         maximum_agree=u,
                     )
                 )
-    emit("sensitivity.csv", summary, write, OUT)
-    emit("assignments.csv", witnesses, write, OUT)
+    emit(prefix + "sensitivity.csv", summary, write, OUT)
+    emit(prefix + "assignments.csv", witnesses, write, OUT)
 
 
 if __name__ == "__main__":
