@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8wESvao+kwLdv1CU9HPKmSJH+YTw1Ck/TrDgNxhuRRo='; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9lsjg+R37gAk7YMhKc9zjsjF+Pkos9PREJlTEkOFUbM='; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Different letters · Footprint Atlas</title>
 <style>:root {
   --blue: #15364a;
@@ -764,7 +764,7 @@ footer {
 <details id="help" class="card"><summary>How to read this report</summary>
  <p id="selection"></p><p id="safeguard"></p>
  <p>Missing calls can hide either state. A range covers all completions of the missing calls at this pair. It does not account for sampling uncertainty or assay error. Seeing protection alone does not identify a protein.</p>
- <p>The four patterns refer to the same two positions on one molecule. A change in agreement can come from changing the individual rates. A line connects a version to an outcome class, with no timing or causal interpretation.</p>
+ <p>The four complete patterns refer to the same two positions on one molecule. A change in agreement can come from changing the individual rates. A line connects a version to an outcome class, with no timing or causal interpretation.</p>
  <p id="method"></p>
 </details>
 <footer id="foot"></footer>
@@ -774,6 +774,8 @@ footer {
 const doc = JSON.parse(document.getElementById('payload').textContent);
 const $ = (id) => document.getElementById(id);
 const words = {
+  deferred: 'Deferred by the budget',
+  unresolved: 'Incomplete pilot',
   repeated: 'Repeated in both checks',
   observed: 'Measured difference',
   failed: 'Did not repeat',
@@ -785,6 +787,8 @@ const words = {
   few_sites: 'Fewer than two shared sites',
 };
 const reasons = {
+  deferred: 'This position was outside the follow-up budget. Later rows are withheld from this map.',
+  unresolved: 'The pilot could not rank this complete base. See decisions.csv in the budget report.',
   single:
     'We need a second replacement at this base to compare alternatives. This version can still be compared with the original in the single-edit report.',
   changed:

@@ -18,6 +18,8 @@ from .pair_evidence import ranges
 
 FORMAT = "footprint-atlas/letters/1"
 LABELS = {
+    "deferred": "Deferred by the budget",
+    "unresolved": "Incomplete pilot",
     "single": "Only one substitution",
     "changed": "Different measurement grids",
     "few_sites": "Fewer than two shared sites",

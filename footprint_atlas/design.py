@@ -87,11 +87,11 @@ def grid(w, tag, cfg, *, groups=False):
     return Grid(p, wt, other, changed, keep, changed and not cfg.shared)
 
 
-def signature(w, tag):
+def signature(w, tag, depth=64):
     """Identify only the two pilot prefixes. Additional rows cannot affect the signature."""
     metadata = [w.key(tag), w.sequence_hash, w.start, w.stop, w.edits[tag], w.uncertain]
     for key in ("WT", tag):
-        x = w.predictions[key][:64].astype("i1", copy=False)
+        x = w.predictions[key][:depth].astype("i1", copy=False)
         metadata.append(
             (w.positions[key].tolist(), len(x), sha256(x.tobytes()).hexdigest())
         )

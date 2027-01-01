@@ -2,6 +2,8 @@
 const doc = JSON.parse(document.getElementById('payload').textContent);
 const $ = (id) => document.getElementById(id);
 const words = {
+  deferred: 'Deferred by the budget',
+  unresolved: 'Incomplete pilot',
   repeated: 'Repeated in both checks',
   observed: 'Measured difference',
   failed: 'Did not repeat',
@@ -13,6 +15,8 @@ const words = {
   few_sites: 'Fewer than two shared sites',
 };
 const reasons = {
+  deferred: 'This position was outside the follow-up budget. Later rows are withheld from this map.',
+  unresolved: 'The pilot could not rank this complete base. See decisions.csv in the budget report.',
   single:
     'We need a second replacement at this base to compare alternatives. This version can still be compared with the original in the single-edit report.',
   changed:

@@ -400,7 +400,7 @@ def parser():
     within_parser(commands)
     triples_parser(commands)
     from . import resolution_cli, order_cli, patch_cli, combination_cli, coupling_cli
-    from . import letter_cli
+    from . import letter_cli, budget_cli
 
     coupling_cli.add(commands)
     resolution_cli.add(commands)
@@ -408,6 +408,7 @@ def parser():
     patch_cli.add(commands)
     combination_cli.add(commands)
     letter_cli.add(commands)
+    budget_cli.add(commands)
     p = commands.add_parser(
         "labels",
         allow_abbrev=False,
@@ -519,6 +520,27 @@ def main(argv=None):
                 )
             doc = changes.document(store.read_report(args.directory))
             changes.show(doc, args.edit, args.window)
+        elif args.action == "budget":
+            from . import budget_cli
+
+            budget_cli.run(args)
+        elif args.action == "show" and (args.directory / "budget.json").is_file():
+            from . import budget_cli
+
+            if (
+                args.pair
+                or args.family
+                or args.explain
+                or args.source
+                or args.group
+                or args.span
+                or args.response
+                or args.joint is not None
+                or args.site is not None
+                or (args.edit and args.window)
+            ):
+                raise ValueError("Budget reports support an edit or --window")
+            budget_cli.display(budget_cli.read(args.directory), args.edit, args.window)
         elif args.action == "letters":
             from . import letter_cli
 

@@ -220,7 +220,14 @@ def reserve(row, extra, w):
 
 
 def screen(
-    blocks, *, source="predicted", shared=False, guard=5, batch_size=64, points=10
+    blocks,
+    *,
+    source="predicted",
+    shared=False,
+    guard=5,
+    batch_size=64,
+    points=10,
+    include_reserve=True,
 ):
     check(source in ("measured", "predicted"), "Select measured or predicted calls")
     check(type(guard) is int and -1 <= guard <= 1024, "Use a guard from -1 to 1024")
@@ -239,7 +246,7 @@ def screen(
         "Archived edits are predictions only",
     )
     more = {}
-    if archive:
+    if archive and include_reserve:
         from .within_scan import supplements
 
         more = supplements(blocks)
@@ -274,7 +281,8 @@ def screen(
                             ref, pairs.counts(ref, np.triu_indices(ref.shape[1], 1))
                         ),
                     )
-                row["reserve"] = reserve(row, more.get(w.name, {}), w)
+                if include_reserve:
+                    row["reserve"] = reserve(row, more.get(w.name, {}), w)
             doc["rows"].append(row)
     check(doc["rows"], "No single substitutions in this panel")
     return doc
