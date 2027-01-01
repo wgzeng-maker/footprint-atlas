@@ -13,8 +13,8 @@ from triage.flags import data, require, emit
 METHODS = (("product", "direct"), ("profile", "paired"), ("controls", "combined"))
 
 
-def scores():
-    rows = data(OUT / "control_windows.csv")
+def scores(prefix):
+    rows = data(OUT / (prefix + "_windows.csv"))
     for scope in ("display", "grid"):
         for subset in ("all", "chr8", "chr16", "R", "W", "exclude_first_two"):
 
@@ -51,10 +51,10 @@ def modify(w, look, base, add):
     return replace(w, links=links)
 
 
-def robustness():
+def robustness(prefix):
     lookup = {
         (r["window"], int(r["left"]), int(r["right"])): r
-        for r in data(OUT / "control_pairs.csv")
+        for r in data(OUT / (prefix + "_pairs.csv"))
     }
     for key, group in zip(("all", "span"), cohorts(), strict=True):
         steps = breakpoints(group)
@@ -98,9 +98,9 @@ def robustness():
             )
 
 
-def run(write=False):
-    models = list(scores())
-    limits = list(robustness())
+def run(prefix, write=False):
+    models = list(scores(prefix))
+    limits = list(robustness(prefix))
     estimates = {
         (r["base"], r["added"]): F(r["after"]) - F(r["before"])
         for r in models
@@ -111,11 +111,13 @@ def run(write=False):
             abs(estimates[r["base"], r["added"]] - F(r["difference"])) < F(1, 10**7),
             "Outcome arithmetic differs",
         )
-    emit("control_scores.csv", models, write, OUT)
-    emit("control_sensitivity.csv", limits, write, OUT)
+    emit(prefix + "_scores.csv", models, write, OUT)
+    emit(prefix + "_sensitivity.csv", limits, write, OUT)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write", action="store_true")
-    run(p.parse_args().write)
+    args = p.parse_args()
+    for prefix in ("control", "tree"):
+        run(prefix, args.write)

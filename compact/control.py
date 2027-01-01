@@ -22,7 +22,7 @@ class Dataset:
     raw: np.ndarray
 
 
-def sample(w):
+def sample(w, nonlinear=False):
     grid = w.positions["WT"]
     a = w.predictions["WT"][:64]
     ij = np.triu_indices(len(grid), 1)
@@ -46,6 +46,12 @@ def sample(w):
         not np.isin(columns["profile"], np.arange(x.shape[1] - 3, x.shape[1])).any(),
         "Feature overlap",
     )
+    if nonlinear:
+        from pairing.trees import matrix
+
+        region = features.Region(w.name, "", grid, (i, j), d, x, columns, {})
+        x, layout = matrix(region, (a.sum(0) + 1) / 66)
+        require(np.array_equal(x[:, -1], direct), "Wrong direct agreement")
     return Dataset(
         x,
         layout,
@@ -91,49 +97,66 @@ def by_window(windows, chrom, short):
         s = sample(w)
         key = w.name
         forecast = predict(s, fits[chrom[key]])
-        errors = 10000 * (forecast - s.y[:, None]) ** 2
-        take = [idx for idx, p in enumerate(s.names) if p in short[key]]
-        require(
-            len(take) == len(short[key]),
-            "An archived display does not meet the depth requirement",
-        )
-        for subset, values in [("grid", errors), ("display", errors[take])]:
-            if len(values):
-                yield (
-                    "scores",
-                    dict(
-                        window=key,
-                        chrom=chrom[key],
-                        scope=subset,
-                        pairs=len(values),
-                        **{
-                            k: f"{v:.8f}"
-                            for k, v in zip(METHODS, values.mean(0), strict=True)
-                        },
-                    ),
-                )
-        for idx in take:
-            i, j = s.names[idx]
-            r = short[key][i, j]
-            require(
-                int(r["agree"]) / int(r["readable"]) == s.y[idx],
-                "Different measured target",
-            )
+        yield from evaluate(key, chrom[key], s, short[key], forecast)
+
+
+def evaluate(key, chrom, s, short, forecast):
+    errors = 10000 * (forecast - s.y[:, None]) ** 2
+    take = [idx for idx, p in enumerate(s.names) if p in short]
+    require(
+        len(take) == len(short),
+        "An archived display does not meet the depth requirement",
+    )
+    for subset, values in [("grid", errors), ("display", errors[take])]:
+        if len(values):
             yield (
-                "forecast",
+                "scores",
                 dict(
                     window=key,
-                    left=i,
-                    right=j,
+                    chrom=chrom,
+                    scope=subset,
+                    pairs=len(values),
                     **{
-                        k: f"{v:.6f}"
-                        for k, v in zip(METHODS[2:], forecast[idx, 2:], strict=True)
+                        k: f"{v:.8f}"
+                        for k, v in zip(METHODS, values.mean(0), strict=True)
                     },
                 ),
             )
+            yield (
+                "absolute",
+                dict(
+                    window=key,
+                    chrom=chrom,
+                    scope=subset,
+                    pairs=len(values),
+                    **{
+                        k: f"{v:.8f}"
+                        for k, v in zip(METHODS, np.sqrt(values).mean(0), strict=True)
+                    },
+                ),
+            )
+    for idx in take:
+        i, j = s.names[idx]
+        r = short[i, j]
+        require(
+            int(r["agree"]) / int(r["readable"]) == s.y[idx],
+            "Different measured target",
+        )
+        yield (
+            "forecast",
+            dict(
+                window=key,
+                left=i,
+                right=j,
+                **{
+                    k: f"{v:.6f}"
+                    for k, v in zip(METHODS[2:], forecast[idx, 2:], strict=True)
+                },
+            ),
+        )
 
 
-def run(write=False):
+def run(write=False, runner=by_window, prefix="control"):
     blocks = list(data.files("archive"))
     chrom = {
         r["window"]: r["region"].split(":")[0]
@@ -148,13 +171,14 @@ def run(write=False):
         if r["depth"] == "64":
             short[r["window"]][int(r["left"]), int(r["right"])] = r
     out = defaultdict(list)
-    for tag, row in by_window(blocks, chrom, short):
+    for tag, row in runner(blocks, chrom, short):
         out[tag].append(row)
     require(
         len(out["scores"]) == 147 and len(out["forecast"]) == 78, "Incomplete display"
     )
-    emit("control_windows.csv", out["scores"], write, OUT)
-    emit("control_pairs.csv", out["forecast"], write, OUT)
+    emit(prefix + "_absolute.csv", out["absolute"], write, OUT)
+    emit(prefix + "_windows.csv", out["scores"], write, OUT)
+    emit(prefix + "_pairs.csv", out["forecast"], write, OUT)
 
 
 if __name__ == "__main__":
