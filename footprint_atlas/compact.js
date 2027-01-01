@@ -58,8 +58,8 @@ const name = (p) => p[0] + ' / ' + p[1];
 const mark = (s) => (s > 0 ? '+' : '−');
 const changes = (h, g) => [g[0] + g[3] - (sum(h) - h[1] - h[2]), sum(g) - g[1] - g[2] - h[0] - h[3]];
 const point = (x, n) => (x > 0 ? '+' : '') + ((100 * x) / n).toFixed(1);
-function direction(cuts) {
-  const yes = (x) => x * 100 >= doc.size * doc.points;
+function direction(cuts, size = doc.size) {
+  const yes = (x) => x * 100 >= size * doc.points;
   if (cuts.every((h) => yes(h[0]))) return 'More agreement';
   if (cuts.every((h) => yes(-h[1]))) return 'Less agreement';
   if (cuts.every((h) => yes(h[1])) || cuts.every((h) => yes(-h[0]))) return 'Unresolved';
@@ -91,7 +91,7 @@ function visibleEdits(w) {
       r.edit.toUpperCase().includes(query) &&
       (mode === 'all' ||
         (mode === 'hits' && r.links.length) ||
-        (mode === 'checks' && r.links.some((l) => l.length > 3)) ||
+        (mode === 'checks' && r.extra) ||
         (mode === 'outside' && outside(w, r).length) ||
         (mode === 'readable' && r.readable?.length) ||
         (mode === 'gaps' && (!r.blocks || r.uncertain))),
@@ -238,6 +238,9 @@ function pick(r, p, move) {
       (r.uncertain ? ' · ' + num(r.uncertain) + ' unresolved' : '')
     : marks[r.status];
   $('data').hidden = !r.blocks;
+  $('comparison').open = false;
+  $('comparison').hidden = !win.selected.length;
+  $('lists').replaceChildren();
   $('manual').open = false;
   $('invalid').textContent = '';
   $('coverage').open = false;
@@ -331,8 +334,77 @@ function right(preferred) {
   for (const k of edit.sites) if (k > Number($('left').value)) option(b, k, k);
   if (preferred > Number($('left').value)) b.value = String(preferred);
 }
+async function tables(w, r, p, extra) {
+  const [ref, alt] = extra ? [w.extra[r.extra[0].n], r.extra] : [w.blocks, r.blocks];
+  const left = p.map((x) => w.sites.indexOf(x));
+  const right = p.map((x) => r.sites.indexOf(x));
+  return Promise.all(alt.map(async (f, k) => [await table(ref[k], ...left), await table(f, ...right)]));
+}
+async function compare(w, r) {
+  if (!$('comparison').open || !r?.blocks || !w.selected.length) return;
+  const extra = !!r.extra;
+  const n = (r.extra || r.blocks)[0].n;
+  $('basis').textContent =
+    (extra ? 'Extra predictions. ' : 'Same two batches used for selection. ') +
+    num(n) +
+    ' per version in each batch. Values show changes in agreement in percentage points. A sign needs ' +
+    doc.points +
+    ' points in both batches. Select a pair for the counts.';
+  $('ranking').textContent =
+    'The second list ranks pairs by how much the two site percentages predict agreement will change under independence. Both tables show actual paired predictions. Ranking requires complete predictions' +
+    (w.observed ? ' and 20 jointly readable originals.' : '.') +
+    (w.by_sites.length < w.selected.length ? ' Fewer pairs qualify here.' : '');
+  const area = document.createDocumentFragment();
+  for (const [title, items] of [
+    ['Compact map', w.selected],
+    ['Ranked by site percentages', w.by_sites],
+  ]) {
+    if (!items.length) continue;
+    const t = el('table', null, area);
+    el('caption', title, t);
+    const h = el('tr', null, el('thead', null, t));
+    for (const label of ['Pair', 'Batch 1', 'Batch 2', 'Both']) el('th', label, h).scope = 'col';
+    const b = el('tbody', null, t);
+    for (const p of items) {
+      const row = el('tr', null, b);
+      if (!p.every((x) => r.sites.includes(x))) {
+        el('td', name(p), row);
+        el('td', 'Excluded for this edit', row).colSpan = 3;
+        continue;
+      }
+      const batches = await tables(w, r, p, extra);
+      if (w !== win || r !== edit || !$('comparison').open) return;
+      button(
+        el('td', null, row),
+        name(p),
+        () => {
+          $('comparison').open = false;
+          inspect(p);
+          $('links').focus({ preventScroll: true });
+          $('detail').scrollIntoView({ block: 'nearest' });
+        },
+        title + ' · Inspect ' + name(p),
+      );
+      const cuts = batches.map(([x, y]) => changes(x, y));
+      for (const [lo, hi] of cuts)
+        el('td', lo === hi ? point(lo, n) : point(lo, n) + ' to ' + point(hi, n), row);
+      const result = direction(cuts, n);
+      const mark = el(
+        'td',
+        { 'More agreement': '+', 'Less agreement': '−', Unresolved: '?', 'Below cutoff': '·' }[result],
+        row,
+      );
+      mark.setAttribute('aria-label', result);
+      mark.title = result;
+      mark.className = { 'More agreement': 'up', 'Less agreement': 'down' }[result] || '';
+    }
+  }
+  $('lists').replaceChildren(area);
+}
 async function inspect(pair) {
   const revision = ++serial;
+  const w = win,
+    r = edit;
   $('evidence').hidden = true;
   const link = edit.links.find((l) => same(l, pair));
   const menu = $('links');
@@ -346,14 +418,14 @@ async function inspect(pair) {
     ? role(win, pair)
     : 'Manually selected. This comparison did not qualify for the network.';
   $('invalid').textContent = '';
-  const first = pair.map((p) => win.sites.indexOf(p)),
-    second = pair.map((p) => edit.sites.indexOf(p));
-  const batches = await Promise.all(
-    edit.blocks.map(async (f, k) => [await table(win.blocks[k], ...first), await table(f, ...second)]),
-  );
-  const original = win.observed ? await table(win.observed, ...first) : null;
-  const prefix = win.prefix ? await table(win.prefix, ...first) : null;
-  const span = win.spans?.[first[0]][first[1] - first[0] - 1];
+  const first = pair.map((p) => w.sites.indexOf(p));
+  const [batches, halves, original, prefix] = await Promise.all([
+    tables(w, r, pair, false),
+    r.extra ? tables(w, r, pair, true) : null,
+    w.observed ? table(w.observed, ...first) : null,
+    w.prefix ? table(w.prefix, ...first) : null,
+  ]);
+  const span = w.spans?.[first[0]][first[1] - first[0] - 1];
   if (revision !== serial) return;
   const grade = direction(batches.map(([a, b]) => changes(a, b)));
   if (
@@ -361,8 +433,8 @@ async function inspect(pair) {
     (!link && ['More agreement', 'Less agreement'].includes(grade))
   )
     throw new Error('Link status disagrees with counts.');
-  if (link?.[3]) batches.push([link[3].slice(0, 4), link[3].slice(4, 8)]);
-  active = { pair, link, batches, original, grade };
+  if (halves) batches.push(halves[0].map((h, i) => h.map((v, j) => v + halves[1][i][j])));
+  active = { pair, link, batches, original, grade, halves };
   $('pair').textContent = 'Sites ' + pair[0] + ' and ' + pair[1];
   $('grade').textContent = grade;
   $('steps').replaceChildren();
@@ -496,16 +568,20 @@ function stage(k) {
   explain(a, b);
   const n = sum(a);
   for (const [j, v] of [...$('steps').children].entries()) v.setAttribute('aria-pressed', k === j);
-  const extra = active.link?.[3];
   let message = 'Change in agreement in percentage points. Both batches were searched to choose the links.';
   if (k === 2) {
-    const y = extra.slice(8);
-    const pass = y.filter((z) => 200 * z * active.link[2] >= doc.points * n).length;
+    const cuts = active.halves.map(([x, y]) => changes(x, y));
+    const y = cuts.map((d) => d[0]);
+    const pass = active.link ? y.filter((z) => 200 * z * active.link[2] >= doc.points * n).length : null;
     message =
       'Extra draws only. ' +
-      ['Neither half clears the cutoff.', 'One half clears the cutoff.', 'Both halves clear the cutoff.'][
-        pass
-      ] +
+      (pass === null
+        ? direction(cuts, n / 2) + ' across the halves. The label above uses the initial checks.'
+        : [
+            'Neither half clears the cutoff.',
+            'One half clears the cutoff.',
+            'Both halves clear the cutoff.',
+          ][pass]) +
       ' Changes of ' +
       y.map((z) => point(z, n / 2)).join(' and ') +
       ' points.';
@@ -582,6 +658,7 @@ function init() {
   $('region').onchange = () => openWindow(doc.windows[Number($('region').value)]);
   $('reset').onclick = reset;
   $('links').onchange = () => inspect($('links').value.split(' / ').map(Number));
+  $('comparison').ontoggle = () => compare(win, edit);
   $('left').onchange = () => right(Number($('right').value));
   $('apply').onclick = () => inspect([Number($('left').value), Number($('right').value)]);
   $('method').textContent =

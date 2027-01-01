@@ -81,6 +81,15 @@ def model(block, source):
         verify_frame(f, 64, [mask ^ x for x in xs], xs)
 
 
+def verify_halves(frames, sites, source, n):
+    require(n % 2 == 0 and len(frames) == 2, "Incomplete halves")
+    h = n // 2
+    mask = (1 << h) - 1
+    for f, offset in zip(frames, (0, h), strict=True):
+        xs = [(source[p] >> offset) & mask for p in sites]
+        verify_frame(f, h, [mask ^ x for x in xs], xs)
+
+
 def later(pool, w, t, i, j):
     if (w, "WT") not in pool or (w, t) not in pool:
         return []
@@ -126,6 +135,18 @@ def verify(doc):
     }
     tally = [0] * 5
     misses = set()
+    lists = {}
+    for row in data(OUT / "nominees.csv"):
+        if row["method"] in ("display", "totals"):
+            lists.setdefault((row["window"], row["method"]), []).append(
+                [int(row["left"]), int(row["right"])]
+            )
+    comparisons = {
+        (r["edit"], r["method"], int(r["left"]), int(r["right"])): r
+        for r in data(OUT / "list_extras.csv.gz")
+        if r["method"] in ("display", "totals")
+    }
+    more_count = 0
     for w in doc["windows"]:
         k = w["name"]
         q = windows.pop(k)
@@ -145,6 +166,9 @@ def verify(doc):
             k + " possible readouts",
         )
         original(w, refs.pop(k))
+        for method, key in (("display", "selected"), ("totals", "by_sites")):
+            require(w[key] == lists.pop((k, method), []), k + " " + method + " list")
+        halves = set()
         ones = [raw[k]["WT"][p] & ((1 << 64) - 1) for p in w["sites"]]
         verify_frame(w["prefix"], 64, [(1 << 64) - 1 - x for x in ones], ones)
         model(w, raw[k]["WT"])
@@ -166,6 +190,41 @@ def verify(doc):
                 edit + " status",
             )
             model(r, raw[k][tag])
+            if (k, tag) in pool and (k, "WT") in pool:
+                n = min(pool[k, z][0] for z in (tag, "WT"))
+                more_count += 1
+                verify_halves(r["extra"], r["sites"], pool[k, tag][1], n)
+                if n not in halves:
+                    verify_halves(
+                        w["extra"][str(n // 2)], w["sites"], pool[k, "WT"][1], n
+                    )
+                    halves.add(n)
+                for item in compact.comparison(w, r, 10):
+                    key = (edit, item["method"], item["left"], item["right"])
+                    v = comparisons.pop(key)
+                    require(
+                        int(v["n"]) == 2 * item["size"] and item["source"] == "extra",
+                        "Comparison depth",
+                    )
+                    require(
+                        (v["eligible"] == "1") == (item["outcome"] != "excluded"),
+                        "Comparison exclusions",
+                    )
+                    if v["eligible"] == "1":
+                        for h in ("1", "2"):
+                            require(
+                                int(v["half" + h])
+                                == item["low" + h]
+                                == item["high" + h],
+                                edit + " half",
+                            )
+                        require(
+                            (v["both"] == "1")
+                            == (item["outcome"] in ("increase", "decrease")),
+                            "List threshold",
+                        )
+            else:
+                require("extra" not in r, "Unexpected extra predictions")
             tally[0] += r["pairs"]
             seen = set()
             off = set()
@@ -197,6 +256,14 @@ def verify(doc):
             }
             require(outside == off - supported, edit + " hidden signs")
             misses.update((edit, s) for s in outside)
+        require(
+            set(w.get("extra", {})) == {str(n // 2) for n in halves},
+            "Unexpected additional batches",
+        )
+    require(
+        more_count == 101 and not comparisons and not lists,
+        "Missing predictions or list comparisons",
+    )
     require(
         not any((pairs, verdicts, windows, refs, shortcuts)), "Rows missing from map"
     )

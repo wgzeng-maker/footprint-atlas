@@ -18,16 +18,17 @@ def read(path=PATH):
     return doc
 
 
-def show(key=None, pair=None):
+def show(key=None, pair=None, compare=False):
     key = (key or "").upper()
     doc = read()
     if not key:
         compact.show(doc)
         print("\nRead one window    python3 -S review.py compact R04")
+        print("Compare lists      python3 -S review.py compact R01-A923T --compare")
         print(
             "Inspect one link   python3 -S review.py compact R01-G922C --pair 882 916"
         )
     elif "-" in key:
-        compact.show(doc, edit=key, pair=pair)
+        compact.show(doc, edit=key, pair=pair, compare=compare)
     else:
         compact.show(doc, window=key, pair=pair)

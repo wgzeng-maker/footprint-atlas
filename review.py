@@ -966,6 +966,10 @@ if __name__ == "__main__":
         help="Inspect a retained pair for an archived edit or a shortlisted original pair",
     )
     ap.add_argument(
+        "--compare", action="store_true",
+        help="With compact and one edit ID, compare readout lists",
+    )
+    ap.add_argument(
         "--max-opposing",
         type=int,
         help="With order and a full edit ID, limit the number of incomplete molecules opposing the observed pair sign",
@@ -978,6 +982,10 @@ if __name__ == "__main__":
     ap.add_argument("--family",choices=("site","pair","triangle","short","long"),
                     help="Readout family for the combination report")
     args = ap.parse_args()
+    if args.compare and (
+        args.view != "compact" or "-" not in (args.key or "") or args.pair
+    ):
+        ap.error("Use --compare with compact and only an edit ID")
     if args.family and args.view!="combinations":
         ap.error("Use --family with combinations")
     if args.explain and (
@@ -1019,7 +1027,7 @@ if __name__ == "__main__":
         from compact.terminal import show
 
         try:
-            show(args.key, args.pair)
+            show(args.key, args.pair, args.compare)
         except (ValueError, OSError) as e:
             ap.error(str(e))
     elif args.view == "triage":

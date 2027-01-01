@@ -36,13 +36,19 @@ def flags(batches, n, points):
 
 def extend(links, row, extra, original):
     tag = row["version"]
-    if tag not in extra or "WT" not in extra or not links:
+    if tag not in extra or "WT" not in extra:
         return
     x, y = extra["WT"], extra[tag]
     n = min(len(x), len(y))
     check(n > 0 and n % 2 == 0, "Unpaired additional rows")
-    i, j = (np.searchsorted(original, [q[k] for q in links]) for k in (0, 1))
     h = n // 2
+    # The locked extra panels are aligned with the original coordinates.
+    # Additional rows are queryable even for pairs below the scan cutoff.
+    cols = np.searchsorted(original, row["sites"])
+    row["extra"] = [packed(y[k : k + h, cols]) for k in (0, h)]
+    if not links:
+        return
+    i, j = (np.searchsorted(original, [q[k] for q in links]) for k in (0, 1))
 
     def table(z):
         return [pairs.counts(z[:h], (i, j)), pairs.counts(z[h:n], (i, j))]
@@ -62,6 +68,47 @@ def extend(links, row, extra, original):
 
 def packed(x):
     return frame(x, pairs.counts(x, np.triu_indices(x.shape[1], 1)))
+
+
+def by_sites(region, both):
+    """Alternative list of the same length, with no pairing information in its score."""
+    k = len(region["selected"])
+    if not k:
+        return []
+    pos = np.array(region["sites"])
+    best = np.full((len(pos), len(pos)), -1, dtype=np.int64)
+    for row in region["edits"]:
+        if not row.get("blocks"):
+            continue
+        cols = np.searchsorted(pos, row["sites"])
+        i, j = np.triu_indices(len(cols), 1)
+        x, y = cols[i], cols[j]
+        valid = np.ones(len(i), dtype=bool)
+
+        def product(frame, a, b):
+            n = frame["n"]
+            # n**2 may exceed int64 for an unusually deep input.
+            count = np.array(frame["ones"], dtype=object if n >= 2**31 else np.int64)
+            missing = np.asarray(frame["missing"])
+            valid[:] &= (missing[a] == 0) & (missing[b] == 0)
+            return count[a] * count[b] + (n - count[a]) * (n - count[b])
+
+        d, e = [
+            product(t, i, j) - product(u, x, y)
+            for u, t in zip(region["blocks"], row["blocks"], strict=True)
+        ]
+        stable = ((d > 0) & (e > 0)) | ((d < 0) & (e < 0))
+        score = np.where(stable, np.minimum(abs(d), abs(e)), 0)
+        if score.dtype == object and best.dtype != object:
+            best = best.astype(object)
+        best[x, y] = np.maximum(best[x, y], np.where(valid, score, -1))
+    if both is None:
+        both = np.zeros(best.shape, dtype=int)
+    else:
+        best[both < 20] = -1
+    i, j = np.nonzero(best >= 0)
+    order = np.lexsort((j, i, -both[i, j], -best[i, j]))[:k]
+    return [[int(pos[i[t]]), int(pos[j[t]])] for t in order]
 
 
 def compare(w, t, p, tags, opts, reason, extra):
@@ -154,12 +201,19 @@ def region(w, opts, more, plan):
             for i, j, d, *_ in row["links"]:
                 needs[row["edit"], d].add((i, j))
     quality = {}
+    both = None
     if any(r.get("blocks") for r in region["edits"]):
         n = opts["size"]
         region["blocks"] = [
             packed(w.predictions["WT"][k : k + n])
             for k in (opts["skip"], opts["skip"] + n)
         ]
+        for h in sorted(
+            {r["extra"][0]["n"] for r in region["edits"] if r.get("extra")}
+        ):
+            region.setdefault("extra", {})[str(h)] = [
+                packed(more["WT"][k : k + h]) for k in (0, h)
+            ]
         if valid is not None:
             region["measured"] = len(ref)
             region["observed"] = packed(ref)
@@ -188,6 +242,7 @@ def region(w, opts, more, plan):
         else None,
     )
     check(all(chosen & v for v in needs.values()), "Display omitted a direction")
+    region["by_sites"] = by_sites(region, both)
     for r in region["edits"]:
         # Secondary optimization over the whole display can still sacrifice
         # readability on a particular direction. Keep those alternatives visible.

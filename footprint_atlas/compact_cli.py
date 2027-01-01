@@ -56,6 +56,11 @@ def add(commands):
     )
     g.add_argument("--edit", help="Print one edit ID")
     p.add_argument(
+        "--compare",
+        action="store_true",
+        help="With --edit, compare the compact map and a ranking based on site percentages",
+    )
+    p.add_argument(
         "--pair",
         nargs=2,
         type=int,
@@ -82,6 +87,10 @@ def run(args):
     )
     check(bool(args.map) == (kind == "native"), "Provide --map with native HDF5 only")
     check(not args.pair or args.edit, "Use --pair with --edit")
+    check(
+        not args.compare or (args.edit and not args.pair),
+        "Use --compare with only --edit",
+    )
     if args.out:
         check(
             not args.out.exists() and not args.out.is_symlink(),
@@ -99,7 +108,7 @@ def run(args):
         size=args.batch_size,
         points=args.points,
     )
-    compact.show(doc, args.window, args.edit, args.pair)
+    compact.show(doc, args.window, args.edit, args.pair, args.compare)
     if args.out:
         from .compact_report import save
 
@@ -122,4 +131,6 @@ def reload(args):
         raise ValueError(
             "Compact maps support --window, or an edit with optional --pair"
         )
-    compact.show(compact.load(args.directory), args.window, args.edit, args.pair)
+    compact.show(
+        compact.load(args.directory), args.window, args.edit, args.pair, args.compare
+    )

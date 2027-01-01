@@ -328,6 +328,11 @@ def parser():
     )
     p.add_argument("--source", choices=["predicted", "measured"])
     p.add_argument("--pair", type=int, nargs=2, metavar=("A", "B"))
+    p.add_argument(
+        "--compare",
+        action="store_true",
+        help="Compare two readout lists for one edit on a compact map",
+    )
     p.add_argument("--site", type=int, help="Inspect one zero-based coordinate")
     p.add_argument(
         "--group",
@@ -499,6 +504,12 @@ def main(argv=None):
     cli = parser()
     args = cli.parse_args(argv)
     try:
+        if (
+            args.action == "show"
+            and args.compare
+            and (args.changes or not (args.directory / "compact.json.gz").is_file())
+        ):
+            raise ValueError("--compare requires a compact map and one edit")
         if args.action == "show" and args.changes:
             from . import changes, store
 

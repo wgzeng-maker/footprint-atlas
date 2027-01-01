@@ -202,6 +202,11 @@ def save(path, doc):
         ]
         with store.csv_table(stage / "links.csv.gz", fields) as f:
             f.writerows(ledgers(doc))
+        fields = "window edit method rank left right source size low1 high1 low2 high2 outcome".split()
+        with store.csv_table(stage / "comparison.csv.gz", fields) as f:
+            for w in doc["windows"]:
+                for r in w["edits"]:
+                    f.writerows(compact.comparison(w, r, doc["points"]))
         with store.text_output(stage / "network.graphml") as f:
             f.write(graph(doc))
     store.verify(path)

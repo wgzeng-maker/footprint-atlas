@@ -43,6 +43,7 @@ async function width(page, px) {
       'calls',
       'steps',
       'manual',
+      'comparison',
       'coverage',
       'evidence',
       'totalsOnly',
@@ -104,7 +105,8 @@ async function check(browser, file) {
   await get('apply').click();
   await ready();
   assert.equal(await get('grade').textContent(), 'Below cutoff');
-  assert.equal(await get('steps').locator('button').count(), 2);
+  assert.equal(await get('steps').locator('button').count(), 3);
+  assert.match(await get('result').textContent(), /The label above uses the initial checks/);
   assert.match(await get('role').textContent(), /Manually/);
   await get('search').fill('ZZZ');
   assert.equal(await get('layout').isVisible(), false);
@@ -122,7 +124,23 @@ async function check(browser, file) {
   await get('reset').click();
   await get('filter').selectOption('checks');
   await ready();
-  assert.match(await get('totals').textContent(), /^43 of 742/);
+  assert.match(await get('totals').textContent(), /^101 of 742/);
+  await get('search').fill('R01-A923T');
+  await ready();
+  await get('comparison').locator('summary').click();
+  const left = get('lists').locator('table').first();
+  const right = get('lists').locator('table').last();
+  await right.waitFor();
+  assert.equal(await left.locator('.down').count(), 2);
+  assert.equal(await left.locator('.up').count(), 2);
+  assert.equal(await right.locator('.up').count(), 6);
+  assert.equal(await right.locator('.down').count(), 0);
+  for (const w of [320, 360, 540, 941, 1240]) await width(page, w);
+  await left.getByRole('button', { name: /916 \/ 1230/ }).click();
+  await ready();
+  assert.equal(await get('grade').textContent(), 'Below cutoff');
+  assert.match(await get('result').textContent(), /Less agreement.*-17.5 and -21.3/);
+  await get('search').fill('');
   await get('filter').selectOption('readable');
   await ready();
   assert.match(await get('totals').textContent(), /^40 of 742/);
@@ -190,6 +208,9 @@ async function check(browser, file) {
           const u = link[3],
             a = u.slice(0, 4),
             b = u.slice(4, 8);
+          const more = await tables(w, r, p, true);
+          if (!more.every(([x, y], h) => changes(x, y)[0] === u[8 + h]))
+            throw new Error('Extra halves differ');
           if (sum(a) !== sum(b) || sum(u.slice(8)) !== changes(a, b)[0]) throw new Error('Additional rows');
           const tag = assess(a, b, link[2]).need;
           if (tag !== 'none') tally.later++;
@@ -227,6 +248,10 @@ async function checkFixture(browser, file) {
   assert.equal(await get('grade').textContent(), 'Unresolved');
   assert.match(await get('guess').textContent(), /complete calls/);
   assert.match(await get('inside').textContent(), /empty group/);
+  await get('comparison').locator('summary').click();
+  await get('lists').locator('table').first().waitFor();
+  assert.match(await get('ranking').textContent(), /Fewer pairs qualify/);
+  await width(page, 320);
   await page.getByRole('button', { name: 'Inspect tiny-c' }).click();
   await ready();
   assert.equal(await get('data').isVisible(), false);

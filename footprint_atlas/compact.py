@@ -95,6 +95,91 @@ def read(w, r, pair):
     return stages, original
 
 
+def extra_counts(w, r, pair):
+    """Match each additional half to an equal number of original predictions."""
+    if not r.get("extra"):
+        return None
+    n = r["extra"][0]["n"]
+    ij, kl = letters.locate(w, pair), letters.locate(r, pair)
+    return [
+        (letters.table(wt, *ij), letters.table(alt, *kl))
+        for wt, alt in zip(w["extra"][str(n)], r["extra"], strict=True)
+    ]
+
+
+def comparison(w, r, points):
+    """Test every nominated pair, regardless of the initial threshold."""
+    if not r.get("blocks"):
+        return
+    extra = r.get("extra")
+    size = (extra or r["blocks"])[0]["n"]
+    for key, method in (("selected", "display"), ("by_sites", "totals")):
+        for rank, pair in enumerate(w[key], 1):
+            row = dict(
+                window=w["name"],
+                edit=r["edit"],
+                method=method,
+                rank=rank,
+                left=pair[0],
+                right=pair[1],
+                source="extra" if extra else "search",
+                size=size,
+            )
+            if not all(i in r["sites"] for i in pair):
+                yield dict(**row, outcome="excluded")
+                continue
+            stages = extra_counts(w, r, pair) or read(w, r, pair)[0]
+            for k, (lo, hi) in enumerate(signed_bounds(stages), 1):
+                row[f"low{k}"] = int(lo * size)
+                row[f"high{k}"] = int(hi * size)
+            yield dict(**row, outcome=classify(stages, points))
+
+
+def show_comparison(doc, w, r):
+    if not r.get("blocks") or not w["selected"]:
+        print(
+            "No comparison available. The edit was skipped or this region has no flags."
+        )
+        return
+    if r.get("extra"):
+        print(f"Extra predictions    {r['extra'][0]['n']} per half per version")
+    else:
+        print("Using the two batches that chose the lists. No additional check.")
+    print("Change in agreement, edited minus original, in percentage points.")
+    print("Agreement means both accessible or both protected on the same molecule.")
+    rows = list(comparison(w, r, doc["points"]))
+    for key, header in (
+        ("display", "Compact map"),
+        ("totals", "Ranked by single-site percentages"),
+    ):
+        print(f"\n{header}")
+        print("Pair               Batch 1         Batch 2     Both at cutoff")
+        for q in rows:
+            if q["method"] != key:
+                continue
+            pair = f"{q['left']} / {q['right']}"
+            if q["outcome"] == "excluded":
+                print(f"{pair:<16} excluded for this edit")
+                continue
+
+            def value(k):
+                a, b = [q[v + k] for v in ("low", "high")]
+
+                def fmt(x):
+                    return f"{100 * x / q['size']:+.2f}"
+
+                return fmt(a) if a == b else fmt(a) + " to " + fmt(b)
+
+            print(f"{pair:<13} {value('1'):>12}    {value('2'):>12}     {q['outcome']}")
+    if len(w["by_sites"]) < len(w["selected"]):
+        print("Fewer pairs qualify for the site ranking. It needs complete predictions")
+        print("and, when measurements are supplied, 20 jointly readable originals.")
+    print(
+        "\nThe ranking assumes independent sites. Both tables use actual predicted pairs."
+    )
+    print("The lists are fixed per region. Use --pair LEFT RIGHT to see the counts.")
+
+
 def signed_bounds(stages):
     return [letters.difference(a, b) for a, b in stages]
 
@@ -194,11 +279,18 @@ def show_pair(doc, w, r, pair):
         ("First check", "Second check"), signed_bounds(stages), strict=True
     ):
         print(f"  {name:<14} {letters.delta_text(change)}")
-    if link and len(link) == 4:
-        a, b = link[3][:4], link[3][4:8]
+    halves = extra_counts(w, r, pair)
+    if halves:
+        a, b = (
+            tuple(x + y for x, y in zip(*tables, strict=True))
+            for tables in zip(*halves, strict=True)
+        )
         stages.append((a, b))
         print("  Extra draws   ", letters.delta_text(letters.difference(a, b)))
-        print("  Half changes ", *(f"{n:+}/{sum(a) // 2}" for n in link[3][-2:]))
+        print(
+            "  Half changes ",
+            *(f"{d[0] + d[3] - c[0] - c[3]:+}/{sum(c)}" for c, d in halves),
+        )
     elif doc["archive"]:
         print("  No additional check in this map at this pair.")
     print("\n0 accessible    1 protected    ? at least one missing")
@@ -304,7 +396,9 @@ def show_matrix(w):
         )
 
 
-def show(doc, window=None, edit=None, pair=None):
+def show(doc, window=None, edit=None, pair=None, compare=False):
+    if compare and (not edit or pair is not None):
+        raise ValueError("Use --compare with only an edit ID")
     windows = doc["windows"]
     print(
         f"Model predictions    {doc['points']} points per check    {doc['size']} draws per version per check"
@@ -326,7 +420,9 @@ def show(doc, window=None, edit=None, pair=None):
         print(
             f"{LABELS[r['status']]}.    {len(r['links']):,} links    {r['uncertain']:,} unresolved pairs"
         )
-        if pair is not None:
+        if compare:
+            show_comparison(doc, w, r)
+        elif pair is not None:
             show_pair(doc, w, r, pair)
         elif r.get("blocks"):
             if r["links"]:
