@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img">
+<title>Which side matches position 916?</title><desc>Among molecules where positions 889 and 1230 disagree, position 916 matches 889 on 16 of 71 measured originals, 86 of 544 predicted originals and 285 of 339 predicted edits. No edit was measured.</desc>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0.0" y="0.0" width="1120.0" height="680.0" fill="#FFFFFF" rx="0"/>
+<text x="42.0" y="38.0" fill="#00766C" font-size="16" font-weight="700" text-anchor="start">MOUSE DNA     /     REGION R01     /     G TO C AT BASE 922</text>
+<text x="42.0" y="88.0" fill="#152D42" font-size="37" font-weight="700" text-anchor="start">Which side matches position 916?</text>
+<text x="42.0" y="126.0" fill="#455D6E" font-size="20" font-weight="400" text-anchor="start">Keep molecules where the outer positions disagree. The middle call must match one side.</text>
+<rect x="42.0" y="153.0" width="510.0" height="135.0" fill="#E6F4F0" rx="10"/>
+<text x="62.0" y="207.0" fill="#00766C" font-size="19" font-weight="700" text-anchor="start">Matches the left</text>
+<text x="62.0" y="239.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="start">Two possible patterns</text>
+<text x="330.0" y="185.0" fill="#152D42" font-size="16" font-weight="400" text-anchor="middle">889</text>
+<text x="406.0" y="185.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">916</text>
+<text x="482.0" y="185.0" fill="#152D42" font-size="16" font-weight="400" text-anchor="middle">1230</text>
+<line x1="308.0" y1="218.0" x2="506.0" y2="218.0" stroke="#455D6E" stroke-width="2.5"/>
+<circle cx="330.0" cy="218.0" r="11.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="406.0" cy="218.0" r="11.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="482.0" cy="218.0" r="11.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<line x1="308.0" y1="257.0" x2="506.0" y2="257.0" stroke="#455D6E" stroke-width="2.5"/>
+<circle cx="330.0" cy="257.0" r="11.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="406.0" cy="257.0" r="11.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="482.0" cy="257.0" r="11.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<rect x="568.0" y="153.0" width="510.0" height="135.0" fill="#ECF1F7" rx="10"/>
+<text x="588.0" y="207.0" fill="#284B70" font-size="19" font-weight="700" text-anchor="start">Matches the right</text>
+<text x="588.0" y="239.0" fill="#455D6E" font-size="15" font-weight="400" text-anchor="start">Two possible patterns</text>
+<text x="856.0" y="185.0" fill="#152D42" font-size="16" font-weight="400" text-anchor="middle">889</text>
+<text x="932.0" y="185.0" fill="#152D42" font-size="16" font-weight="700" text-anchor="middle">916</text>
+<text x="1008.0" y="185.0" fill="#152D42" font-size="16" font-weight="400" text-anchor="middle">1230</text>
+<line x1="834.0" y1="218.0" x2="1032.0" y2="218.0" stroke="#455D6E" stroke-width="2.5"/>
+<circle cx="856.0" cy="218.0" r="11.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="932.0" cy="218.0" r="11.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="1008.0" cy="218.0" r="11.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<line x1="834.0" y1="257.0" x2="1032.0" y2="257.0" stroke="#455D6E" stroke-width="2.5"/>
+<circle cx="856.0" cy="257.0" r="11.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="932.0" cy="257.0" r="11.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="1008.0" cy="257.0" r="11.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<circle cx="54.0" cy="317.0" r="8.0" fill="#152D42" stroke="#152D42" stroke-width="1.6"/>
+<text x="75.0" y="323.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Protected</text>
+<circle cx="214.0" cy="317.0" r="8.0" fill="#FFFFFF" stroke="#152D42" stroke-width="1.6"/>
+<text x="235.0" y="323.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">Accessible</text>
+<text x="1074.0" y="323.0" fill="#455D6E" font-size="16" font-weight="400" text-anchor="end">Schematic spacing</text>
+<line x1="42.0" y1="347.0" x2="1078.0" y2="347.0" stroke="#D7E1E6" stroke-width="1.5"/>
+<text x="284.0" y="385.0" fill="#00766C" font-size="17" font-weight="700" text-anchor="start">Matches left</text>
+<text x="836.0" y="385.0" fill="#284B70" font-size="17" font-weight="700" text-anchor="end">Matches right</text>
+<text x="1074.0" y="385.0" fill="#152D42" font-size="17" font-weight="700" text-anchor="end">Left share</text>
+<text x="42.0" y="431.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Measured original</text>
+<rect x="284.0" y="405.0" width="124.4" height="36.0" fill="#00766C" rx="0"/>
+<rect x="408.4" y="405.0" width="427.6" height="36.0" fill="#284B70" rx="0"/>
+<text x="346.2" y="430.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">16</text>
+<text x="622.2" y="430.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">55</text>
+<text x="950.0" y="431.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">16/71</text>
+<text x="1074.0" y="431.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="end">22.5%</text>
+<text x="42.0" y="493.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Predicted original</text>
+<rect x="284.0" y="467.0" width="87.3" height="36.0" fill="#00766C" rx="0"/>
+<rect x="371.3" y="467.0" width="464.7" height="36.0" fill="#284B70" rx="0"/>
+<text x="327.6" y="492.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">86</text>
+<text x="603.6" y="492.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">458</text>
+<text x="950.0" y="493.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">86/544</text>
+<text x="1074.0" y="493.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="end">15.8%</text>
+<text x="42.0" y="555.0" fill="#152D42" font-size="20" font-weight="700" text-anchor="start">Predicted edit</text>
+<rect x="284.0" y="529.0" width="464.1" height="36.0" fill="#00766C" rx="0"/>
+<rect x="748.1" y="529.0" width="87.9" height="36.0" fill="#284B70" rx="0"/>
+<text x="516.0" y="554.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">285</text>
+<text x="792.0" y="554.0" fill="#FFFFFF" font-size="18" font-weight="700" text-anchor="middle">54</text>
+<text x="950.0" y="555.0" fill="#455D6E" font-size="18" font-weight="400" text-anchor="end">285/339</text>
+<text x="1074.0" y="555.0" fill="#152D42" font-size="22" font-weight="700" text-anchor="end">84.1%</text>
+<rect x="42.0" y="592.0" width="1036.0" height="68.0" fill="#F4F7F8" rx="9"/>
+<text x="60.0" y="620.0" fill="#152D42" font-size="18" font-weight="700" text-anchor="start">With any fill for the missing calls, the measured left share stays between 14.5% and 48.6%.</text>
+<text x="60.0" y="645.0" fill="#455D6E" font-size="17" font-weight="400" text-anchor="start">The left preference after the edit is a model prediction. We have no measurement of this edit.</text>
+</g>
+</svg>

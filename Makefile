@@ -13,8 +13,10 @@ PYTHON ?= python3
 .PHONY: changes-check changes
 .PHONY: series-check series
 .PHONY: letters-check letters triage-check triage
+.PHONY: compact-check compact compact-recount compact-trees
 
 demo:
+	$(PYTHON) -S review.py compact story
 	$(PYTHON) -S review.py letters R01-923
 	$(PYTHON) -S review.py triage
 	$(PYTHON) -S review.py swaps
@@ -37,7 +39,7 @@ demo:
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) -S review.py pattern 1-30
 
-check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check changes-check series-check letters-check triage-check
+check: field reference reporter-check pairing-check association-check shapes-check quartets-check triples-check resolution-check ordering-check patches combinations-check evidence-check changes-check series-check letters-check triage-check compact-check
 	$(PYTHON) -m unittest discover -s tests -q
 	$(PYTHON) -m unittest discover -s field -q
 	$(PYTHON) -m unittest discover -s orthogonal -q
@@ -59,6 +61,55 @@ check: field reference reporter-check pairing-check association-check shapes-che
 	$(PYTHON) -S review.py edit R01-G922T
 	$(PYTHON) scripts/figures.py --check
 	$(PYTHON) scripts/check_report.py
+
+compact-check:
+	$(PYTHON) -S -m unittest -q compact.test_cover compact.test_information compact.test_originals compact.test_sides
+	$(PYTHON) -S -m compact.study
+	$(PYTHON) -S -m compact.extra
+	$(PYTHON) -S -m compact.ties
+	$(PYTHON) -S -m compact.shortcuts
+	$(PYTHON) -S -m compact.info
+	$(PYTHON) -S -m compact.prediction
+	$(PYTHON) -S -m compact.split
+	$(PYTHON) -S -m compact.originals
+	$(PYTHON) -S -m compact.sensitivity
+	$(PYTHON) -S -m compact.span
+	$(PYTHON) -S -m compact.control_scores
+	$(PYTHON) -S -m compact.influence
+	$(PYTHON) -S -m compact.list_scores
+	$(PYTHON) -S -m compact.list_comparison
+	$(PYTHON) -S -m compact.side_study
+	$(PYTHON) -S -m compact.side_scores
+	$(PYTHON) -S -m compact.audit
+	$(PYTHON) -S scripts/compact_figures.py
+	$(PYTHON) -S review.py compact story
+	$(PYTHON) -S review.py compact repeats
+	$(PYTHON) -S review.py compact R01-G922C --sides
+	$(PYTHON) -S review.py compact R01-A923T --trio 882 916 1230
+	$(PYTHON) -S review.py compact R01-A923T --compare
+	$(PYTHON) -S review.py compact W24-C1249G --pair 1208 1402
+
+compact: compact-check compact-recount
+
+compact-recount compact-trees: export OPENBLAS_NUM_THREADS=1
+compact-recount compact-trees: export OMP_NUM_THREADS=1
+compact-recount compact-trees: export MKL_NUM_THREADS=1
+compact-recount:
+	$(PYTHON) -m unittest -q tests.test_compact
+	$(PYTHON) -m compact.audit --rebuild
+	$(PYTHON) -m compact.verify_sides
+	$(PYTHON) -m compact.side_odds
+	$(PYTHON) -m compact.side_geometry
+	$(PYTHON) -m compact.check_split
+	$(PYTHON) -m compact.verify_originals
+	$(PYTHON) -m compact.control
+	$(PYTHON) -m compact.verify_control
+	$(PYTHON) -m compact.selection
+	$(PYTHON) -m compact.verify
+
+compact-trees:
+	$(PYTHON) -m compact.trees
+	$(PYTHON) -m compact.selection --trees
 
 letters-check:
 	$(PYTHON) -S -m unittest -q letters.test_noise
