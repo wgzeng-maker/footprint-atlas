@@ -6,6 +6,8 @@ Use Python 3.12 from the project root. The default workflow uses saved mouse mea
 
 | Goal | Command | Dependencies |
 | --- | --- | --- |
+| Recount [replacement letters and cost](#replacement-letters-and-cost) from saved predictions, including failures | `make letters-check triage-check` | Python standard library |
+| Also rebuild the map, verify 12,238 exact optima and test both installed commands from source | `make letters triage` | NumPy and SciPy |
 | Replay the [cross-version comparisons](#several-versions-of-one-sequence), 5,610 certificates and held-out errors | `make series-check` | Python standard library |
 | Also solve every cross-version optimization afresh and verify the results | `make series` | NumPy and SciPy |
 | Verify the [shared readouts](#shared-readouts), exact matching, network and figures | `make changes-check` | Python standard library |
@@ -77,6 +79,22 @@ make check
 ```
 
 The tests include small problems where every possible assignment of missing readings is checked directly. This tests the mathematical bounds against enumeration. The figures are regenerated in memory and compared byte for byte. The report check recounts the measured breaks and simulated comparisons and checks local document links.
+
+## Replacement letters and cost
+
+```sh
+python3 -S review.py letters R01-923
+python3 -S review.py triage R04-G1103A
+make letters triage
+```
+
+The study starts from the [draw archive](../hidden/DATA.md), [candidate positions](../visibility/SELECTION.md) and the earlier motif scores. It uses zero-based offsets. No step generates new SMFNet predictions.
+
+* `make letters-check` recomputes the [chosen readouts](../letters/PLAN.md), extra counts, noise limits and rank diagnostics. It compares the saved map with the independent recount and checks the three diagrams. `make letters` also rebuilds every packed count table in memory and checks the [four-version formula](../letters/PROOF.md) against rationally certified optima.
+* `make triage-check` replays the [initial policy](../triage/PLAN.md), transfer controls, budget curves, failures, bounds and [two delivery options](../triage/PAIRS_PLAN.md). `make triage` also checks the results using the array engine and runs the planner in retrospective mode. The failure of the first policy motivated later comparisons on the same draws.
+* To check the standalone interface with Node, Playwright and Chromium installed, run `node scripts/check_letters.cjs`. Set `ATLAS_CHROMIUM` to an alternative Chromium executable if needed. The test opens the saved HTML offline, checks 195 selections and 195 manual pairs, moves through each available batch, exercises narrow screens and rejects external requests.
+
+For a fresh report use the [letter command](../footprint_atlas/USAGE.md#compare-replacement-letters) and [planner](../footprint_atlas/USAGE.md#plan-a-limited-budget). The app exports raw counts per outcome and pair summaries. The separate research scripts reproduce the historical controls, policy comparisons and simulator noise analysis.
 
 ## Several versions of one sequence
 

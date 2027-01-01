@@ -52,6 +52,53 @@ Consider all molecules that look protected at the left position. How often does 
 
 For complete predictions, `pair_repeat.csv` also locks one choice per question in the first 64 draws, then checks that very pair in each later block of 64. The choice must need paired data and meet the support and size thresholds. The `*_keep` fields check **both orders** of restoring paired calls. `sites` means the separate percentages suffice. `original` or `alternative` means only that version suffices on its own. `either` means either version works alone. Here `both` means that **neither version alone** works. `below` misses the cutoff and a blank lacks a choice or enough support. These checks describe reproducibility across saved predictions. [Mouse example and denominators](https://github.com/wgzeng-maker/footprint-atlas/tree/main/recheck)
 
+## Compare replacement letters
+
+Use `letters` to ask how G differs from T at the **same edited base**, with the original DNA shown alongside both. This is separate from comparing each edit to the original. The [worked example](../letters/README.md) needs no new predictions.
+
+```sh
+footprint-atlas letters --archive --window R01 --site 923 --out my_analysis/letters
+footprint-atlas show my_analysis/letters --window R01 --site 923 --pair 889 912
+footprint-atlas verify my_analysis/letters
+```
+
+For your own panel replace `--archive` with `--input panel.json` or `--input samples.h5 --map labels.tsv`. See the [formats](#use-your-own-data). Provide `WT` and distinct single-letter substitutions. The program groups them by window and zero-based edit position. A base with one alternative stays in the inventory. Versions with several substitutions are set aside. Use separate analyses for replicates of the same substitution.
+
+* **Predictions** use three consecutive blocks of `--batch-size 64` rows per version, in file order. The first block fixes one pair of letters and one pair of readable positions per base. It maximizes the guaranteed difference in agreement over unknown calls. The comparison must reach `--points 10` in the same direction in all three blocks to repeat. The archive also has selective extra draws, kept separate from the grade.
+* **Measurements** use `--source measured` and all available reads in one descriptive comparison. The program does not split measured rows into pretend replicates. Agreement includes both accessible and both protected. If calls are missing, the reported interval allows every completion of the missing calls at this pair. The shared-ranking check uses complete tables only.
+* **Readout selection** excludes unverified border positions and any site within `--guard 5` bases of the edit. Use `--guard -1` to remove the distance restriction. A change of available assay positions blocks the comparison by default. `--shared` explicitly restricts all letters to common positions. A lost measurement position carries no negative evidence about protection.
+* **Inspection** with `--window`, `--site` and `--pair` changes only the printed view. The report still covers the panel. A manual pair does not alter the chosen readout or receive the selected pair's extra draws.
+
+Open `explore.html` locally, inspect the selected links in `outcomes.graphml` or read `positions.csv`. In `sites.csv.gz` each bit after `p` indicates presence in the listed version order. A present column can still contain missing calls. `calls.csv` includes the four known patterns and five incomplete ones for each chosen pair. Column labels use `0` for accessible, `1` for protected and `x` for missing. `letters.json.gz` stores counts for all retained pairs. Labels and derived counts appear in exports. Use nonidentifying names.
+
+## Plan a limited budget
+
+Use `budget` **before** committing to a large prediction run. It plans draws from existing predictions and never launches a model. Choose `--unit base` for a letter map. Use the default `--unit edit` when you just want to check individual substitutions against the original. The [cost comparison](../triage/README.md) explains the tradeoff.
+
+```sh
+footprint-atlas budget --archive --unit base --out my_analysis/plan
+footprint-atlas show my_analysis/plan R04-G1103A
+footprint-atlas budget --archive --resume my_analysis/plan --out my_analysis/funded
+footprint-atlas show my_analysis/funded/letters --window R01 --site 923
+footprint-atlas verify my_analysis/funded
+footprint-atlas budget --archive --unit base --audit 15 --seed 8129 --replay
+```
+
+The archive defaults to the ten dense `R` regions. Use `--panel W` for the other 100. The two panels have different numbers of alternatives. `--replay` explicitly examines deferred outcomes too, when they exist. Even in a replay the nested map shows the funded comparisons only. To run prospectively on saved files, keep the pilot and follow-up in separate reports.
+
+```sh
+footprint-atlas budget --input pilot.json --unit base --percent 75 --out my_analysis/first
+footprint-atlas budget --input extended.json --resume my_analysis/first --out my_analysis/later
+footprint-atlas show my_analysis/later
+```
+
+1. Provide 16 trial predictions per version, using [aligned JSON](#aligned-json) or [native HDF5 with a map](#native-smfnet-files). The tool ranks by the largest absolute site change, breaking ties by the mean absolute change, window, numerical offset and version. In base mode, the strongest substitution determines the rank and the whole base must qualify. `--guard` and `--shared` have the same meaning as in `letters`. A missing pilot reading in a retained column, an unapproved grid change or insufficient data leaves the unit unresolved.
+2. Inspect `decisions.csv`, `bases.csv` and `followup.csv` before any new computation. The cap includes 16 trial draws for every single substitution and original. Original draws are shared within a window. The planner takes a prefix of the ranking that fits. The default cap is 75% of full cost. An optional `--audit N` reserves room for a uniform sample of N eligible units from outside the priority list. Fix the seed and size before reading later results.
+3. Keep all trial versions and all original trial rows unchanged. Append predictions only where requested. With `--unit base` each selected version needs 176 more, for 192 total. With `--unit edit` each needs 128 more, for 144 total. The edit baseline costs 128 per version because a full screen needs no trial. The historical edit replay uses rows 65–192 for the 128 checks to match the study. For supplied files the edit checks start at row 17.
+4. Resume the verified plan. This recomputes the ranking and checks the pilot identities and options. Missing follow-up rows remain unresolved. `checks.csv` covers the edit comparisons and `audit.csv` gives exact intervals for flagged **units** in the nonpriority pool. Each interval has its own 95% coverage under uniform auditing. Unusable audits widen it. With base funding, the nested `letters` report also covers letter comparisons. Use a new output directory for each step.
+
+The screen can miss a change that leaves individual site rates fixed. A zero-hit audit cannot generally rule out every missed effect. The counts refer to simulator flags under these definitions. They do not estimate how many substitutions affect binding in cells.
+
 ## Compare edits that share a pair
 
 A complete prediction `run` also writes `changes.html`, `changes.graphml` and `changes.csv`. Open the HTML locally or use the same output folder in a terminal.

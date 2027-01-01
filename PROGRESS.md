@@ -2,7 +2,18 @@
 
 [Project home](README.md) · [Mutation gallery](docs/windows.md) · [Terminal commands](footprint_atlas/USAGE.md) · [Reproduce](docs/reproduce.md) · [Study credits](NOTICE.md)
 
-## Current review · 31 December 2026 · Can the other DNA versions fill a gap?
+## Current review · 1 January 2027 · Which replacement letters should we keep?
+
+**Keep all supplied letters at any base selected for a network.** Try each substitution briefly first. Then extend the promising bases together. Use the faster individual screen when the only comparison is against the original. [Decision and costs](triage/README.md) · [Letter map study](letters/README.md)
+
+* **A finding to inspect.** At R01-923, agreement at two nearby sites increased from 105/320 for G to 206/320 for T in extra predictions. The group protected at the left site grew. Inside that group, the fraction protected on the right went down. [Counts and diagram](letters/README.md#what-changed-on-a-molecule)
+* **A shortcut to avoid.** Trying one substitution per base and keeping the top half of bases in each region missed 11 of 56 flags. Using the largest site change in a short trial of each substitution helped. At similar cost, grouping the selected letters kept 139 complete comparisons versus 108 or 119 in two replays.
+* **Why we stopped short of a claim about edited DNA.** The archive contains predictions for edits and measurements for originals. Only three direct letter comparisons repeated, two of them in one region. The results depend on assumptions about simulation noise. The screen also omitted every proposed change at a directly readable cytosine in the dense panel. [What the panel cannot test](triage/README.md#do-changes-at-readable-positions-matter-more)
+* **Decision before more inference.** Freeze the rule and evaluate it on new regions with complete alternatives and a comparison against the full screen. Additional predictions could check the software's selection performance. Measuring effects on edited cells needs independent data.
+
+`python3 -S review.py letters R01-923` explains the example. `python3 -S review.py triage R04-G1103A` shows the miss from the first grouped trial. No new SMFNet runs were used in this review.
+
+## 31 December 2026 · Can the other DNA versions fill a gap?
 
 **Use a simple estimate first.** If we know how often each site is unmarked, can we predict how often both are unmarked on the same molecule? Combining several sequences can rule out answers that all separate comparisons allow. The extra mathematical restriction rarely helped on these data. [Results and figure](series/README.md) · [Proof and counterexample](series/PROOF.md)
 

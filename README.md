@@ -6,6 +6,23 @@ Footprint Atlas compares saved single-molecule footprint predictions or measured
 
 **Research software · 0.1.0** · [Progress and decisions](PROGRESS.md) · [User guide](footprint_atlas/USAGE.md) · [110 windows](docs/windows.md) · [Reproduce](docs/reproduce.md) · [Credits](NOTICE.md)
 
+## Does it matter which letter replaces A?
+
+![At base 923 in R01, the predicted fraction of molecules with matching states at 889 and 912 is 28% for the original A, 33% with G and 64% with T.](letters/example.svg)
+
+**In this example, yes.** On one predicted molecule, two positions can both look protected or both look accessible. We call either pattern agreement. Even knowing the exact protection rate at each position would leave us unsure **which letter gives more agreement**. [See why in one picture](letters/ambiguity.svg)
+
+We scanned every eligible pair at 195 bases with multiple substitutions. Only three letter contrasts repeated in both later batches at a ten-point cutoff. The bars above use extra predictions for the one repeat with both alternatives available. Only original DNA has experimental readings here.
+
+[Read the result](letters/README.md) · [Download the offline map](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/letters/explore.html) · [Use your own data](footprint_atlas/USAGE.md#compare-replacement-letters)
+
+**With a limited budget, keep letters together.** In the ten regions with many substitutions, giving follow-up predictions to whole bases kept all the alternatives at **139 of 194** bases. Selecting individual edits at almost the same cost kept 108. The grouped plan missed one of 56 flags against the original. [See both trials and misses](triage/README.md) · [Try the planner](footprint_atlas/USAGE.md#plan-a-limited-budget)
+
+```sh
+python3 -S review.py letters R01-923
+python3 -S review.py triage
+```
+
 ## Which edits share a pair of positions?
 
 ![Eleven edits in one region select six pairs, all ending at just two positions.](movement/shared.svg)
@@ -17,6 +34,9 @@ The network shows **which positions were chosen to read out each edit**. Several
 **What did a simpler explanation account for?** Of 42 single edits that needed pairing to establish a repeated shift, 40 fit a model of separate one-way changes at the two positions in both checks. The other two fit in one check. The predictions can reveal a change inside a group without establishing a change in how two proteins interact. [An example in 64 molecules](movement/README.md#start-with-a-single-comparison) · [Math and checks](movement/PROOF.md)
 
 **Can other DNA versions predict the overlap?** We hid the fraction of molecules unmarked at both positions and supplied the two individual percentages. In the measured reporter panel, grouping by whether a motif was intact gave smaller average errors than requiring one ranking across all versions. [See the hidden count](series/README.md) · [Mouse comparison](series/README.md#what-happened-with-the-mouse-edits)
+
+<details>
+<summary>What do paired marks add in measured mouse DNA, predicted edits and human reporters?</summary>
 
 ## What do we learn by keeping two marks on the same molecule?
 
@@ -31,6 +51,8 @@ Imagine two DNA positions. We know how often each looks protected. **Among molec
 **Explore the evidence.** Download the [eight-hour network](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/swaps/network.html) or [comparison to untreated samples](https://raw.githubusercontent.com/wgzeng-maker/footprint-atlas/main/swaps/baseline.html) and open it locally. Each link leads to its counts, missing readings and alternatives. Or [use the terminal](#try-it-in-a-terminal). [Bring your own measured pairs](footprint_atlas/USAGE.md#compare-links-in-measured-samples)
 
 The links describe associations on separate sets of molecules. They cannot establish protein identity or the order of binding events. [Research decision](PROGRESS.md) · [Can we reuse a simpler estimate?](reuse/README.md)
+
+</details>
 
 <details>
 <summary>Earlier results on double edits, protection patterns, measurement gaps and the original maps</summary>
